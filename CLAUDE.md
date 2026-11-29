@@ -66,6 +66,8 @@ seuil-projet/
     ├── v48p.js             justesse des présomptions par règle et par vérité
     ├── uiv55.js            version 55 : contact sans zone de départ, portée du sonar, suivi à distance, catalogue et jetons absents (48 contrôles, FR 1440 et EN 390)
     ├── vue3d.js            version 56 : vue rapprochée 3D (module inséré dans la page par build.py)
+    ├── semi3d.js           version 57 : mode semi-3D posé sur vue3d.js (module inséré par build.py au marqueur S3DJS)
+    ├── uiv57.js            version 57 : mode semi-3D (49 contrôles, FR 1440 souris et EN 390 toucher)
     ├── audio.js            version 56 : système sonore complet (module inséré dans la page) ; audio-lib.json : bibliothèque compacte générée par tools/audio/optimise.py
     ├── uiv56.js            version 56 : vue rapprochée, portées, animations, rythme ×¼ (60 contrôles, FR 1440 et EN 390)
     ├── v56speed.js         version 56 : même partie par la vraie boucle à ×¼, ×1, ×4 et en images irrégulières ; résultats identiques
@@ -136,7 +138,7 @@ python3 build.py
 
 `build.py` remplace dans `src.html` les marqueurs `__RELIEF__`, `__SND__`, `__VEC__`, `__MAPLIBRE__`, `__THREE__`, `__MILSYMBOL__`, `__IMG__`, `__MASK__`, `__DB__`, `__GEO__`, `__TH__`, `__WORLD__`, `__NAVALJS__` (module `naval-alloc.js`) et `__NAVAL__` (`naval-catalogue.json`). Après un changement de `gen_naval.py` : `python3 gen_naval.py`, puis `python3 build.py`. Dans `th/theatres.json`, `__THIMG_<théâtre>__` est remplacé par la carte `th/<théâtre>.jpg`. Ne modifie jamais `seuil-prototype.html` à la main.
 
-Depuis la version 56, `build.py` insère aussi deux modules dans le script principal, aux marqueurs `/*__AUDJS__*/` (`audio.js`, avec `audio-lib.json`) et `/*__V3DJS__*/` (`vue3d.js`). Ils partagent la portée du script : ils lisent `S`, `UT`, `cam` et les fonctions du jeu, et ne se chargent pas seuls. Les fichiers audio ne sont pas intégrés à la page : `assets/audio/web/` est servi à côté d'elle, comme les illustrations. Après un changement du pack : `python3 tools/audio/optimise.py`, puis `python3 build.py`.
+Depuis la version 56, `build.py` insère aussi deux modules dans le script principal, aux marqueurs `/*__AUDJS__*/` (`audio.js`, avec `audio-lib.json`) et `/*__V3DJS__*/` (`vue3d.js`). Depuis la version 57, un troisième, `semi3d.js`, au marqueur `/*__S3DJS__*/`, juste après `vue3d.js`. Ils partagent la portée du script : ils lisent `S`, `UT`, `cam` et les fonctions du jeu, et ne se chargent pas seuls. Les fichiers audio ne sont pas intégrés à la page : `assets/audio/web/` est servi à côté d'elle, comme les illustrations. Après un changement du pack : `python3 tools/audio/optimise.py`, puis `python3 build.py`.
 
 **Prérequis :** Python 3, Node.js et Playwright avec Chromium.
 
@@ -1955,6 +1957,51 @@ Demande de Naully du 26 novembre 2026, avec deux prompts (« Vue rapprochée 3D 
 - Le dossier de conception, le manuel, les captures du README et la vidéo ne sont pas mis à jour.
 
 
+### 5.57 Mode semi-3D : module `semi3d.js` (version 57)
+
+Demande de Naully du 29 novembre 2026 : « créer un module particulier pour inclure ce mode semi 3D au jeu ». Le mode vient de la démonstration « FOGLINE · engagements en vue rapprochée » (https://claude.ai/artifact/VUepaHpj3Ft3PMnhfdn9kY, 27 et 28 novembre). Choix de Naully le même jour : **affichage seul**, livré sur une **branche** (`v57-semi3d`) et un artifact d'essai, sans fusion dans `main`. Aucune règle, aucun tirage, aucun score ni aucune vitesse d'unité ne change. Les mécaniques propres à la démo (défense en couches, frappe navire-sol, torpilles du P-8, bouées actives de la démo) ne sont **pas** reprises.
+
+**Architecture.** `proto/semi3d.js` est inséré par `build.py` au marqueur `/*__S3DJS__*/`, juste après `vue3d.js`, dans la même portée que le jeu. Il ne remplace pas le cœur v56 : il s'y branche par quelques appels (`s3dMkCam`, `s3dCamSet`, `s3dLayers`, `s3dTag`, `s3dMini`, `s3dCtl`, `s3dHide`, `s3dX`, `s3dFx`, `s3dLost`, `s3dCur`). Il lit `fzItems`, `uRanges`, `RNG`, `S.mis`, `c.tracks` (pistes détectées), `S.trkFx`, `S.buoys` et les effets v56 ; il ne lit jamais `truth` et n'emploie jamais `R()`.
+
+**Caméra.**
+- Orthographique (`THREE.OrthographicCamera`) à la place de la perspective : l'échelle est la même partout à l'écran ; les distances restent exactes.
+- Inclinaison bornée à 0,9 rad (`V3D.tiltMax`, 1 en version 56).
+- Hystérésis : entrée au-delà du facteur 6 (`V3D.in`, inchangé), sortie sous 4,8 (`V3D.out` ; 5,8 en version 56). Échap et le bouton 3D ramènent le zoom sous ce seuil.
+
+**Ordres dans la vue (décision 153 de la version 56, tranchée par la demande).**
+- `s3dW(sx, sy)` donne le point de mer sous le pointeur, dans le repère du jeu (rayon de la caméra coupé par la mer).
+- Dans `mapClick` et `ctxShow`, la vue 3D remplace `toWorld` par `s3dW` et `pickAt` par `v3dHit`. Le reste est le code de la carte : déplacement, poursuite, patrouille, bouées, zone d'exclusion, menu d'ordres (clic droit, appui long, Maj+F10, O).
+- Le pointeur suit la même règle que la carte (`s3dCur`) : cible, déplacement, refus sur la terre pour un navire, placement.
+- Le refus « Revenez à la carte pour désigner un point » ne reste que si la mer n'est pas sous le pointeur.
+- Le menu d'ordres **ne met pas** le jeu en pause (la démo le faisait) ; la bannière de la vue affiche « MENU », ou « PAUSE — MENU » si le temps est déjà arrêté.
+
+**Couches d'affichage (`s3dLayers`).**
+- **Surfaces** translucides de l'unité suivie : capteur, avec balayage (un tour en 4 s simulées) si le radar émet ; écoute ; pendant un raid, une salve ou un essaim, la bande d'interception de 20 à 110 (`RNG.icp`) et un disque « Défense rapprochée (affichage) » jusqu'à 20 (`V3D.gun`). Ce disque montre l'habillage canon de la version 56 : ce n'est pas une règle. Les autres défenseurs proches montrent leur bande, plus discrète.
+- **Faisceaux** : chaque piste adverse connue du joueur (missile rouge en vol, piste de salve ou d'essaim détectée) à moins de 110 d'un défenseur au radar actif doté d'une réserve de défense est reliée, à chaque image, au défenseur le plus proche (critère de `stepCombat`). Un anneau jaune tireté marque la piste suivie. 12 faisceaux au plus.
+- **Croix jaunes** (`#FFD400`) aux interceptions : posées à l'arrivée de l'animation de l'intercepteur ; sans animation (mouvement réduit, tour par tour, objet hors de vue), à l'issue du moteur (`S.trkFx`, état `int`). Elles durent `TRKFX` (5 s simulées). Croix en altitude, trait vertical et croix sur l'eau.
+- **Bouées** : chute de 2,4 s simulées depuis l'altitude d'affichage du porteur, avec parachute, puis éclaboussure ; câble de l'hydrophone jusqu'à la profondeur réglée (`b.dep`), déroulé pendant la mise à l'eau, vu par transparence sous la mer ; hydrophone qui pulse.
+- **Sonar trempé** : câble de l'hélicoptère jusqu'au transducteur et surface d'écoute du rayon du moteur, chiffrée en milles.
+- **Ordre en cours** : couloir pointillé jusqu'au point visé d'une tâche (`u.task.z`).
+- **Hélicoptère** : marque au décollage et à l'appontage (événements `helo` et `heloBack`).
+
+**Interface.**
+- **Mini-carte** (176 px, 104 px sur téléphone, masquée si la carte fait moins de 380 px de haut) : terre et mer de la grille du jeu, objets affichés, crises, emprise de la vue. Affichage seulement.
+- **Commandes de caméra** dans la colonne de zoom, sur ordinateur : tourner de 22,5° à gauche ou à droite, recentrer.
+- **Téléphone et tablette** : la vue existe dès 360 px de large (`S3D.mob`, clé `seuil.s3dm`, sans réglage à l'écran). Densité d'affichage plafonnée à 1,25. Deux doigts qui tournent font tourner la caméra (seuil 0,12 rad) ; le pincement zoome ; l'appui long ouvre le menu d'ordres.
+- **Contexte WebGL perdu** : la vue s'arrête, la carte 2D reprend, message « Vue 3D interrompue : retour à la carte. »
+- Légende de la vue réécrite (`v3d.leg`).
+
+**Tests.** `uiv57.js` (49 contrôles, FR 1440 souris et EN 390 toucher par CDP) : caméra orthographique, inclinaison, hystérésis, point de mer sous une unité, ordre au clic et au toucher, menu d'ordres au clic droit et à l'appui long, bannière, surfaces, faisceaux (pistes hors portée et non détectées exclues, faisceau qui suit), croix jaune après une vraie interception par `stepCombat`, bouées larguées par le moteur, sonar trempé, mini-carte, boutons, rotation à deux doigts, même affichage quelle que soit la vérité, contexte perdu, textes, largeur, erreurs. `uiv56.js` adapté : inclinaison ≥ 0,85, clic sur la mer qui donne un ordre, option téléphone coupée pour garder son contrôle de la vue absente.
+
+**Mesures du 29 novembre 2026, scripts seulement.**
+- **Moteur inchangé :** `stress.js 2 exploit` sur la page de `main` (version 56) et sur la page de la version 57 : les 2 310 parties donnent le même score, la même issue, le même nombre de crises et de tirs, partie par partie. Référence 753 et 78 %, omniscient 827 et 95 %, tir sans vérifier 424 et 26 % avec 59 % de seuil 1, aucun ordre 257 et 1 % (moyennes de `stress.js`). Invariants : 616 parties finies et reproductibles. Clics au hasard : 53 538, aucun blocage, aucun texte manquant, aucune erreur de page.
+- **Vitesse neutre (`v56speed.js`, tirage 21) :** `c1` 873, `asw` 735, `hc` 712, comme en version 56 ; identiques à ×¼, ×1, ×4 et en images irrégulières.
+- **Interface :** `uiv57.js` 49 contrôles réussis trois fois de suite ; `uiv56.js` (61), `v56monkey.js` (900 gestes, vue active, aucun blocage ni erreur), `uiv52`, `uiv44`, `uiv41`, `ui5`, `uigrp`, `uip` sans erreur ni texte manquant.
+- **Poids :** page +25 Ko (9,73 Mo).
+- **Livraison :** branche `v57-semi3d` poussée, non fusionnée. Artifact d'essai privé https://claude.ai/artifact/LHS9TdP77kyLU4gx2pL8pw : la page seule, sans les illustrations ni les fichiers audio servis à côté (cadres neutres et sons de repli).
+
+**Non vérifié.** Aucun vrai joueur, aucun vrai téléphone ni vraie tablette, aucune carte graphique réelle : tout a tourné sous Chromium avec un rendu logiciel. La fluidité sur téléphone, la lisibilité des surfaces et des faisceaux sur une carte chargée et le confort de la rotation à deux doigts ne sont pas observés. Les scripts ne zooment pas : ils ne voient pas la vue.
+
 ## 6. Structure du code
 
 `src.html` est volontairement compact : certaines lignes sont très longues. Cherche par nom de fonction ou par chaîne exacte. Ne reformate pas tout le fichier, sauf si Naully demande une migration.
@@ -1979,6 +2026,7 @@ Demande de Naully du 26 novembre 2026, avec deux prompts (« Vue rapprochée 3D 
 | Interface | `screenHome`, `screenHow`, `renderDock`, `coachTick`, `renderLay`, `actsHtml`, `coaMeta`, `screenMode`, `screenBrief`, `screenDeck`, `showFrago`, `renderLeft`, `renderRight`, `renderHud`, `draw` |
 | Affichage par exception | `dOpen`, `DOPEN`, `hudDelta`, `HUDP`, `advOn`, `unitAdv`, `thrHtml` |
 | Charte et symboles V2 | tokens `:root`, `V2C`, `v2St`, `v2Path`, `drawV2`, `v2URL`, `v2Ships`, `SYM.ships`, `V2D`, `v2Glyph`, `V2K`, `V2S` |
+| Version 57 | `S3D`, `s3dMkCam`, `s3dCamSet`, `s3dW`, `s3dCur`, `s3dLayers`, `s3dSurf`, `s3dBeam`, `s3dDef`, `s3dHost`, `s3dX`, `s3dCross`, `s3dFx`, `s3dTag`, `s3dLand`, `s3dMini`, `s3dCtl`, `s3dHide`, `s3dLost`, `s3dState`, `V3D.out` ; module `semi3d.js` |
 | Version 56 | `STEP`, `loop.acc`, `loop.nl`, `lerpList`, `lerpSnap`, `lerpOn`, `lerpOff`, `RNG`, `uRanges`, `rngOf`, `thrR`, `fxEv`, `engLines`, `engAdd`, `ENGL` ; vue : `V3D`, `v3dCan`, `v3dPref`, `v3dElig`, `v3dAlive`, `v3dNear`, `v3dTick`, `v3dCam`, `v3dFrame`, `v3dOn`, `v3dOff`, `v3dEnter`, `v3dExit`, `v3dToggle`, `v3dDrag`, `v3dKey`, `v3dCenter`, `v3dClick`, `v3dHit`, `v3dNo`, `v3dEngage`, `v3dFx`, `v3FxUpd`, `v3Parts`, `v3Geo`, `v3Obj`, `v3dModel`, `v3Relief`, `v3Cloud`, `v3Air`, `v3dProj`, `v3dState` ; son : `AUD`, `AUDLIB`, `audInit`, `audLoad`, `audPlay`, `audSfx`, `audFx`, `audSel`, `audResolve`, `audProfile`, `audOrder`, `audCmd`, `audActPre`, `audActPost`, `audReject`, `audGB`, `audGE`, `audEnq`, `audNext`, `audReport`, `audSub`, `audTick`, `audHidden`, `audSet`, `audMenu`, `audExample`, `audState`, `audLog`, `sndOut` ; `domOrder0` ; `tools/audio/optimise.py` ; `assets/audio/` |
 | Version 55 | `hid`, `c.found`, `c.hint`, `hintName`, `subPub`, `subFound`, `sonR`, `followSet`, `standOff`, `ASW.fol`, `ASW.folIn`, `ASW.folOut`, `sb.wr`, `CFG.subzone`, `window.__subZone` ; catalogue (`screenCat`) sans accès |
 | Version 54 | `seekUnits`, `seekSet`, `seekStep`, `u.seek`, `c.seekK`, `subWait`, `subSpawn`, `S.subReal`, `ASW.vQ`, `ASW.vF`, `ASW.vT`, `ASW.seekB`, `dtFuse` (recherche négative), `dtInit`, `dtSpd`, `fzItems` (écho daté), actions `seekall` et `seek:<unité>` |
@@ -2087,6 +2135,7 @@ node uiv35.js; node ewcmp.js 4                     # version 35 : vues, ordres p
 node uiv36.js                                      # version 36 : pistes de missile, états, dossier, légende
 node navlab.js 4                                   # mécaniques navales : tests ciblés et parties au hasard (environ 10 minutes)
 node uiv48.js; node v48m.js t.html c1,f2,asw,l12,g3,a4,e6,m6 8; node v48p.js t.html all 2   # version 48 : présomption, relèvements, variantes ; mesure par mission ; justesse des présomptions
+node uiv57.js                                      # version 57 : mode semi-3D (caméra, ordres dans la vue, surfaces, faisceaux, croix, bouées, mini-carte, téléphone)
 node uiv56.js; node v56speed.js; node v56monkey.js   # version 56 : vue rapprochée 3D ; vitesse neutre (×¼, ×1, ×4, images irrégulières) ; gestes au hasard avec la vue
 node uiaud.js; node ../tools/audio/test-resolver.mjs; python3 ../tools/audio/optimise.py --check   # version 56 : son sur le vrai jeu (HTTP local), résolveur du pack, 170 fichiers et empreintes
 node uiv55.js                                      # version 55 : sans zone de départ, portée du sonar, suivi à distance, catalogue retiré
@@ -2120,6 +2169,8 @@ Ces commandes sont longues : lance-les en arrière-plan quand l'environnement le
 | `deck` | Valeur des cartes sur des decks au hasard | Aucune carte indispensable ni inutile partout |
 | `monkey` | Clics au hasard dans les deux langues | Aucune erreur page, aucun texte manquant, bilan toujours atteint |
 | `dq` | Bilan « Décision ou chance ? » sur cinq stratégies | Réussite annoncée proche de l'observée, tirages recopiés exacts, le hasard fait plus de choix fragiles que la référence |
+
+**Résultats du 29 novembre 2026, version 57 (mode semi-3D, module `semi3d.js`) :** moteur identique à la version 56 partie par partie ; voir « Mesures » en 5.57. Branche `v57-semi3d`, non fusionnée dans `main`.
 
 **Résultats du 26 novembre 2026, version 56 (vue rapprochée 3D, rythme ×¼, pas fixe, système sonore) :** voir « Mesures » en 5.56. Branche `v56-vue-rapprochee`, fusionnée dans `main` le 26 novembre 2026 à la demande de Naully.
 
@@ -2551,6 +2602,15 @@ Une évolution est terminée si :
 164. **Poids du dépôt :** 37 Mo de WAV d'origine dans git. Les garder dans le dépôt, ou les sortir (archive, Git LFS).
 165. **Sous-titre « Nouvelle crise signalée » :** il s'ajoute à la fenêtre de crise. Le garder, ou le retirer.
 166. **Réponses à la sélection :** signature à chaque sélection d'une unité (5 s par unité). Les garder au niveau Simple, ou les réserver au niveau Complet.
+
+### Décisions ouvertes de la version 57
+
+167. **Ordres dans la vue 3D :** permis en version 57 (clic, toucher, menu d'ordres), à la suite de la demande d'intégrer le mode semi-3D. Le confirmer, ou revenir au refus de la version 56.
+168. **3D sur téléphone :** active par défaut dès 360 px (demande du 28 novembre), sans réglage à l'écran. Ajouter un réglage, ou la réserver aux tablettes, selon des essais sur de vrais appareils.
+169. **Menu d'ordres et pause :** la démo arrêtait le temps pendant le menu ; le jeu ne le fait pas (la pause a sa réserve au niveau Complet). Garder, ou arrêter le temps comme dans la démo.
+170. **Caméra orthographique et inclinaison de 0,9 rad :** remplacent la perspective et le 1 rad de la version 56. Garder, ou proposer les deux.
+171. **Disque « Défense rapprochée (affichage) » :** il montre l'habillage canon, qui n'est pas une règle. Le garder, le retirer, ou en faire une vraie couche de défense (changement de règle, décision 152).
+172. **Mécaniques de la démo non reprises :** frappe navire-sol, défense en couches réglée par bandes, torpilles du P-8, réaction aux bouées actives. Les ajouter demande des changements de règles et un passage au banc.
 
 **Défauts connus de la version 56**
 

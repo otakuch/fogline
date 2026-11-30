@@ -7,7 +7,8 @@
 | [milsymbol](https://github.com/spatialillusions/milsymbol) 3.0.5 | APP-6 symbols | MIT | `proto/milsymbol.LICENSE` |
 | [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas) | Coastlines and borders | Public domain, ISC for world-atlas | |
 | OpenStreetMap contributors, through [geo-maps](https://github.com/simonepri/geo-maps) earth-lands-100m 0.6.0 | Detailed coastlines (`proto/th/hicoast.json`) | ODbL 1.0, © OpenStreetMap contributors | |
-| IBM Plex and Saira Semi Condensed, through Google Fonts | Fonts, loaded at runtime | SIL OFL 1.1 | |
+| [Inter](https://github.com/google/fonts/tree/main/ofl/inter) and [IBM Plex Mono](https://github.com/google/fonts/tree/main/ofl/ibmplexmono), files from the pack FOGLINE Desktop Hi-Res V3 | Interface and data fonts, served beside the page (`assets/fonts/`, unmodified) since version 59 | SIL OFL 1.1 (`assets/fonts/Inter-OFL.txt`, `assets/fonts/IBMPlexMono-OFL.txt`; Reserved Font Name “Plex”) | |
+| Saira Semi Condensed, through Google Fonts | Fonts up to version 58 (no longer loaded since version 59) | SIL OFL 1.1 | |
 
 Mission illustrations (`assets/missions/`): eight fictional atmosphere scenes supplied by Naully Nicolas for the project (pack FOGLINE_MISSIONS_VISUELS_V1). They are not intelligence or evidence. Their licence is not stated here.
 

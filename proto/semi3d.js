@@ -24,9 +24,9 @@ function s3dLine(col,op,xray){op=Math.round(op*20)/20;const k=col+'|'+op+'|'+(xr
 function s3dSeg(x0,h0,y0,x1,h1,y1,col,op,xray){const o=v3Seg(x0,h0,y0,x1,h1,y1,col,op);o.material=s3dLine(col,op,xray);o.renderOrder=xray?3:0;return o}
 /* surface : disque ou anneau translucide, liseré lumineux, balayage facultatif */
 const S3DSH={vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'precision mediump float;uniform vec3 col;uniform float a;uniform float r0;uniform float sw;uniform float sa;uniform float rim;varying vec2 vP;void main(){float r=length(vP);if(r>1.||r<r0)discard;float al=a*(.45+.55*r)+rim*a*3.*smoothstep(.93,1.,r)+rim*a*1.5*(1.-smoothstep(r0,r0+.04,r))*step(.001,r0);if(sw>0.){float an=atan(vP.y,vP.x);float d=mod(sa-an,6.2831853);al+=sw*exp(-d*2.4)*(.35+.65*r);}gl_FragColor=vec4(col,min(al,.85));}'};
-function s3dSurf(key,x,y,r,col,a,o){o=o||{};const m=v3Pool('S'+key,()=>{const g=new THREE.CircleGeometry(1,120),mt=new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(col)},a:{value:a},r0:{value:0},sw:{value:0},sa:{value:0},rim:{value:1}},vertexShader:S3DSH.vertexShader,fragmentShader:S3DSH.fragmentShader,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}),q=new THREE.Mesh(g,mt);q.rotation.x=Math.PI/2;q.renderOrder=1;q.frustumCulled=false;return q});
- const u=m.material.uniforms;u.col.value.set(col);u.a.value=a;u.r0.value=o.r0||0;u.sw.value=o.sw||0;u.sa.value=o.sa||0;u.rim.value=o.rim===undefined?1:o.rim;m.position.set(x,o.h||.04,y);m.scale.set(r,r,1);return m}
+ fragmentShader:'precision mediump float;uniform vec3 col;uniform float a;uniform float r0;uniform float sw;uniform float sa;uniform float rim;uniform float fl;varying vec2 vP;void main(){float r=length(vP);if(r>1.||r<r0)discard;float al=(fl>.5?a:a*(.45+.55*r))+rim*a*3.*smoothstep(.93,1.,r)+rim*a*1.5*(1.-smoothstep(r0,r0+.04,r))*step(.001,r0);if(sw>0.){float an=atan(vP.y,vP.x);float d=mod(sa-an,6.2831853);al+=sw*exp(-d*2.4)*(.35+.65*r);}gl_FragColor=vec4(col,min(al,.85));}'};
+function s3dSurf(key,x,y,r,col,a,o){o=o||{};const m=v3Pool('S'+key,()=>{const g=new THREE.CircleGeometry(1,120),mt=new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(col)},a:{value:a},r0:{value:0},sw:{value:0},sa:{value:0},rim:{value:1},fl:{value:0}},vertexShader:S3DSH.vertexShader,fragmentShader:S3DSH.fragmentShader,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}),q=new THREE.Mesh(g,mt);q.rotation.x=Math.PI/2;q.renderOrder=1;q.frustumCulled=false;return q});
+ const u=m.material.uniforms;u.col.value.set(col);u.a.value=a;u.r0.value=o.r0||0;u.sw.value=o.sw||0;u.sa.value=o.sa||0;u.rim.value=o.rim===undefined?1:o.rim;u.fl.value=o.fl?1:0;m.position.set(x,o.h||.04,y);m.scale.set(r,r,1);return m}
 /* faisceau : cône translucide de l'antenne vers la piste, avec son axe */
 let S3DB=null;
 function s3dBeam(x0,h0,y0,x1,h1,y1,col,w){if(!S3DB)S3DB=new THREE.CylinderGeometry(1,.06,1,12,1,true);const m=v3Pool('Sb',()=>{const q=new THREE.Mesh(S3DB,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));q.frustumCulled=false;q.renderOrder=2;return q});
@@ -41,9 +41,10 @@ function s3dHost(){const L=[];S.mis.forEach(m=>{if(m.side==='r')L.push({o:m,k:'t
 /* ----- couches de la vue, une fois par image, juste avant les effets v56 ----- */
 function s3dLayers(X){const{A,tx,ty,sc,aS,raid,Rm,its}=X,rm=reduced(),hT=V3D.alt.trk*aS,near=(o,r)=>o&&o.x!==undefined&&Math.hypot(o.x-tx,o.y-ty)<r,sa=rm?0:S.t*Math.PI*2/4;
  /* 1. surfaces de l'unité suivie : capteur (balayage si le radar émet), écoute, bande d'interception pendant un raid */
- if(A&&UT[A.type]&&S.units.includes(A)){const Q=uRanges(A);for(const q of Q){if(q.tac)continue;
-   if(q.k==='sen')s3dSurf('sen',A.x,A.y,q.r,q.c,.035,{sw:A.active===false||rm||UT[A.type].off?0:.22,sa});
-   else if(q.k==='son')s3dSurf('son',A.x,A.y,q.r,'#75C46B',.03,{h:.03});
+ if(A&&UT[A.type]&&S.units.includes(A)){const Q=uRanges(A),vz=A===S.sel&&umCtl(A);for(const q of Q){if(q.tac)continue;
+   /* v59 : disque de vision plein, projeté sur la mer (ellipse à l'écran), même rayon qu'en 2D ; Vision et Détection règlent l'affichage seul */
+   if(q.k==='sen'){if(vz&&!DISP.vision)continue;s3dSurf('sen',A.x,A.y,q.r,vz?VIS.line:q.c,vz?VIS.a3:.035,{sw:A.active===false||rm||UT[A.type].off?0:.22,sa,rim:vz?1.6:1,fl:vz})}
+   else if(q.k==='son'){if(vz&&!DISP.det)continue;s3dSurf('son',A.x,A.y,q.r,'#75C46B',.03,{h:.03})}
    else if(q.k==='icp'&&raid){s3dSurf('icp',A.x,A.y,q.r,'#F5BF54',.03,{r0:V3D.gun/q.r,h:.05});s3dSurf('gun',A.x,A.y,V3D.gun,S3D.gold,.06,{h:.055});v3Ring(A.x,A.y,V3D.gun,S3D.gold,.7,1,.06);const s=v3dProj(A.x-V3D.gun*1.15,A.y,0);if(s&&s[2])v3Txt('S3Dgun','vr',s[0],s[1],t('s3d.gun')+' · '+t('v.mi',{a:mi(V3D.gun)}),S3D.gold)}}}
  /* autres unités proches : leur bande d'interception pendant un raid, leur capteur si la couche est allumée */
  let ni=0;S.units.forEach(u=>{if(u===A||u.x===undefined||!near(u,Rm*2)||!usable(u))return;if(raid&&u.active!==false&&(u.def||0)>0&&ni<6){s3dSurf('icp'+ni,u.x,u.y,RNG.icp,'#F5BF54',.018,{r0:V3D.gun/RNG.icp,rim:.6,h:.05});ni++}});

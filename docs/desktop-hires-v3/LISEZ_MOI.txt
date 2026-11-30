@@ -1,0 +1,11 @@
+FOGLINE — DESKTOP HI-RES V3
+
+La planche FOGLINE_MENUS_UNITES_DESKTOP_4K.png montre quatre exemples de menus en 3840 × 2160 pixels. La source SVG conserve le texte et les tracés vectoriels.
+
+Le concept maritime FOGLINE_CONCEPT_DESKTOP.png illustre la scène semi-3D et la composition du jeu. Il mesure 1672 × 941 pixels. Son contact inconnu utilise le cercle gris et H-01 porte un pictogramme d’hélicoptère.
+
+Lire CHARTE_DESKTOP_HIRES_V3.txt et le prompt Claude. fogline-desktop-hires.css fournit une base de style pour les composants réels. Les polices et leurs licences sont dans fonts/.
+
+Les quatre menus illustrent une frégate, un sous-marin, un hélicoptère ASM et une unité terrestre. Leurs identifiants, états et commandes sont des exemples. Dans le jeu, le profil de capacité et les droits de contrôle de la mission déterminent le contenu.
+
+Cette livraison contient les maquettes, les styles et les consignes d’intégration. Le raccordement aux sources de FOGLINE et les essais en partie restent à réaliser. Le détail des vérifications exécutées se trouve dans VERIFICATIONS.json.

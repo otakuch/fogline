@@ -35,7 +35,7 @@ Le jeu entraîne à décider sous incertitude. Il oblige à estimer avant d'agir
 
 Ces règles valent même si une demande semble les contourner. Si un besoin les heurte, explique le conflit et propose une version compatible.
 
-1. **Géographie réelle, événements fictifs.** Tout scénario reste signalé comme un exercice fictif. Le bandeau permanent a été retiré le 19 novembre 2026 à la demande de Naully (version 41). Le 24 novembre 2026, Naully a demandé de retirer aussi les étiquettes « EXERCICE FICTIF » restantes (version 49) : barre de titre, accueil, écran des missions, briefing, préparation, catalogue naval, menu et bilan. Restent des phrases dans les textes : pied de l'accueil, description de cinq crises, « Géographie réelle, événements fictifs » à l'écran des missions, note de la légende. Ne remets pas d'étiquette ni de bandeau sans demande de Naully.
+1. **Géographie réelle, événements fictifs.** Tout scénario reste signalé comme un exercice fictif. Le bandeau permanent a été retiré le 19 novembre 2026 à la demande de Naully (version 41). Le 24 novembre 2026, Naully a demandé de retirer aussi les étiquettes « EXERCICE FICTIF » restantes (version 49) : barre de titre, accueil, écran des missions, briefing, préparation, catalogue naval, menu et bilan. Restent des phrases dans les textes : pied de l'accueil, description de cinq crises, « Géographie réelle, événements fictifs » à l'écran des missions, note de la légende. Depuis la version 59, le composant du bandeau (`#fict`) et ses traductions sont supprimés du code. Ne remets pas d'étiquette ni de bandeau sans demande de Naully.
 2. **Armes abstraites, noms réels.** Le combat a été décidé par Naully le 4 novembre 2026, avec des valeurs de jeu fictives. Depuis le 7 novembre 2026, Naully autorise les noms réels des plateformes américaines (classes de navires, types d'aéronefs). Leurs valeurs restent fictives, et les navires gardent des numéros fictifs (DDG-1, LCS-1), sans nom de bâtiment réel. N'ajoute aucun paramètre réel d'armement : portée, charge, guidage, vulnérabilité, signature, procédure de tir ou nom d'arme réel (missile, torpille). Les tirs restent génériques.
 3. **Pas de mode d'emploi offensif.** La cyberattaque, le sabotage, le brouillage et la désinformation restent décrits par leurs effets sur la décision. N'écris jamais de technique, d'outil, d'exploit ou de recette réutilisable.
 4. **Pas de frappe stratégique jouable.** Pas d'arme nucléaire et pas de frappe contre des villes. La destruction n'est jamais un spectacle ni une source directe de points.
@@ -68,6 +68,9 @@ seuil-projet/
     ├── vue3d.js            version 56 : vue rapprochée 3D (module inséré dans la page par build.py)
     ├── semi3d.js           version 57 : mode semi-3D posé sur vue3d.js (module inséré par build.py au marqueur S3DJS)
     ├── uiv57.js            version 57 : mode semi-3D (49 contrôles, FR 1440 souris et EN 390 toucher)
+    ├── desk.js             version 59 : interface desktop haute résolution (raisons de pause, fiche compacte, panneau d'ordres, en-tête, bande basse, journal, qualité de scène), module inséré par build.py au marqueur DESKJS
+    ├── desk.css            version 59 : styles de la charte Desktop Hi-Res V3, insérés en fin de feuille au marqueur DESKCSS
+    ├── uiv59.js            version 59 : 143 contrôles, servi en HTTP (1440, 1920, 2560, 3840, DPR 2, zooms 125, 150, 200 %, fenêtre basse, anglais, tactile, semi-3D) ; PERF=1 mesure le temps par image
     ├── audio.js            version 56 : système sonore complet (module inséré dans la page) ; audio-lib.json : bibliothèque compacte générée par tools/audio/optimise.py
     ├── uiv56.js            version 56 : vue rapprochée, portées, animations, rythme ×¼ (60 contrôles, FR 1440 et EN 390)
     ├── v56speed.js         version 56 : même partie par la vraie boucle à ×¼, ×1, ×4 et en images irrégulières ; résultats identiques
@@ -138,7 +141,7 @@ python3 build.py
 
 `build.py` remplace dans `src.html` les marqueurs `__RELIEF__`, `__SND__`, `__VEC__`, `__MAPLIBRE__`, `__THREE__`, `__MILSYMBOL__`, `__IMG__`, `__MASK__`, `__DB__`, `__GEO__`, `__TH__`, `__WORLD__`, `__NAVALJS__` (module `naval-alloc.js`) et `__NAVAL__` (`naval-catalogue.json`). Après un changement de `gen_naval.py` : `python3 gen_naval.py`, puis `python3 build.py`. Dans `th/theatres.json`, `__THIMG_<théâtre>__` est remplacé par la carte `th/<théâtre>.jpg`. Ne modifie jamais `seuil-prototype.html` à la main.
 
-Depuis la version 56, `build.py` insère aussi deux modules dans le script principal, aux marqueurs `/*__AUDJS__*/` (`audio.js`, avec `audio-lib.json`) et `/*__V3DJS__*/` (`vue3d.js`). Depuis la version 57, un troisième, `semi3d.js`, au marqueur `/*__S3DJS__*/`, juste après `vue3d.js`. Ils partagent la portée du script : ils lisent `S`, `UT`, `cam` et les fonctions du jeu, et ne se chargent pas seuls. Les fichiers audio ne sont pas intégrés à la page : `assets/audio/web/` est servi à côté d'elle, comme les illustrations. Après un changement du pack : `python3 tools/audio/optimise.py`, puis `python3 build.py`.
+Depuis la version 56, `build.py` insère aussi deux modules dans le script principal, aux marqueurs `/*__AUDJS__*/` (`audio.js`, avec `audio-lib.json`) et `/*__V3DJS__*/` (`vue3d.js`). Depuis la version 57, un troisième, `semi3d.js`, au marqueur `/*__S3DJS__*/`, juste après `vue3d.js`. Depuis la version 59, un quatrième, `desk.js`, au marqueur `/*__DESKJS__*/`, et ses styles `desk.css` au marqueur `/*__DESKCSS__*/` (fin de la feuille de style). Ils partagent la portée du script : ils lisent `S`, `UT`, `cam` et les fonctions du jeu, et ne se chargent pas seuls. Les polices Inter et IBM Plex Mono (`assets/fonts/`, licences OFL à côté) sont servies à côté de la page, comme les illustrations ; sans elles, les polices système prennent le relais. `t.html` porte aussi `window.__noUM=1` : les anciens tests gardent l'ancien dossier d'unité et l'ancien mini-menu ; `uiv59.js` remet la valeur à 0. Les fichiers audio ne sont pas intégrés à la page : `assets/audio/web/` est servi à côté d'elle, comme les illustrations. Après un changement du pack : `python3 tools/audio/optimise.py`, puis `python3 build.py`.
 
 **Prérequis :** Python 3, Node.js et Playwright avec Chromium.
 
@@ -2006,6 +2009,70 @@ Demande de Naully du 29 novembre 2026 : « créer un module particulier pour inc
 
 **Non vérifié.** Aucun vrai joueur, aucun vrai téléphone ni vraie tablette, aucune carte graphique réelle : tout a tourné sous Chromium avec un rendu logiciel. La fluidité sur téléphone, la lisibilité des surfaces et des faisceaux sur une carte chargée et le confort de la rotation à deux doigts ne sont pas observés. Les scripts ne zooment pas : ils ne voient pas la vue.
 
+### 5.59 Interface desktop haute résolution (version 59)
+
+Demande de Naully du 30 novembre 2026 : prompt « FOGLINE — Refonte desktop hi-res V3 » et pack `FOGLINE_DESKTOP_HIRES_V3_1.zip` (charte, styles, planche des menus en 3840 × 2160 et sa source SVG, concept de scène, polices Inter et IBM Plex Mono avec leurs licences). Pack archivé dans `docs/desktop-hires-v3/` (polices dans `assets/fonts/`). Branche `v59-desktop-hires`, partie de `v57-semi3d` (la plus récente sur GitHub) : **elle ne contient ni la version 58 (effets d'armes enregistrés, non poussée) ni la branche `v56b-rendu-demo`** (vue rapprochée façon démo, orbite de la caméra). Aucune règle, aucun tirage, aucun score ne change.
+
+**Écarts avec le prompt, signalés plutôt que tranchés**
+
+- **Grille hexagonale :** le prompt et la charte la citent ; elle n'existe pas dans le jeu. Rien n'est créé.
+- **Police :** Inter remplace Saira Semi Condensed (kit V4) ; elle est plus large, quelques libellés serrés ont été retouchés (onglets du panneau gauche, indicateur de niveau).
+- **Bandeau :** il avait déjà disparu de l'écran (versions 41 et 49) ; le composant `#fict`, ses règles CSS et ses traductions (`fict`, `home.fict`) sont maintenant supprimés. Les phrases « exercice fictif » des textes restent (garde-fou 1).
+- **Exemples F-01, S-01, H-01, T-01 :** données de maquette ; le panneau affiche les vraies unités (DDG-1, SSN-1, P8-1…) et leurs vraies commandes.
+- **Unités terrestres :** la batterie et le peloton n'ont que « Redéployer vers… » ; « Tenir la position » et « Observer une zone » de la planche n'existent pas dans les règles.
+
+**En-tête et bande basse (`deskHud`)**
+
+- En-tête : FOGLINE à gauche ; au centre le titre de la mission, le théâtre et son secteur, le tour ; les jauges ; à droite le temps de mission écoulé (`T+hh:mm:ss`, temps simulé), l'état du temps (EN COURS · ×½, PAUSE, PAUSE — ORDRES, TOUR PAR TOUR), Journal, Objectifs, Menu, son. Un clic sur l'état du temps met en pause ou reprend, comme Espace. Sous 1700 px les barres des jauges disparaissent, sous 1360 px la coalition et la posture (elles restent dans leurs onglets).
+- Bande basse : une pastille par unité contrôlée (pictogramme et indicatif, action `bsel`), le dernier événement utile du journal, puis les vitesses (mêmes boutons qu'avant, déplacés). Sur téléphone, seules les vitesses restent, sous l'en-tête.
+- **Journal (`jrRender`, `#jpan`) :** décisions (crise, maîtrisée ou perdue, réponse en attente) et tous les événements. Les scores détaillés « Décision ou chance ? » restent au bilan, avec la vérité : les afficher en cours de partie dévoilerait l'issue d'une hypothèse.
+- **Objectifs :** ouvre l'onglet Crises sur l'ordre d'opération.
+
+**Fiche compacte et panneau d'ordres (`UM`, `umCmds`, `umRender`, `umOpenMenu`, `umExec`, `umPlace`)**
+
+- Sélectionner une unité contrôlée ouvre une fiche compacte à droite (24 px du bord, 360 à 420 px de large) : pictogramme, indicatif, rôle, AMI, état, ordre courant, intégrité ou autonomie, boutons Ordres et Dossier, réglages Vision et Détection. La sélection seule ne change pas l'avance du jeu. Dossier ouvre l'ancien dossier complet (retour par « Fiche compacte »). Un contact, une crise ou un signal gardent l'ancien dossier et son ordre de lecture.
+- **Une seule entrée logique :** clic droit, bouton Ordres, touche O ou Maj+F10, appui long. L'ancien mini-menu (`#ctxm`) ne sert plus que sur téléphone et dans la page de test des anciens tests.
+- **Contenu :** en-tête menthe (pictogramme, indicatif, AMI, rôle, fermeture de 44 × 44), deux ou trois faits, onglets Ordres, Capteurs et Armement seulement s'ils contiennent une commande, trois commandes au premier niveau puis « Tous les ordres ». Chaque commande : icône, verbe, précision, chevron s'il y a une étape suivante. Une indisponibilité temporaire garde sa raison (ambre, reliée par `aria-describedby`) ; une capacité absente ne produit aucune commande.
+- **Source unique :** `umCmds` lit les boutons du dossier d'unité (`unitDosHtml`, extrait de `renderRight`) et `unitCmds` ; l'engagement d'un contact lit les lignes d'allocation de `shipActions`. L'exécution repasse par l'aiguillage `data-a` du jeu, par `unitCmds(...).run` ou par `doAct`. Aucune commande n'est écrite deux fois.
+- **Étapes :** choix d'options (profondeur, réaction, moyens embarqués, formation), désignation d'un point (« Déplacer vers… », avec « Utiliser le point désigné » après un clic droit), choix d'une cible (liste ou carte), tracé de patrouille et pose de bouées par les outils existants, confirmation de la version 4 pour une option à risque élevé. Toujours Retour et Annuler.
+- **Revalidation :** à l'envoi, la commande est recalculée pour l'unité ; un état périmé est refusé avec sa raison, le contexte et la pause restent. Un jeton par étape (`UM.tok`) empêche qu'une double validation envoie deux ordres.
+- **Fermeture :** le clic qui ferme le panneau sur la carte est consommé ; les clics dans le panneau restent dans le panneau ; glisser la carte ne devient jamais un ordre. Échap revient d'une étape, puis ferme ; le focus revient au déclencheur. Fermer garde la sélection et les portées. Une autre sélection, la perte de l'unité ou un changement de scène ferme le panneau.
+- **Placement :** le panneau évite l'unité sélectionnée (il passe à gauche, sinon la caméra glisse), le compte à rebours et le bandeau d'ordre d'opération ; sa hauteur suit la fenêtre, le corps défile, en-tête et pied restent visibles.
+- Absent sur téléphone (980 px et moins).
+
+**Raisons de pause (`PZ`, `pzHold`, `pzFree`, `pzHeld`, `pzClear`)**
+
+- Ouvrir le panneau d'ordres prend la raison `menu:<n>` avant le pas suivant ; elle couvre options, désignation, cible, tracé et confirmation. La boucle ne joue aucun pas tant qu'une raison existe ; caméra, interface et son continuent. La reprise ne rattrape pas le temps réel écoulé.
+- Acceptation, annulation ou fermeture libèrent cette seule raison ; un refus la garde. La pause manuelle (`S.running`), la fenêtre de crise, le tutoriel et le tour par tour gardent leurs propres règles. Acquérir et libérer sont idempotents ; `newGame`, `loadGame` et `setHome` nettoient les raisons transitoires.
+- **La réserve de pause n'est pas consommée** par le panneau (aucune ressource abstraite). En commandement guidé, une crise imposée pendant que le panneau est ouvert ne lui vole plus la sélection (`autoPause`).
+
+**Disque de vision (`DISP`, `VIS`, `dispSet`)**
+
+- Unité contrôlée sélectionnée : disque plein sur 360°, cyan `#88D4E0` à 18 %, contour continu, étiquette « Vision · N milles » ; même rayon (`uRanges`, capteur) en 2D et en semi-3D, où il est posé sur la mer (ellipse à l'écran, rayon physique indépendant du zoom et du ratio).
+- Il reste pendant les ordres, les paramètres, le ciblage, et après la fermeture tant que la sélection existe. Les contours de détection (écoute, sonar actif, identification) se règlent par Détection ; les portées d'armes gardent leur couche.
+- Vision et Détection règlent l'affichage seul ; gardés dans `seuil.disp`.
+- **Aucune exclusion hachurée :** les règles n'ont ni angle mort ni masque de capteur (décision 167 de la version 56).
+
+**Conventions de contact (`FZA`, `fzFrame`)** : avec les symboles FOGLINE, le statut connu donne forme et couleur — inconnu cercle gris `#AFBAC1`, neutre identifié carré cyan `#88D4E0`, suspect losange ambre pointillé `#EBC284`, hostile confirmé double losange `#EDAAA6` — et le pictogramme intérieur donne le type ; vos unités gardent leur cadre de milieu. L'APP-6 reste une option du menu.
+
+**Netteté (`qualPR`, `qualPR3`, `QUAL`, `dprWatch`)**
+
+- Textes et contrôles en pixels CSS ; le canevas 2D a un buffer égal à sa taille CSS × ratio (au plus 2), la vue 3D règle `setPixelRatio` et `setSize` dans la même chaîne (1,5 au plus en Automatique, 2 en Haute, 1 en Économie). Le changement d'écran ou de zoom de page est suivi par `matchMedia` ; les clics et les rayons restent calculés depuis la boîte CSS.
+- Réglage « Qualité de scène » dans le menu (`seuil.qual`).
+
+**Charte :** palette graphite (`desk.css`), Inter pour l'interface, IBM Plex Mono pour les identifiants, le temps et les états ; commandes 18 px, détails 14 px, identifiant 28 px ; cibles de 44 px ; focus cyan.
+
+**Tests :** `uiv59.js`, 143 contrôles (voir section 8). Adaptés : `uiv4.js` (bandeau supprimé, polices Inter et IBM Plex Mono, focus cyan), `uiv41.js` (couleurs des statuts).
+
+**Mesures du 30 novembre 2026, scripts seulement.**
+- **Moteur inchangé :** `stress.js 2 exploit` sur la page de la version 57 et sur celle de la version 59 : sorties identiques (2 310 parties, mêmes scores, issues, crises et tirs). Référence 753 et 78 %, omniscient 827 et 95 %, tir sans vérifier 424 et 26 % avec 59 % de seuil 1, aucun ordre 257 et 1 %.
+- **Interface :** `uiv59.js` 146 contrôles réussis (avec `MONKEY=300` : 900 gestes au hasard sur trois missions, panneau ouvert 162 fois, l'invariant « raison de pause ⇔ panneau ouvert » jamais rompu, aucune erreur, aucun texte manquant).
+- **Temps par image, rendu logiciel SwiftShader (ordre de grandeur, sans valeur pour une vraie carte graphique), mission `a4`, même mesure sur la page de la version 57 puis de la version 59 :** carte 1440 × 900 31,9 puis 16,7 ms ; carte 3840 × 2160 84,1 puis 53,3 ms ; semi-3D 1440 × 900 160 puis 113 ms ; semi-3D 1920 × 1080 à DPR 2 467 puis 334 ms. Pas de surcoût mesuré ; la baisse vient surtout d'une scène un peu plus petite (en-tête et bande basse) et d'un panneau d'unité plus léger que le dossier complet.
+- **Poids :** page 9,79 Mo (+56 Ko) ; polices servies à côté 1,0 Mo.
+
+**Non vérifié :** aucun vrai joueur, aucun vrai écran haute densité, aucune carte graphique réelle, ni Safari ni Firefox : tout a tourné sous Chromium avec un rendu logiciel. Le zoom de texte seul (sans zoom de page) n'a pas été testé. Aucun lecteur d'écran. Rien ne dit que la pause du panneau aide ou qu'elle permet un abus (un panneau laissé ouvert arrête le temps sans limite, voir décision 179).
+
+
 ## 6. Structure du code
 
 `src.html` est volontairement compact : certaines lignes sont très longues. Cherche par nom de fonction ou par chaîne exacte. Ne reformate pas tout le fichier, sauf si Naully demande une migration.
@@ -2031,6 +2098,7 @@ Demande de Naully du 29 novembre 2026 : « créer un module particulier pour inc
 | Affichage par exception | `dOpen`, `DOPEN`, `hudDelta`, `HUDP`, `advOn`, `unitAdv`, `thrHtml` |
 | Charte et symboles V2 | tokens `:root`, `V2C`, `v2St`, `v2Path`, `drawV2`, `v2URL`, `v2Ships`, `SYM.ships`, `V2D`, `v2Glyph`, `V2K`, `V2S` |
 | Version 57 | `S3D`, `s3dMkCam`, `s3dCamSet`, `s3dW`, `s3dCur`, `s3dLayers`, `s3dSurf`, `s3dBeam`, `s3dDef`, `s3dHost`, `s3dX`, `s3dCross`, `s3dFx`, `s3dTag`, `s3dLand`, `s3dMini`, `s3dCtl`, `s3dHide`, `s3dLost`, `s3dState`, `V3D.out` ; module `semi3d.js` |
+| Version 59 | `PZ`, `pzHold`, `pzFree`, `pzHeld`, `pzClear`, `DISP`, `dispSet`, `VIS`, `QUAL`, `qualPR`, `qualPR3`, `qualSet`, `FONTS`, `UM`, `deskOn`, `umCtl`, `umOwns`, `umOpen`, `umUnit`, `umHarv`, `umCmds`, `umEng`, `umFromCtx`, `umOpenMenu`, `umClose`, `umPush`, `umBack`, `umDispatch`, `umExec`, `umPoint`, `umTarget`, `umMapClick`, `umKey`, `umRender`, `umPlace`, `umCard`, `umBody`, `deskHud`, `jrRender`, `jrToggle`, `deskReset`, `unitDosHtml` (extrait de `renderRight`) ; modules `desk.js`, `desk.css` ; `#um`, `#jpan`, `#band`, `#hClock`, `#hState`, `#hJour`, `#hObj` |
 | Version 56 | `STEP`, `loop.acc`, `loop.nl`, `lerpList`, `lerpSnap`, `lerpOn`, `lerpOff`, `RNG`, `uRanges`, `rngOf`, `thrR`, `fxEv`, `engLines`, `engAdd`, `ENGL` ; vue : `V3D`, `v3dCan`, `v3dPref`, `v3dElig`, `v3dAlive`, `v3dNear`, `v3dTick`, `v3dCam`, `v3dFrame`, `v3dOn`, `v3dOff`, `v3dEnter`, `v3dExit`, `v3dToggle`, `v3dDrag`, `v3dKey`, `v3dCenter`, `v3dClick`, `v3dHit`, `v3dNo`, `v3dEngage`, `v3dFx`, `v3FxUpd`, `v3Parts`, `v3Geo`, `v3Obj`, `v3dModel`, `v3Relief`, `v3Cloud`, `v3Air`, `v3dProj`, `v3dState` ; son : `AUD`, `AUDLIB`, `audInit`, `audLoad`, `audPlay`, `audSfx`, `audFx`, `audSel`, `audResolve`, `audProfile`, `audOrder`, `audCmd`, `audActPre`, `audActPost`, `audReject`, `audGB`, `audGE`, `audEnq`, `audNext`, `audReport`, `audSub`, `audTick`, `audHidden`, `audSet`, `audMenu`, `audExample`, `audState`, `audLog`, `sndOut` ; `domOrder0` ; `tools/audio/optimise.py` ; `assets/audio/` |
 | Version 55 | `hid`, `c.found`, `c.hint`, `hintName`, `subPub`, `subFound`, `sonR`, `followSet`, `standOff`, `ASW.fol`, `ASW.folIn`, `ASW.folOut`, `sb.wr`, `CFG.subzone`, `window.__subZone` ; catalogue (`screenCat`) sans accès |
 | Version 54 | `seekUnits`, `seekSet`, `seekStep`, `u.seek`, `c.seekK`, `subWait`, `subSpawn`, `S.subReal`, `ASW.vQ`, `ASW.vF`, `ASW.vT`, `ASW.seekB`, `dtFuse` (recherche négative), `dtInit`, `dtSpd`, `fzItems` (écho daté), actions `seekall` et `seek:<unité>` |
@@ -2140,6 +2208,7 @@ node uiv36.js                                      # version 36 : pistes de miss
 node navlab.js 4                                   # mécaniques navales : tests ciblés et parties au hasard (environ 10 minutes)
 node uiv48.js; node v48m.js t.html c1,f2,asw,l12,g3,a4,e6,m6 8; node v48p.js t.html all 2   # version 48 : présomption, relèvements, variantes ; mesure par mission ; justesse des présomptions
 node uiv57.js                                      # version 57 : mode semi-3D (caméra, ordres dans la vue, surfaces, faisceaux, croix, bouées, mini-carte, téléphone)
+node uiv59.js                                      # version 59 : en-tête, bande basse, fiche compacte, panneau d'ordres et sa pause, disque de vision 2D et 3D, netteté, pointage à plusieurs densités (servi en HTTP ; PERF=1 temps par image, MONKEY=300 gestes au hasard)
 node uiv56.js; node v56speed.js; node v56monkey.js   # version 56 : vue rapprochée 3D ; vitesse neutre (×¼, ×1, ×4, images irrégulières) ; gestes au hasard avec la vue
 node uiaud.js; node ../tools/audio/test-resolver.mjs; python3 ../tools/audio/optimise.py --check   # version 56 : son sur le vrai jeu (HTTP local), résolveur du pack, 170 fichiers et empreintes
 node uiv55.js                                      # version 55 : sans zone de départ, portée du sonar, suivi à distance, catalogue retiré
@@ -2173,6 +2242,8 @@ Ces commandes sont longues : lance-les en arrière-plan quand l'environnement le
 | `deck` | Valeur des cartes sur des decks au hasard | Aucune carte indispensable ni inutile partout |
 | `monkey` | Clics au hasard dans les deux langues | Aucune erreur page, aucun texte manquant, bilan toujours atteint |
 | `dq` | Bilan « Décision ou chance ? » sur cinq stratégies | Réussite annoncée proche de l'observée, tirages recopiés exacts, le hasard fait plus de choix fragiles que la référence |
+
+**Résultats du 30 novembre 2026, version 59 (interface desktop haute résolution) :** moteur identique à la version 57 partie par partie ; `uiv59.js` 146 contrôles ; voir « Mesures » en 5.59. Branche `v59-desktop-hires`, non fusionnée dans `main`.
 
 **Résultats du 29 novembre 2026, version 57 (mode semi-3D, module `semi3d.js`) :** moteur identique à la version 56 partie par partie ; voir « Mesures » en 5.57. Branche `v57-semi3d`, non fusionnée dans `main`.
 
@@ -2625,6 +2696,18 @@ Une évolution est terminée si :
 - Les objets au-delà d'une fois et demie la distance de la caméra restent de simples repères.
 - `tourcmp.js` : la partie en semi-réel ne finit plus dans les 420 s du script (tour 20 sur 22), déjà en version 55 depuis l'allongement des missions ; même état final dans les deux versions.
 - `uiv38.js` : toujours en échec depuis la version 47.
+
+### Décisions ouvertes de la version 59
+
+(Les numéros 173 à 178 appartiennent à la version 58, restée hors de GitHub.)
+
+179. **Pause du panneau d'ordres :** elle ne consomme pas la réserve de pause, comme le demande le prompt (« aucune ressource abstraite »). Au niveau Complet, un panneau laissé ouvert arrête donc le temps sans limite. Garder, la plafonner, ou la faire payer à la réserve. Tranche aussi la décision 169 de la version 57 dans le sens du prompt.
+180. **Clic gauche sur la mer avec une unité sélectionnée :** il donne toujours un ordre de déplacement, comme avant (et désélectionne). La charte veut sélection et ordre séparés ; le retirer changerait l'habitude de tous les tests et du tutoriel.
+181. **Scores de décision dans le journal :** seuls « maîtrisée », « perdue » ou « en attente » y figurent ; les scores détaillés restent au bilan pour ne pas dévoiler la vérité. Garder, ou montrer davantage.
+182. **Formes des contacts :** le statut connu donne désormais la forme à tous les milieux (cercle, carré, losange, double losange), à la place des cadres de milieu de la bibliothèque v41 ; vos unités gardent leurs cadres. Un ami de surface (cercle bleu) et un inconnu (cercle gris) ne se distinguent que par la couleur. À valider, avec la validation APP-6 (défaut 15).
+183. **Jauges de l'en-tête :** sous 1360 px, coalition et posture quittent l'en-tête. Garder, ou les remettre ailleurs.
+184. **Polices servies à côté de la page :** l'artifact seul ou une page ouverte sans `assets/` tombe sur les polices système. Garder, ou intégrer les polices à la page (environ 1,4 Mo de plus en base64).
+185. **Version 58 et branche `v56b-rendu-demo` :** la version 59 part de `v57-semi3d` ; la 58 (sons d'armes) n'est pas sur GitHub, la `v56b` n'est pas fusionnée. Dire laquelle reprendre et dans quel ordre.
 
 ### Demandes à garder en mémoire
 

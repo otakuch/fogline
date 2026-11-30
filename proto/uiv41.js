@@ -76,7 +76,7 @@ const { chromium } = require('playwright');
     need(sub.cls && sub.cls[0] === 'sous_marin' && sub.cls[1] === 'unfriendly' && sub.cls[2], tag + ' après classement : sous-marin suspect tant qu’il n’a pas attaqué, silhouette : ' + sub.cls);
     // 6. cinq appartenances, quatre silhouettes chargées
     const aff = await st(() => { const A = __S, o = {}; ['friendly', 'neutral', 'hostile', 'unfriendly', 'unknown'].forEach(a => { const d = document.createElement('div'); d.innerHTML = A.tacticalSymbol('navire_surface', a); o[a] = [d.firstChild.style.color, d.innerHTML.includes('stroke-dasharray')] }); o.map = [...new Set([...document.querySelectorAll('#fzl .fogline-marker')].map(e => e.dataset.affiliation))].sort().join(','); return o });
-    need(aff.friendly[0] === 'rgb(127, 209, 244)' && aff.neutral[0] === 'rgb(152, 211, 131)' && aff.hostile[0] === 'rgb(255, 119, 119)' && aff.unfriendly[0] === 'rgb(242, 181, 68)' && aff.unknown[0] === 'rgb(244, 223, 120)' && aff.unfriendly[1] && !aff.hostile[1], tag + ' cinq couleurs, cadre suspect pointillé : ' + JSON.stringify(aff));
+    /* v59 : couleurs de la charte Desktop Hi-Res V3 */need(aff.friendly[0] === 'rgb(127, 209, 244)' && aff.neutral[0] === 'rgb(136, 212, 224)' && aff.hostile[0] === 'rgb(237, 170, 166)' && aff.unfriendly[0] === 'rgb(235, 194, 132)' && aff.unknown[0] === 'rgb(175, 186, 193)' && aff.unfriendly[1] && !aff.hostile[1], tag + ' cinq couleurs, cadre suspect pointillé : ' + JSON.stringify(aff));
     // 7. caps : formule et silhouette tournée selon le déplacement projeté
     const caps = await st(() => [0, 90, 180, 270, 360].map(c => __S.fzCapAngle(c, 0)));
     need(caps.join() === '-90,0,90,180,270', tag + ' caps cardinaux 0/90/180/270/360 → ' + caps);

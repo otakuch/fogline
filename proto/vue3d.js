@@ -170,7 +170,7 @@ function v3dFrame(){const k=V3D.k;if(k<=0||HOME||!S||!v3dInit()){v3dHide();retur
  const G=V3D.G,v=vc(),t0=performance.now(),cvs=$('v3d'),L=$('v3dl'),rm=reduced(),n=++V3D.n;
  if(cvs.hidden){cvs.hidden=false;L.hidden=false}$('v3dfx').hidden=rm||k<1;cvs.style.opacity=k>=1?'':k.toFixed(3);cv.style.opacity=k>=1?'':(1-k).toFixed(3);{const z=$('fzl');if(z)z.style.opacity=k>=1?'':(1-k).toFixed(3)}L.style.opacity=k>=1?'':k.toFixed(3);$('basemap').style.visibility=k>=1?'hidden':'';
  {const lb=$('fzLvl');if(lb&&k>=1){lb.hidden=false;const fx=fzFactor().toFixed(1).replace('.',LANG==='fr'?',':'.');if(lb.dataset.lv!=='v3d'){lb.dataset.lv='v3d';lb.innerHTML=`<span>${t('v3d.lv')}</span><small>×${fx}</small><small class="zs" hidden></small>`;lb.setAttribute('aria-label',t('v3d.lv.aria'));lb.title=t('v3d.lv.aria')}else{const sm=lb.querySelector('small');if(sm&&sm.textContent!=='×'+fx)sm.textContent='×'+fx}}}
- const pr=Math.min(s3dPhone()?1.25:1.5,window.devicePixelRatio||1);if(G.w!==v.w||G.h!==v.h||G.pr!==pr){G.w=v.w;G.h=v.h;G.pr=pr;G.rnd.setPixelRatio(pr);G.rnd.setSize(v.w,v.h,false)}
+ const pr=qualPR3(s3dPhone());/* v59 : ratio choisi par la qualité de scène ; setPixelRatio et setSize dans la même chaîne */if(G.w!==v.w||G.h!==v.h||G.pr!==pr){G.w=v.w;G.h=v.h;G.pr=pr;G.rnd.setPixelRatio(pr);G.rnd.setSize(v.w,v.h,false)}
  /* caméra */
  const zE=Math.max(cam.z*V3D.fz,Math.min(cam.z,minZ()*V3D.in)),cm=G.cm,fov=32*Math.PI/180,d=v.h/(2*zE*Math.tan(fov/2)),tilt=V3D.tilt,az=v3dAz(),tx=cam.x+V3D.shx,ty=cam.y+V3D.shy,sc=1/zE;V3D.sc=sc;
  const fmax=Math.max(V3D.in*1.5,ZMAX/minZ()),lp=46+114*clamp(Math.log(Math.max(1,cam.z/minZ()/V3D.in))/Math.log(fmax/V3D.in)),tn=clamp(tilt/V3D.tiltMax),aS=sc*(.25+.75*tn),A=V3D.anchor;
@@ -198,7 +198,7 @@ function v3dFrame(){const k=V3D.k;if(k<=0||HOME||!S||!v3dInit()){v3dHide();retur
  V3D.objs.forEach((r,o)=>{if(!seen.has(o)){v3Free(r);V3D.objs.delete(o)}});
  /* portées, à plat sur l'eau, lues par la même fonction que la carte */
  const raid=S.crises.some(c=>!c.closed&&(c.type==='raid'||c.type==='salvo'||c.type==='swarm'))||S.mis.some(m=>m.side==='r'),RL=[],OFF=[];
- if(A&&UT[A.type]&&S.units.includes(A))uRanges(A).forEach(q=>{if(q.tac||(q.raid&&!raid))return;v3Ring(A.x,A.y,q.r,q.c,q.k==='sen'?.5:.8,q.dash);RL.push([A,q])});
+ if(A&&UT[A.type]&&S.units.includes(A)){const vz=A===S.sel&&umCtl(A);/* v59 : disque de vision (contour continu cyan) et contours de détection réglés par Vision et Détection, affichage seul */uRanges(A).forEach(q=>{if(q.tac||(q.raid&&!raid))return;if(vz&&q.k==='sen'&&!DISP.vision)return;if(vz&&(q.k==='son'||q.k==='act'||q.k==='id')&&!DISP.det)return;if(vz&&q.k==='sen')v3Ring(A.x,A.y,q.r,VIS.line,.95,0);else v3Ring(A.x,A.y,q.r,q.c,q.k==='sen'?.5:.8,q.dash);RL.push([A,q])})}
  if(LAY.sensor)S.units.forEach(u=>{if(u!==A&&u.x!==undefined&&Math.hypot(u.x-tx,u.y-ty)<Rm*2){const rr=rngOf(u,'sen');if(rr)v3Ring(u.x,u.y,rr,'#56D4FF',.22)}});
  S.ships.forEach(s=>{if(s.visible&&s.hact&&!s.stopped&&!s.gone){v3Ring(s.x,s.y,thrR(s),V3D.col.hostile,.45,1);RL.push([s,{k:'thr',r:thrR(s),c:V3D.col.hostile}])}});
  RL.forEach(([o,q],i)=>{let b=null,bd=1e9;for(let j=0;j<40;j++){const a=j/40*Math.PI*2,s=v3dProj(o.x+Math.cos(a)*q.r,o.y+Math.sin(a)*q.r,0);if(!s||!s[2]||s[0]<v.cx-v.w*.3||s[0]>v.w-70||s[1]<46||s[1]>v.h-60)continue;const e=Math.hypot(s[0]-v.cx,s[1]-v.h*.3)+((j*7+i*13)%5);if(e<bd){bd=e;b=s}}const tx3=t('v3d.r.'+(q.k==='sen'&&q.sil?'sil':q.k))+' · '+t('v.mi',{a:mi(q.r)});if(b)v3Txt('R'+i,'vr',b[0],b[1],tx3,q.c);else if(o===A)OFF.push(tx3)});

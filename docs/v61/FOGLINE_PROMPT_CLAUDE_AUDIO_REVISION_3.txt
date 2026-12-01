@@ -1,0 +1,277 @@
+FOGLINE — BIBLIOTHÈQUE SONORE COMPLÈTE — RÉVISION 3
+Fond sonore adaptatif, effets et musique — 1er décembre 2026
+
+OBJECTIF
+
+Intègre le pack FOGLINE_AUDIO_COMPLET_V2 dans les sources actuelles de FOGLINE. La base V2 conserve ses 190 assets WAV, dont 20 effets d’armes issus de prises de son militaires réelles. La révision 3 ajoute 24 créations originales et porte le registre à 214 assets logiques. Le registre commun contient aussi les ambiances, les signaux d’interface, le sonar, les crises et les réponses d’unités existants.
+
+Commence par examiner la structure actuelle du dépôt, ses instructions et sa chaîne de construction. Retrouve le service audio déjà utilisé et branche les nouveaux profils dans ce service. La livraison doit fonctionner par les entrées normales du jeu et conserver les préférences des sauvegardes antérieures.
+
+Le présent prompt enrichi, le catalogue commun et le contrat de direction V3 constituent la référence pour ce lot. Le ZIP contient des ressources et des contrats de présentation à intégrer. Les champs de contrat doivent être reliés aux événements réels du dépôt.
+
+CONTENU DISPONIBLE
+
+La base V2 conservée contient les 170 assets de la bibliothèque V1 et les 20 ajouts suivants. Les quatre ambiances, seize effets généraux, cinquante signatures d’unités et cent clips de voix synthétiques anglaises de V1 restent disponibles aux mêmes chemins et avec les mêmes identifiants.
+
+Les ajouts proviennent de dix extraits de terrain. Chaque extrait possède une version proximité et une version éloignée obtenue par traitement. Ils couvrent cinq familles.
+
+— SM-2 lancé depuis un Mk 41 VLS, deux extraits de l’USS Dewey.
+— Patriot lancé au sol, deux extraits d’un exercice au Texas.
+— Mk 45 de 127 mm, deux tirs de l’USS Dewey.
+— Mk 38 de 25 mm, deux tirs de l’USS Fitzgerald.
+— Phalanx CIWS, deux rafales de l’USS Boxer.
+
+Chaque ajout existe en WAV PCM 16 bits mono 48 kHz, OGG Vorbis et MP3. Les trois formats représentent le même asset logique. Choisis un format lisible par le navigateur, puis conserve le décodage en cache. Le WAV sert aussi de source de travail. Les 170 assets V1 conservent leurs formats et leurs canaux d’origine.
+
+Les enregistrements viennent de vidéos DVIDS signalées PUBLIC DOMAIN. sources/enregistrements-reels.json donne le crédit, le lien public, le système enregistré, le VIRIN, la date, les empreintes et les bornes des extraits. Affiche les crédits prévus par CREDITS_ET_DROITS.txt dans la rubrique des crédits du jeu.
+
+Les prises de son ont été recadrées, filtrées et ajustées en niveau. Elles conservent le caractère du microphone et du lieu. La variante éloignée est une interprétation de mixage. Le pack ne fournit aucune mesure de pression acoustique, de signature de détection ou de distance réelle au microphone.
+
+Les sources sont américaines. Un rapprochement avec une arme française ou une autre famille doit être explicite dans les données du jeu et présenté comme une approximation sonore. Garde la provenance exacte dans le catalogue. Les équivalences de gameplay entre pays ne constituent pas des enregistrements sonores équivalents.
+
+REGISTRE COMMUN ET COMPATIBILITÉ
+
+Utilise catalogue-audio-complet.json comme registre des fichiers. profils-armes-audio.json fournit les cinq profils connus et leurs variantes. mixage-et-evenements.json décrit le raccordement et les priorités. Ces fichiers complètent les services de coordination, de connaissance du joueur et de présentation.
+
+Dans les versions précédentes existaient notamment ensureAudio, sndLoad, sndLoopBuf, sndBed, sndState, sndTick, sndDuck, sndAlarm, sndSquelch et sfx. Recherche leurs équivalents actuels et réutilise le contexte, les bus et les contrôles déjà en place. Les appels existants doivent continuer à fonctionner.
+
+L’ancien asset missile_launch est un repli générique. Quand un événement est traité par un profil enregistré, sa route générique doit le considérer comme déjà traité. En cas d’échec de chargement, le même plan peut choisir une représentation ou un repli avant sa lecture. Une reprise réseau tardive doit respecter l’annulation et la date de validité du plan.
+
+Conserve torpedo_release, impact_observed et les autres signaux disponibles. Les nouvelles prises de son concernent les lancements et les tirs. L’événement d’impact garde sa source propre et son état connu du joueur.
+
+DÉCLENCHEMENT D’UN MISSILE
+
+Produis le plan sonore au départ réellement exécuté et connu du joueur. Une sélection d’arme, un survol, un clic d’ordre ou une réception radio ne déclenche aucun lancement sonore.
+
+Le contrat knowledge.weaponLaunch.missile doit être raccordé à l’événement actuel correspondant. Le contexte de présentation porte sourceEventId, projectileId lorsque disponible, simTime, knownWeaponAudioProfile et l’origine ou le relèvement connu. Ces noms peuvent être adaptés au dépôt tout en conservant leur sens.
+
+Choisis sm2_vls ou patriot depuis un profil d’arme effectivement connu. L’identité cachée d’une unité adverse n’entre pas dans ce choix. Un départ observé de type incertain peut utiliser le compte rendu générique déjà disponible.
+
+Déduplique par l’identifiant stable du lancement. Le passage 2D/semi-3D, la création d’un mesh, un changement de caméra, un nouvel abonnement à un panneau et le chargement d’une sauvegarde ne rejouent pas le départ. Une salve comporte les vrais départs autorisés par le simulateur. Leur présentation peut être regroupée pour rester lisible.
+
+L’attaque, la poussée et la queue présentes dans un extrait forment un seul effet. La durée du fichier sert à sa présentation. Les dégâts, l’accélération, le temps de vol, la portée et le nombre de missiles proviennent du simulateur.
+
+DÉCLENCHEMENT D’UN CANON
+
+Raccorde les tirs simples à l’équivalent actuel de knowledge.weaponFire.cannon. Les profils mk45_127mm et mk38_25mm représentent des tirs enregistrés. Le déclencheur doit correspondre à une émission réelle de munition connue du joueur.
+
+Le profil phalanx_ciws se déclenche sur une rafale connue avec un burstId stable. Le moteur peut exposer les contrats knowledge.weaponFire.burst et knowledge.weaponFire.burstEnded. Il doit indiquer un début et une fin cohérents, y compris lors d’un arrêt manuel, d’une avarie, d’une perte de cible ou de la fin des munitions.
+
+Garde la cadence naturelle de la prise de son. Un Phalanx peut émettre de nombreux projectiles au sein d’une rafale. Un effet par rafale suffit à la présentation. Les traceurs visuels et les collisions restent calculés indépendamment. Le son enregistré ne détermine jamais le nombre de projectiles.
+
+Les fichiers fournis sont des effets ponctuels, avec loop=false. À la fin réelle d’une rafale, coupe le son encore actif avec un fondu de 40 ms. Si la rafale dure plus que l’extrait, attends une nouvelle phase de rafale autorisée par le moteur pour un éventuel effet suivant. Un futur sustain devra disposer de bornes de boucle contrôlées à l’écoute.
+
+Borne les voix d’armes à quatre au total et à une par émetteur. Le délai de présentation de 100 ms par émetteur limite la densité sonore. Le simulateur continue à exécuter tous les tirs autorisés et le journal garde leur résultat.
+
+Les profils enregistrés décrivent la provenance sonore. Les armes réellement disponibles viennent des unités et de leurs montages validés. Une unité sans capacité CIWS, canon ou missile conserve les commandes que son profil de jeu autorise.
+
+CONNAISSANCE ET POSITION
+
+L’entrée du service sonore contient uniquement les événements livrés au joueur et ses actions connues. Le même état de connaissance doit produire le même plan sonore avec le même état audio local, quelle que soit la vérité cachée de l’adversaire.
+
+Une arme invisible, un sous-marin non détecté ou une explosion non observée n’obtient aucun son depuis le seul monde physique privé. Les noms de profils, les sous-titres, le panoramique et les variantes respectent aussi cette règle.
+
+Une position connue peut guider une spatialisation légère. Avec seulement un relèvement connu, utilise ce relèvement. Avec une origine incertaine, centre le compte rendu. La caméra sert à la lecture de la scène et son déplacement ne doit pas transformer une information incertaine en position exacte.
+
+Le sonar reste relié aux émissions et observations réelles. Sélectionner un sous-marin ou afficher ses portées conserve le comportement de sélection. Les pings suivent le capteur et ses règles. Le signal de contact emploie l’identité et la classification connues.
+
+PROXIMITÉ, ÉLOIGNEMENT ET VUE SEMI-3D
+
+Choisis une seule perspective par effet. Le réglage de départ utilise far sur la carte stratégique et near pour l’unité suivie dans une vue rapprochée. Les autres émetteurs observés restent discrets. Le changement de vue peut ajuster le gain et le filtre d’une source déjà active avec un fondu doux.
+
+Les versions near et far partagent la même prise de son et le même timing. La version far applique un passe-bas à 1 800 Hz et une baisse de 12 dB. Évite de renormaliser automatiquement ces fichiers, ce qui effacerait la différence de distance. Leurs niveaux de présentation ne correspondent à aucune distance annoncée en mètres.
+
+Le préréglage initial désactive une atténuation physique supplémentaire qui appliquerait une seconde réduction au fichier far. Si le jeu possède déjà un modèle de distance cohérent, choisis une chaîne unique et documente son étalonnage à partir des coordonnées connues.
+
+Les WAV mono peuvent passer dans un PannerNode ou un panoramique léger existant. Calibre les coordonnées de présentation avant de réutiliser des kilomètres de carte dans des paramètres audio exprimés à une autre échelle. Préserve un mode mono et une indication visuelle de chaque événement utile.
+
+Le changement de zoom conserve les cercles de vision pleins de l’unité sélectionnée et la même portée physique. Les réglages sonores concernent le mixage et restent indépendants des rayons de vision, des armes et des collisions.
+
+MIXAGE ET CONTRÔLES
+
+Réutilise les bus master, ambience, music, ui, sonar, comms, alerts et weapons. Les gains de départ du contrat V1 sont conservés. Les nouveaux fichiers ont une crête PCM maximale de −6 dBFS. Le réglage du volume final se fait dans le mixage commun et après écoute.
+
+Pendant une voix, atténue les armes de 5 dB, les ambiances de 6 dB et la musique de 10 dB selon l’enveloppe existante. Les crises et les messages urgents restent prioritaires. Limite les voix simultanées et contrôle les crêtes lorsque plusieurs tirs se superposent.
+
+Préserve les modes complet, effets et silence ainsi que les réglages séparés. Ajoute un accès clair au volume Armes si cette commande manque. Garde mono, confort, choix des voix, langue des sous-titres et comportement en onglet masqué.
+
+Le mode confort atténue les transitoires et la densité à l’écoute. Le journal et les indications de tirs conservent leur sens. Un bouton Écouter un exemple joue un extrait au volume choisi sans produire d’ordre ni d’événement métier.
+
+Sépare le hasard audio du hasard de simulation. Fais tourner les deux variantes d’un profil sans répétition immédiate. Par défaut, garde playbackRate=1 et la hauteur d’origine. La vitesse de simulation agit sur la densité des événements présentés et conserve le timbre des enregistrements.
+
+PAUSE ET HORLOGES
+
+Un menu contextuel d’ordres acquiert sa raison de pause avant le prochain pas de simulation. Elle couvre les paramètres, le ciblage, l’aperçu et la validation. Une fiche d’unité ou un changement de zoom suivent leurs règles actuelles.
+
+Quand une pause de simulation devient active, cesse de programmer les nouveaux effets du monde et fonds les sources d’armes en cours en 40 ms. Retire leurs plans et leurs timers. Les clics de l’interface et le signal initial d’une crise connue peuvent encore être présentés. La reprise attend le prochain événement physique connu et ne rejoue aucun tir passé.
+
+Retirer la raison du menu respecte les pauses manuelles, de crise et de tutoriel encore actives. Les sons et les réglages ne provoquent aucune reprise du jeu. Le mode tour par tour conserve son avancement explicite.
+
+Le temps de simulation ordonne les événements métier. AudioContext.currentTime sert aux fondus et à la lecture. En accéléré, regroupe les événements de faible priorité. Au retour d’un onglet masqué ou d’une sauvegarde, écarte la file périmée et restaure seulement les ambiances autorisées.
+
+SÉLECTIONS, ORDRES ET VOIX
+
+Préserve les douze profils d’unités, les signatures de sélection et les accusés existants. Après une sélection explicite stabilisée, utilise le profil de l’unité contrôlée. Conserve le debounce de 120 ms, le délai de cinq secondes pour la même unité et de 0,7 seconde entre réponses de sélection.
+
+Le reçu vocal d’un ordre exige une réception connue par l’unité, par exemple receiptKnown et stage=unit_received. Une instruction en attente reçoit le retour du commandement. Un ordre refusé conserve sa raison visible. La réception et le tir réellement exécuté restent deux événements distincts.
+
+Un task group produit un accusé de groupe pour le même groupCommandId. Ses membres peuvent ensuite produire leurs propres tirs exécutés et observés. La suppression des accusés multiples ne supprime aucun événement d’arme pertinent.
+
+Réutilise une seule file vocale avec une voix active, au plus deux messages en attente et revalidation avant lecture. Une crise peut prendre la priorité sur une sélection. Conserve les textes FR/EN et le repli explicite des voix. Le pack fournit cent clips anglais synthétiques. Les voix françaises et les comptes rendus généraux de mission restent à enregistrer.
+
+RÈGLES DU JEU
+
+Préserve les scores de décision, la suppression des jetons, l’allure lente unique, la grille hexagonale et les capacités réelles des unités. Les commandes restent libres des limites de densité sonore.
+
+Les stocks, les portées, les règles d’engagement, le carburant, les liaisons et les collisions viennent des services de jeu. Les forces spéciales se déploient depuis un navire de guerre compatible. Les mécanismes de couche thermique, bouées, analyse, classification, projectiles et crises conservent leur logique.
+
+La crise humanitaire à 50 % de pertes provient du moteur de mission et de son manifeste initial. La présentation sonore traite l’événement déjà calculé. Le mixage ne recalcule aucun seuil.
+
+CHARGEMENT ET REPLI
+
+Initialise ou reprends l’audio après une interaction autorisée. Gère un contexte suspendu et les refus de lecture sans bloquer le jeu. Précharge les signaux essentiels et les sons des unités disponibles, puis les autres effets à la demande.
+
+Choisis une représentation compressée supportée, puis le WAV si nécessaire. Une erreur de téléchargement ou de décodage libère le plan. Le repli du missile utilise l’asset générique existant quand il est disponible. Les autres événements gardent leur information visuelle si toutes leurs représentations échouent.
+
+Conserve un cache borné. Déconnecte les nœuds terminés. Le chargement d’une scène, la désélection, la destruction d’une unité ou le passage en pause doivent libérer les sources associées selon le contrat. Aucune connexion directe aux sites de source n’est nécessaire pendant une partie.
+
+RÉCEPTION
+
+Exécute les vérifications du dépôt et teste par les entrées normales du jeu.
+
+1. Un ordre préparé ou reçu conserve son accusé et attend l’exécution pour jouer le tir.
+2. Un missile connu joue un seul lancement. Le repli et le profil enregistré restent exclusifs pour cet événement.
+3. Une rafale CIWS joue un seul effet par burstId. Les projectiles continuent à suivre leur simulation propre.
+4. La fin d’une rafale, une avarie ou le silence coupe le son actif avec un fondu.
+5. Un ennemi caché ne produit aucun profil, panoramique ou sous-titre depuis sa vérité privée.
+6. Le changement de zoom ou 2D/semi-3D conserve le lancement déjà consommé et ses cercles de vision.
+7. La pause du menu interrompt les effets du monde. Les paramètres restent utilisables et les autres pauses restent respectées.
+8. Une accélération, un chargement ou le retour d’onglet ne provoque aucune rafale audio de rattrapage.
+9. Les formats OGG, MP3 et WAV peuvent servir de repli avec annulation et cache cohérents.
+10. Les modes mono, effets, silence, confort et les volumes persistent. Les alertes et les voix restent lisibles pendant un engagement.
+11. Les réponses existantes des unités, leurs délais, leurs langues et les accusés de groupe fonctionnent avec les mêmes entrées.
+12. Les mêmes ordres et le même état initial donnent le même résultat physique, quels que soient les réglages audio.
+
+Écoute les extraits isolés et le mixage en jeu au casque, sur haut-parleurs et sur téléphone. Vérifie les attaques, le vent résiduel, une éventuelle parole de fond, les raccords de fin, la fatigue après plusieurs minutes et les changements de volume. Le contrôle technique du pack précède cette validation d’écoute.
+
+Livrer les fichiers sources modifiés, les ressources locales utilisées, le catalogue commun, les crédits et le compte rendu des tests réellement effectués. La démo MP3 sert à comparer les timbres et les niveaux. Elle reste un fichier d’écoute indépendant du déroulement d’une mission.
+
+FICHIERS DU PACK
+
+catalogue-audio-complet.json porte les 214 identifiants et leurs chemins.
+catalogue-armes-reelles.json décrit les 20 nouveaux effets et leur traitement.
+profils-armes-audio.json définit les familles et les variantes autorisées.
+mixage-et-evenements.json donne les bus, la pause et le contrat de raccordement.
+sources/enregistrements-reels.json et CREDITS_ET_DROITS.txt donnent la provenance.
+MESURES_ARMES.json et VERIFICATION_PACK_COMPLET.json donnent les contrôles exécutés.
+chronologie-demo-armes.json accompagne le MP3 de 42,3 secondes.
+Les fichiers de réponses d’unités et le résolveur pur restent fournis avec leurs contrôles.
+
+SOURCES DE RÉFÉRENCE
+
+https://www.dvidshub.net/video/836213/uss-dewey-fires-missile
+https://www.dvidshub.net/video/902897/patriot-live-fire-b-roll
+https://www.dvidshub.net/video/937504/uss-dewey-fires-5-inch-gun-during-live-fire-exercise-philippine-sea
+https://www.dvidshub.net/video/395322/fitz-fires-25mm
+https://www.dvidshub.net/video/462336/phalanx-close-weapons-system-ciws
+https://www.dvidshub.net/about/copyright
+https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices
+https://developer.mozilla.org/en-US/docs/Web/API/PannerNode
+https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay
+
+
+RÉVISION 3 — FOND SONORE ADAPTATIF ET IDENTITÉ FOGLINE
+
+La révision 3 conserve les 190 assets de V2 et ajoute 24 créations procédurales originales : six textures régionales, quatre couches musicales compatibles, deux boucles d’unité stylisées et douze signaux de statut. Le registre commun contient 214 assets logiques. La maquette FOGLINE_DEMO_AMBIANCE_ADAPTATIVE_V3.mp3 dure deux minutes et sert à comparer les couches et les effets ; elle ne représente pas un playtest du jeu.
+
+Lis FOGLINE_DIRECTION_SONORE_V3.txt, soundscape-director-v3.json et chronologie-demo-adaptative-v3.json. Le fichier de direction explique l’inspiration, les six régions et les limites de validation. Le contrat JSON doit être raccordé aux vrais événements et au service audio existant. Les noms historiques V2 des fichiers principaux sont conservés ; leur contenu porte maintenant la révision 3.
+
+1. DIRECTION ARTISTIQUE
+
+Construis une ambiance de commandement maritime contemporaine : textures graves, ventilation discrète, matière industrielle, pulsations espacées et effets proches de la source connue. La musique soutient la décision et laisse les signaux utiles au premier plan. Les nouvelles compositions sont originales et ne reprennent aucune piste de Falling Frontier.
+
+L’identité reste commune aux six régions. Les différences viennent du milieu et de l’activité connue : port et circulation, mer ouverte, assistance côtière, passage de convoi, évacuation et chenal dense. Les textures régionales ne contiennent ni voix intelligible, ni alarme, ni signal tactique à interpréter. Une région ne change pas la musique par un stéréotype culturel.
+
+2. COUCHES ET RÉGIONS
+
+Réutilise amb_ops_room comme base de commandement. Ajoute une seule texture de la région courante avec un fondu de deux secondes. L’ancienne mer générique reste un repli. Évite de jouer simultanément plusieurs versions de la même couche.
+
+Europe continentale : texture industrielle régulière, circulation feutrée et contrôle portuaire. Atlantique Nord : souffle maritime plus ample et densité espacée. Golfe de Guinée : activité côtière discrète et matière mécanique. Aden et mer Rouge : tension de transit obtenue par le scénario public. Méditerranée orientale : activité de soutien et d’accueil. Malacca et Singapour : fond de circulation dense mais continu. Les fichiers fournis sont des palettes abstraites de synthèse.
+
+Un état de météo connu peut modifier le gain et le filtre d’une ambiance. Une sélection ne déclenche pas automatiquement un ping, une sirène ou une arme. L’ambiance sous-marine stylisée peut soutenir l’espace ASM sans représenter un contact réel.
+
+3. MUSIQUE ADAPTATIVE
+
+Utilise les quatre stems de 32 secondes, synchronisés sur une origine AudioContext commune et lus à leur hauteur d’origine. Ils partagent une grille de 75 BPM. Le tempo est musical et reste indépendant de la vitesse de simulation.
+
+États : veille, investigation, tension, engagement et stabilisation. La veille utilise la nappe ; l’investigation ajoute une pulsation légère ; la tension ajoute une matière industrielle ; l’engagement augmente cette matière sans remplacer les effets d’armes ; la stabilisation revient progressivement vers une nappe plus ouverte.
+
+Le choix dépend exclusivement des informations publiques pertinentes : piste reçue, crise connue, tir exécuté connu, avarie signalée et résolution confirmée. Un sous-marin caché, le plan privé d’un drone ou une probabilité interne de menace ne doivent jamais influencer le mixage.
+
+L’engagement et une alerte connue prioritaire peuvent prendre la main rapidement. Le retour vers un état plus calme utilise une tenue minimale et un fondu afin d’éviter des bascules à chaque image. La stabilisation exige qu’aucun événement connu plus urgent ne reste actif.
+
+4. EFFETS D’UNITÉ ET PERSPECTIVE
+
+Les deux nouvelles boucles de rotor et de ventilation de bord sont stylisées. Elles peuvent accompagner une unité amie connue et suivie, avec un gain réduit. Elles ne constituent pas une signature réelle de plateforme et ne servent pas à classer un contact.
+
+La vue stratégique privilégie la salle de commandement et les comptes rendus. La vue rapprochée d’une unité connue peut enrichir les matières mécaniques et choisir la perspective proche des effets existants. Une seule variante proche ou éloignée joue pour un même événement. Conserve le traitement de distance unique défini dans V2.
+
+Une perte de connaissance interrompt ou neutralise la spatialisation qui ne serait plus justifiée. Le déplacement de la caméra ne révèle aucune position cachée. Les portées, collisions et résultats restent indépendants de ces choix de présentation.
+
+5. SIGNATURES DE STATUT
+
+Les douze nouveaux signaux couvrent : ordre en attente, ordre annulé, solution ASM ciblable, solution ASM dégradée, bouée opérationnelle, bouée épuisée, service indisponible, service rétabli, livraison reçue, unité disponible, crise aggravée et crise contenue.
+
+Chaque signal répond à un événement livré au joueur. Une bouée opérationnelle ne signifie pas qu’un contact a été détecté. Une livraison est confirmée à la réception du fret. Une unité disponible provient de la fin de service ou du validateur de disponibilité.
+
+Le son ASM ciblable correspond à la transition réelle de confiance de localisation à au moins 90 %. Le contour contenant 90 % de masse ne le déclenche pas. Le passage sous le seuil peut présenter la dégradation. Déduplique les transitions par leur identité et borne les rappels pour éviter une oscillation sonore.
+
+Une aggravation critique utilise le signal critique prioritaire existant. La route non critique V3 et la route critique restent exclusives pour le même fait. Une crise contenue ne lance pas une fanfare de mission réussie.
+
+6. SÉLECTIONS, ORDRES ET RADIO
+
+Conserve les signatures et réponses des douze profils, les cent clips anglais synthétiques, les délais de sélection et les accusés de groupe V2. Les voix françaises restent à produire. Affiche le texte FR/EN et respecte le choix de repli vocal de l’utilisateur.
+
+La réception connue d’un ordre produit son accusé ; l’exécution connue produit son effet. Un ordre en attente ne doit pas sonner comme une réception par l’unité. Une annulation ou un refus n’efface pas les actions physiques déjà exécutées.
+
+Garde une seule voix active, au plus deux en attente et une revalidation avant lecture. Un message périmé, annulé ou devenu inexact est retiré. La maquette V3 contient des effets et de la musique, sans nouvelle voix enregistrée.
+
+7. HIÉRARCHIE ET MIXAGE
+
+Réutilise les bus master, ambience, music, ui, sonar, comms, alerts et weapons. Les valeurs de départ V2 sont conservées. Les gains sont numériques et doivent être validés en écoute ; ils ne sont pas des niveaux acoustiques réels.
+
+Une voix atténue les armes de 5 dB, les ambiances de 6 dB et la musique de 10 dB. Une alerte critique atténue les ambiances de 5 dB et la musique de 8 dB. Les demandes d’atténuation se combinent par la plus forte réduction active, avec leurs identifiants propres. Leur fin libère uniquement leur demande.
+
+Garde les limites d’armes V2 et borne les couches musicales à quatre. Les ambiances comptent la base, la région et les textures autorisées. Virtualise ou retire les couches secondaires avant de masquer un message utile. Le maximum de voix audio ne limite pas les tirs ou les ordres du simulateur.
+
+Conserve les réglages séparés, le mode mono, le silence, les effets seuls et le confort. Le mode confort réduit les transitoires et la densité sans retirer les informations visuelles. Les signaux essentiels restent disponibles par texte et par indicateur, sans dépendre de leur hauteur ou de leur position stéréo.
+
+8. PAUSE, ONGLET ET REPRISE
+
+La pause d’ordres suit son propriétaire et couvre tout le parcours. À son activation, cesse de programmer les sons du monde, fonds les armes et les boucles physiques en 40 ms et retire les plans associés. Les clics, les confirmations et la présentation initiale d’une crise connue restent utilisables.
+
+Une ambiance décorative de commandement peut continuer à 0,45 de son gain ; la musique peut rester à 0,5 de son gain selon la préférence. Elle conserve l’état déjà connu et n’introduit aucun nouvel indice. Ne suspends pas le contexte audio entier pour cette pause si l’interface doit rester audible.
+
+Au retour du jeu, attends les nouveaux événements du monde. Aucun tir, accusé périmé ou transition historique n’est rejoué en rafale. La reprise d’onglet et la sauvegarde restaurent les ambiances autorisées, les préférences et la file valide. Elles ne rattrapent pas le temps réel perdu.
+
+9. CHARGEMENT ET PERFORMANCE
+
+Initialise ou reprends l’audio après une interaction autorisée et traite les refus de lecture sans bloquer la mission. Les contrôles restent utilisables avant et après le chargement. Vérifie les comportements par les API installées et leurs documents officiels.
+
+Les nouveaux WAV stéréo sont les sources à 48 kHz ; leur représentation OGG Vorbis sert au chargement compressé. Préserve un repli WAV et les fichiers V2. Utilise des bornes de boucle fondées sur la durée décodée et évite les pauses de décodage entre répétitions.
+
+Précharge les signaux essentiels et les stems nécessaires. Charge une région à la fois et les unités à la demande. Le cache est borné en octets décodés et tient compte des sources encore actives. Les longs sons stéréo occupent davantage de mémoire que leurs fichiers compressés.
+
+Annule un plan périmé avant et après son chargement. Libère les nœuds, abonnements et réservations de lecture à la fin, à la fermeture de scène et au changement de préférence. Le hasard sonore reste séparé du hasard du jeu.
+
+10. RÉCEPTION DE LA RÉVISION 3
+
+Vérifie les 214 identifiants et les formats ; préserve les octets et les empreintes des 190 fichiers principaux V2. Teste les boucles et leurs raccords au casque et sur haut-parleurs après les contrôles numériques.
+
+Teste les cinq états avec des événements publics, le silence, l’atténuation sous une voix, une alerte pendant plusieurs tirs, la sélection répétée, les accusés de groupe, une pause au milieu d’une rafale, un décodage tardif et le retour d’onglet.
+
+Teste la transition ASM à 89,9 %, 90 % et en dégradation, le signal de bouée sans contact, une perte de liaison, une livraison reçue et la crise du convoi à 50 % issue de son manifeste initial. Le son ne recalcule aucun seuil de mission.
+
+Un même historique public produit le même plan de son, quelle que soit une vérité privée différente. Les paramètres audio, le mode mono, le volume, la désactivation de la musique et la vitesse de simulation ne changent aucun résultat de mission.
+
+Les mesures du pack contrôlent formats, crêtes, identifiants et raccords numériques. Elles ne remplacent pas une validation d’écoute ni les essais en jeu. Livrer le raccordement réel, les ressources utilisées, les crédits et les résultats effectivement testés.

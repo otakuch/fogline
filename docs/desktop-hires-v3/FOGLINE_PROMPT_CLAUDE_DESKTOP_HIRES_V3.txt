@@ -1,0 +1,141 @@
+FOGLINE — REFONTE DESKTOP HI-RES V3
+Prompt détaillé pour Claude — 30 novembre 2026
+
+OBJECTIF
+
+Applique au jeu FOGLINE une interface desktop contemporaine, lisible et adaptée à ses missions navales, aériennes, terrestres et cyber. La priorité porte sur la sélection des unités et leurs menus contextuels. Utilise le concept maritime, la planche native des quatre menus, la charte et fogline-desktop-hires.css comme références.
+
+Le concept maritime est une illustration en 1672 × 941 pixels. La planche de menus est exportée en 3840 × 2160 et fournie aussi en SVG. Les images guident la composition. Le jeu doit afficher de vrais composants, du texte accessible et les données actuelles du moteur.
+
+AUDIT DU DÉPÔT
+
+Lis les instructions du dépôt et identifie sa chaîne de construction. Retrouve la sélection, la fiche, les menus, les capteurs, les montages d’armes, les ordres, la coordination, le gestionnaire de pause, les overlays et le rendu 2D/semi-3D. Modifie les sources réellement consommées par le build.
+
+Réutilise les composants, validateurs et identifiants stables existants. Retrouve la version de rendu déjà installée et ses interfaces. Le présent lot porte sur l’interface et sa netteté. Une migration de bibliothèque doit répondre à une dépendance constatée dans le dépôt.
+
+COMPOSITION DESKTOP
+
+Cette règle de marque remplace les consignes antérieures sur le bandeau permanent d’avertissement. Supprime le composant associé ainsi que ses traductions et ses descriptions accessibles, puis réutilise l’espace libéré dans l’en-tête.
+
+Le viewport de jeu reste dominant. En haut à gauche, affiche FOGLINE. Au centre, donne le titre de mission et le théâtre. À droite, garde heure, état du temps, journal et accès aux objectifs.
+
+Une bande basse compacte donne accès aux unités contrôlées et au dernier événement utile. Le journal présente les événements détaillés et les scores de décision. Les labels, les identifiants et les états proviennent du jeu.
+
+Place le menu d’unité près du bord droit avec 24 px de marge lorsque l’espace le permet. La largeur de départ est 380 px, ajustable autour de 360–420 px. Mesure le panneau pour le maintenir dans le viewport et éviter de couvrir l’unité sélectionnée ou une alerte prioritaire. Une hauteur réduite fait défiler le corps en gardant le titre, la fermeture et les actions de fin accessibles.
+
+Une crise connue utilise le circuit de présentation existant et garde sa priorité de lecture. Le menu d’ordres conserve son contexte si la crise impose une pause supplémentaire.
+
+IDENTITÉ VISUELLE
+
+Applique les couleurs et les espacements du fichier CSS. Les panneaux sont graphite et opaques, avec un en-tête gris menthe, du texte clair, des séparateurs fins et un focus cyan. L’ambre exprime la pause et les restrictions connues. Les effets de mer, d’éclairage et de relief occupent la scène.
+
+Inter sert à l’interface et IBM Plex Mono aux identifiants, à l’heure et aux états techniques. Les polices et leurs licences sont fournies. Préserve des replis système lisibles et garde le jeu utilisable pendant le chargement des polices.
+
+Les actions principales utilisent 18 px, les détails 14 px et l’identifiant 28 px. Les cibles interactives font au moins 44 × 44 px. Une commande avec une précision occupe environ 76 px et grandit si le texte l’exige. Les versions FR/EN et un zoom texte élevé doivent rester lisibles.
+
+Le CSS est une base de style. Branche ses classes sur les composants du projet. Un contrôle aria-disabled doit aussi être refusé par son gestionnaire et par le validateur métier. Les états sémantiques reflètent les états effectifs.
+
+SÉLECTION ET FICHE COMPACTE
+
+Le clic de sélection d’une unité contrôlée ouvre sa fiche compacte. Elle comporte pictogramme de type, identifiant, rôle ou classe connue, statut AMI, état et ordre courant. Elle offre un accès explicite aux ordres et au dossier.
+
+La sélection seule garde l’avancement du jeu selon son état courant. Elle affiche automatiquement le disque de vision et les portées de capteurs autorisées. Le passage à un autre niveau de zoom conserve la sélection et son identifiant stable.
+
+Conserve séparément l’unité sélectionnée, l’objet inspecté, le moyen qui émet l’ordre et la cible. Une unité alliée possède les droits de contrôle définis par la mission. L’ouverture d’un dossier allié ou adverse adapte les commandes à ces droits et aux informations connues.
+
+MENU D’ORDRES
+
+Le clic droit, le bouton Ordres, le clavier et le tactile utilisent la même entrée logique. L’en-tête présente le type, l’identité, la classe ou le rôle connu, le statut et une fermeture accessible. Le corps montre deux ou trois données utiles, avec accès au dossier pour les détails.
+
+Les onglets Ordres, Capteurs et Armement apparaissent quand le profil expose leurs fonctions. La planche montre trois onglets de démonstration. Le nombre et le contenu du vrai menu suivent les capacités de l’unité sélectionnée.
+
+Présente trois commandes pertinentes au premier niveau et Tous les ordres pour le reste. Les paramètres remplacent le contenu du même panneau avec Retour et Annuler. Un chevron et une ellipse indiquent une étape suivante. Les commandes immédiates suivent leur règle de confirmation actuelle.
+
+Une capacité absente retire sa commande. Une indisponibilité temporaire affiche la raison réellement renvoyée par le moteur, par exemple liaison indisponible, porteur incompatible, stock épuisé ou cible hors portée. Le joueur peut lire ce motif au clavier et au tactile.
+
+EXEMPLES DE PROFILS
+
+Frégate F-01, utilisée comme démonstration sur la planche. Les commandes proposées sont Déplacer vers…, Analyser un contact… et Escorter le convoi…. Le vrai menu dépend de sa classe, de ses montages et de son rôle de mission.
+
+Sous-marin S-01. La planche propose Déplacer vers…, Changer de profondeur… et Ping actif…. Le ping demande un capteur compatible, son mode et les règles d’émission. Une émission connue, une observation et une classification restent des événements distincts. Le choix de profondeur respecte la bathymétrie, les limites de la coque et la couche thermique du moteur.
+
+Hélicoptère ASM H-01. La planche propose Déplacer vers…, Tremper le sonar… et Retour au porteur…. Le sonar trempé, les bouées, les armes et le porteur dépendent de son équipement et de son état. Les unités aériennes utilisent leur service existant de carburant, d’altitude, de retour et d’ordres.
+
+Unité terrestre T-01. La planche propose Déplacer vers…, Tenir la position… et Observer une zone…. Les déplacements, les accès, les obstacles et les observations viennent de la couche terrestre et des hexagones concernés.
+
+Ces identifiants servent à illustrer les composants. Les unités, classes et noms dépendent du pays et de la mission. Utilise les catalogues du projet pour les unités américaines, françaises et alliées. Les droits de contrôle et les capacités se résolvent depuis les données de mission.
+
+Les autres profils, dont cyber, soutien, humanitaire et task group, réutilisent la même structure avec leurs ordres disponibles. Un groupe peut exposer un ordre commun lorsque ses membres et son validateur le permettent. Les refus partiels et leur motif restent lisibles.
+
+PAUSE DU PARCOURS CONTEXTUEL
+
+À l’ouverture du menu d’ordres, acquiers une raison de pause appartenant à son instance avant le prochain pas de simulation. Elle couvre les paramètres, les onglets du même parcours, le ciblage, la prévisualisation et la confirmation, même quand le panneau se masque pour désigner un point.
+
+Le déplacement des unités, les projectiles, les capteurs, les IA, les délais de crise et les autres effets qui suivent le temps de simulation restent figés. La caméra et l’interface continuent à fonctionner.
+
+Une validation acceptée, une annulation complète ou une fermeture finale libère uniquement cette raison. Un refus garde le contexte de correction et sa pause. Les pauses manuelles, de crise et de tutoriel restent actives tant que leurs propriétaires le demandent. Les contrôles de reprise respectent ces raisons.
+
+Garde l’acquisition et la libération idempotentes. Nettoie les raisons transitoires lors d’un changement de scène ou d’une restauration. La reprise conserve le temps du simulateur et écarte le rattrapage du temps réel. Le mode tour par tour conserve son avancement explicite.
+
+FERMETURE, SOURIS ET CLAVIER
+
+Le clic qui ferme le menu est consommé. Les clics dans le panneau restent dans le panneau. Un glisser de caméra ne devient pas un déplacement ou un tir au relâchement. Un appui répété sur Confirmer ne crée qu’un dispatch.
+
+La fermeture conserve la sélection et ses portées. Escape suit la règle courante de retour ou d’annulation du parcours. Les actions essentielles possèdent un accès clavier et une cible tactile. Le focus revient au déclencheur ou à un contrôle logique après la fermeture.
+
+Revalide l’ordre au dispatch avec les droits, la capacité, le stock, la portée, la liaison et la cible actuels. Une suppression d’unité ou une perte de contrôle ferme ou actualise proprement le contexte.
+
+VISION PLEINE EN 2D ET SEMI-3D
+
+À la sélection d’une unité contrôlée, affiche le disque de vision de référence rempli du centre au bord sur 360°, avec contour fermé continu. Utilise le cyan de la charte à 18 % d’opacité pour l’intérieur et un trait fin. La grille, les modèles et les contacts connus restent lisibles.
+
+L’adaptateur de portées fournit les mêmes positions de référence, unités de distance, rayons et conditions qu’en 2D. En semi-3D, projette le disque sur la surface du terrain ou de la mer. La caméra peut le rendre elliptique à l’écran. Le rayon physique reste indépendant du zoom, du ratio de pixels et de l’exagération visuelle du modèle.
+
+Une exclusion connue s’exprime par une hachure superposée. Les contours et labels des capteurs distinguent leurs couvertures. Les portées d’armes gardent une couche dédiée. Les données inconnues et la vérité cachée restent soumises au service de connaissance.
+
+Le disque reste affiché pendant les menus, les paramètres, le ciblage et après leur fermeture tant que la sélection existe. La désélection le retire selon les règles existantes d’épinglage. Les overlays laissent passer les clics et les raycasts prévus pour la scène.
+
+Les contrôles Vision et Détection pilotent seulement ces affichages. Les émissions et modes de capteur restent liés à leurs commandes et à leurs événements.
+
+CONVENTIONS DE CONTACT
+
+Le type et le statut connu sont indépendants. Utilise les conventions FOGLINE du projet. L’inconnu est un cercle gris, le neutre identifié un carré cyan, le suspect un losange ambre pointillé et l’hostile confirmé un double losange rouge. Une unité amie contrôlée est identifiée AMI.
+
+Une option de notation APP-6 conserve sa convention distincte. Les maquettes ne doivent jamais faire fuiter la classe, la position ou une portée cachée par un modèle, une infobulle, un label ou une description accessible.
+
+RENDU NET ET HI-DPI
+
+Exprime les tailles de contrôle et de texte en pixels CSS et conserve une interface DOM nette au-dessus de la scène. Les pictogrammes restent vectoriels ou utilisent des ressources adaptées à la densité cible. Les maquettes fournies guident la composition et le style des composants.
+
+Ajuste séparément le buffer du canvas à sa taille CSS et au ratio de pixels choisi. Sur un écran où devicePixelRatio vaut 2, un viewport de 1920 × 1080 pixels CSS peut nécessiter un buffer de 3840 × 2160 pixels pour un rendu à cette densité. Vérifie le coût sur le matériel visé et conserve un réglage de qualité de scène.
+
+Si la version installée de Three.js utilise WebGLRenderer, retrouve ses méthodes setPixelRatio et setSize ou le chemin de dimensionnement déjà adopté par le projet. Appelle une seule chaîne cohérente de redimensionnement. Observe la taille réelle du conteneur et les changements de densité de l’écran.
+
+Les conversions souris/canvas/raycast utilisent la boîte CSS du viewport et la convention de coordonnées actuelle. Vérifie le pointage à DPR 1 et 2, avec un zoom de page à 125 %, 150 % et 200 %, ainsi qu’après passage entre écrans. Un décalage de pointage doit être corrigé à la conversion.
+
+Garde les fonctions de simulation indépendantes du rendu. Les cercles, les collisions et les résultats utilisent leurs valeurs du monde. La qualité graphique et la caméra influencent la présentation.
+
+RÈGLES EXISTANTES
+
+Conserve les scores de décision, la suppression des jetons et l’allure lente unique. Les menus ne facturent aucune ressource abstraite aux ordres. Les stocks, les portées, les délais et les capacités restent calculés par les services du jeu.
+
+Les forces spéciales et SEALs utilisent les navires de guerre compatibles définis comme porteurs. Les task groups, les alliés, les changements de pays, les crises, les bouées, les pings, la classification, les projectiles et les sons conservent leurs services communs et leur état stable.
+
+Les sons de sélection, de reçu d’ordre et de tir suivent les événements correspondants. Le silence et la pause des effets d’armes gardent le contrat audio du projet. Le son ne crée aucune action métier.
+
+RÉCEPTION ET LIVRAISON
+
+Vérifie les formats desktop 1440 × 900, 1920 × 1080, 2560 × 1440 et 3840 × 2160. Contrôle une fenêtre basse, les textes FR/EN longs et le zoom texte. L’en-tête, la fermeture et les commandes de fin restent accessibles.
+
+Teste les entrées normales de sélection et de menu, les ordres rapides, le changement d’unité, la perte de contrôle, les alliés, les unités sans capacité, le refus d’un ordre, les états périmés et la double validation.
+
+Vérifie la pause pendant les paramètres et le ciblage, sa libération correcte, la conservation d’une pause manuelle et l’arrivée d’une crise. Contrôle la persistance du disque plein, sa portée physique, la désélection, l’épinglage disponible et le brouillard de guerre.
+
+Vérifie le pointage à différentes densités, les passages 2D/semi-3D, le redimensionnement et la qualité de scène. Mesure les performances avant d’annoncer une résolution et une cadence atteintes. Utilise les contrôles et les tests du dépôt, en ajoutant un cas ciblé lorsqu’une régression identifiée le nécessite.
+
+Livrer les sources modifiées, les composants de menus, les styles, les ressources locales de police avec leurs licences, le build et le compte rendu des vérifications exécutées. Distingue les vérifications réellement passées des scénarios restant à tester.
+
+RÉFÉRENCES TECHNIQUES
+
+https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio
+https://threejs.org/docs/pages/WebGLRenderer.html

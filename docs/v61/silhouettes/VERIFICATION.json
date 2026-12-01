@@ -1,0 +1,240 @@
+{
+  "asset_count": 13,
+  "checks": [
+    {
+      "id": "fr-charles-de-gaulle-profile",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        425
+      ],
+      "alpha_bounds": [
+        20,
+        20,
+        1380,
+        405
+      ],
+      "viewBox": "-36.7346 -36.7345 2522.42 765.731"
+    },
+    {
+      "id": "fr-mistral-profile",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        428
+      ],
+      "alpha_bounds": [
+        20,
+        20,
+        1380,
+        408
+      ],
+      "viewBox": "1962.61 10197.1 7398.56 2263.83"
+    },
+    {
+      "id": "fr-triomphant-profile",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        292
+      ],
+      "alpha_bounds": [
+        20,
+        20,
+        1380,
+        272
+      ],
+      "viewBox": "2692.26 12749.3 4132.08 863.141"
+    },
+    {
+      "id": "allied-leopard-2a5-profile",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        506
+      ],
+      "alpha_bounds": [
+        20,
+        20,
+        1380,
+        486
+      ],
+      "viewBox": "6.28024 1.21604 37.4069 13.5306"
+    },
+    {
+      "id": "allied-leopard-2a6-profile",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        461
+      ],
+      "alpha_bounds": [
+        20,
+        20,
+        1380,
+        441
+      ],
+      "viewBox": "-0.095586 14.9472 43.8496 14.4234"
+    },
+    {
+      "id": "allied-ariete-profile",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        485
+      ],
+      "alpha_bounds": [
+        20,
+        20,
+        1380,
+        465
+      ],
+      "viewBox": "6.87168 31.6733 36.3466 12.579"
+    },
+    {
+      "id": "us-m1a2-sep-profile",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        541
+      ],
+      "alpha_bounds": [
+        20,
+        20,
+        1380,
+        521
+      ],
+      "viewBox": "7.34399 58.2493 36.2564 14.012"
+    },
+    {
+      "id": "fr-rafale-top",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        2149
+      ],
+      "alpha_bounds": [
+        31,
+        31,
+        1369,
+        2118
+      ],
+      "viewBox": "-2.72125 -2.01509 240.442 369.03"
+    },
+    {
+      "id": "us-nimitz-top",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        5429
+      ],
+      "alpha_bounds": [
+        79,
+        79,
+        1321,
+        5350
+      ],
+      "viewBox": "0 0 150.292 582.834"
+    },
+    {
+      "id": "allied-queen-elizabeth-top",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        5222
+      ],
+      "alpha_bounds": [
+        76,
+        76,
+        1324,
+        5146
+      ],
+      "viewBox": "0 0 138.073 515.037"
+    },
+    {
+      "id": "fr-charles-de-gaulle-top",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        5211
+      ],
+      "alpha_bounds": [
+        75,
+        75,
+        1325,
+        5136
+      ],
+      "viewBox": "0 0 122.911 457.476"
+    },
+    {
+      "id": "us-sh60b-profile",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        409
+      ],
+      "alpha_bounds": [
+        20,
+        20,
+        1380,
+        389
+      ],
+      "viewBox": "5.73105 47.2719 513.692 150.028"
+    },
+    {
+      "id": "us-p8a-profile",
+      "valid_xml": true,
+      "vector_only": true,
+      "nonempty": true,
+      "rgba": "RGBA",
+      "rendered_size": [
+        1400,
+        465
+      ],
+      "alpha_bounds": [
+        20,
+        20,
+        1380,
+        445
+      ],
+      "viewBox": "592.16 1772.6 9569.43 3175.13"
+    }
+  ],
+  "note": "XML, absence de raster et rendu non vide v\u00e9rifi\u00e9s ; inspection de la planche effectu\u00e9e s\u00e9par\u00e9ment."
+}

@@ -1,0 +1,12 @@
+Références visuelles fournies par l’utilisateur dans cette conversation
+image(6).png, image(7).png, image(8).png.
+
+Typographie et licences
+https://github.com/google/fonts/tree/main/ofl/inter
+https://github.com/google/fonts/tree/main/ofl/ibmplexmono
+
+Références techniques consultées le 30 novembre 2026
+https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio
+https://threejs.org/docs/pages/WebGLRenderer.html
+
+Le concept maritime est une illustration générée pour FOGLINE. La planche des quatre menus est une composition native vectorielle, exportée en PNG.

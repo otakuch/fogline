@@ -322,6 +322,10 @@ for x in S:
         x['rec'] = x['rec'] + ['battery']
     if ks & {'site', 'seize'}:
         x['rec'] = x['rec'] + ['guard']
+# Version 60 (1er décembre 2026) : avion de guet aérien (E-2D) si le script prévoit une salve ou un essaim (engins volants).
+for x in S:
+    if x['id'] != 'tuto' and {e[1] for e in x['script']} & {'salvo', 'swarm'}:
+        x['rec'] = x['rec'] + ['awacs']
 # Version 48 (22 novembre 2026) : scénarios variables pour les huit missions jouables (idée tirée du format de mission de la démo de Fleet Command).
 # Une entrée de script peut porter : une fenêtre de tours [a, b] ; une liste de cibles possibles ; en 4e position {'p': probabilité d'inclusion} ou {'g': groupe}.
 # 'grp' fixe pour chaque groupe [minimum, maximum] d'entrées retenues. Tours donnés après allongement (LONG). Le moteur tire la variante avec un générateur séparé (varScript).
@@ -356,5 +360,5 @@ for x in S:
     for h in x['hyp']:
         assert h in ids, h
     c = 0
-    print(x['id'], x['mode'], x['diff'], x['turns'], sum({'sof': 14, 'armed': 10, 'recon': 12, 'drone': 7, 'patrol': 10, 'frigate': 18, 'fighter': 12, 'repair': 10, 'team': 10, 'analysis': 5, 'comm': 6, 'guard': 8, 'battery': 12}[k] for k in x['rec']), '/', x['budget'], x['assets'])
+    print(x['id'], x['mode'], x['diff'], x['turns'], sum({'sof': 14, 'armed': 10, 'recon': 12, 'drone': 7, 'patrol': 10, 'frigate': 18, 'fighter': 12, 'repair': 10, 'team': 10, 'analysis': 5, 'comm': 6, 'guard': 8, 'battery': 12, 'awacs': 14}[k] for k in x['rec']), '/', x['budget'], x['assets'])
 print(len(S), 'scénarios', len(ASM), 'hypothèses')

@@ -1,6 +1,6 @@
 // Version 56 : système sonore complet. Contrôles sur le vrai jeu, servi en HTTP (les fichiers audio ne se chargent pas depuis le disque).
 // Chaque décision de présentation est relevée dans un journal de test (window.__audLog) : ce test lit ce journal, il n'écoute rien.
-// Cas du pack (assets/audio/cas-verification-audio.json) : AUDIO-01 à 17 et COMBINED-01 à 04. AUDIO-18 (écoute humaine) n'est pas exécutable ici.
+// Cas du pack (assets/audio/cas-verification-audio.json) : AUDIO-01 à 17 et COMBINED-01 à 04. Effets d'armes de la version 58 : uiv58.js. AUDIO-18 (écoute humaine) n'est pas exécutable ici.
 // Usage : node uiaud.js
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), MIME = { '.html': 'text/html; charset=utf-8', '.mp3': 'audio/mpeg', '.webp': 'image/webp', '.json': 'application/json', '.png': 'image/png', '.js': 'text/javascript' };
@@ -9,9 +9,9 @@ const ROOT = path.join(__dirname, '..'), MIME = { '.html': 'text/html; charset=u
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const URL0 = 'http://127.0.0.1:' + srv.address().port + '/proto/t.html';
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }); let fails = 0, n = 0; const need = (c, m) => { n++; if (!c) { fails++; console.log('ÉCHEC ' + m) } };
   // COMBINED-04 : le pack fusionné, depuis son dossier final
-  let chk = ''; try { chk = execFileSync('python3', [path.join(ROOT, 'tools/audio/optimise.py'), '--check']).toString() } catch (e) { chk = String(e.stdout || e) } need(/170 · défauts : 0/.test(chk), 'COMBINED-04 170 fichiers d’origine présents, empreintes du catalogue : ' + chk.trim());
+  let chk = ''; try { chk = execFileSync('python3', [path.join(ROOT, 'tools/audio/optimise.py'), '--check']).toString() } catch (e) { chk = String(e.stdout || e) } need(/190 · défauts : 0/.test(chk), 'COMBINED-04 190 fichiers d’origine présents, empreintes du catalogue : ' + chk.trim());
   const lib = JSON.parse(fs.readFileSync(path.join(__dirname, 'audio-lib.json'))), web = p => fs.existsSync(path.join(ROOT, 'assets/audio/web', p));
-  need(Object.keys(lib.env).every(k => web('env/' + k + '.mp3')) && lib.sfx.every(k => web('sfx/' + k + '.mp3')) && lib.vo.every(k => web('vo/en/' + k + '.mp3')) && Object.keys(lib.env).length + lib.sfx.length + lib.vo.length === 170, 'COMBINED-04 170 dérivés servis par le jeu, sans collision');
+  need(Object.keys(lib.env).every(k => web('env/' + k + '.mp3')) && lib.sfx.every(k => web('sfx/' + k + '.mp3')) && lib.vo.every(k => web('vo/en/' + k + '.mp3')) && Object.keys(lib.env).length + lib.sfx.length + lib.vo.length === 170 && Object.keys(lib.arm).length === 20, 'COMBINED-04 170 dérivés servis et 20 effets d’armes (version 58), sans collision');
   need(Object.keys(lib.profiles).length === 12 && Object.keys(lib.ph).length === 100 && Object.keys(lib.radio).length === 18, 'COMBINED-04 12 profils, 100 répliques, 18 scripts de mission');
   for (const [lang, w, h] of [['fr', 1440, 900], ['en', 390, 844]]) {
     const tag = lang + w, ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 500, isMobile: w < 500 }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -45,8 +45,8 @@ const ROOT = path.join(__dirname, '..'), MIME = { '.html': 'text/html; charset=u
     // COMBINED-01 : ordre reçu, une signature et une phase ; le tir reste un événement distinct
     await clr(); await st(id => { const A = __S, S = A.s, u = S.units.find(u => u.id === id); S.sel = u; A.orderMove(u, u.x + 30, u.y); A.audSfx('order') }, pos); await wait(900); L = await log();
     need(L.filter(e => e.k === 'say' && /^surface_accepted/.test(e.sfx)).length === 1 && !L.some(e => e.k === 'play' && e.id === 'ui_order_ack'), tag + ' COMBINED-01 ordre reçu : un accusé du profil, pas d’accusé d’interface en double ' + JSON.stringify(L.map(e => e.k + ':' + (e.sfx || e.id) + (e.why ? '(' + e.why + ')' : ''))));
-    await clr(); await st(id => { const A = __S, S = A.s, u = S.units.find(u => u.id === id), s = S.ships.find(s => s.visible) || S.ships[0]; A.fxEv('fire', { u, tg: s, m: { x: u.x, y: u.y, tg: s } }) }, pos); await wait(300); L = await log();
-    need(L.filter(e => e.k === 'play' && e.id === 'missile_launch').length === 1, tag + ' COMBINED-01 le départ réel garde son propre signal');
+    await clr(); await st(id => { const A = __S, S = A.s, u = S.units.find(u => u.id === id), s = S.ships.find(s => s.visible) || S.ships[0]; S.running = true; A.fxEv('fire', { u, tg: s, m: { x: u.x, y: u.y, tg: s } }) }, pos); await wait(300); L = await log(); await st(() => { __S.s.running = false });
+    need(L.filter(e => (e.k === 'play' && e.id === 'missile_launch') || e.k === 'wplay').length === 1, tag + ' COMBINED-01 le départ réel garde son propre signal (générique ou effet enregistré, jamais les deux) ' + JSON.stringify(L.filter(e => /^w|play/.test(e.k)).map(e => e.k + ':' + (e.id || '') + (e.why || ''))));
     // ordre retardé puis reçu ; ordre refusé
     await wait(5200); await clr(); const dl = await st(id => { const A = __S, S = A.s, u = S.units.find(u => u.id === id); S.m.orderDelay = 1; S.svc.c2.down = 3; S.svc.c2.rep = false; const q0 = S.queue.length; A.orderMove(u, u.x - 20, u.y + 10); const q = S.queue.length > q0; return q }, pos); await wait(700); L = await log();
     need(dl && L.some(e => e.k === 'say' && e.ph === 'status.queued') && !L.some(e => e.k === 'say' && /accepted/.test(e.sfx)), tag + ' ordre retardé : « en attente de transmission », pas d’accusé de l’unité ' + JSON.stringify(L.filter(e => e.k === 'say').map(e => e.ph)));

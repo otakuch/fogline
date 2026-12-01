@@ -1,0 +1,77 @@
+{
+  "durationSeconds": 42.3,
+  "chapters": [
+    {
+      "startSeconds": 0.8,
+      "endSeconds": 4.6,
+      "assetId": "real.sm2_vls_01.near",
+      "label": "SM-2 · lancement vertical A · proximité"
+    },
+    {
+      "startSeconds": 5.3,
+      "endSeconds": 9.1,
+      "assetId": "real.sm2_vls_02.near",
+      "label": "SM-2 · lancement vertical B · proximité"
+    },
+    {
+      "startSeconds": 9.8,
+      "endSeconds": 15.3,
+      "assetId": "real.patriot_01.near",
+      "label": "Patriot · lancement A · proximité"
+    },
+    {
+      "startSeconds": 16.0,
+      "endSeconds": 18.0,
+      "assetId": "real.mk45_127mm_01.near",
+      "label": "Mk 45 · tir de 127 mm A · proximité"
+    },
+    {
+      "startSeconds": 18.7,
+      "endSeconds": 20.7,
+      "assetId": "real.mk45_127mm_02.near",
+      "label": "Mk 45 · tir de 127 mm B · proximité"
+    },
+    {
+      "startSeconds": 21.4,
+      "endSeconds": 22.5,
+      "assetId": "real.mk38_25mm_01.near",
+      "label": "Mk 38 · tir de 25 mm A · proximité"
+    },
+    {
+      "startSeconds": 23.2,
+      "endSeconds": 24.3,
+      "assetId": "real.mk38_25mm_02.near",
+      "label": "Mk 38 · tir de 25 mm B · proximité"
+    },
+    {
+      "startSeconds": 25.0,
+      "endSeconds": 26.8,
+      "assetId": "real.phalanx_ciws_01.near",
+      "label": "Phalanx CIWS · rafale A · proximité"
+    },
+    {
+      "startSeconds": 27.5,
+      "endSeconds": 30.6,
+      "assetId": "real.phalanx_ciws_02.near",
+      "label": "Phalanx CIWS · rafale B · proximité"
+    },
+    {
+      "startSeconds": 31.3,
+      "endSeconds": 35.1,
+      "assetId": "real.sm2_vls_01.far",
+      "label": "SM-2 · lancement vertical A · éloigné traité"
+    },
+    {
+      "startSeconds": 35.8,
+      "endSeconds": 37.8,
+      "assetId": "real.mk45_127mm_01.far",
+      "label": "Mk 45 · tir de 127 mm A · éloigné traité"
+    },
+    {
+      "startSeconds": 38.5,
+      "endSeconds": 41.6,
+      "assetId": "real.phalanx_ciws_02.far",
+      "label": "Phalanx CIWS · rafale B · éloigné traité"
+    }
+  ]
+}

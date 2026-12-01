@@ -1,22 +1,242 @@
 {
-  "scope": "files_paths_checksums_and_pure_resolver_not_game_integration",
-  "assetFilesVerified": 170,
-  "uniqueAssetIds": 170,
-  "sourceBytesPreserved": true,
-  "bilingualTextEntries": 118,
-  "frenchVoiceFiles": 0,
-  "unitProfiles": 12,
-  "resolverChecks": {
-    "resolverTestsPassed": 22,
-    "scope": "pure_resolver_only_not_live_browser_or_game"
+  "date": "2026-11-30",
+  "scope": "asset_catalogue_decoding_levels_and_existing_pure_response_resolver",
+  "assetsVerified": 190,
+  "originalV1FilesCopiedByteForByte": 170,
+  "newLogicalEffects": 20,
+  "realExcerpts": 10,
+  "distanceProcessedVariants": 10,
+  "sourceVideosUsed": 5,
+  "newWavFormat": "PCM16 mono 48000 Hz",
+  "newCompressedRepresentationsDecoded": 40,
+  "newWavMaxPeakDbFS": -6.0,
+  "newWavMaxTruePeakEstimateDbTP4x": -5.882,
+  "allNewWavBoundariesFadedToZero": true,
+  "compressedDecodeChecks": [
+    {
+      "file": "audio/armes/sm2_vls_01_near.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -8.369
+    },
+    {
+      "file": "audio/armes/sm2_vls_01_near.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -8.493
+    },
+    {
+      "file": "audio/armes/sm2_vls_01_far.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -21.502
+    },
+    {
+      "file": "audio/armes/sm2_vls_01_far.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -22.08
+    },
+    {
+      "file": "audio/armes/sm2_vls_02_near.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -6.512
+    },
+    {
+      "file": "audio/armes/sm2_vls_02_near.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -6.381
+    },
+    {
+      "file": "audio/armes/sm2_vls_02_far.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -18.903
+    },
+    {
+      "file": "audio/armes/sm2_vls_02_far.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -19.044
+    },
+    {
+      "file": "audio/armes/patriot_01_near.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -5.797
+    },
+    {
+      "file": "audio/armes/patriot_01_near.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -6.395
+    },
+    {
+      "file": "audio/armes/patriot_01_far.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -19.177
+    },
+    {
+      "file": "audio/armes/patriot_01_far.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -19.521
+    },
+    {
+      "file": "audio/armes/patriot_02_near.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -7.448
+    },
+    {
+      "file": "audio/armes/patriot_02_near.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -7.967
+    },
+    {
+      "file": "audio/armes/patriot_02_far.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -20.328
+    },
+    {
+      "file": "audio/armes/patriot_02_far.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -20.803
+    },
+    {
+      "file": "audio/armes/mk45_127mm_01_near.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -5.304
+    },
+    {
+      "file": "audio/armes/mk45_127mm_01_near.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -5.854
+    },
+    {
+      "file": "audio/armes/mk45_127mm_01_far.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -19.954
+    },
+    {
+      "file": "audio/armes/mk45_127mm_01_far.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -20.329
+    },
+    {
+      "file": "audio/armes/mk45_127mm_02_near.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -4.437
+    },
+    {
+      "file": "audio/armes/mk45_127mm_02_near.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -6.251
+    },
+    {
+      "file": "audio/armes/mk45_127mm_02_far.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -20.796
+    },
+    {
+      "file": "audio/armes/mk45_127mm_02_far.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -21.247
+    },
+    {
+      "file": "audio/armes/mk38_25mm_01_near.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -9.261
+    },
+    {
+      "file": "audio/armes/mk38_25mm_01_near.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -9.834
+    },
+    {
+      "file": "audio/armes/mk38_25mm_01_far.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -23.765
+    },
+    {
+      "file": "audio/armes/mk38_25mm_01_far.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -24.702
+    },
+    {
+      "file": "audio/armes/mk38_25mm_02_near.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -8.872
+    },
+    {
+      "file": "audio/armes/mk38_25mm_02_near.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -10.286
+    },
+    {
+      "file": "audio/armes/mk38_25mm_02_far.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -24.182
+    },
+    {
+      "file": "audio/armes/mk38_25mm_02_far.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -24.596
+    },
+    {
+      "file": "audio/armes/phalanx_ciws_01_near.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -9.983
+    },
+    {
+      "file": "audio/armes/phalanx_ciws_01_near.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -10.6
+    },
+    {
+      "file": "audio/armes/phalanx_ciws_01_far.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -22.583
+    },
+    {
+      "file": "audio/armes/phalanx_ciws_01_far.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -22.822
+    },
+    {
+      "file": "audio/armes/phalanx_ciws_02_near.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -5.171
+    },
+    {
+      "file": "audio/armes/phalanx_ciws_02_near.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -6.304
+    },
+    {
+      "file": "audio/armes/phalanx_ciws_02_far.ogg",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -19.373
+    },
+    {
+      "file": "audio/armes/phalanx_ciws_02_far.mp3",
+      "decodes": true,
+      "estimatedTruePeakDbTP4x": -19.528
+    }
+  ],
+  "originalUnitResponseResolver": {
+    "result": "passed",
+    "output": "{\"resolverTestsPassed\":22,\"scope\":\"pure_resolver_only_not_live_browser_or_game\"}",
+    "scope": "pure_logic_only"
   },
-  "acceptanceCasesSpecified": 22,
-  "runtimeAcceptanceCasesExecuted": 0,
-  "demo": {
-    "durationSeconds": 90.024,
-    "integratedLoudnessLUFS": "-22.44",
-    "truePeakDbTP": "-4.86"
+  "sourceChecks": {
+    "individualPagesPublicDomainLabelVerified": true,
+    "sourceVideoBoundariesVerified": true,
+    "manualVisualReviewOfSourceScenes": true,
+    "unusedCandidateVideos": {
+      "1006805": "silent_audio_track",
+      "919106": "more_wind_than_selected_material",
+      "540315": "not_selected"
+    }
   },
   "humanListeningValidationPerformed": false,
-  "publishedGameModified": false
+  "automatedSpeechOrMusicDetectionPerformed": false,
+  "gameRuntimeIntegrationPerformed": false,
+  "gameRuntimeAcceptanceCasesExecuted": 0,
+  "additionalNote": "Near/far are mix presets. Levels are digital values, with no physical pressure or distance calibration.",
+  "demo": {
+    "durationSeconds": 42.3,
+    "integratedLoudnessLUFS": -22.46,
+    "truePeakDbTP": -6.16
+  }
 }

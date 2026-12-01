@@ -9,6 +9,12 @@
       "name": "FOGLINE_BIBLIOTHEQUE_REPONSES_UNITES_V1.zip",
       "libraryFileId": "libfile_b7b3a6859c188191982d7f7e7ba79d9e",
       "wavFiles": 150
+    },
+    {
+      "name": "DVIDS official field recordings",
+      "sourceDetails": "sources/enregistrements-reels.json",
+      "realExcerpts": 10,
+      "processedDistanceVariants": 10
     }
   ],
   "copiesPreserveBytes": true,
@@ -1203,6 +1209,188 @@
       "combinedFile": "audio/unites/sfx/command_rejected.wav",
       "assetId": "command_rejected",
       "sha256": "93ed0e1dfcf93769a17ab06d8418f1e1dbcf8008be4d8aaf261528f1b607eaf8"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "836213",
+      "sourceInSeconds": 2.79,
+      "sourceOutSeconds": 6.59,
+      "combinedFile": "audio/armes/sm2_vls_01_near.wav",
+      "assetId": "real.sm2_vls_01.near",
+      "sha256": "882a2ef7ee0cb8503425c77971c3aaa81160c70715eeb33e7afd2198bb87f19b"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "836213",
+      "sourceInSeconds": 2.79,
+      "sourceOutSeconds": 6.59,
+      "combinedFile": "audio/armes/sm2_vls_01_far.wav",
+      "assetId": "real.sm2_vls_01.far",
+      "sha256": "07a03ef8ba5fa17e1186a935a201027edf1db6ce4edcfea844fcc5d1088223ef"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "836213",
+      "sourceInSeconds": 14.695,
+      "sourceOutSeconds": 18.495,
+      "combinedFile": "audio/armes/sm2_vls_02_near.wav",
+      "assetId": "real.sm2_vls_02.near",
+      "sha256": "7f31e68b0b04916a86936f323dd9b73a333f95032f9c1a1ecbb94f030eb7967a"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "836213",
+      "sourceInSeconds": 14.695,
+      "sourceOutSeconds": 18.495,
+      "combinedFile": "audio/armes/sm2_vls_02_far.wav",
+      "assetId": "real.sm2_vls_02.far",
+      "sha256": "e1a38a8f10ac86159b72af11a01af1a87849ce7533019021bcaf7c073c931beb"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "902897",
+      "sourceInSeconds": 2.81,
+      "sourceOutSeconds": 8.31,
+      "combinedFile": "audio/armes/patriot_01_near.wav",
+      "assetId": "real.patriot_01.near",
+      "sha256": "635e37024c8ad80e4b9d12633dc8aea80f3778cb181d2f8145818f4fe1ab0f1a"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "902897",
+      "sourceInSeconds": 2.81,
+      "sourceOutSeconds": 8.31,
+      "combinedFile": "audio/armes/patriot_01_far.wav",
+      "assetId": "real.patriot_01.far",
+      "sha256": "aeca2817b329aabaed6518a80336b22b2420c0e8fd343eab519e3522eb1e1dcc"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "902897",
+      "sourceInSeconds": 22.61,
+      "sourceOutSeconds": 28.11,
+      "combinedFile": "audio/armes/patriot_02_near.wav",
+      "assetId": "real.patriot_02.near",
+      "sha256": "243f5b54022c1df3a1d6d6fd300534e1003dd51438766c4503a76cab0973c2c3"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "902897",
+      "sourceInSeconds": 22.61,
+      "sourceOutSeconds": 28.11,
+      "combinedFile": "audio/armes/patriot_02_far.wav",
+      "assetId": "real.patriot_02.far",
+      "sha256": "0400bcdf9245662efecdf9208f5792c53d20bd894096d7a22d3667ce2fab2787"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "937504",
+      "sourceInSeconds": 7.595,
+      "sourceOutSeconds": 9.595,
+      "combinedFile": "audio/armes/mk45_127mm_01_near.wav",
+      "assetId": "real.mk45_127mm_01.near",
+      "sha256": "7b60390c1384d8cbfed43c5be9e9f4d1cd0d2b9596924182118e5ba1761af4e5"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "937504",
+      "sourceInSeconds": 7.595,
+      "sourceOutSeconds": 9.595,
+      "combinedFile": "audio/armes/mk45_127mm_01_far.wav",
+      "assetId": "real.mk45_127mm_01.far",
+      "sha256": "49b6973f31e732f01a6cfde4c79504339a2cc374b8146ea62b60d0c5f2f0eb0b"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "937504",
+      "sourceInSeconds": 11.02,
+      "sourceOutSeconds": 13.02,
+      "combinedFile": "audio/armes/mk45_127mm_02_near.wav",
+      "assetId": "real.mk45_127mm_02.near",
+      "sha256": "87aa58ab1e4907f50bb7a67682b9aebeaa1b6bf15a00453091b4bbd9a8966668"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "937504",
+      "sourceInSeconds": 11.02,
+      "sourceOutSeconds": 13.02,
+      "combinedFile": "audio/armes/mk45_127mm_02_far.wav",
+      "assetId": "real.mk45_127mm_02.far",
+      "sha256": "e7ddb3311f18d008ded0813a8585b62331a824e8e62f755ec42e62f7234e5041"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "395322",
+      "sourceInSeconds": 8.175,
+      "sourceOutSeconds": 9.275,
+      "combinedFile": "audio/armes/mk38_25mm_01_near.wav",
+      "assetId": "real.mk38_25mm_01.near",
+      "sha256": "6caf1815cbca70dd4facc45ced4f98484fa69838ff9f1bbb1b33ad08c4c57afc"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "395322",
+      "sourceInSeconds": 8.175,
+      "sourceOutSeconds": 9.275,
+      "combinedFile": "audio/armes/mk38_25mm_01_far.wav",
+      "assetId": "real.mk38_25mm_01.far",
+      "sha256": "b432a0bd0df2b694d83227559ee93120a75e4e6d97cc57abe3611001202e3603"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "395322",
+      "sourceInSeconds": 10.94,
+      "sourceOutSeconds": 12.04,
+      "combinedFile": "audio/armes/mk38_25mm_02_near.wav",
+      "assetId": "real.mk38_25mm_02.near",
+      "sha256": "0024ae66f8a3abc0f76a55087a1145b0129cde3d69f07243a6115e671384dfdb"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "395322",
+      "sourceInSeconds": 10.94,
+      "sourceOutSeconds": 12.04,
+      "combinedFile": "audio/armes/mk38_25mm_02_far.wav",
+      "assetId": "real.mk38_25mm_02.far",
+      "sha256": "0e1e40f4cbf0e959a2cb59d2ea7594cc84afd4c5316a0d8cda14849dd9d7ba6b"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "462336",
+      "sourceInSeconds": 8.125,
+      "sourceOutSeconds": 9.925,
+      "combinedFile": "audio/armes/phalanx_ciws_01_near.wav",
+      "assetId": "real.phalanx_ciws_01.near",
+      "sha256": "e54438e3f8a6c6ec7231805deef5545a0e15290579ecbf6344e047a7d5410173"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "462336",
+      "sourceInSeconds": 8.125,
+      "sourceOutSeconds": 9.925,
+      "combinedFile": "audio/armes/phalanx_ciws_01_far.wav",
+      "assetId": "real.phalanx_ciws_01.far",
+      "sha256": "b39c7dc1c46bc73ca6c0e915099418b0c7dcb696b9359eb5bb53d91b4caee9b9"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "462336",
+      "sourceInSeconds": 14.55,
+      "sourceOutSeconds": 17.65,
+      "combinedFile": "audio/armes/phalanx_ciws_02_near.wav",
+      "assetId": "real.phalanx_ciws_02.near",
+      "sha256": "247b22a49ce724b91633d67fc3479bd1f5284d0d563ba0210d603b1dd54a99d8"
+    },
+    {
+      "sourcePack": "armes_reelles_v1",
+      "sourceId": "462336",
+      "sourceInSeconds": 14.55,
+      "sourceOutSeconds": 17.65,
+      "combinedFile": "audio/armes/phalanx_ciws_02_far.wav",
+      "assetId": "real.phalanx_ciws_02.far",
+      "sha256": "fda261df46ef62218650b9a12ec37ee17db96e7f5b13a30f04b7811262ef9c79"
     }
-  ]
+  ],
+  "newRecordedAssetsAreProcessed": true,
+  "copiesScope": "original_170_v1_resources"
 }

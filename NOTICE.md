@@ -31,6 +31,20 @@ Altitudes et profondeurs : ETOPO à 10 minutes d'arc, NOAA National Centers for 
 
 `assets/audio/` : pack « FOGLINE Audio complet V1 » fourni par Naully Nicolas le 26 novembre 2026. 170 fichiers WAV conservés à l'identique (empreintes dans `catalogue-audio-complet.json`) : 4 fonds en boucle, 16 effets et 50 signatures d'interface, donnés par le pack comme une synthèse procédurale originale (recettes dans `assets/audio/production/`), et 100 répliques en anglais produites par synthèse vocale, sans prise de voix humaine (trois modèles de voix génériques, d'après le pack). Aucun échantillon tiers n'est déclaré ; la vidéo citée comme référence par le pack n'a fourni aucun son. Les démonstrations MP3 du pack ne sont pas dans le dépôt.
 
-`assets/audio/web/` : dérivés MP3 de ces fichiers, produits par `tools/audio/optimise.py` avec ffmpeg et servis par le jeu. `tools/audio/unit-response-resolver.mjs` et son test viennent du pack ; `proto/audio.js` en porte la logique dans la page.
+`assets/audio/web/` : dérivés MP3 de ces fichiers, produits par `tools/audio/optimise.py` avec ffmpeg et servis par le jeu. `tools/audio/unit-response-resolver.mjs` et son test viennent du pack ; `proto/fogline-engine.js` (module Fogline-engine) en porte la logique dans la page.
 
 Les droits de ce pack n'ont pas été vérifiés ici : ils sont à confirmer par Naully Nicolas avant toute diffusion commerciale. Les sons d'origine du jeu (`proto/son-pack.json`, `docs/third-party/SOUND-CREDITS.md`) restent en repli.
+
+### Effets d'armes enregistrés (version 58)
+
+`assets/audio/audio/armes/` : 20 effets (SM-2 depuis un lanceur vertical Mk 41, Patriot, canon Mk 45 de 127 mm, canon Mk 38 de 25 mm, Phalanx CIWS ; versions proche et éloignée, en WAV, OGG et MP3), pack « FOGLINE Audio complet V2 » fourni par Naully Nicolas le 30 novembre 2026. Les extraits viennent de cinq vidéos signalées domaine public sur DVIDS (gouvernement des États-Unis), recadrées et filtrées par le pack (détail dans `assets/audio/catalogue-armes-reelles.json` et `assets/audio/CREDITS_ET_DROITS.txt`). Le jeu sert les OGG et MP3 copiés dans `assets/audio/web/armes/`, sans réencodage.
+
+- *USS Dewey Fires Missile*, U.S. Navy, Benjamin A. Lewis, Commander, Destroyer Squadron 15, 24 mars 2022, VIRIN 220324-N-TR141-1002, https://www.dvidshub.net/video/836213/uss-dewey-fires-missile
+- *Patriot Live Fire B-roll*, U.S. Army, Christian Morton, 32nd Army Air and Missile Defense Command, 4 novembre 2023, VIRIN 231104-A-TA715-5282, https://www.dvidshub.net/video/902897/patriot-live-fire-b-roll
+- *USS Dewey Fires 5-Inch Gun During Live-Fire Exercise in the Philippine Sea*, U.S. Navy, Gregory Johnson, Commander, Destroyer Squadron 15, 21 août 2024, VIRIN 240821-N-UA460-1001, https://www.dvidshub.net/video/937504/uss-dewey-fires-5-inch-gun-during-live-fire-exercise-philippine-sea
+- *Fitz Fires 25mm*, U.S. Navy, Patrick Dionne, Defense Media Activity – Navy Production, 17 mars 2015, VIRIN 150317-N-XM324-001, https://www.dvidshub.net/video/395322/fitz-fires-25mm
+- *Phalanx Close-In Weapons System (CIWS)*, U.S. Navy, Jesse Monford, Defense Media Activity – Navy Production, 4 mai 2016, VIRIN 160504-N-GZ228-002, https://www.dvidshub.net/video/462336/phalanx-close-weapons-system-ciws
+
+The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement. (https://www.dvidshub.net/about/copyright)
+
+Le statut de domaine public est celui affiché par DVIDS d'après le pack ; il n'a pas été revérifié page par page ici. La même liste et cette mention sont affichées dans le menu de partie (« Crédits des sons d'armes »).

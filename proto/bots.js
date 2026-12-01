@@ -107,6 +107,8 @@ window.mkBot = (o = {}) => (S) => {
   }
   // combat : feu sur ce qui est estimé hostile armé, défense autorisée
   for (const c of S.crises.filter(c => c.type === 'salvo' && !c.closed)) { const au = A.crisisActions(c).find(a => a.id === 'auth'); if (au && au.ok) A.doAct(au); const nv = navs[0]; if (nv && !nv.path.length && dist(nv, c.prot) > 90) A.orderMove(nv, c.prot.x, c.prot.y); const fg = S.units.find(u => u.type === 'fighter' && u.ready <= S.t && !u.task && !u.rtb); if (fg && dist(fg, c.prot) > 90 && !fg.path.length) A.orderMove(fg, c.prot.x, c.prot.y); }
+  // v60 : l'avion de guet se place au-dessus de ce que vise la menace aérienne, sinon au-dessus du premier navire
+  { const aw = S.units.find(u => u.type === 'awacs' && A.usable(u) && !u.rtb && !u.task); if (aw) { const th = S.crises.find(c => (c.type === 'salvo' || c.type === 'swarm' || c.type === 'raid') && !c.closed), p = th ? (th.prot || th.asset || th.zone) : navs[0]; if (p && p.x !== undefined && dist(aw, p) > 35 && (!aw.path.length || dist(aw.path[aw.path.length - 1], p) > 35)) A.orderMove(aw, p.x, p.y); } }
   if (!o.noFire) {
     const raids = S.crises.filter(c => c.type === 'raid' && !c.closed);
     if (raids.length && S.posture < 4 && !S.postureAt && (S.fired || o.trigger || o.oracle)) A.setPosture(4);

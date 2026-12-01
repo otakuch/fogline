@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Pack sonore de FOGLINE (version 56).
+"""Pack sonore de FOGLINE (version 56, armes enregistrées en version 58).
 
 Contrôle les 170 WAV d'origine (empreintes du catalogue), produit les dérivés MP3 servis par le jeu
 dans assets/audio/web/ et écrit proto/audio-lib.json, la bibliothèque compacte intégrée à la page
 (profils, textes FR/EN, identifiants des fichiers). Les WAV ne sont jamais modifiés.
+
+Version 58 : les 20 effets d'armes enregistrés (audio/armes/) ne sont pas réencodés. Leurs représentations OGG et MP3
+fournies par le pack sont contrôlées (empreintes) puis copiées dans web/armes/ ; le WAV reste la source et le dernier repli.
 
 Usage : python3 tools/audio/optimise.py [--check]   (ffmpeg requis, sauf avec --check)
 """
@@ -13,9 +16,12 @@ PACK = os.path.join(ROOT, 'assets', 'audio')
 WEB = os.path.join(PACK, 'web')
 jl = lambda n: json.load(open(os.path.join(PACK, n), encoding='utf-8'))
 cat, lib, radio = jl('catalogue-audio-complet.json'), jl('bibliotheque-reponses.json'), jl('radio-phrases-fr-en.json')
+prof = jl('profils-armes-audio.json')
+wmap = json.load(open(os.path.join(ROOT, 'tools', 'audio', 'armes-unites.json'), encoding='utf-8'))
+import shutil
 check = '--check' in sys.argv
 bad = 0
-out = {'env': {}, 'sfx': {}, 'vo': {}}
+out = {'env': {}, 'sfx': {}, 'vo': {}, 'arm': {}}
 for a in cat['assets']:
     src = os.path.join(PACK, a['file'])
     if not os.path.exists(src):
@@ -23,6 +29,17 @@ for a in cat['assets']:
     if hashlib.sha256(open(src, 'rb').read()).hexdigest() != a['sha256']:
         print('EMPREINTE DIFFÉRENTE', a['file']); bad += 1
     f = a['file']
+    if f.startswith('audio/armes/'):
+        base = os.path.basename(f)[:-4]
+        out['arm'][a['id']] = [base, round(a.get('durationSeconds', 0), 2), a.get('recordedWeaponProfile'), a.get('perspective')]
+        for r in a.get('representations', []):
+            rs = os.path.join(PACK, r['file'])
+            if not os.path.exists(rs) or hashlib.sha256(open(rs, 'rb').read()).hexdigest() != r['sha256']:
+                print('REPRÉSENTATION MANQUANTE OU DIFFÉRENTE', r['file']); bad += 1; continue
+            dst = os.path.join(WEB, 'armes', os.path.basename(r['file']))
+            if not check and not (os.path.exists(dst) and open(dst, 'rb').read() == open(rs, 'rb').read()):
+                os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(rs, dst)
+        continue
     if f.startswith('audio/environnement/'):
         kind, rel, br = 'env', 'env/' + a['id'] + '.mp3', ('112k' if a.get('loop') else '96k')
     elif f.startswith('audio/unites/sfx/'):
@@ -43,7 +60,11 @@ L = {'v': 1,
      'ord': lib['orderPhraseIds'], 'st': lib['statusSfx'],
      'radio': {p['id']: [p['fr'], p['en']] for p in radio['phrases']},
      'env': {k: [v['bus'], v['d'], 1 if v['loop'] else 0] for k, v in out['env'].items()},
-     'sfx': sorted(out['sfx']), 'vo': sorted(out['vo'])}
+     'sfx': sorted(out['sfx']), 'vo': sorted(out['vo']),
+     'arm': out['arm'],
+     'wp': {p['id']: {'k': p['eventKind'], 'near': p['near'], 'far': p['far'], 'stop': 1 if p.get('stopOnBurstEnd') else 0} for p in prof['profiles']},
+     'wmap': {k: {e: v[e] for e in v if e != 'label'} for k, v in wmap['units'].items()},
+     'cr': [[x['title'], x['author'], x['credit'], x['dateTaken'], x['virin'], x['id'], x['pageUrl']] for x in jl('sources/enregistrements-reels.json')['sources']]}
 dst = os.path.join(ROOT, 'proto', 'audio-lib.json')
 if not check:
     json.dump(L, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

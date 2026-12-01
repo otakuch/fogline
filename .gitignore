@@ -8,3 +8,4 @@ __pycache__/
 /m_*.png
 /n_*.png
 proto/stress_*.json
+tools/video/out*/

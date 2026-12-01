@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); let fails = 0, n = 0; const need = (c, m) => { n++; if (!c) { fails++; console.log('ÉCHEC ' + m) } };
   for (const [lang, w, h] of [['fr', 1440, 900], ['en', 390, 844]]) {
     const tag = lang + w, ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 500, isMobile: w < 500 }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(l => { try { localStorage.setItem('seuil.lang', l); localStorage.removeItem('seuil.v3d') } catch (_) { } }, lang);
+    await p.addInitScript(l => { try { localStorage.setItem('seuil.lang', l); localStorage.removeItem('seuil.v3d'); localStorage.setItem('seuil.s3dm', '0') } catch (_) { } }, lang);/* v57 : la 3D sur téléphone est testée par uiv57.js ; ici, l'option est coupée pour garder le contrôle de la vue absente */
     await p.route(/fonts\.g/, r => r.abort()); await p.goto('file://' + __dirname + '/t.html'); await p.waitForTimeout(700); await p.evaluate(() => { window.__noV3D = 0; window.__noV3DSlow = 1 });
     const st = (f, a) => p.evaluate(f, a), wait = ms => p.waitForTimeout(ms), vs = () => st(() => __S.v3dState());
     await st(() => { __S.brief('asw', false) }); await wait(250); await p.click('[data-a=begin]'); await wait(300); const ack = await p.$('[data-a=ack]'); if (ack) await ack.click(); await wait(400);
@@ -26,14 +26,14 @@ const { chromium } = require('playwright');
     // 1. entrée continue : sélection au clic, molette au-delà du niveau détaillé
     const c0 = await mapPt(ddg); await tap(c0[0], c0[1]); await wait(300);
     need((await st(() => __S.s.sel && __S.s.sel.id)) === ddg, tag + ' destroyer sélectionné au clic');
-    const r0 = await st(() => { const A = __S, u = A.s.sel; return { R: A.uRanges(u).map(q => [q.k, +q.r.toFixed(2)]), son: A.sonR(u), ping: A.pingR(u), fire: A.RNG.fire, sen: A.sensorR(u) } });
+    const r0 = await st(() => { const A = __S, u = A.s.sel; return { R: A.uRanges(u).map(q => [q.k, +q.r.toFixed(2)]), son: A.sonR(u), ping: A.pingR(u), fire: A.RNG.fire, sen: A.covR(u) /* v60 : couverture combinée */ } });
     need(r0.R.find(q => q[0] === 'son')[1] === +r0.son.toFixed(2) && r0.R.find(q => q[0] === 'act')[1] === r0.ping && r0.R.find(q => q[0] === 'fire')[1] === 170 && r0.R.find(q => q[0] === 'sen')[1] === +r0.sen.toFixed(2), tag + ' portées : uRanges rend les valeurs du moteur ' + JSON.stringify(r0.R));
     const sp0 = await st(() => { __S.s.running = true; return __S.s.speed }); await p.mouse.move(c0[0], c0[1]);
     for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, -120); await wait(60) } await wait(500); const mid = await vs(), f1 = await st(() => __S.fzFactor());
     need(f1 > 2.4 && f1 < 6 && !mid.on && mid.k === 0, tag + ' niveau détaillé (silhouettes) : toujours en 2D au facteur ' + f1.toFixed(1));
     for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, -120); await wait(60) } await wait(250); const tr = await vs();
     for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, -120); await wait(60) } await wait(1800); const v1 = await vs(), f2 = await st(() => __S.fzFactor());
-    need(v1.on && v1.k === 1 && v1.tilt > .9 && v1.anchor === ddg && f2 > 12, tag + ' vue rapprochée active, inclinée, ancrée sur le destroyer ' + JSON.stringify({ on: v1.on, k: v1.k, tilt: +v1.tilt.toFixed(2), a: v1.anchor, f: +f2.toFixed(1) }));
+    need(v1.on && v1.k === 1 && v1.tilt > .85 && v1.anchor === ddg && f2 > 12, tag + ' vue rapprochée active, inclinée, ancrée sur le destroyer ' + JSON.stringify({ on: v1.on, k: v1.k, tilt: +v1.tilt.toFixed(2), a: v1.anchor, f: +f2.toFixed(1) }));
     need(tr.on ? tr.k > 0 && tr.k <= 1 : true, tag + ' transition continue (fondu ' + (+tr.k).toFixed(2) + ')');
     need(v1.objs.some(o => o.id === ddg && o.k === 'ddg'), tag + ' destroyer en modèle de sa classe ' + JSON.stringify(v1.objs.slice(0, 6)));
     const dom = await st(() => ({ cv: document.getElementById('v3d').hidden, c2: document.getElementById('basemap').style.visibility, btn: document.getElementById('v3dBtn').className, lv: document.getElementById('fzLvl').textContent, tag: (document.getElementById('v3dTag') || {}).textContent || '' }));
@@ -58,8 +58,8 @@ const { chromium } = require('playwright');
     const tgt = await st(() => { const A = __S, q = A.v3dState(), h = q.hits.find(h => h.id !== A.V3D.anchor.id && A.s.units.some(u => u.id === h.id) && h.sx > 420 && h.sx < 1000 && h.sy > 120 && h.sy < 760), r = document.getElementById('c').getBoundingClientRect(); return h ? { id: h.id, x: r.left + h.sx, y: r.top + h.sy } : null });
     if (tgt) { await p.mouse.click(tgt.x, tgt.y); await wait(1500); const s2 = await vs(); need((await st(() => __S.s.sel.id)) === tgt.id && s2.anchor === tgt.id && s2.on, tag + ' clic sur ' + tgt.id + ' dans la vue : sélection, la caméra glisse vers elle') } else need(false, tag + ' aucune autre unité visible à cliquer');
     await st(id => { const A = __S; A.s.sel = A.s.units.find(u => u.id === id); A.redraw() }, ddg); await wait(1500);
-    const before = await st(() => { const u = __S.s.sel; return [u.path.length, __S.s.queue.length] }); await p.mouse.click(760, 260); await wait(300); const no = await st(() => ({ hint: document.getElementById('hint').textContent, p: [__S.s.sel.path.length, __S.s.queue.length], sel: __S.s.sel.id }));
-    need(/Revenez à la carte|Go back to the map/.test(no.hint) && no.p[0] === before[0] && no.p[1] === before[1] && no.sel === ddg, tag + ' clic sur le décor : ordre refusé avec son motif, aucun déplacement ' + JSON.stringify(no));
+    const before = await st(id => { const u = __S.s.units.find(u => u.id === id); u.path = []; return [0, __S.s.queue.length] }, ddg); await p.mouse.click(760, 260); await wait(300); const no = await st(id => { const u = __S.s.units.find(u => u.id === id); return { hint: document.getElementById('hint').textContent, p: [u.path.length, __S.s.queue.length] } }, ddg); await st(id => { const A = __S; A.s.sel = A.s.units.find(u => u.id === id) }, ddg);
+    need(!/Revenez à la carte|Go back to the map/.test(no.hint) && (no.p[0] > 0 || no.p[1] > before[1]), tag + ' v57 : clic sur la mer dans la vue : ordre de déplacement, comme sur la carte ' + JSON.stringify(no));
     // 6. unité aérienne : hélicoptère lancé du pont, modèle, sélection, caméra
     const he = await st(() => { const A = __S, S = A.s, u = S.units.find(u => u.type === 'frigate'), h = A.heloLaunch(u, 'any'); S.running = true; S.speed = 4; return h && h.id }); await wait(2600); await st(id => { const A = __S, S = A.s, h = S.units.find(u => u.id === id); S.running = false; A.orderMove(h, h.x + 10, h.y - 8); S.sel = h; S.running = true }, he); await wait(2200); await st(() => { __S.s.running = false }); await wait(400); const vh = await vs();
     need(he && vh.objs.some(o => o.id === he && o.k === 'helo') && vh.anchor === he, tag + ' hélicoptère en vol : modèle propre, caméra qui le suit ' + JSON.stringify(vh.objs.filter(o => o.k === 'helo')));

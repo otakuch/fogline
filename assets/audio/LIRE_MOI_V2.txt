@@ -1,0 +1,30 @@
+FOGLINE — BIBLIOTHÈQUE SONORE COMPLÈTE V2
+30 novembre 2026
+
+Ouvrir FOGLINE_DEMO_ARMES_REELLES_V1.mp3 pour comparer les nouveaux effets. La démo dure 42,3 secondes. La chronologie précise des extraits se trouve dans chronologie-demo-armes.json.
+
+Le pack contient 190 assets WAV. Les 170 ressources V1 sont reprises aux mêmes chemins et 20 effets enregistrés s’ajoutent dans audio/armes. Les ajouts regroupent dix extraits de terrain et dix variantes éloignées par traitement. Ils existent aussi en OGG et MP3 pour le navigateur. Ces formats supplémentaires représentent les mêmes effets.
+
+Les cinq familles sont le SM-2 lancé en VLS, le Patriot, le canon Mk 45 de 127 mm, le canon Mk 38 de 25 mm et le Phalanx CIWS. Les prises de son américaines sont créditées dans CREDITS_ET_DROITS.txt. Les extraits proviennent de vidéos DVIDS signalées PUBLIC DOMAIN.
+
+Le catalogue commun, les profils et le prompt décrivent leur intégration au service audio de FOGLINE. Les réglages de proximité et d’éloignement servent à la présentation. Le son d’un lancement se déclenche lors de son exécution connue. Le son d’une rafale s’arrête avec elle. La pause des menus et le brouillard de guerre sont pris en compte dans les consignes.
+
+La V1 conserve ses quatre ambiances, seize effets généraux, cinquante signatures d’unités et cent clips de voix anglaises synthétiques. Les textes FR/EN sont fournis. Les voix françaises et les comptes rendus généraux de mission restent à enregistrer.
+
+La vérification technique couvre les chemins, empreintes, formats, décodages, crêtes et le résolveur de réponses existant. Une écoute humaine au casque, sur téléphone et en session de jeu reste à réaliser. Les sources de terrain peuvent conserver du souffle et leur compression d’origine.
+
+Le pack et le prompt sont prêts pour une intégration dans les sources du jeu. L’intégration et les tests en partie restent à exécuter. Les contrôles détaillés sont consignés dans VERIFICATION_PACK_COMPLET.json.
+
+REPÈRES DE LA DÉMONSTRATION
+000.8 s   SM-2 · lancement vertical A · proximité
+005.3 s   SM-2 · lancement vertical B · proximité
+009.8 s   Patriot · lancement A · proximité
+016.0 s   Mk 45 · tir de 127 mm A · proximité
+018.7 s   Mk 45 · tir de 127 mm B · proximité
+021.4 s   Mk 38 · tir de 25 mm A · proximité
+023.2 s   Mk 38 · tir de 25 mm B · proximité
+025.0 s   Phalanx CIWS · rafale A · proximité
+027.5 s   Phalanx CIWS · rafale B · proximité
+031.3 s   SM-2 · lancement vertical A · éloigné traité
+035.8 s   Mk 45 · tir de 127 mm A · éloigné traité
+038.5 s   Phalanx CIWS · rafale B · éloigné traité

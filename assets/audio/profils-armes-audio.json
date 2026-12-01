@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "isRuntimeImplementation": false,
+  "profiles": [
+    {
+      "id": "sm2_vls",
+      "label": "SM-2 · lancement Mk 41 VLS",
+      "eventKind": "missile",
+      "sourceSystem": "SM-2 Block 3A / Mk 41",
+      "near": [
+        "real.sm2_vls_01.near",
+        "real.sm2_vls_02.near"
+      ],
+      "far": [
+        "real.sm2_vls_01.far",
+        "real.sm2_vls_02.far"
+      ],
+      "randomization": "audio_only_no_immediate_repeat",
+      "defaultPitch": 1,
+      "loop": false,
+      "stopOnBurstEnd": false,
+      "knowledgeRequired": "known_own_execution_or_delivered_observation",
+      "profileSelection": "known_weapon_audio_profile_not_hidden_truth",
+      "countryScopeOfSource": "US",
+      "automaticForeignWeaponEquivalence": false
+    },
+    {
+      "id": "patriot",
+      "label": "Patriot · lancement au sol",
+      "eventKind": "missile",
+      "sourceSystem": "Patriot; variant not specified by the source",
+      "near": [
+        "real.patriot_01.near",
+        "real.patriot_02.near"
+      ],
+      "far": [
+        "real.patriot_01.far",
+        "real.patriot_02.far"
+      ],
+      "randomization": "audio_only_no_immediate_repeat",
+      "defaultPitch": 1,
+      "loop": false,
+      "stopOnBurstEnd": false,
+      "knowledgeRequired": "known_own_execution_or_delivered_observation",
+      "profileSelection": "known_weapon_audio_profile_not_hidden_truth",
+      "countryScopeOfSource": "US",
+      "automaticForeignWeaponEquivalence": false
+    },
+    {
+      "id": "mk45_127mm",
+      "label": "Mk 45 · canon de 127 mm",
+      "eventKind": "cannon_shot",
+      "sourceSystem": "Mk 45 5-inch",
+      "near": [
+        "real.mk45_127mm_01.near",
+        "real.mk45_127mm_02.near"
+      ],
+      "far": [
+        "real.mk45_127mm_01.far",
+        "real.mk45_127mm_02.far"
+      ],
+      "randomization": "audio_only_no_immediate_repeat",
+      "defaultPitch": 1,
+      "loop": false,
+      "stopOnBurstEnd": false,
+      "knowledgeRequired": "known_own_execution_or_delivered_observation",
+      "profileSelection": "known_weapon_audio_profile_not_hidden_truth",
+      "countryScopeOfSource": "US",
+      "automaticForeignWeaponEquivalence": false
+    },
+    {
+      "id": "mk38_25mm",
+      "label": "Mk 38 · canon de 25 mm",
+      "eventKind": "cannon_shot",
+      "sourceSystem": "Mk 38 25 mm",
+      "near": [
+        "real.mk38_25mm_01.near",
+        "real.mk38_25mm_02.near"
+      ],
+      "far": [
+        "real.mk38_25mm_01.far",
+        "real.mk38_25mm_02.far"
+      ],
+      "randomization": "audio_only_no_immediate_repeat",
+      "defaultPitch": 1,
+      "loop": false,
+      "stopOnBurstEnd": false,
+      "knowledgeRequired": "known_own_execution_or_delivered_observation",
+      "profileSelection": "known_weapon_audio_profile_not_hidden_truth",
+      "countryScopeOfSource": "US",
+      "automaticForeignWeaponEquivalence": false
+    },
+    {
+      "id": "phalanx_ciws",
+      "label": "Phalanx CIWS · rafales",
+      "eventKind": "cannon_burst",
+      "sourceSystem": "Phalanx CIWS",
+      "near": [
+        "real.phalanx_ciws_01.near",
+        "real.phalanx_ciws_02.near"
+      ],
+      "far": [
+        "real.phalanx_ciws_01.far",
+        "real.phalanx_ciws_02.far"
+      ],
+      "randomization": "audio_only_no_immediate_repeat",
+      "defaultPitch": 1,
+      "loop": false,
+      "stopOnBurstEnd": true,
+      "knowledgeRequired": "known_own_execution_or_delivered_observation",
+      "profileSelection": "known_weapon_audio_profile_not_hidden_truth",
+      "countryScopeOfSource": "US",
+      "automaticForeignWeaponEquivalence": false
+    }
+  ],
+  "legacyMissileFallbackId": "missile_launch",
+  "legacyTorpedoFallbackId": "torpedo_release",
+  "legacyImpactFallbackId": "impact_observed",
+  "unknownEnemyWeapon": "neutral_existing_report_if_observation_delivered",
+  "unmappedCannon": "do_not_guess_recorded_system_from_hidden_class"
+}

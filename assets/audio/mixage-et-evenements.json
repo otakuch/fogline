@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "status": "integration_contract_not_runtime_code",
   "masterDefaultLinear": 0.65,
   "busGainDb": {
@@ -57,7 +57,8 @@
     "worldEvents": "stop_scheduling",
     "roomGainMultiplier": 0.45,
     "uiAndNewCrisisPresentationAllowed": true,
-    "replayBacklogOnResume": false
+    "replayBacklogOnResume": false,
+    "worldVoices": "fade_out_40ms_and_discard; await_new_known_execution_event_after_resume"
   },
   "backgroundTab": {
     "default": "fade_out",
@@ -280,5 +281,41 @@
   "unitSelectionDebounceRealMs": 120,
   "sameUnitSelectionCooldownRealSeconds": 5,
   "globalSelectionCooldownRealSeconds": 0.7,
-  "sourceGraphsRuntimeIntegrated": false
+  "sourceGraphsRuntimeIntegrated": false,
+  "weaponProfileLibrary": "profils-armes-audio.json",
+  "weaponRouting": {
+    "isRuntimeImplementation": false,
+    "mapToActualEngineEvents": true,
+    "missile": {
+      "knowledgeEvent": "knowledge.weaponLaunch.missile",
+      "knownProfileField": "knownWeaponAudioProfile",
+      "replaceGenericOnlyWhenHandled": true,
+      "fallbackId": "missile_launch"
+    },
+    "cannonShot": {
+      "knowledgeEventContract": "knowledge.weaponFire.cannon",
+      "oneSoundPer": "known_shot_or_coalesced_visible_salvo"
+    },
+    "ciwsBurst": {
+      "knowledgeEventContract": "knowledge.weaponFire.burst",
+      "oneSoundPer": "known_burstId",
+      "stopEventContract": "knowledge.weaponFire.burstEnded",
+      "crossfadeStopMs": 40
+    },
+    "globalWeaponVoices": 4,
+    "maxVoicesPerEmitter": 1,
+    "minSameEmitterPresentationIntervalRealMs": 100,
+    "densityLimitChangesSimulationShots": false,
+    "nearFarAreMutuallyExclusive": true,
+    "cameraChangeReplaysEvent": false,
+    "defaultView": {
+      "strategic2D": "far",
+      "selectedUnitCloseView": "near"
+    },
+    "locationFrom": "player_known_origin_or_bearing_only",
+    "unknownOriginPan": "center",
+    "distanceValues": "presentation_presets_without_claimed_metres",
+    "additionalRuntimeDistanceAttenuationByDefault": false,
+    "initialEventCanBePausedThenHeard": false
+  }
 }

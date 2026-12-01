@@ -1,0 +1,43 @@
+FOGLINE — CRÉDITS DES ENREGISTREMENTS D’ARMES
+V1 — vérification des sources le 30 novembre 2026
+
+Les cinq vidéos sources sont signalées PUBLIC DOMAIN sur DVIDS. Elles présentent des prises de son d’exercices militaires. Leurs extraits ont été recadrés, filtrés et ajustés pour cette bibliothèque. Le détail de chaque découpe figure dans catalogue-armes-reelles.json.
+
+Les indications DVIDS concernent les œuvres du gouvernement américain et renvoient à leurs conditions de réutilisation, dont la présentation des crédits et l’absence de caution officielle. Conserver la mention ci-dessous dans les crédits du jeu avec les sources. Elle reproduit le texte demandé sur la page DVIDS consultée.
+
+The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.
+
+https://www.dvidshub.net/about/copyright
+
+SM-2 / Mk 41 VLS
+USS Dewey Fires Missile — U.S. Navy, Benjamin A. Lewis, Commander, Destroyer Squadron 15.
+Prise de vue du 24 mars 2022. VIRIN 220324-N-TR141-1002. DVIDS 836213.
+https://www.dvidshub.net/video/836213/uss-dewey-fires-missile
+
+Patriot
+Patriot Live Fire B-roll — U.S. Army, Christian Morton, 32nd Army Air and Missile Defense Command.
+Prise de vue du 4 novembre 2023. VIRIN 231104-A-TA715-5282. DVIDS 902897.
+https://www.dvidshub.net/video/902897/patriot-live-fire-b-roll
+
+Canon Mk 45 de 127 mm
+USS Dewey Fires 5-Inch Gun During Live-Fire Exercise in the Philippine Sea — U.S. Navy, Gregory Johnson, Commander, Destroyer Squadron 15.
+Prise de vue du 21 août 2024. VIRIN 240821-N-UA460-1001. DVIDS 937504.
+https://www.dvidshub.net/video/937504/uss-dewey-fires-5-inch-gun-during-live-fire-exercise-philippine-sea
+
+Canon Mk 38 de 25 mm
+Fitz Fires 25mm — U.S. Navy, Patrick Dionne, Defense Media Activity – Navy Production.
+Prise de vue du 17 mars 2015. VIRIN 150317-N-XM324-001. DVIDS 395322.
+https://www.dvidshub.net/video/395322/fitz-fires-25mm
+
+Phalanx CIWS
+Phalanx Close-In Weapons System (CIWS) — U.S. Navy, Jesse Monford, Defense Media Activity – Navy Production.
+Prise de vue du 4 mai 2016. VIRIN 160504-N-GZ228-002. DVIDS 462336.
+https://www.dvidshub.net/video/462336/phalanx-close-weapons-system-ciws
+
+TRAITEMENT POUR FOGLINE
+
+Dix extraits ont été convertis en mono 48 kHz, recadrés, filtrés à 90 Hz et 14 kHz puis ajustés en niveau. Les débuts et fins reçoivent un fondu. La variante éloignée ajoute un passe-bas à 1 800 Hz et une baisse de 12 dB. Le traitement conserve la durée et la hauteur de la prise de son.
+
+Les variantes de distance servent au mixage du jeu. L’identification d’une arme et ses capacités viennent des données de mission et de la connaissance du joueur. La provenance américaine reste indiquée lorsqu’un profil est employé comme approximation pour un autre système.
+
+La bibliothèque V1 fournit ses ambiances et effets par synthèse procédurale originale, ainsi que ses voix anglaises par synthèse vocale générique. PROVENANCE_PACKS.json conserve les identifiants et les empreintes de ces ressources.

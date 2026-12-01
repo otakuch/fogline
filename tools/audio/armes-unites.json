@@ -1,0 +1,16 @@
+{
+  "_comment": "Correspondance entre les types d'unités du jeu (UT, engine.ut du catalogue naval) et les profils sonores enregistrés du pack V2. Un profil ne décrit que la provenance du son ; les armes, stocks, portées et issues viennent du moteur. 'exact' : même famille de lanceur ou d'arme sur la plateforme réelle. 'approx' : approximation sonore, à présenter comme telle. Un type absent garde le repli générique (missile_launch) ou aucun son.",
+  "version": 1,
+  "checkedOn": "2026-11-30",
+  "units": {
+    "frigate": {"label": "destroyer classe Arleigh Burke", "icp": ["sm2_vls", "exact"], "fire": ["sm2_vls", "approx"], "ciws": ["phalanx_ciws", "exact"], "gun": ["phalanx_ciws", "exact"]},
+    "cg": {"label": "croiseur classe Ticonderoga", "icp": ["sm2_vls", "exact"], "fire": ["sm2_vls", "approx"], "ciws": ["phalanx_ciws", "exact"], "gun": ["phalanx_ciws", "exact"]},
+    "battery": {"label": "batterie de défense côtière (MLR)", "icp": ["patriot", "approx"], "gun": ["patriot", "approx"]}
+  },
+  "notes": {
+    "fire": "Le tir offensif du destroyer n'est pas un SM-2 : le lancement vertical Mk 41 sert d'approximation sonore du départ.",
+    "battery": "La batterie du jeu n'est pas un Patriot : le lancement sol-air au sol sert d'approximation sonore.",
+    "unused": "mk45_127mm et mk38_25mm n'ont aucun événement du jeu qui leur corresponde aujourd'hui (aucun tir de canon simple n'existe dans le moteur). Ils sont chargés dans la bibliothèque, mais rien ne les déclenche.",
+    "lcs": "Les LCS (patrol, lcsi) n'ont ni Mk 41 ni Phalanx : repli générique pour les missiles, aucun son pour la défense rapprochée."
+  }
+}

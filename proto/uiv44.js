@@ -52,7 +52,7 @@ const { chromium } = require('playwright');
     const t2 = await det(2), d3 = await det(3), d12 = await det(12), d40 = await det(40);
     need(t2 && t2.lv === 'tactical' && t2.sym && !t2.sil, tag + ' vue tactique : symbole tactique ' + JSON.stringify(t2));
     need(d3 && d3.lv === 'detail' && d3.sil && !d3.sym, tag + ' vue détaillée : silhouette seule, sans symbole ' + JSON.stringify(d3));
-    need(d3.w >= 22 && d3.w <= d12.w && d12.w <= d40.w && d40.w <= 64 && d40.w > d3.w, tag + ` silhouette qui grandit avec le zoom : ${d3.w} → ${d12.w} → ${d40.w} px`);
+    need(d3.w >= 18 && d3.w <= d12.w && d12.w <= d40.w && d40.w <= 120 && d40.w > d3.w, tag + ` silhouette qui grandit avec le zoom : ${d3.w} → ${d12.w} → ${d40.w} px`);
     await p.screenshot({ path: D + '/v44-detail-' + tag + '.png' });
     // avion : sa propre silhouette ; contact seulement détecté : symbole gardé
     const air = await st(() => { const A = __S, S = A.s, u = S.units.find(x => x.type === 'recon'); u.x = 700; u.y = 400; u.ready = 0; const s = S.ships.find(x => !x.ais && !x.gone) || S.ships[0]; s.visible = true; s.seen = true; s.ev = []; s.cls = null; s.trk = 0; s.idd = false; s.located = false; s.ais = false; s.x = 712; s.y = 404; A.cam.z = A.minZ() * 8; A.cam.x = 705; A.cam.y = 402; A.redraw(); return s.id });

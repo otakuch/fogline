@@ -26,7 +26,7 @@ const { chromium } = require('playwright');
     // 1. entrée continue : sélection au clic, molette au-delà du niveau détaillé
     const c0 = await mapPt(ddg); await tap(c0[0], c0[1]); await wait(300);
     need((await st(() => __S.s.sel && __S.s.sel.id)) === ddg, tag + ' destroyer sélectionné au clic');
-    const r0 = await st(() => { const A = __S, u = A.s.sel; return { R: A.uRanges(u).map(q => [q.k, +q.r.toFixed(2)]), son: A.sonR(u), ping: A.pingR(u), fire: A.RNG.fire, sen: A.sensorR(u) } });
+    const r0 = await st(() => { const A = __S, u = A.s.sel; return { R: A.uRanges(u).map(q => [q.k, +q.r.toFixed(2)]), son: A.sonR(u), ping: A.pingR(u), fire: A.RNG.fire, sen: A.covR(u) /* v60 : couverture combinée */ } });
     need(r0.R.find(q => q[0] === 'son')[1] === +r0.son.toFixed(2) && r0.R.find(q => q[0] === 'act')[1] === r0.ping && r0.R.find(q => q[0] === 'fire')[1] === 170 && r0.R.find(q => q[0] === 'sen')[1] === +r0.sen.toFixed(2), tag + ' portées : uRanges rend les valeurs du moteur ' + JSON.stringify(r0.R));
     const sp0 = await st(() => { __S.s.running = true; return __S.s.speed }); await p.mouse.move(c0[0], c0[1]);
     for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, -120); await wait(60) } await wait(500); const mid = await vs(), f1 = await st(() => __S.fzFactor());

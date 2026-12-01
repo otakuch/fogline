@@ -65,10 +65,12 @@ seuil-projet/
     ├── v48m.js             mesure par mission : référence, omniscient, aucun ordre, avec les compteurs de présomption, de relèvement et de variante
     ├── v48p.js             justesse des présomptions par règle et par vérité
     ├── uiv55.js            version 55 : contact sans zone de départ, portée du sonar, suivi à distance, catalogue et jetons absents (48 contrôles, FR 1440 et EN 390)
-    ├── vue3d.js            version 56 : vue rapprochée 3D (module inséré dans la page par build.py)
-    ├── semi3d.js           version 57 : mode semi-3D posé sur vue3d.js (module inséré par build.py au marqueur S3DJS)
+    ├── fogline-engine.js   version 59 : Fogline-engine, module de présentation unique (son, vue rapprochée, semi-3D) relié au jeu par fxEv et l'objet FE ; inséré par build.py au marqueur FENGINE ; remplace audio.js, vue3d.js et semi3d.js. audio-lib.json : bibliothèque compacte générée par tools/audio/optimise.py
+    ├── uiv60.js            version 60 : réseau de capteurs, avion de guet E-2D, engagement à distance (30 contrôles, FR 1440 et EN 390)
+    ├── uife.js             version 59 : Fogline-engine (17 contrôles : module unique, abonnés, isolement des erreurs, lecture sans vérité, ordres refusés avec motif, mêmes résultats)
     ├── uiv57.js            version 57 : mode semi-3D (49 contrôles, FR 1440 souris et EN 390 toucher)
-    ├── audio.js            version 56 : système sonore complet (module inséré dans la page) ; audio-lib.json : bibliothèque compacte générée par tools/audio/optimise.py
+    ├── v58same.js          version 58 : même partie par la vraie boucle sous cinq réglages audio ; résultats identiques
+    ├── uiv58.js            version 58 : effets d'armes enregistrés sur le vrai jeu, servi en HTTP (41 contrôles, FR 1440 et EN 390)
     ├── uiv56.js            version 56 : vue rapprochée, portées, animations, rythme ×¼ (60 contrôles, FR 1440 et EN 390)
     ├── v56speed.js         version 56 : même partie par la vraie boucle à ×¼, ×1, ×4 et en images irrégulières ; résultats identiques
     ├── v56monkey.js        version 56 : gestes au hasard avec la vue allumée
@@ -138,7 +140,7 @@ python3 build.py
 
 `build.py` remplace dans `src.html` les marqueurs `__RELIEF__`, `__SND__`, `__VEC__`, `__MAPLIBRE__`, `__THREE__`, `__MILSYMBOL__`, `__IMG__`, `__MASK__`, `__DB__`, `__GEO__`, `__TH__`, `__WORLD__`, `__NAVALJS__` (module `naval-alloc.js`) et `__NAVAL__` (`naval-catalogue.json`). Après un changement de `gen_naval.py` : `python3 gen_naval.py`, puis `python3 build.py`. Dans `th/theatres.json`, `__THIMG_<théâtre>__` est remplacé par la carte `th/<théâtre>.jpg`. Ne modifie jamais `seuil-prototype.html` à la main.
 
-Depuis la version 56, `build.py` insère aussi deux modules dans le script principal, aux marqueurs `/*__AUDJS__*/` (`audio.js`, avec `audio-lib.json`) et `/*__V3DJS__*/` (`vue3d.js`). Depuis la version 57, un troisième, `semi3d.js`, au marqueur `/*__S3DJS__*/`, juste après `vue3d.js`. Ils partagent la portée du script : ils lisent `S`, `UT`, `cam` et les fonctions du jeu, et ne se chargent pas seuls. Les fichiers audio ne sont pas intégrés à la page : `assets/audio/web/` est servi à côté d'elle, comme les illustrations. Après un changement du pack : `python3 tools/audio/optimise.py`, puis `python3 build.py`.
+Depuis la version 59, `build.py` insère un seul module dans le script principal, au marqueur `/*__FENGINE__*/` : `fogline-engine.js` (Fogline-engine), avec `audio-lib.json` à la place de `__AUDLIB__`. Il regroupe ce qui était inséré séparément aux marqueurs `AUDJS` (`audio.js`), `V3DJS` (`vue3d.js`) et `S3DJS` (`semi3d.js`) depuis les versions 56 et 57 ; ces trois fichiers n'existent plus. Le module partage la portée du script : il lit `S`, `UT`, `cam` et les fonctions du jeu, et ne se charge pas seul. Les fichiers audio ne sont pas intégrés à la page : `assets/audio/web/` est servi à côté d'elle, comme les illustrations. Après un changement du pack : `python3 tools/audio/optimise.py`, puis `python3 build.py`.
 
 **Prérequis :** Python 3, Node.js et Playwright avec Chromium.
 
@@ -1182,7 +1184,7 @@ Demande de Naully du 19 novembre 2026 : faire disparaître l'icône tactique qua
 **Zoom détaillé : silhouette seule, à l'échelle (`fzMapSymbol`, `fzSilPx`, `fzSilBase`, `FZUS`, `FZUL`, `FZSL`)**
 
 - Au facteur 2,4 et au-delà, la silhouette remplace le symbole tactique : plus de badge. L'appartenance passe par le liseré de la silhouette et la couleur de l'étiquette (mêmes cinq couleurs). Un contact seulement détecté ou inconnu garde son symbole (règle de la version 41 : aucune silhouette ne doit révéler un type que le joueur ignore).
-- Longueur : 20 + 2,6 px par unité de carte affichée, de 28 à 64 px, multipliée par la longueur relative du type (destroyer 1, câblier 0,9, navire de surface 0,88, LCS 0,78, P-8A 0,8, MQ-4C 0,72, MQ-9A 0,66, chasseur 0,55, hélicoptère 0,5, porte-avions 1,4, sous-marin 0,82), jamais sous 22 px. Avant : 74 px fixes (64 sur téléphone). Une vraie échelle est impossible : un destroyer mesure 0,05 unité de carte. La cible de clic reste de 44 px au moins.
+- Longueur (remplacée le 30 novembre 2026, voir 5.58) : 20 + 2,6 px par unité de carte affichée, de 28 à 64 px, multipliée par la longueur relative du type (destroyer 1, câblier 0,9, navire de surface 0,88, LCS 0,78, P-8A 0,8, MQ-4C 0,72, MQ-9A 0,66, chasseur 0,55, hélicoptère 0,5, porte-avions 1,4, sous-marin 0,82), jamais sous 22 px. Avant : 74 px fixes (64 sur téléphone). Une vraie échelle est impossible : un destroyer mesure 0,05 unité de carte. La cible de clic reste de 44 px au moins.
 - Nouvelles silhouettes vues du dessus, dessinées pour FOGLINE dans le style du pack : avion de patrouille, chasseur, hélicoptère, drone, lanceur terrestre (batterie). L'équipe SEAL et le peloton FAST gardent leur symbole. Légende : neuf silhouettes, sans badge.
 
 **Pointeurs de la carte (`curOf`, `setCur`, `#c[data-cur]`)** : SVG dessinés pour FOGLINE, point chaud au centre. Visée (carte), cible (objet sous le pointeur), déplacement (unité choisie), refus rouge (navire choisi au-dessus de la terre : il s'arrêtera sur la mer la plus proche), placement ambre (patrouille, bouées, zone d'exclusion), main fermée pendant le glisser. Souris seulement.
@@ -1917,7 +1919,7 @@ Demande de Naully du 26 novembre 2026, avec deux prompts (« Vue rapprochée 3D 
 **Système sonore (`proto/audio.js`, `proto/audio-lib.json`, `assets/audio/`)**
 
 - **Pack :** 170 WAV d'origine dans `assets/audio/audio/` (inchangés, empreintes contrôlées), catalogue et contrats à côté ; dérivés MP3 servis par le jeu dans `assets/audio/web/` (3 Mo), produits par `tools/audio/optimise.py`, qui écrit aussi la bibliothèque compacte intégrée à la page (18 Ko). Les fichiers sont chargés après la première interaction, à côté de la page, comme les illustrations ; les voix, à la demande. Page ouverte depuis le disque ou fichier manquant : les sons synthétisés d'origine servent de repli.
-- **Un seul moteur :** le contexte audio existant. Bus ajoutés : ambiances, musique, interface, sonar, voix, alertes, armes, aux gains du contrat (−13, −17, −5, −4, −3, −3, −9 dB ; volume général 0,65), limiteur de sortie existant. Atténuation des fonds, de la musique et des armes pendant une voix.
+- **Un seul moteur :** le contexte audio existant. Bus ajoutés : ambiances, musique, interface, sonar, voix, alertes, armes, aux gains du contrat (−13, −17, −5, −4, −3, −3 dB ; armes −18 dB depuis la version 58, à la demande de Naully, au lieu de −9 ; volume général 0,65), limiteur de sortie existant. Atténuation des fonds, de la musique et des armes pendant une voix.
 - **Fonds :** salle, mer, écoute sous-marine, tension ; ils remplacent les trois anciens fonds dès qu'ils sont chargés. Écoute sous-marine quand une unité de lutte sous-marine est sélectionnée ou qu'un dossier acoustique est ouvert : c'est un contexte d'interface, il ne dit rien d'un sous-marin caché. Tension selon les crises ouvertes et la tension visibles (`sndLoad01`). En pause, salle × 0,45.
 - **Sonar :** `sonar_emit` suit une émission réelle (sonar actif, impulsion de bouée) ; `sonar_contact` un écho reçu, au même motif quelle que soit la nature du contact. **Le ping décoratif des crises sous-marines et des fonds marins est supprimé.**
 - **Réponses des unités (`audSel`, `audResolve`, `audProfile`) :** après une sélection explicite (clic, toucher, touche N), 120 ms de stabilisation, puis la signature du profil et, selon le réglage, sa réplique. Jamais au survol. Douze profils. 5 s par unité, 0,7 s entre deux réponses. Un contact ne répond pas. Réseau de commandement coupé : réponse d'interface seule.
@@ -2006,6 +2008,115 @@ Demande de Naully du 29 novembre 2026 : « créer un module particulier pour inc
 
 **Non vérifié.** Aucun vrai joueur, aucun vrai téléphone ni vraie tablette, aucune carte graphique réelle : tout a tourné sous Chromium avec un rendu logiciel. La fluidité sur téléphone, la lisibilité des surfaces et des faisceaux sur une carte chargée et le confort de la rotation à deux doigts ne sont pas observés. Les scripts ne zooment pas : ils ne voient pas la vue.
 
+### 5.58 Effets d'armes enregistrés (version 58)
+
+Demande de Naully du 30 novembre 2026, avec le prompt « Audio complet V2 » et le pack `FOGLINE_AUDIO_COMPLET_V2.zip` : « Les pack de son à intégrer quand on est en mode semi-3D ». Branche `v58-audio-armes`, à partir de `v57-semi3d`. Aucune règle, aucun tirage, aucun score ne change : seule la présentation sonore change.
+
+**Pack :** 190 fichiers. Les 170 de la version 56 sont identiques (empreintes contrôlées). Il ajoute 20 effets d'armes enregistrés (SM-2 depuis un Mk 41, Patriot, Mk 45 de 127 mm, Mk 38 de 25 mm, Phalanx CIWS ; deux prises, proche et éloignée, en WAV, OGG et MP3), avec leurs profils (`profils-armes-audio.json`), le contrat de raccordement (`mixage-et-evenements.json`, schéma 2) et les crédits DVIDS. Les WAV restent dans `assets/audio/audio/armes/` ; `tools/audio/optimise.py` vérifie les empreintes et copie OGG et MP3 dans `assets/audio/web/armes/`, sans réencodage. La bibliothèque intégrée (`audio-lib.json`) gagne `arm`, `wp` (profils), `wmap` (unités) et `cr` (crédits). Prompt copié dans `docs/v58/`.
+
+**Quelle unité joue quel profil (`tools/audio/armes-unites.json`) :**
+
+| Unité | Événement du moteur | Profil | Fidélité |
+|---|---|---|---|
+| Destroyer (`frigate`), croiseur (`cg`) | interception par missile (`icp`) | SM-2 / Mk 41 | exact |
+| Destroyer, croiseur | tir offensif du joueur (`fire`) | SM-2 / Mk 41 | approché |
+| Destroyer, croiseur | interception à moins de 20 (`icp`, habillage canon de la v56), piste d'essaim ou de salve abattue (`gun`) | Phalanx CIWS | exact |
+| Batterie côtière MLR (`battery`) | interception, piste abattue | Patriot | approché |
+| Autres (LCS, avions, allié) | départ de missile | signal générique `missile_launch` | sans profil |
+
+- Mk 45 et Mk 38 ne sont pas utilisés : aucun événement du moteur ne leur correspond. Le LCS n'a ni Mk 41 ni Phalanx.
+- Les tirs adverses (`efire`) gardent le signal générique : aucun profil enregistré ne révèle le type d'une arme adverse.
+
+**Règles (`audWeapon`, `audWStart`, `audWTick`, `audWStop`, `audWLoad`, dans `audio.js`) :**
+
+- **Connaissance :** seuls les événements déjà émis par `fxEv` (lancements de vos unités, interceptions, pistes détectées) déclenchent un effet. Rien ne lit `truth`. Le hasard audio (choix de la prise, point de départ) passe par `Math.random`.
+- **Une fois par événement :** identifiant stable par missile ou par piste ; un événement relivré, un passage carte ↔ vue 3D ou une reprise ne rejouent rien.
+- **Exclusion :** un profil enregistré remplace le signal générique, jamais les deux.
+- **Rafale CIWS :** un seul effet par rafale. Elle s'arrête par un fondu de 40 ms à la fin de l'animation (1,4 s simulée), ou plus tôt si l'unité est touchée ou perdue, en pause, en silence, à la fin de partie ou quand l'onglet est caché.
+- **Perspective :** version proche pour l'unité suivie dans la vue rapprochée 3D, éloignée partout ailleurs. La version éloignée est le fichier lui-même, sans atténuation ajoutée (gain 0,7 pour un émetteur éloigné quand la vue 3D est ouverte). Changer de vue pendant la lecture fond la source en 80 ms, sans nouveau départ.
+- **Voix :** 4 voix d'armes au plus, une par émetteur (la nouvelle remplace l'ancienne), 100 ms entre deux départs d'un même émetteur (300 ms en mode confort) ; une voix proche prend la place de la plus ancienne voix éloignée.
+- **Pause :** dès que la simulation s'arrête, les voix d'armes s'éteignent en 40 ms et leurs plans sont retirés ; un événement émis pendant la pause est consommé sans son ; la reprise ne rattrape rien. Conséquence : un tir ordonné pendant la pause est silencieux (règle du pack).
+- **Accéléré :** à ×4 et au-delà, un seul effet éloigné par 0,35 s ; le moteur ne change pas.
+- **Chargement :** OGG, puis MP3, puis WAV, avec cache ; un son qui arrive après 0,5 s est abandonné ; si aucun format ne charge, repli sur le signal générique pour un missile.
+- **Réglages :** modes complet, effets et silence, volume Armes, mono et confort existants ; « Écouter un exemple » joue SM-2 puis Phalanx en version proche, sans événement de jeu.
+- **Crédits :** menu de partie, section « Crédits des sons d'armes » (sources DVIDS et mention demandée par DVIDS) ; `NOTICE.md`.
+
+**Tests :** `uiv58.js` (41 contrôles, FR 1440 et EN 390, jeu servi en HTTP) : pack et empreintes, profils des unités présentes préchargés, lancement SM-2 éloigné sans générique, dédoublonnage, entrée en vue 3D sans relance, version proche pour l'unité suivie, fondu au retour carte, rafale Phalanx et fin de rafale, pause et reprise, batterie (Patriot), tir adverse générique, accéléré, repli OGG → MP3 puis générique, réglages enregistrés, aucune erreur ni texte manquant. `uiaud.js` adapté (190 fichiers ; un tir de destroyer peut jouer l'effet enregistré au lieu du générique ; le tir se fait temps en marche). Les cas 11 et 12 du prompt (réglages en partie, mêmes résultats quels que soient les réglages) sont couverts par le banc ci-dessous, pas par une écoute.
+
+**Mesures du 30 novembre 2026 :** voir section 8.
+
+**Taille des unités (30 novembre 2026, demande de Naully) :** silhouettes de la carte 2D et modèles de la vue 3D ont maintenant une longueur fixe en unités de carte (`FZLEN` 1,8, soit environ 3 milles, encore exagérée une vingtaine de fois), multipliée par la longueur relative du type, au lieu d'une taille en pixels qui grossissait moins vite que la carte. Lisibles au moins à 22 px (24 dans la vue 3D, 20 après la longueur relative), 120 px au plus. Avant : 28 à 64 px sur la carte, 46 à 160 px dans la vue, soit un destroyer d'environ 15 milles de long à l'entrée de la vue 3D ; maintenant environ 8 milles à l'entrée (taille minimale), 3 milles dès le facteur 15. Affichage seulement. `uiv44.js` adapté (bornes 18 et 120 px) ; `uiv44`, `uiv41`, `uiv56`, `uiv57` sans erreur. Non vérifié : lisibilité à 22 px sur un vrai écran ou un projecteur.
+
+**Non vérifié :** aucune écoute humaine (niveaux, fondus, raccord des prises), aucun vrai appareil ni Safari ; Chromium sans sortie audio réelle. Le menu d'ordres ne met toujours pas le jeu en pause (décision 169) alors que le prompt le demande. Le statut de domaine public vient du pack, non revérifié sur chaque page DVIDS.
+
+### 5.59 Fogline-engine : module de présentation unique (version 59)
+
+Demande de Naully du 30 novembre 2026 : « consolider le modèle semi-3D en le renommant Fogline-engine » et « créer un module qui va être relié au gameplay du jeu ». Choix de Naully le même jour : périmètre « vue 3D et son » ; lien au jeu par une interface sans règle (le moteur publie des événements, le module s'y abonne et renvoie les ordres par les actions existantes). Branche `v58-audio-armes`, fusionnée dans `main` le 1er décembre 2026. Aucune règle, aucun tirage, aucun score ne change.
+
+**Un seul fichier.** `proto/fogline-engine.js` remplace `audio.js`, `vue3d.js` et `semi3d.js`, recopiés dans cet ordre sans changement de comportement, sous un noyau commun. `build.py` l'insère au marqueur unique `/*__FENGINE__*/` (avec `audio-lib.json` à la place de `__AUDLIB__`). Les anciens marqueurs `AUDJS`, `V3DJS` et `S3DJS` et les trois fichiers sont retirés.
+
+**Noyau (objet `FE`).**
+- **Événements :** `fxEv(type, données)` reste l'appel du moteur, après ses propres tirages ; il passe par `FE.emit`. Trois abonnés internes : `son` (`audFx`), `carte` (lignes d'engagement, `engAdd`) et `vue` (`v3dFx`, si la vue est ouverte). Un abonné extérieur s'inscrit par `FE.on(type, fonction, nom)` (type `'*'` pour tout) et se retire par la fonction rendue ou `FE.off`. Un abonné qui échoue est consigné dans `FE.errors` (50 au plus) sans arrêter le jeu ni les autres abonnés. `FE.stats` compte les événements publiés ; `FE.mute` coupe la distribution.
+- **Lecture, avec la connaissance du joueur :** `FE.view(niveau)` (ce que montre la carte, d'après `fzItems`, sans champ de vérité), `FE.ranges(u)` (`uRanges`), `FE.tracks()` (`projList`).
+- **Ordres, par les listes du jeu :** `FE.commands(u, point)` donne le menu d'ordres (`unitCmds`) sans sa fonction d'exécution ; `FE.order(u, id, point)` l'exécute ou rend `{ok:false, why}` avec le motif du jeu. `FE.crisis(c)` et `FE.act(c, id)` font de même avec `crisisActions` et `doAct`.
+- **Cycle :** la boucle de la page appelle `FE.tick(real)` (à la place de `v3dTick` et `audTick`) et `FE.draw()` (à la place de `v3dFrame`).
+- **État :** `FE.state()` rassemble nom, version, vue, son, semi-3D, événements comptés et erreurs. `FE` est exposé aux tests par `__S.FE`.
+
+**Ce que le nom recouvre.** « Fogline-engine » désigne le module de présentation, pas le moteur de jeu (`step`, `R()`, règles), qui reste dans `src.html`. Le nom n'apparaît pas à l'écran.
+
+**Tests.** `uife.js` (17 contrôles) : page sans ancien marqueur, un seul module, anciens fichiers absents, nom et version, trois abonnés internes, événements publiés et reçus à l'identique par un abonné extérieur, filtre par type, abonné en panne consigné, mêmes résultats avec ou sans abonné extérieur et lectures, liste des ordres sans fonction d'exécution, ordre inconnu refusé, ordre impossible refusé avec le motif du jeu (point sur la terre), lecture de la carte sans vérité et identique quand la vérité change, crise close refusée, aucune erreur de page.
+
+**Mesures du 30 novembre 2026, scripts seulement.**
+- **Moteur inchangé :** `stress.js 2 exploit` (1 155 parties, 12 stratégies) donne un fichier de résultats identique à celui de la version 58, valeur par valeur ; aucune erreur de page.
+- **Vitesse neutre (`v56speed.js`) :** `c1` 873, `asw` 735, `hc` 712, identiques à ×¼, ×1, ×4 et en images irrégulières, comme en versions 56 à 58.
+- **Réglages audio neutres (`v58same.js`) :** `l9` et `a4` identiques sous les cinq réglages.
+- **Interface :** `uife.js` 17 contrôles, `uiv56.js` 60, `uiv57.js` 49, `uiv58.js` 41, `uiaud.js` 79, tous réussis.
+- **Poids :** page de 9,75 Mo, inchangée à quelques octets près.
+
+**Non vérifié.** Aucun abonné extérieur réel n'existe encore (mode animateur, journal d'analyse, multijoueur) : l'interface n'est éprouvée que par le test. Aucune écoute, aucun vrai appareil : mêmes limites qu'en versions 56 à 58.
+
+### 5.60 Réseau de capteurs et avion de guet aérien E-2D (version 60)
+
+Demande de Naully du 1er décembre 2026 : « quand plusieurs unités sont proches, elles combinent leur couverture radar » et « une gestion d'appareils de veille aérienne type AWACS qui permettent de cibler les engins volants à plus longue distance avec des unités sol-air ». Changement de règle. Même branche que les versions 58 et 59 (`v58-audio-armes`). Fusionnée dans `main` le 1er décembre 2026 avec les versions 57 à 60, à la demande de Naully (« inclus les derniers changements dans github pour déploiement ») : le site public sert la version 60. Toutes les valeurs sont des valeurs de jeu fictives.
+
+**Réseau de capteurs (`NET`, `radK`, `netNode`, `netBuild`, `netUpdate`, `netGrp`, `netF`, `covR`, `shipR`)**
+- **Nœud :** unité à radar (destroyer, LCS, navires du catalogue hors sous-marins et câblier, P-8A, F/A-18, MH-60R, allié, batterie, E-2D), sur la carte, utilisable, radar actif. Drones à caméra, forces à pied et unités en silence radar n'en font pas partie.
+- **Liaison :** deux nœuds à moins de 70 unités de carte (≈ 120 milles) ; l'E-2D se lie à 220 (liaison de données). Les réseaux sont recalculés au début de chaque pas (`netUpdate`, dans `step`) ; l'affichage lit le dernier calcul et ne le provoque jamais. Aucun tirage.
+- **Couverture combinée :** chaque unité gagne +10 % de portée de détection par voisin radar à moins de 70, jusqu'à +25 % (`netF`). L'E-2D n'en donne ni n'en reçoit. Cette portée (`covR`) sert à la détection des navires, des pistes d'essaim et de salve, au cercle affiché et à la fiche. Elle ne sert pas à l'identification à vue ni aux objectifs de présence (`covers`).
+
+**Avion de guet aérien (`awacs`, E-2D Advanced Hawkeye, indicatif E2D)**
+- Unité aérienne : vitesse 30, capteur 190 (≈ 325 milles) sur les engins volants, × 0,55 sur les navires (`NET.srf`), autonomie 200, aucune arme. Part de la base du P-8A (`spots.awacs = spots.recon`). Symbole APP-6 `110116` (guet aérien), silhouette d'avion, modèle 3D à radôme tournant.
+- Ajouté à l'ordre de bataille des 15 scénarios dont le script prévoit une salve ou un essaim (`gen_db.py`), dont `l12`, `a4` et `hc` parmi les missions du catalogue.
+
+**Engagement à distance (`samU`, `awOf`, `awSees`)**
+- Une unité sol-air (navire de surface ou batterie) reliée à un E-2D qui voit la cible peut tirer plus loin.
+- **Missiles adverses (`stepCombat`) :** une tentative à distance quand le missile est à moins de 140 de sa cible et à moins de 170 du tireur, chance 0,65 moins les pénalités d'arme. Elle s'ajoute à la défense rapprochée habituelle (à moins de 65 de la cible et 110 du tireur, chance 0,72) : avec l'E-2D, un missile peut donc être visé deux fois. Chaque tentative prend une réserve de défense.
+- **Essaims et salves (`stepSwarm`) :** une piste à moins de 150 de ce qu'elle vise peut être tirée par une unité à moins de 170 si l'E-2D la voit (avant : 100 et défenseurs à moins de 120 seulement).
+- Les chasseurs n'en profitent pas. L'autorisation de tir de la crise reste nécessaire.
+- **Dossier :** « Pistes en vol » désigne le défenseur selon la même règle (`trkDef`), avec la mention « à distance via E2D-1 ». La vue semi-3D emploie la même fonction pour ses faisceaux.
+
+**Affichage**
+- **Carte (`netDraw`) :** les unités d'un même réseau dessinent une seule enveloppe (arcs extérieurs), leurs liaisons en tirets (cyan entre unités, ambre vers l'E-2D) et « Réseau · +x % ». On voit le réseau de l'unité sélectionnée, ou tous les réseaux avec la couche Capteurs ou en vue tactique.
+- **Fiche d'unité (`netHtml`) :** « Réseau de capteurs » (unités liées, gain de couverture, ou motif : silence radar, hors réseau) et « Engagement à distance » (possible via E2D-1, ou impossible). Fiche de l'E-2D : radar de guet et unités sol-air reliées. Ordre de bataille : famille Air.
+- **Journal :** « DDG-1 intercepte la piste 0412 à distance, guidé par E2D-1 ». **Bilan :** ligne « Engagement à distance » (tentatives, interceptions, tirs sur pistes).
+- Textes en français et en anglais. Niveaux Simple et Complet.
+
+**Script de référence (`bots.js`) :** l'E-2D se place au-dessus de ce que vise une salve, un essaim ou un raid, sinon au-dessus du premier navire.
+
+**Corrigé au passage :** `FE.view()` (version 59) rendait un type vide pour les unités ; il lit maintenant `knownType`.
+
+**Tests.** `uiv60.js` (30 contrôles, FR 1440 et EN 390) : unité déclarée, E-2D dans les 15 scénarios et seulement eux, unités seules sans bonus, +10 % à deux et +20 % à trois, silence radar hors réseau, unité éloignée seule, drones et forces à pied hors réseau, liaison longue de l'E-2D sans bonus pour lui-même, contact vu au-delà de la portée seule grâce au réseau et perdu quand le voisin s'éloigne, tentative à distance avec l'E-2D (à 138 de la cible) et défense rapprochée seule sans lui, défenseur désigné au dossier, partie complète `i15` avec tirs à distance, même tirage et même résultat, mission sans menace aérienne inchangée, ligne du bilan, lecture par Fogline-engine, fiches du destroyer et de l'E-2D, aucun texte manquant, pas de défilement horizontal, aucune erreur.
+
+**Mesures du 1er décembre 2026, scripts seulement, niveau Complet.**
+- **Banc `stress.js 2 inv exploit labo` (77 scénarios, 2 parties) :** 616 parties finies et reproductibles ; aucune erreur de page. Référence 756 et 82 % (753 et 78 % en version 59), omniscient 836 et 95 % (827 et 95 %), tir sans vérifier 428 et 27 % avec 58 % de seuil 1 (424, 26 % et 59 %), aucun ordre 256 et 1 %, aucune force 230 et 0 %.
+- **Par groupe, référence :** les 15 scénarios avec E-2D passent de 741 et 87 % à 741 et 90 % ; les 62 autres de 759 et 77 % à 763 et 81 % (effet du réseau seul). Omniscient sur les 15 : 756 et 87 %, puis 796 et 93 %. 30 parties par groupe : écarts de quelques parties.
+- **Part de l'E-2D (`/tmp/noaw.js`, mêmes 15 scénarios, 2 tirages, page de la version 60) :** avec l'E-2D 758 et 93 %, sans lui 739 et 90 % (30 parties chacun).
+- **Interface :** `uiv60.js` 30 contrôles ; `uife` (17), `uiv56` (62, après adaptation du contrôle des portées à la couverture combinée), `uiv57` (49), `uiv58` (41), `uiaud` (79), `uiv44` (35), `uiv41` (52), `ui5`, `uiob`, `uiv47` (124), `uiv51` (53), `uiv52` (66), `uiv55` (48), `uih`, `uimenu`, `uigrp`, `uiv36`, `uiv35`, `uiv34` sans erreur ni texte manquant. 53 352 clics au hasard sans blocage ni texte manquant.
+
+**Vidéo de démonstration (1er décembre 2026, demande de Naully) :** `docs/video/fogline-reseau-e2d-fr-v60.mp4`, 1 min 06, 1280 × 720, 30 images par seconde, en français, sans son. Mission `l12`, tirage 21 : destroyer seul, LCS qui rejoint le réseau, E-2D qui se relie, puis une salve de six missiles avec et sans E-2D. Positions et salve posées par le script ; liaisons, tirs et issues décidés par le moteur (avec E-2D : 6 tentatives à distance, 5 réussies, 1 missile arrivé ; sans : 1 missile arrivé). Script : `tools/video/film60.js` (`still` pour les images clés).
+
+**Non vérifié.** Aucun vrai joueur. Les valeurs (liaison 70 et 220, +10 % par voisin, portée 190, tir à 170, chance 0,65) sont de Claude, sans réglage sur des parties humaines. Le script ne choisit pas où placer ses navires pour former un réseau : l'effet de la couverture combinée sur un joueur qui groupe ses unités n'est pas mesuré. L'E-2D ne peut pas être visé par l'adversaire. La lisibilité de l'enveloppe et des liaisons sur une carte chargée et le modèle 3D ne sont vus que sous Chromium en rendu logiciel.
+
 ## 6. Structure du code
 
 `src.html` est volontairement compact : certaines lignes sont très longues. Cherche par nom de fonction ou par chaîne exacte. Ne reformate pas tout le fichier, sauf si Naully demande une migration.
@@ -2030,6 +2141,9 @@ Demande de Naully du 29 novembre 2026 : « créer un module particulier pour inc
 | Interface | `screenHome`, `screenHow`, `renderDock`, `coachTick`, `renderLay`, `actsHtml`, `coaMeta`, `screenMode`, `screenBrief`, `screenDeck`, `showFrago`, `renderLeft`, `renderRight`, `renderHud`, `draw` |
 | Affichage par exception | `dOpen`, `DOPEN`, `hudDelta`, `HUDP`, `advOn`, `unitAdv`, `thrHtml` |
 | Charte et symboles V2 | tokens `:root`, `V2C`, `v2St`, `v2Path`, `drawV2`, `v2URL`, `v2Ships`, `SYM.ships`, `V2D`, `v2Glyph`, `V2K`, `V2S` |
+| Version 60 | `NET`, `NETC`, `radK`, `netNode`, `netBuild`, `netUpdate`, `netC`, `netGrp`, `netF`, `covR`, `shipR`, `awOf`, `samU`, `awSees`, `netHtml`, `netDraw`, `UT.awacs`, `S.icR`, `S.icRok`, `S.swR`, `m.icR` ; modèle `e2d` dans `fogline-engine.js` |
+| Version 59 | `FE` (`FE.on`, `FE.off`, `FE.emit`, `FE.core`, `FE.view`, `FE.ranges`, `FE.tracks`, `FE.commands`, `FE.order`, `FE.crisis`, `FE.act`, `FE.tick`, `FE.draw`, `FE.state`, `FE.errors`, `FE.stats`, `FE.mute`), `fxEv` ; module `fogline-engine.js` |
+| Version 58 | `AUD.w`, `audOid`, `audWExt`, `audWLoad`, `audWProf`, `audWPersp`, `audWPick`, `audWPre`, `audWeapon`, `audWStart`, `audWStop`, `audWStopAll`, `audWTick`, `audWExample`, `audCredits`, `AUDLIB.arm`, `AUDLIB.wp`, `AUDLIB.wmap`, `AUDLIB.cr` ; `tools/audio/armes-unites.json` ; `assets/audio/web/armes/` |
 | Version 57 | `S3D`, `s3dMkCam`, `s3dCamSet`, `s3dW`, `s3dCur`, `s3dLayers`, `s3dSurf`, `s3dBeam`, `s3dDef`, `s3dHost`, `s3dX`, `s3dCross`, `s3dFx`, `s3dTag`, `s3dLand`, `s3dMini`, `s3dCtl`, `s3dHide`, `s3dLost`, `s3dState`, `V3D.out` ; module `semi3d.js` |
 | Version 56 | `STEP`, `loop.acc`, `loop.nl`, `lerpList`, `lerpSnap`, `lerpOn`, `lerpOff`, `RNG`, `uRanges`, `rngOf`, `thrR`, `fxEv`, `engLines`, `engAdd`, `ENGL` ; vue : `V3D`, `v3dCan`, `v3dPref`, `v3dElig`, `v3dAlive`, `v3dNear`, `v3dTick`, `v3dCam`, `v3dFrame`, `v3dOn`, `v3dOff`, `v3dEnter`, `v3dExit`, `v3dToggle`, `v3dDrag`, `v3dKey`, `v3dCenter`, `v3dClick`, `v3dHit`, `v3dNo`, `v3dEngage`, `v3dFx`, `v3FxUpd`, `v3Parts`, `v3Geo`, `v3Obj`, `v3dModel`, `v3Relief`, `v3Cloud`, `v3Air`, `v3dProj`, `v3dState` ; son : `AUD`, `AUDLIB`, `audInit`, `audLoad`, `audPlay`, `audSfx`, `audFx`, `audSel`, `audResolve`, `audProfile`, `audOrder`, `audCmd`, `audActPre`, `audActPost`, `audReject`, `audGB`, `audGE`, `audEnq`, `audNext`, `audReport`, `audSub`, `audTick`, `audHidden`, `audSet`, `audMenu`, `audExample`, `audState`, `audLog`, `sndOut` ; `domOrder0` ; `tools/audio/optimise.py` ; `assets/audio/` |
 | Version 55 | `hid`, `c.found`, `c.hint`, `hintName`, `subPub`, `subFound`, `sonR`, `followSet`, `standOff`, `ASW.fol`, `ASW.folIn`, `ASW.folOut`, `sb.wr`, `CFG.subzone`, `window.__subZone` ; catalogue (`screenCat`) sans accès |
@@ -2139,6 +2253,9 @@ node uiv35.js; node ewcmp.js 4                     # version 35 : vues, ordres p
 node uiv36.js                                      # version 36 : pistes de missile, états, dossier, légende
 node navlab.js 4                                   # mécaniques navales : tests ciblés et parties au hasard (environ 10 minutes)
 node uiv48.js; node v48m.js t.html c1,f2,asw,l12,g3,a4,e6,m6 8; node v48p.js t.html all 2   # version 48 : présomption, relèvements, variantes ; mesure par mission ; justesse des présomptions
+node uiv60.js                                      # version 60 : réseau de capteurs, E-2D, engagement à distance (30 contrôles)
+node uife.js                                       # version 59 : Fogline-engine (module unique, événements, abonnés, ordres refusés avec motif, mêmes résultats)
+node uiv58.js; node v58same.js                     # version 58 : effets d'armes enregistrés (profils, dédoublonnage, proche ou éloigné, rafale, pause, accéléré, repli de format)
 node uiv57.js                                      # version 57 : mode semi-3D (caméra, ordres dans la vue, surfaces, faisceaux, croix, bouées, mini-carte, téléphone)
 node uiv56.js; node v56speed.js; node v56monkey.js   # version 56 : vue rapprochée 3D ; vitesse neutre (×¼, ×1, ×4, images irrégulières) ; gestes au hasard avec la vue
 node uiaud.js; node ../tools/audio/test-resolver.mjs; python3 ../tools/audio/optimise.py --check   # version 56 : son sur le vrai jeu (HTTP local), résolveur du pack, 170 fichiers et empreintes
@@ -2174,7 +2291,13 @@ Ces commandes sont longues : lance-les en arrière-plan quand l'environnement le
 | `monkey` | Clics au hasard dans les deux langues | Aucune erreur page, aucun texte manquant, bilan toujours atteint |
 | `dq` | Bilan « Décision ou chance ? » sur cinq stratégies | Réussite annoncée proche de l'observée, tirages recopiés exacts, le hasard fait plus de choix fragiles que la référence |
 
-**Résultats du 29 novembre 2026, version 57 (mode semi-3D, module `semi3d.js`) :** moteur identique à la version 56 partie par partie ; voir « Mesures » en 5.57. Branche `v57-semi3d`, non fusionnée dans `main`.
+**Résultats du 1er décembre 2026, version 60 (réseau de capteurs, E-2D) :** référence 756 et 82 %, omniscient 836 et 95 % ; voir « Mesures » en 5.60. Fusionnée dans `main` le 1er décembre 2026 ; `uiv60` et `uife` relancés sur l'assemblage fusionné.
+
+**Résultats du 30 novembre 2026, version 59 (Fogline-engine) :** moteur identique à la version 58 sur 1 155 parties ; voir « Mesures » en 5.59. Branche `v58-audio-armes`, fusionnée dans `main` le 1er décembre 2026.
+
+**Résultats du 30 novembre 2026, version 58 (effets d'armes enregistrés) :** moteur inchangé : `stress.js 2 exploit` sur les pages des versions 57 et 58 donne un fichier de résultats identique (1 155 parties, 12 stratégies ; référence 753 et 78 %, omniscient 827 et 95 %, tir sans vérifier 424 et 26 %, aucune erreur de page). `v58same.js` : `l9` et `a4`, tirage 21, jouées par la vraie boucle de la page en HTTP, son actif, sous cinq réglages audio (complet, effets, silence, volume Armes à 0 avec confort, mono sans voix) : score, issues, état final et journal identiques ; le service son reçoit 16 et 7 événements d'armes, mais n'en joue aucun, car la partie est jouée d'un trait et l'horloge audio n'avance pas (la lecture est contrôlée par `uiv58.js`). `uiv58.js` 41 contrôles ; `uiaud.js` 79 ; `uiv57.js` 49 ; `uiv56.js` 61 ; résolveur du pack 22 ; `optimise.py --check` : 190 fichiers, aucun défaut. `uiv57.js` a échoué une fois sur la chute des bouées pendant que le banc tournait en parallèle, aussi sur la page de la version 57, puis a réussi seul. Branche `v58-audio-armes`, fusionnée dans `main` le 1er décembre 2026.
+
+**Résultats du 29 novembre 2026, version 57 (mode semi-3D, module `semi3d.js`) :** moteur identique à la version 56 partie par partie ; voir « Mesures » en 5.57. Branche `v57-semi3d`, fusionnée dans `main` le 1er décembre 2026 avec les versions 58 à 60.
 
 **Résultats du 26 novembre 2026, version 56 (vue rapprochée 3D, rythme ×¼, pas fixe, système sonore) :** voir « Mesures » en 5.56. Branche `v56-vue-rapprochee`, fusionnée dans `main` le 26 novembre 2026 à la demande de Naully.
 
@@ -2615,6 +2738,33 @@ Une évolution est terminée si :
 170. **Caméra orthographique et inclinaison de 0,9 rad :** remplacent la perspective et le 1 rad de la version 56. Garder, ou proposer les deux.
 171. **Disque « Défense rapprochée (affichage) » :** il montre l'habillage canon, qui n'est pas une règle. Le garder, le retirer, ou en faire une vraie couche de défense (changement de règle, décision 152).
 172. **Mécaniques de la démo non reprises :** frappe navire-sol, défense en couches réglée par bandes, torpilles du P-8, réaction aux bouées actives. Les ajouter demande des changements de règles et un passage au banc.
+
+### Décisions ouvertes de la version 60
+
+189. **Couverture combinée partout :** le bonus de détection joue dans toutes les missions. Avec lui, la référence passe de 78 à 82 % de réussite, plus loin au-dessus de la cible de 50 à 70 %. Le garder ainsi, le réserver aux engins volants, ou le réduire.
+190. **Défense en deux temps :** avec l'E-2D, un missile peut être visé une fois à distance puis une fois de près. C'est la défense à deux étages restée ouverte (décision 152). Valider, ou garder une seule tentative.
+191. **Valeurs de l'E-2D et du réseau :** liaison 70 et 220, +10 % par voisin (25 % au plus), capteur 190, tir à 170, chance 0,65, autonomie 200. Valeurs de Claude, à régler.
+192. **Où mettre l'E-2D :** aujourd'hui dans les 15 scénarios à salve ou essaim. L'étendre aux raids, l'offrir dans la préparation de la flotte, ou le laisser ainsi.
+193. **Vulnérabilité :** l'E-2D ne peut pas être visé. En faire une cible de l'adversaire (et donc une perte possible) est un changement de règle de plus.
+194. **Chasseurs :** ils ne profitent pas de l'engagement à distance. Les y ajouter, ou non.
+195. **Numérotation :** deux « versions 59 » existent (interface haute résolution, branche `v59-desktop-hires` ; Fogline-engine, ici). Choisir l'ordre de fusion et renuméroter.
+
+### Décisions ouvertes de la version 59 (Fogline-engine)
+
+La note de projet `claude/FOGLINE-v59.md` décrit une autre « version 59 » (interface desktop haute résolution, branche `v59-desktop-hires`, décisions 179 à 185), faite dans une autre session à partir de `v57-semi3d`. Les décisions du Fogline-engine sont donc numérotées 186 à 188.
+
+186. **Nom à l'écran :** « Fogline-engine » n'apparaît que dans le code et la documentation. L'afficher (crédits, menu), ou non.
+187. **Premier abonné extérieur :** le mode animateur (données agrégées seulement, garde-fou 7), un journal d'analyse pour le bilan, ou rien pour l'instant.
+188. **Ordres par l'interface :** `FE.order` et `FE.act` exécutent les ordres sans passer par les clics. Les réserver aux tests et aux outils internes, ou les ouvrir à un futur mode instructeur (demande du 20 novembre 2026).
+
+### Décisions ouvertes de la version 58
+
+173. **Correspondance unités et profils :** le tir offensif du destroyer joue le SM-2 et la batterie côtière le Patriot, deux approximations ; Mk 45 et Mk 38 ne servent pas. Garder, ou ajouter des événements de canon au moteur (changement de règle).
+174. **Tir ordonné pendant la pause :** silencieux, selon la règle du pack. Garder, ou lui laisser son départ comme un retour d'interface.
+175. **Menu d'ordres et pause :** le prompt V2 demande que le menu arrête la simulation (décision 169, toujours ouverte). Non fait.
+176. **Noms d'armes réels :** SM-2, Patriot, Phalanx apparaissent dans les crédits, les catalogues et `NOTICE.md`, pas dans les sous-titres. Le texte du garde-fou 2 les interdit encore (point 87).
+177. **Écoute :** niveaux, fondus et raccord des prises proches et éloignées jamais écoutés. À faire avant diffusion.
+178. **Domaine public :** statut DVIDS repris du pack, non revérifié page par page.
 
 **Défauts connus de la version 56**
 

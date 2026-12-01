@@ -1,0 +1,205 @@
+{
+  "method": "PCM measures and 4x oversampling estimate; not an acoustic pressure measurement",
+  "assets": [
+    {
+      "id": "real.sm2_vls_01.near",
+      "durationSeconds": 3.8,
+      "peakDbFS": -8.114,
+      "estimatedTruePeakDbTP4x": -8.085,
+      "rmsDbFS": -22.0,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.sm2_vls_01.far",
+      "durationSeconds": 3.8,
+      "peakDbFS": -21.646,
+      "estimatedTruePeakDbTP4x": -21.627,
+      "rmsDbFS": -35.779,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.sm2_vls_02.near",
+      "durationSeconds": 3.8,
+      "peakDbFS": -6.0,
+      "estimatedTruePeakDbTP4x": -5.979,
+      "rmsDbFS": -22.789,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.sm2_vls_02.far",
+      "durationSeconds": 3.8,
+      "peakDbFS": -18.604,
+      "estimatedTruePeakDbTP4x": -18.599,
+      "rmsDbFS": -35.409,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.patriot_01.near",
+      "durationSeconds": 5.5,
+      "peakDbFS": -6.0,
+      "estimatedTruePeakDbTP4x": -5.995,
+      "rmsDbFS": -22.018,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.patriot_01.far",
+      "durationSeconds": 5.5,
+      "peakDbFS": -19.082,
+      "estimatedTruePeakDbTP4x": -19.077,
+      "rmsDbFS": -34.507,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.patriot_02.near",
+      "durationSeconds": 5.5,
+      "peakDbFS": -7.562,
+      "estimatedTruePeakDbTP4x": -7.476,
+      "rmsDbFS": -22.0,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.patriot_02.far",
+      "durationSeconds": 5.5,
+      "peakDbFS": -20.362,
+      "estimatedTruePeakDbTP4x": -20.357,
+      "rmsDbFS": -34.55,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.mk45_127mm_01.near",
+      "durationSeconds": 2.0,
+      "peakDbFS": -6.0,
+      "estimatedTruePeakDbTP4x": -5.882,
+      "rmsDbFS": -24.85,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.mk45_127mm_01.far",
+      "durationSeconds": 2.0,
+      "peakDbFS": -19.891,
+      "estimatedTruePeakDbTP4x": -19.875,
+      "rmsDbFS": -40.586,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.mk45_127mm_02.near",
+      "durationSeconds": 2.0,
+      "peakDbFS": -6.0,
+      "estimatedTruePeakDbTP4x": -5.995,
+      "rmsDbFS": -25.046,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.mk45_127mm_02.far",
+      "durationSeconds": 2.0,
+      "peakDbFS": -20.816,
+      "estimatedTruePeakDbTP4x": -20.802,
+      "rmsDbFS": -41.007,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.mk38_25mm_01.near",
+      "durationSeconds": 1.1,
+      "peakDbFS": -9.992,
+      "estimatedTruePeakDbTP4x": -9.881,
+      "rmsDbFS": -22.0,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.mk38_25mm_01.far",
+      "durationSeconds": 1.1,
+      "peakDbFS": -24.275,
+      "estimatedTruePeakDbTP4x": -24.27,
+      "rmsDbFS": -36.139,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.mk38_25mm_02.near",
+      "durationSeconds": 1.1,
+      "peakDbFS": -9.715,
+      "estimatedTruePeakDbTP4x": -9.624,
+      "rmsDbFS": -22.0,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.mk38_25mm_02.far",
+      "durationSeconds": 1.1,
+      "peakDbFS": -24.159,
+      "estimatedTruePeakDbTP4x": -24.153,
+      "rmsDbFS": -36.091,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.phalanx_ciws_01.near",
+      "durationSeconds": 1.8,
+      "peakDbFS": -10.169,
+      "estimatedTruePeakDbTP4x": -10.164,
+      "rmsDbFS": -22.0,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.phalanx_ciws_01.far",
+      "durationSeconds": 1.8,
+      "peakDbFS": -22.382,
+      "estimatedTruePeakDbTP4x": -22.376,
+      "rmsDbFS": -34.027,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.phalanx_ciws_02.near",
+      "durationSeconds": 3.1,
+      "peakDbFS": -6.0,
+      "estimatedTruePeakDbTP4x": -5.986,
+      "rmsDbFS": -23.269,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    },
+    {
+      "id": "real.phalanx_ciws_02.far",
+      "durationSeconds": 3.1,
+      "peakDbFS": -19.089,
+      "estimatedTruePeakDbTP4x": -19.084,
+      "rmsDbFS": -36.767,
+      "clippedSamples": 0,
+      "startSample": 0,
+      "endSample": 0
+    }
+  ]
+}

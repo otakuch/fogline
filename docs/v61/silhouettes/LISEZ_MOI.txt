@@ -1,0 +1,43 @@
+FOGLINE — SÉLECTION DE SILHOUETTES WEB V1
+Recherche et adaptation : 1er décembre 2026
+
+13 SVG monochromes sur fond transparent, avec leurs PNG d’aperçu et les 7 fichiers
+vectoriels sources. Ce dossier complète la recherche graphique ; le site en ligne
+n’a pas été modifié. Il ne couvre pas les 130 références du premier pack.
+
+Les formes viennent des tracés des sources citées. Les adaptations concernent le
+recadrage, l’extraction des plateformes, la suppression des marquages et le
+passage à la couleur FOGLINE #c1d6ce. Les proportions sont conservées.
+
+CONTENU
+assets/svg/ : 13 fichiers utilisables séparément. Les fonds sont transparents.
+assets/png/ : exports d’aperçu, largeur 1400 px ; les SVG restent la référence.
+originaux/ : les 7 sources, avec leurs licences propres.
+references/ : un dessin PNG Arleigh Burke Flight I ; source de recherche.
+sources-silhouettes-web.json : auteur, URL, licence, variante, limites, empreintes.
+CREDITS_ET_LICENCES.txt : crédits à reprendre dans le jeu.
+FOGLINE_PROMPT_CLAUDE_SILHOUETTES_WEB.txt : consignes d’intégration.
+FOGLINE_SELECTION_SILHOUETTES_WEB_4K.png : aperçu de 12 des 13 SVG.
+Le contour de pont Queen Elizabeth est le treizième fichier, absent de la planche.
+
+CHOIX ET LIMITES
+Les profils servent aux fiches et menus d’unité. Seuls les fichiers « map » sont
+des vues de dessus destinées à suivre un cap sur la carte. Leur étrave/nez pointe
+vers le haut. Les profils ne doivent pas tourner comme des vues de dessus.
+Les contours de pont Nimitz, Charles de Gaulle et Queen Elizabeth sont délibérément
+simples ; ils ne sont pas des plans complets du navire.
+Le SH-60B ne doit pas être rebaptisé MH-60R. Le Triomphant n’est pas un Suffren.
+Le M1A2 SEP ne certifie pas la géométrie d’une variante SEP v3/v4.
+Les Leopard et Ariete sont des options pour de futures unités alliées.
+La provenance Navy du P-8A est déclarée par le déposant Openclipart ; sa publication
+primaire n’est pas indiquée. Cette limite reste conservée dans le manifeste.
+Le dessin Arleigh Burke est un PNG de Flight I de 1995, non un SVG haute résolution.
+Le F-35 dispose d’un lien vers une illustration officielle, sans fichier original
+vectoriel récupéré. Aucun MQ-9 n’est livré : le téléchargement trouvé était vide.
+
+LICENCES
+Chaque fichier conserve les droits de sa source : PD, CC0 ou CC BY-SA selon le cas.
+Les adaptations CC BY-SA sont fournies sous la même licence que le fichier source.
+Les crédits, liens de licence et changements doivent accompagner ces adaptations.
+La collection n’est pas annoncée comme intégralement CC0. Conserver les fichiers
+séparés et les métadonnées de provenance lors de l’intégration.

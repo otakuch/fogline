@@ -1,0 +1,248 @@
+FOGLINE — CHASSE ANTI-SOUS-MARINE ET CARTE THERMIQUE ASM
+Prompt d’intégration pour Claude — V3 — 30 novembre 2026
+Mise à jour du 1er décembre 2026 : unité ciblable dès 90 % de confiance de localisation.
+
+OBJECTIF
+
+Retravaille la chasse anti-sous-marine autour d’un espace Carte thermique ASM. Le joueur y lit la probabilité de présence d’une source suivie dans les hexagones et les bandes de profondeur possibles. Les observations issues des bouées, des sonars embarqués, du sonar trempé et des pings alimentent la même estimation de piste.
+
+La boucle devient observer, interpréter la carte, choisir une collecte utile, recouper, maintenir la piste, puis décider selon la nature et l’affiliation connues. Le suivi continue après une décision pour en connaître le résultat.
+
+Ce lot complète la mécanique ASW V2.1, la carte hexagonale et la charte desktop actuelle. Il remplace l’affichage du datum simplifié quand celui-ci suggère une précision acquise automatiquement. La marque de l’interface affiche FOGLINE selon la dernière charte.
+
+Le prototype fourni dans la conversation illustre les effets des observations sur un modèle de jeu. Ses valeurs servent à la démonstration. L’intégration doit se brancher sur les capteurs, les observations, le temps, les profils et le service de connaissance du dépôt courant.
+
+1. AUDIT ET SERVICES À RÉUTILISER
+
+Lis les instructions du dépôt et sa chaîne de construction. Repère les pistes, les observations, les bouées, les sonars, les profils de profondeur, la thermocline, la navigation hexagonale, la connaissance du joueur, le temps et la sauvegarde.
+
+Réutilise l’estimation P(q, r, d) existante lorsqu’elle respecte ces contrats. Le même état de piste alimente la carte principale, l’espace ASM, le dossier de contact et la préparation d’une action. Les vues consomment un instantané cohérent de cet état.
+
+Les bases métier conservent leurs rôles. Le naval décrit l’acoustique et les récepteurs. L’aérien décrit les porteurs de bouées, le sonar trempé et les contraintes de vol. Le cyber et les liaisons déterminent la transmission des rapports selon leurs dépendances. La coordination porte la provenance, les identifiants, les événements, les objectifs et les règles de décision.
+
+2. CE QUE REPRÉSENTE LA CARTE
+
+La valeur P(q, r, d) exprime une estimation de position conditionnelle à l’hypothèse d’une source localisable. Les hypothèses biologique, objet du fond, artefact et absence de source restent dans l’analyse de nature du contact.
+
+La vue globale d’un hexagone affiche la somme des masses de ses bandes de profondeur. Un filtre de profondeur montre la masse appartenant aux bandes choisies et indique leur masse totale. Conserve l’échelle des valeurs lors du changement de filtre.
+
+La localisation, la nature et l’affiliation sont des états distincts. Une zone de forte probabilité peut correspondre à une source amie, neutre, biologique ou indéterminée. L’affiliation connue reste affichée dans le dossier avec ses preuves et son âge.
+
+La carte peut présenter plusieurs concentrations plausibles. Le contour de recherche suit ces lobes. Le marqueur de synthèse éventuel reste décrit comme une estimation et conserve une cellule navigable valide.
+
+3. LE RÔLE DES BOUÉES
+
+Le joueur peut poser une bouée individuellement. Une bouée active compatible reste le choix initial du chargement lorsque ce matériel est disponible. Le déploiement consomme une seule bouée du bon type au largage effectif. Les motifs regroupés restent optionnels et consomment leur nombre réel de matériels.
+
+La bouée passe par déploiement, mise en service, écoute ou émission, puis épuisement ou perte selon son profil. Sa présence améliore la couverture potentielle à partir de ces états. Les changements d’estimation utilisent les rapports effectivement produits et livrés au joueur.
+
+Une bouée déployée qui attend sa mise en service apparaît avec cet état. Une bouée opérationnelle peut observer un relèvement, une portée, une détection ambiguë ou une écoute sans contact exploitable. Le contenu dépend de son matériel et de sa situation.
+
+La profondeur du récepteur, les conditions acoustiques, le bruit, le fond et la disponibilité de la liaison influencent les observations selon le modèle du jeu. La couverture affichée utilise les portées et conditions autorisées du profil de mission.
+
+4. LE RÔLE DES PINGS
+
+Les unités compatibles conservent Ping unique, Pings périodiques et Arrêter les pings. Une émission réelle démarre un cycle de capteur. Les échos reçus deviennent des observations datées, puis sont fusionnés dans la piste concernée.
+
+L’émission peut être perçue par un récepteur adverse lorsque son propre modèle de capteur le permet. Le compromis oppose l’information obtenue à l’activité acoustique divulguée. L’allure de l’unité reste lente.
+
+L’arrêt des pings empêche les émissions suivantes. Une émission déjà effectuée conserve ses conséquences physiques et ses rapports éventuels. La pause, le rechargement, les animations et le rafraîchissement de la carte respectent le cycle unique du capteur.
+
+Les pings utilisent la durée de cycle et l’état du matériel. Les stocks physiques de bouées et de munitions conservent leurs services respectifs.
+
+5. OBSERVATIONS ET QUALITÉ DES INDICES
+
+Une observation positive augmente le poids des positions qui expliquent la mesure et réduit les alternatives selon son erreur estimée. Un relèvement peut produire un secteur ou un corridor. Une portée peut produire une bande. Leur recoupement peut resserrer la zone, conserver plusieurs solutions ou signaler un conflit.
+
+La qualité du recoupement dépend de la géométrie, de la fraîcheur, de l’incertitude et de la corrélation des sources. Deux relèvements presque parallèles peuvent laisser une région étirée. Une mesure portée et relèvement issue d’un matériel compatible peut déjà apporter une localisation utile.
+
+Une absence de détection actualise la piste seulement si le capteur a réalisé la collecte, que le rapport a été reçu et que les cellules concernées avaient une probabilité de détection suffisante dans le modèle connu. Une liaison coupée ou un sonar inactif conserve son état dans le dossier.
+
+Un même rootMeasurementId est fusionné une seule fois. Les relais d’un rapport conservent cette provenance. De nouvelles mesures liées au même phénomène portent leur corrélation et une nouveauté pondérée. La fusion et la sauvegarde gardent cette information.
+
+Le traitement automatique des nouvelles observations peut actualiser le classement lorsqu’il dispose d’indices suffisants. La répétition d’une analyse des mêmes données conserve le même niveau d’information.
+
+6. PRÉDICTION ET FUSION
+
+Conserve une prédiction fondée sur le mouvement possible connu, le temps écoulé, les hexagones navigables et les bandes de profondeur.
+
+P_prédite(j) = somme_i K(j | i, durée) × P_précédente(i)
+
+K conserve la masse et s’appuie sur les déplacements compatibles avec l’allure lente. Il peut tenir compte des accès, du fond et du milieu connus. Son entrée de connaissance exclut le cap et l’ordre secrets de l’objet suivi.
+
+Pour une observation o, utilise une vraisemblance de jeu et une pondération de qualité et de nouveauté.
+
+P_actualisée(j) = normaliser(P_prédite(j) × L_o(j) puissance w_o)
+
+La vraisemblance doit rester numériquement robuste. Conserve une possibilité résiduelle lorsque les erreurs du modèle le justifient. Une incompatibilité globale conduit à une estimation élargie, à plusieurs hypothèses ou à un signalement de conflit selon la règle du projet.
+
+Pour une collecte sans détection exploitable, une base possible est L_absence(j) = 1 − P_détection_de_jeu(j), limitée aux cellules réellement couvertes et à leurs conditions de collecte.
+
+L’heure de production et l’heure de réception restent distinctes. Un rapport retardé est appliqué dans son historique temporel, puis l’estimation est propagée jusqu’à l’instant courant. Si la fenêtre historique de calcul est bornée, conserve explicitement l’incertitude supplémentaire et la provenance du traitement.
+
+La cadence d’affichage consomme les instantanés disponibles. Une image supplémentaire, un changement de zoom ou un nouvel affichage du dossier conserve la même estimation.
+
+7. VIEILLISSEMENT ET PERTE DU CONTACT
+
+Sans nouvel indice, la prédiction étale la distribution selon le déplacement possible et le milieu. La piste peut évoluer de maintenue à dégradée, perdue, puis réacquise lorsque de nouvelles observations sont associées correctement.
+
+Le joueur lit l’âge du dernier indice et la zone actuelle. L’historique des mesures garde ses dates. L’espace de recherche peut s’élargir pendant que l’affiliation conserve une information ancienne datée.
+
+Une bouée épuisée, un hélicoptère au retour, une perte de liaison ou un capteur indisponible peut interrompre la collecte. Ces événements rendent l’évolution compréhensible dans la liste des sources.
+
+Lors d’une réacquisition, réévalue l’association des pistes. Les identités historiques restent reliées à leurs observations et à leur validité temporelle.
+
+8. PROFONDEUR ET COUCHE THERMIQUE
+
+La profondeur du sous-marin est persistante et rejoint progressivement la consigne. Le récepteur possède sa profondeur propre. Le modèle conserve les conditions au-dessus, dans et sous la couche selon le milieu local connu et les profils de capteurs.
+
+Une traversée de couche peut modifier la qualité des observations et les hypothèses de profondeur. L’interface montre ces limites dans le dossier de capteur et, si disponible, par une couverture connue hachurée.
+
+Le filtre de bande de profondeur de l’espace ASM sert à examiner l’estimation. Il laisse les commandes de profondeur et les modes de sonar dans leurs parcours d’ordres.
+
+Les valeurs d’environnement et les portées viennent des profils du théâtre. Une configuration manquante produit une indication compréhensible et un état compatible avec les données disponibles.
+
+9. MASSE HORS CADRE ET LIMITES DU DOMAINE
+
+La fenêtre affichée peut être plus petite que le domaine d’estimation. Garde les masses externes et affiche leur total sous Hors cadre. Le zoom ou le déplacement de la fenêtre révèle une autre partie de la même distribution.
+
+La normalisation inclut le domaine conservé et toute masse extérieure représentée explicitement. Une fenêtre locale ne devient pas une hypothèse de présence certaine à l’intérieur de ses limites.
+
+Le moteur peut étendre le domaine, utiliser une marge de calcul ou conserver un état extérieur borné avec une règle documentée. L’approximation doit préserver la masse et rendre ses effets lisibles. Les contraintes de navigation concernent les cellules physiques du théâtre.
+
+Lorsque la masse extérieure empêche de construire une région à 90 % avec les cellules conservées, indique explicitement que cette région dépasse le domaine estimé. Un contour visible partiel garde cette qualification et le total hors cadre. Le calcul ne présente pas la partie dessinée comme une région complète.
+
+10. ESPACE CARTE THERMIQUE ASM
+
+Ajoute une entrée Carte ASM au dossier de piste et à la navigation tactique adaptée. L’espace se concentre sur une piste sélectionnée, par exemple C-12, avec une possibilité de changer de piste depuis la liste connue.
+
+Le titre principal est Carte thermique ASM. Le sous-titre est Probabilité de présence par hexagone. Le statut connu du contact apparaît dans l’en-tête avec sa forme de connaissance. Un contact inconnu garde le cercle gris de FOGLINE.
+
+La carte domine le panneau. Un petit bloc latéral affiche la taille de la zone estimée à 90 %, la confiance de localisation, l’état Ciblable ou Localisation en cours, l’âge du dernier indice, les sources utilisées et l’affiliation estimée. La masse hors cadre apparaît lorsque la fenêtre est partielle.
+
+L’infobulle d’une cellule peut présenter son identifiant, sa probabilité marginale, le filtre de profondeur, l’heure de l’estimation et les sources globales de fusion. Une attribution détaillée à une source particulière exige une contribution effectivement calculée et conservée.
+
+La liste des capteurs donne les états utiles, par exemple en mise en service, rapport reçu, liaison indisponible ou épuisé. La dernière collecte et la dernière observation positive restent identifiables.
+
+Une action de centrage sur la carte principale utilise la région estimée. Les boutons de collecte ouvrent les vrais ordres compatibles avec l’unité et les droits de contrôle.
+
+La consultation de l’espace ASM utilise l’état courant de temps du jeu. La préparation d’un ordre acquiert la pause du parcours contextuel. Le champ reste figé avec les autres effets de simulation lorsque cette pause est active.
+
+11. COULEURS ET CONTOURS
+
+Utilise une gamme séquentielle bleu sombre, cyan, vert d’eau et jaune pâle. Les niveaux élevés expriment la probabilité de présence. Les statuts ami, neutre, suspect et hostile restent dans leurs formes et labels habituels.
+
+Une palette de départ peut utiliser #173541, #286177, #48A6B0, #A1D9D1 et #ECE9A8 sur le fond graphite de la charte. L’échelle et les seuils restent fixes pendant le suivi d’une piste afin que les étapes soient comparables.
+
+Le prototype illustre une échelle compressée monotone allant de 0 à 10 % par hexagone, avec saturation visuelle au-dessus de 10 %. L’infobulle conserve la vraie valeur estimée. Ce réglage de présentation doit être calibré avec la taille physique des cellules et la densité des distributions du jeu.
+
+Affiche un contour fin contenant environ 90 % de la masse estimée. Sélectionne les cellules par masse décroissante jusqu’au seuil configuré et conserve chaque lobe. Le pourcentage décrit la distribution du modèle. Il ne mesure pas un taux de réussite observé sur des joueurs ou des capteurs réels.
+
+Les cellules hors domaine ou invalides ont un état distinct. Une couche de couverture facultative peut signaler les zones peu ou pas observées avec des hachures et des labels. Une estimation préalable peut encore attribuer de la masse à ces zones.
+
+Conserve les disques de vision pleins de l’unité sélectionnée sur la carte principale, y compris en semi-3D et pendant le menu. Le calque de probabilité utilise la même géométrie et ses propres valeurs. Ajuste les superpositions pour garder les symboles, les contours et le terrain lisibles.
+
+12. DÉCISIONS ET CONSEILLER
+
+La carte aide le joueur à choisir une collecte, à répartir ses moyens et à maintenir la piste tout en protégeant ses objectifs. Le mode Simple peut proposer un autre angle de mesure, une collecte récente ou une vérification d’identité depuis les moyens effectivement disponibles.
+
+Les conseils utilisent la distribution et la connaissance déjà livrée. Le choix d’une collecte garde le carburant, le temps, les stocks, la géométrie et le retour au porteur dans les contraintes de mission.
+
+Une localisation resserrée peut rendre une action physiquement envisageable selon le modèle. Le dossier garde aussi nature, affiliation, fraîcheur, risque ami, disponibilité du moyen et règles d’engagement. Le validateur existant évalue ces conditions au moment prévu de l’action.
+
+La classification automatique suit son service actuel. Une mise à jour de probabilité actualise le dossier et la crise déjà connue lorsqu’elle en dépend. Une collecte utile et une non-intervention étayée peuvent contribuer au score de décision selon les objectifs du jeu.
+
+12 BIS. UNITÉ CIBLABLE À PARTIR DE 90 %
+
+Dès que la confiance de localisation atteint ou dépasse 90 %, le contact sous-marin apparaît comme une unité ciblable sur la carte principale, dans l’espace ASM et en semi-3D. Le seuil inclusif utilise la valeur courante non arrondie : localizationConfidence >= 0.90.
+
+La confiance de localisation mesure la masse estimée contenue dans une région locale compacte de résolution suffisante. Utilise un gabarit de localisation défini par le profil de jeu, avec une taille physique et des bandes de profondeur explicites. Ce gabarit reste stable pour la piste. Évalue les positions admissibles de ce gabarit sur la distribution connue ; retiens celle qui contient la plus forte masse et prends cette masse comme localizationConfidence. La sélection du gabarit ne lit aucune position vraie de cible. Elle conserve les masses extérieures dans la distribution globale.
+
+Le contour contenant 90 % de la masse reste une visualisation de l’incertitude. La confiance affichée utilise le gabarit local défini ci-dessus. Construire ce contour, élargir le gabarit pour englober toute la carte ou recadrer la vue ne doit jamais provoquer artificiellement le passage à Ciblable. Le seuil est une règle de gameplay du modèle.
+
+En dessous de 90 %, affiche Localisation en cours — non ciblable. À partir de 90 %, affiche CIBLABLE · Localisation ≥ 90 % et rends la piste sélectionnable comme cible dans le parcours d’ordre. Un contour de sélection discret et un label signalent cet état sans dépendre de la couleur. La carte thermique et les disques de vision pleins restent visibles.
+
+Place le marqueur sur un point estimé navigable de la région retenue, dérivé de la connaissance du joueur. Conserve le même playerTrackId. Le marqueur représente cette estimation. Son accès au ciblage ne lui donne jamais les coordonnées vraies, les mouvements secrets ou l’identité privée du sous-marin.
+
+Si la nature sous-marine est déjà connue, utilise son pictogramme connu. Sinon, conserve le symbole du contact inconnu avec le label Ciblable. Le franchissement du seuil laisse la nature et l’affiliation au service d’analyse. Il ne classe pas le contact hostile et ne déclenche aucun tir automatique.
+
+Dans le menu contextuel, donne accès à Sélectionner comme cible. Les actions de tir passent ensuite par le validateur existant : capacité ASM, portée du moyen, munitions, disponibilité, fraîcheur de la solution, affiliation et règles d’engagement. Affiche le motif précis d’une action indisponible. Le menu garde sa pause pendant ce parcours.
+
+La confiance évolue avec les observations livrées et la prédiction temporelle. Si elle redescend sous 90 %, retire l’état Ciblable, conserve la piste et affiche Solution dégradée — réacquérir le contact. Une commande préparée conserve la référence de piste, puis revalide sa solution à la confirmation et avant le lancement effectif. Un projectile déjà lancé poursuit la simulation de guidage existante.
+
+Évalue le seuil avant tout formatage. Utilise une décimale tronquée, ou une indication < 90 %, pour qu’une valeur située sous le seuil ne s’affiche pas arrondie à 90 %. Un score manquant ou invalide laisse l’état non ciblable. La pause fige la confiance avec le temps simulé ; les filtres et le rendu n’y ajoutent aucune information.
+
+13. OBSERVATIONS ET INSTANTANÉS
+
+Adapte le schéma du projet en conservant les informations suivantes.
+
+Une observation porte observationId, rootMeasurementId, playerTrackId, sensorInstanceId, producedAt, receivedAt, measurementKind, la position connue du récepteur au moment de la mesure, la mesure, son incertitude, sa qualité et ses informations de corrélation.
+
+Une collecte négative porte aussi la couverture effectivement utilisée et ses conditions de détection dans le modèle. Les données transmises à la présentation sont filtrées selon la connaissance du joueur.
+
+Un instantané de piste porte trackId, simulationTime, les cellules et leurs bandes de profondeur, la masse extérieure, les identifiants d’observations fusionnées, la région de probabilité configurée, les dates utiles, l’état de suivi et les références du classement connu.
+
+L’instantané porte aussi localizationConfidence, targetingRegion, targetability, targetabilityReason et leur date de calcul. Le service de piste calcule ces valeurs ; toutes les vues et le validateur consomment le même instantané.
+
+Le contrat public du panneau contient uniquement les champs utiles à cette présentation. La position vraie, les ordres secrets et les identifiants privés de cible restent dans les services qui les simulent.
+
+14. SAUVEGARDE ET REPRISE
+
+Sauvegarde la distribution, son domaine, les masses extérieures, les observations et leurs dates, la provenance déjà traitée, les corrélations, les états de capteurs et la configuration d’affichage utile. Conserve aussi le profil du gabarit de localisation et les données de ciblabilité. À la reprise, dérive ou vérifie cet état à partir de la même distribution et du même profil, sans gain de confiance supplémentaire.
+
+La reprise restaure la même estimation et attend les prochains événements du simulateur. Le rendu d’une observation déjà fusionnée conserve son identifiant et son effet unique.
+
+Préserve les pistes anciennes en les migrant depuis leurs zones et leur provenance connues. Une piste héritée peut afficher les limites de son estimation initiale. Le passage à la carte thermique ne lui attribue aucune preuve supplémentaire.
+
+15. PAUSE, SOURIS ET NETTETÉ
+
+Le menu d’ordres acquiert sa raison de pause avant le prochain pas de simulation. Elle couvre paramètres, ciblage, prévisualisation et validation, puis se libère selon le résultat du parcours. Les autres raisons de pause restent respectées.
+
+Les fenêtres de crise et la présentation sonore conservent leurs services communs. La caméra, le zoom et la lecture des dossiers restent utilisables pendant la pause. Les émissions, l’analyse et les déplacements utilisent le temps simulé.
+
+Les événements de pointeur du panneau restent dans le panneau. Le clic qui ferme une commande est consommé. Les coordonnées des cellules et des raycasts proviennent de la même conversion géographique que la carte principale.
+
+Les libellés restent en HTML ou dans des éléments de texte nets. Les hexagones et contours conservent leur définition vectorielle ou un buffer adapté à la densité de pixels choisie. Le changement de DPR et le zoom modifient la présentation de la même distribution.
+
+16. RÈGLES DE PRODUIT À CONSERVER
+
+Conserve les scores de décision, l’allure lente unique, les hexagones et la suppression des jetons d’action. Les limites concernent les ressources physiques, le temps et les capacités des moyens.
+
+Le convoi humanitaire poursuit sa logique A vers B et sa crise à 50 % des navires initiaux perdus. La protection des objectifs peut être menée en parallèle d’une recherche ASM. Les forces spéciales gardent leur déploiement depuis un navire de guerre compatible.
+
+Les catalogues de pays et les profils embarqués déterminent les capteurs disponibles. Les task groups, les liaisons, les sons et les crises conservent leurs identifiants et leurs services communs.
+
+17. RÉCEPTION
+
+Vérifie d’abord le modèle et les événements.
+
+— La masse totale reste normalisée et les valeurs finies sur le domaine et les états extérieurs.
+— Les observations uniques ont un effet unique, même après un relais ou une sauvegarde.
+— Une bouée posée sans observation livrée conserve l’estimation, sous réserve de la prédiction temporelle normale.
+— Des observations informatives et géométriquement utiles peuvent resserrer la zone.
+— Des relèvements presque parallèles et des indices contradictoires conservent leur incertitude ou leurs alternatives.
+— Une collecte négative agit uniquement selon sa couverture et ses conditions de détection.
+— Sans nouveau rapport, une piste en eau ouverte se propage selon le mouvement possible et peut s’élargir.
+— Le filtre de profondeur et le cadrage conservent la masse totale et les valeurs sous-jacentes.
+— La connaissance livrée détermine le rendu, les conseils, les infobulles et les descriptions accessibles.
+— Une zone de forte probabilité conserve son classement connu et les autres conditions d’engagement.
+— À 89,9 %, la piste reste non ciblable ; à exactement 90 % et au-dessus, elle devient ciblable.
+— Une valeur telle que 89,96 % reste non ciblable et son affichage ne suggère pas un seuil déjà franchi.
+— Le contour de masse à 90 %, le zoom et les filtres ne changent pas la confiance de localisation.
+— Des observations livrées peuvent permettre le franchissement ; une dégradation sous 90 % retire la ciblabilité.
+— Le même état est visible dans les trois vues, le dossier et le parcours de ciblage.
+— Le marqueur ciblable reste estimé et conserve son classement connu, sans tir automatique.
+— La validation distingue ciblabilité de localisation et conditions effectives de tir.
+
+Vérifie ensuite l’interface intégrée.
+
+— Lecture du champ et de ses sources sur desktop et à 390 px de large.
+— Navigation clavier, labels et accès aux mêmes ordres par les entrées normales du jeu.
+— Pause pendant le parcours d’ordre et absence d’émission créée par le rendu.
+— Passage carte principale, espace ASM et semi-3D avec la même piste et les mêmes rayons physiques.
+— Changement de zoom, de densité de pixels et de taille de fenêtre avec un pointage cohérent.
+— Liaison retardée, bouée épuisée, changement de couche et réacquisition après une perte.
+— Reprise de sauvegarde sans nouveau calcul d’observation déjà traité.
+— Performances mesurées avec plusieurs pistes et capteurs, en utilisant la cadence de simulation prévue.
+
+Livre les sources modifiées, les composants d’affichage, les contrats adaptés aux bases du projet, la migration nécessaire et le compte rendu des tests réellement exécutés. L’aperçu de la conversation représente une démonstration de la mécanique et accompagne ce travail d’intégration.

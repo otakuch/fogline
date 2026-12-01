@@ -1,0 +1,4257 @@
+{
+  "schema_version": "2.0.0",
+  "pack_id": "fogline_dynamic_scenarios_v1",
+  "updated_at": "2026-12-01",
+  "status": "integration_specification",
+  "coordinate_mode": "semantic_anchors_to_existing_map",
+  "units": {
+    "time": "simulation_seconds",
+    "distance": "existing_world_units",
+    "capacity": "catalogue_values"
+  },
+  "provenance": {
+    "regions": "Six théâtres montrés dans les missions FOGLINE de la conversation.",
+    "profiles": "Huit thèmes de missions montrés, complétés par convoi humanitaire et appui amphibie.",
+    "values": "Paramètres de gameplay proposés à calibrer ; aucune disponibilité réelle de force ni géolocalisation opérationnelle."
+  },
+  "invariants": {
+    "action_tokens": false,
+    "decision_scores": true,
+    "speed_mode": "slow_only",
+    "hex_grid": true,
+    "vision_disks": "filled_360",
+    "asw_targetable_at_localization_confidence": 0.9,
+    "special_forces_host": "compatible_warship_only",
+    "fiction_banner": false
+  },
+  "director": {
+    "clock": "simulation",
+    "evaluation_interval_s": 10,
+    "randomness": "seeded_streams_by_subsystem",
+    "selection": "eligible_then_weighted_without_replacement_per_bag",
+    "eligibility_order": [
+      "region",
+      "mission_tags",
+      "map_features",
+      "live_entities",
+      "response_capabilities",
+      "response_time_feasibility",
+      "history",
+      "concurrency"
+    ],
+    "weight_formula": "base_weight * regional_affinity * mission_affinity * public_causal_relevance * novelty * pacing_fit",
+    "weight_factors": {
+      "regional_affinity": [
+        0,
+        2
+      ],
+      "mission_affinity": [
+        0,
+        2
+      ],
+      "public_causal_relevance": [
+        0.5,
+        2
+      ],
+      "novelty": [
+        0,
+        1
+      ],
+      "pacing_fit": [
+        0,
+        1
+      ]
+    },
+    "difficulty_profiles": {
+      "accessible": {
+        "start_grace_s": 60,
+        "major_limit": 1,
+        "minor_limit": 1,
+        "minimum_optional_gap_s": 120,
+        "same_family_cooldown_s": 240
+      },
+      "standard": {
+        "start_grace_s": 45,
+        "major_limit": 2,
+        "minor_limit": 1,
+        "minimum_optional_gap_s": 90,
+        "same_family_cooldown_s": 180
+      },
+      "demanding": {
+        "start_grace_s": 30,
+        "major_limit": 2,
+        "minor_limit": 2,
+        "minimum_optional_gap_s": 75,
+        "same_family_cooldown_s": 150
+      }
+    },
+    "same_crisis_once_per_mission": true,
+    "candidate_bag_refill": "after_eligible_unique_templates_exhausted_with_history_penalty",
+    "active_mandatory_consequence_policy": "apply_once_even_at_cap; queue_or_merge_notice; suppress_new_optional_major",
+    "empty_pool_policy": "keep_background_and_existing_objectives; log_authoring_diagnostic; never_force_invalid_crisis",
+    "finished_mission_policy": "stop_new_episodes_unless_campaign_continuation_enabled"
+  },
+  "scene_contract": {
+    "selector_prefixes": [
+      "feature",
+      "zone",
+      "near",
+      "route",
+      "entry",
+      "host",
+      "embarked",
+      "service",
+      "access"
+    ],
+    "default_resolution": "reuse_existing_then_resolve_from_authorized_catalogue",
+    "entity_commit": "atomic_after_all_required_bindings_and_paths_validate",
+    "unknown_entry": "physical_route_from_valid_entry_or_preplaced_actor; observations_govern_reveal",
+    "reservations": "planned_available_asset; no_visible_copy; materialize_only_once_at_valid_entry",
+    "on_invalid_required_binding": "reject_recipe_or_select_explicit_valid_variant_before_commit",
+    "layer_rule": "surface_ground_subsurface_air_logical_have_separate_navigation_and_occupancy",
+    "near_rule": "resolve_navigation_domain_and_safe_separation; no_same_cell_default",
+    "host_rule": "validate_air_or_embarkation_slots_and_compatibility_before_commit"
+  },
+  "feature_ids": [
+    "air_base",
+    "bridge",
+    "cable_landing",
+    "cable_segment",
+    "checkpoint",
+    "chokepoint",
+    "coastal_water",
+    "communications_relay",
+    "deep_water",
+    "evacuation_area",
+    "helipad",
+    "hospital",
+    "landing_beach",
+    "logistics_hub",
+    "offshore_terminal",
+    "port",
+    "power_node",
+    "quay",
+    "road",
+    "safe_harbor",
+    "shallow_water",
+    "shipping_lane",
+    "thermal_layer"
+  ],
+  "semantic_features": {
+    "cable_connection": {
+      "any_feature": [
+        "cable_segment",
+        "cable_landing"
+      ]
+    },
+    "communications": {
+      "any_service": [
+        "communications",
+        "radio_link",
+        "local_coordination"
+      ]
+    },
+    "logistics_access": {
+      "any_feature": [
+        "quay",
+        "road",
+        "logistics_hub"
+      ]
+    },
+    "medical_access": {
+      "any_service": [
+        "medical_capacity",
+        "medical_care"
+      ]
+    },
+    "protected_convoy": {
+      "mission_flag": "has_protected_convoy"
+    }
+  },
+  "world_zones": [
+    {
+      "id": "shipping_lane",
+      "domain": "sea_surface"
+    },
+    {
+      "id": "deep_water",
+      "domain": "water_column"
+    },
+    {
+      "id": "shallow_water",
+      "domain": "water_column"
+    },
+    {
+      "id": "coastal_water",
+      "domain": "coastal_water"
+    },
+    {
+      "id": "chokepoint",
+      "domain": "sea_surface"
+    },
+    {
+      "id": "thermal_layer",
+      "domain": "water_column"
+    },
+    {
+      "id": "safe_harbor",
+      "domain": "sea_surface"
+    }
+  ],
+  "entity_archetypes": [
+    {
+      "id": "escort_warship",
+      "label": "Escorte navale",
+      "domain": "surface",
+      "capability_requests": [
+        "escort",
+        "surface_surveillance"
+      ],
+      "catalogue_role": "warship",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "asw_escort",
+      "label": "Escorte ASM",
+      "domain": "surface",
+      "capability_requests": [
+        "asw_tracking",
+        "escort"
+      ],
+      "catalogue_role": "warship",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "patrol_ship",
+      "label": "Patrouilleur",
+      "domain": "surface",
+      "capability_requests": [
+        "surface_surveillance",
+        "interception"
+      ],
+      "catalogue_role": "warship",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "asw_helicopter",
+      "label": "Hélicoptère ASM",
+      "domain": "air",
+      "capability_requests": [
+        "asw_tracking",
+        "sonobuoy_deployment"
+      ],
+      "catalogue_role": "aircraft",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "maritime_patrol",
+      "label": "Patrouille maritime",
+      "domain": "air",
+      "capability_requests": [
+        "wide_search",
+        "sonobuoy_deployment"
+      ],
+      "catalogue_role": "aircraft",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "fighter",
+      "label": "Intercepteur aérien",
+      "domain": "air",
+      "capability_requests": [
+        "air_interception"
+      ],
+      "catalogue_role": "aircraft",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "medical_helicopter",
+      "label": "Hélicoptère de secours",
+      "domain": "air",
+      "capability_requests": [
+        "search_rescue",
+        "medical_transport"
+      ],
+      "catalogue_role": "aircraft",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "rescue_vessel",
+      "label": "Navire de secours",
+      "domain": "surface",
+      "capability_requests": [
+        "search_rescue"
+      ],
+      "catalogue_role": "civil_service",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "tug",
+      "label": "Remorqueur",
+      "domain": "surface",
+      "capability_requests": [
+        "towing"
+      ],
+      "catalogue_role": "civil_service",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "repair_ship",
+      "label": "Navire de réparation",
+      "domain": "surface",
+      "capability_requests": [
+        "cable_repair"
+      ],
+      "catalogue_role": "civil_service",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "mine_countermeasure_vessel",
+      "label": "Navire de guerre des mines",
+      "domain": "surface",
+      "capability_requests": [
+        "mine_inspection"
+      ],
+      "catalogue_role": "civil_service",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "humanitarian_ship",
+      "label": "Navire humanitaire",
+      "domain": "surface",
+      "capability_requests": [
+        "humanitarian_transport"
+      ],
+      "catalogue_role": "civilian",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "merchant",
+      "label": "Navire marchand",
+      "domain": "surface",
+      "capability_requests": [
+        "cargo_transport"
+      ],
+      "catalogue_role": "civilian",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "tanker",
+      "label": "Pétrolier",
+      "domain": "surface",
+      "capability_requests": [
+        "cargo_transport"
+      ],
+      "catalogue_role": "civilian",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "small_craft",
+      "label": "Petite embarcation",
+      "domain": "surface",
+      "capability_requests": [
+        "small_craft_navigation"
+      ],
+      "catalogue_role": "scenario_actor",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "opposing_submarine",
+      "label": "Sous-marin de scénario",
+      "domain": "subsurface",
+      "capability_requests": [
+        "subsurface_navigation"
+      ],
+      "catalogue_role": "scenario_actor",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "opposing_surface_ship",
+      "label": "Navire de surface de scénario",
+      "domain": "surface",
+      "capability_requests": [
+        "surface_navigation"
+      ],
+      "catalogue_role": "scenario_actor",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "unidentified_drone",
+      "label": "Drone de scénario",
+      "domain": "air",
+      "capability_requests": [
+        "drone_navigation"
+      ],
+      "catalogue_role": "scenario_actor",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "coast_team",
+      "label": "Équipe de secours à terre",
+      "domain": "ground",
+      "capability_requests": [
+        "search_rescue"
+      ],
+      "catalogue_role": "civil_service",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "engineer_team",
+      "label": "Équipe de réparation",
+      "domain": "ground",
+      "capability_requests": [
+        "infrastructure_repair"
+      ],
+      "catalogue_role": "service",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "cyber_team",
+      "label": "Équipe de continuité numérique",
+      "domain": "logical",
+      "capability_requests": [
+        "cyber_recovery"
+      ],
+      "catalogue_role": "service",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "special_forces",
+      "label": "Équipe de forces spéciales",
+      "domain": "ground",
+      "capability_requests": [
+        "special_operations"
+      ],
+      "catalogue_role": "military",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "logistics_truck",
+      "label": "Véhicule logistique",
+      "domain": "ground",
+      "capability_requests": [
+        "logistics_transport"
+      ],
+      "catalogue_role": "service",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "amphibious_warship",
+      "label": "Navire de guerre à capacité amphibie",
+      "domain": "surface",
+      "capability_requests": [
+        "amphibious_transport",
+        "warship_host"
+      ],
+      "catalogue_role": "warship",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only"
+    },
+    {
+      "id": "supply_vessel",
+      "label": "Navire de soutien logistique",
+      "domain": "surface",
+      "capability_requests": [
+        "replenishment"
+      ],
+      "catalogue_role": "authorized_support",
+      "control": "mission_rights",
+      "truth_visibility": "knowledge_service",
+      "spawn_speed": "slow_only",
+      "availability": "preplanned_authorized_asset_only"
+    }
+  ],
+  "infrastructure_archetypes": [
+    {
+      "id": "port",
+      "label": "Port",
+      "placement_domain": "coastal",
+      "service": "port_service",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "quay",
+      "label": "Quai",
+      "placement_domain": "coastal",
+      "service": "berthing",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "hospital",
+      "label": "Hôpital",
+      "placement_domain": "land",
+      "service": "medical_capacity",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "communications_relay",
+      "label": "Relais de communications",
+      "placement_domain": "land_or_existing",
+      "service": "communications",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "power_node",
+      "label": "Alimentation électrique",
+      "placement_domain": "land",
+      "service": "power",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "cable_landing",
+      "label": "Station d’atterrissement",
+      "placement_domain": "coastal",
+      "service": "cable_connection",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "cable_segment",
+      "label": "Segment de câble",
+      "placement_domain": "seabed",
+      "service": "cable_connection",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "air_base",
+      "label": "Base aérienne",
+      "placement_domain": "land",
+      "service": "air_operations",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "helipad",
+      "label": "Hélisurface",
+      "placement_domain": "land_or_host",
+      "service": "helicopter_operations",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "evacuation_area",
+      "label": "Zone de rassemblement",
+      "placement_domain": "land",
+      "service": "evacuation",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "road",
+      "label": "Route",
+      "placement_domain": "land",
+      "service": "ground_access",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "bridge",
+      "label": "Pont",
+      "placement_domain": "land_crossing",
+      "service": "ground_access",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "checkpoint",
+      "label": "Point de contrôle",
+      "placement_domain": "land",
+      "service": "access_control",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "offshore_terminal",
+      "label": "Terminal offshore",
+      "placement_domain": "water_structure",
+      "service": "cargo_transfer",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "logistics_hub",
+      "label": "Dépôt logistique",
+      "placement_domain": "land",
+      "service": "supplies",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    },
+    {
+      "id": "landing_beach",
+      "label": "Plage de débarquement",
+      "placement_domain": "coastal",
+      "service": "amphibious_access",
+      "reuse_existing": true,
+      "service_dependency_graph": true
+    }
+  ],
+  "markers": [
+    {
+      "id": "known_entity",
+      "source": "knowledge_entity_id",
+      "meaning": "Objet connu ; statut et type indépendants."
+    },
+    {
+      "id": "observation_report",
+      "source": "root_measurement_id",
+      "meaning": "Rapport daté, jamais confirmation indépendante par simple relais."
+    },
+    {
+      "id": "search_area",
+      "source": "track_snapshot_id",
+      "meaning": "Zone estimée ou couverture autorisée."
+    },
+    {
+      "id": "route_objective",
+      "source": "route_or_objective_id",
+      "meaning": "Point A, point B, voie et progression connues."
+    },
+    {
+      "id": "known_hazard",
+      "source": "observed_hazard_id",
+      "meaning": "Danger ou exclusion connus, avec date de validité."
+    }
+  ],
+  "scene_recipes": [
+    {
+      "id": "port_scene",
+      "placements": [
+        {
+          "role": "port",
+          "archetype_id": "port",
+          "count": 1,
+          "anchor_selector": "feature:port"
+        },
+        {
+          "role": "quay",
+          "archetype_id": "quay",
+          "count": 1,
+          "anchor_selector": "feature:quay"
+        },
+        {
+          "role": "energy",
+          "archetype_id": "power_node",
+          "count": 1,
+          "anchor_selector": "feature:power_node"
+        },
+        {
+          "role": "relay",
+          "archetype_id": "communications_relay",
+          "count": 1,
+          "anchor_selector": "feature:communications_relay"
+        },
+        {
+          "role": "trade",
+          "archetype_id": "merchant",
+          "count": 3,
+          "anchor_selector": "route:shipping_lane"
+        },
+        {
+          "role": "escort",
+          "archetype_id": "patrol_ship",
+          "count": 1,
+          "anchor_selector": "near:port"
+        },
+        {
+          "role": "repair",
+          "archetype_id": "engineer_team",
+          "count": 1,
+          "anchor_selector": "access:road"
+        },
+        {
+          "role": "cyber",
+          "archetype_id": "cyber_team",
+          "count": 1,
+          "anchor_selector": "service:port"
+        }
+      ]
+    },
+    {
+      "id": "cable_scene",
+      "placements": [
+        {
+          "role": "cable",
+          "archetype_id": "cable_segment",
+          "count": 1,
+          "anchor_selector": "feature:cable_segment"
+        },
+        {
+          "role": "repair",
+          "archetype_id": "repair_ship",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        },
+        {
+          "role": "escort",
+          "archetype_id": "escort_warship",
+          "count": 1,
+          "anchor_selector": "near:repair"
+        },
+        {
+          "role": "survey",
+          "archetype_id": "merchant",
+          "count": 1,
+          "anchor_selector": "near:cable",
+          "initial_knowledge": "unobserved"
+        },
+        {
+          "role": "traffic",
+          "archetype_id": "merchant",
+          "count": 2,
+          "anchor_selector": "route:shipping_lane"
+        }
+      ]
+    },
+    {
+      "id": "cable_landing_scene",
+      "placements": [
+        {
+          "role": "cable",
+          "archetype_id": "cable_landing",
+          "count": 1,
+          "anchor_selector": "feature:cable_landing"
+        },
+        {
+          "role": "repair",
+          "archetype_id": "engineer_team",
+          "count": 1,
+          "anchor_selector": "access:road"
+        },
+        {
+          "role": "relay",
+          "archetype_id": "communications_relay",
+          "count": 1,
+          "anchor_selector": "feature:communications_relay"
+        },
+        {
+          "role": "escort",
+          "archetype_id": "patrol_ship",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        },
+        {
+          "role": "traffic",
+          "archetype_id": "merchant",
+          "count": 2,
+          "anchor_selector": "route:shipping_lane"
+        }
+      ]
+    },
+    {
+      "id": "asw_scene",
+      "placements": [
+        {
+          "role": "escort",
+          "archetype_id": "asw_escort",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        },
+        {
+          "role": "helicopter",
+          "archetype_id": "asw_helicopter",
+          "count": 1,
+          "anchor_selector": "host:escort",
+          "host_requirement": "compatible_air_host"
+        },
+        {
+          "role": "patrol",
+          "archetype_id": "maritime_patrol",
+          "count": 1,
+          "anchor_selector": "entry:air",
+          "optional": true
+        },
+        {
+          "role": "source",
+          "archetype_id": "opposing_submarine",
+          "count": 1,
+          "anchor_selector": "zone:deep_water",
+          "initial_knowledge": "unobserved"
+        },
+        {
+          "role": "trade",
+          "archetype_id": "merchant",
+          "count": 2,
+          "anchor_selector": "route:shipping_lane"
+        },
+        {
+          "role": "supply_support",
+          "archetype_id": "supply_vessel",
+          "count": 1,
+          "anchor_selector": "near:escort",
+          "optional": true,
+          "enable_only_if": "asset explicitly allocated by mission author and provider capability verified",
+          "reuse_existing": true
+        }
+      ]
+    },
+    {
+      "id": "surface_incident_scene",
+      "placements": [
+        {
+          "role": "escort",
+          "archetype_id": "escort_warship",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        },
+        {
+          "role": "trade",
+          "archetype_id": "merchant",
+          "count": 2,
+          "anchor_selector": "route:shipping_lane"
+        },
+        {
+          "role": "approach",
+          "archetype_id": "small_craft",
+          "count": 1,
+          "anchor_selector": "entry:surface",
+          "initial_knowledge": "unobserved"
+        },
+        {
+          "role": "rescue",
+          "archetype_id": "rescue_vessel",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        },
+        {
+          "role": "surface_actor",
+          "archetype_id": "opposing_surface_ship",
+          "count": 1,
+          "anchor_selector": "entry:surface",
+          "initial_knowledge": "unobserved"
+        }
+      ]
+    },
+    {
+      "id": "tanker_scene",
+      "placements": [
+        {
+          "role": "tanker",
+          "archetype_id": "tanker",
+          "count": 1,
+          "anchor_selector": "route:shipping_lane"
+        },
+        {
+          "role": "escort",
+          "archetype_id": "patrol_ship",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        },
+        {
+          "role": "approach",
+          "archetype_id": "small_craft",
+          "count": 1,
+          "anchor_selector": "entry:surface",
+          "initial_knowledge": "unobserved"
+        },
+        {
+          "role": "rescue",
+          "archetype_id": "rescue_vessel",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        }
+      ]
+    },
+    {
+      "id": "convoy_scene",
+      "placements": [
+        {
+          "role": "convoy",
+          "archetype_id": "humanitarian_ship",
+          "count": 4,
+          "anchor_selector": "route:convoy",
+          "group": "protected_convoy"
+        },
+        {
+          "role": "escort",
+          "archetype_id": "escort_warship",
+          "count": 1,
+          "anchor_selector": "near:convoy"
+        },
+        {
+          "role": "rescue",
+          "archetype_id": "rescue_vessel",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        },
+        {
+          "role": "quay",
+          "archetype_id": "quay",
+          "count": 1,
+          "anchor_selector": "feature:quay"
+        },
+        {
+          "role": "clinic",
+          "archetype_id": "hospital",
+          "count": 1,
+          "anchor_selector": "feature:hospital"
+        },
+        {
+          "role": "drone_reserve",
+          "archetype_id": "unidentified_drone",
+          "count": 1,
+          "anchor_selector": "entry:air",
+          "initial_knowledge": "unobserved",
+          "reservation_only": true
+        },
+        {
+          "role": "craft_reserve",
+          "archetype_id": "small_craft",
+          "count": 1,
+          "anchor_selector": "entry:surface",
+          "initial_knowledge": "unobserved",
+          "reservation_only": true
+        },
+        {
+          "role": "supply_support",
+          "archetype_id": "supply_vessel",
+          "count": 1,
+          "anchor_selector": "near:convoy",
+          "optional": true,
+          "enable_only_if": "asset explicitly allocated by mission author and provider capability verified",
+          "reuse_existing": true
+        }
+      ]
+    },
+    {
+      "id": "corridor_scene",
+      "placements": [
+        {
+          "role": "trade",
+          "archetype_id": "merchant",
+          "count": 3,
+          "anchor_selector": "route:shipping_lane"
+        },
+        {
+          "role": "escort",
+          "archetype_id": "escort_warship",
+          "count": 1,
+          "anchor_selector": "near:trade"
+        },
+        {
+          "role": "rescue",
+          "archetype_id": "rescue_vessel",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        },
+        {
+          "role": "drone_reserve",
+          "archetype_id": "unidentified_drone",
+          "count": 1,
+          "anchor_selector": "entry:air",
+          "initial_knowledge": "unobserved",
+          "reservation_only": true
+        },
+        {
+          "role": "craft_reserve",
+          "archetype_id": "small_craft",
+          "count": 1,
+          "anchor_selector": "entry:surface",
+          "initial_knowledge": "unobserved",
+          "reservation_only": true
+        }
+      ]
+    },
+    {
+      "id": "evacuation_scene",
+      "placements": [
+        {
+          "role": "assembly",
+          "archetype_id": "evacuation_area",
+          "count": 1,
+          "anchor_selector": "feature:evacuation_area"
+        },
+        {
+          "role": "quay",
+          "archetype_id": "quay",
+          "count": 1,
+          "anchor_selector": "feature:quay"
+        },
+        {
+          "role": "clinic",
+          "archetype_id": "hospital",
+          "count": 1,
+          "anchor_selector": "feature:hospital"
+        },
+        {
+          "role": "land_rescue",
+          "archetype_id": "coast_team",
+          "count": 1,
+          "anchor_selector": "near:assembly"
+        },
+        {
+          "role": "transport",
+          "archetype_id": "humanitarian_ship",
+          "count": 2,
+          "anchor_selector": "route:evacuation"
+        },
+        {
+          "role": "escort",
+          "archetype_id": "escort_warship",
+          "count": 1,
+          "anchor_selector": "near:quay"
+        },
+        {
+          "role": "air_rescue",
+          "archetype_id": "medical_helicopter",
+          "count": 1,
+          "anchor_selector": "feature:helipad",
+          "optional": true
+        },
+        {
+          "role": "supply",
+          "archetype_id": "logistics_truck",
+          "count": 1,
+          "anchor_selector": "access:road"
+        }
+      ]
+    },
+    {
+      "id": "mine_scene",
+      "placements": [
+        {
+          "role": "escort",
+          "archetype_id": "patrol_ship",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        },
+        {
+          "role": "trade",
+          "archetype_id": "merchant",
+          "count": 3,
+          "anchor_selector": "route:shipping_lane"
+        },
+        {
+          "role": "mine_service",
+          "archetype_id": "mine_countermeasure_vessel",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        },
+        {
+          "role": "cable",
+          "archetype_id": "cable_segment",
+          "count": 1,
+          "anchor_selector": "feature:cable_segment"
+        }
+      ]
+    },
+    {
+      "id": "amphibious_scene",
+      "placements": [
+        {
+          "role": "host",
+          "archetype_id": "amphibious_warship",
+          "count": 1,
+          "anchor_selector": "entry:surface"
+        },
+        {
+          "role": "beach",
+          "archetype_id": "landing_beach",
+          "count": 1,
+          "anchor_selector": "feature:landing_beach"
+        },
+        {
+          "role": "engineers",
+          "archetype_id": "engineer_team",
+          "count": 1,
+          "anchor_selector": "embarked:host",
+          "host_requirement": "compatible_warship"
+        },
+        {
+          "role": "special",
+          "archetype_id": "special_forces",
+          "count": 1,
+          "anchor_selector": "embarked:host",
+          "host_requirement": "compatible_warship"
+        },
+        {
+          "role": "clinic",
+          "archetype_id": "hospital",
+          "count": 1,
+          "anchor_selector": "feature:hospital"
+        },
+        {
+          "role": "land_rescue",
+          "archetype_id": "coast_team",
+          "count": 1,
+          "anchor_selector": "access:road"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "europe_ports",
+      "label": "Europe continentale — Benelux et nord de la France",
+      "expected_features": [
+        "port",
+        "quay",
+        "power_node",
+        "communications_relay",
+        "cable_landing",
+        "shipping_lane",
+        "road",
+        "hospital"
+      ],
+      "preferred_missions": [
+        "port_recovery",
+        "cable_watch"
+      ],
+      "crisis_pool": [
+        {
+          "crisis_id": "port_blackout",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "manifest_corruption",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "cable_fault",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "berth_fire",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "navigation_conflict",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "communications_outage",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "logistics_delay",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "medical_emergency",
+          "base_weight": 1
+        }
+      ],
+      "infrastructure_bindings": [
+        {
+          "archetype_id": "port",
+          "anchor_selector": "feature:port",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "quay",
+          "anchor_selector": "feature:quay",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "power_node",
+          "anchor_selector": "feature:power_node",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "communications_relay",
+          "anchor_selector": "feature:communications_relay",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "cable_landing",
+          "anchor_selector": "feature:cable_landing",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "road",
+          "anchor_selector": "feature:road",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "hospital",
+          "anchor_selector": "feature:hospital",
+          "creation": "existing_or_authored_anchor_only"
+        }
+      ],
+      "background_flows": {
+        "civil_traffic": "existing_shipping_lane_routes",
+        "port_activity": "bound_port_services",
+        "medical_services": "bound_hospital_capacity",
+        "duplication": "reuse_mission_entities"
+      },
+      "feature_presence": "validate_per_map_variant",
+      "service_graph_id": "europe_ports_services",
+      "causal_arc_ids": [
+        "port_continuity"
+      ]
+    },
+    {
+      "id": "north_atlantic",
+      "label": "Atlantique Nord — Islande, Écosse, Shetland, Bergen et mer de Norvège",
+      "expected_features": [
+        "deep_water",
+        "thermal_layer",
+        "cable_segment",
+        "shipping_lane",
+        "safe_harbor",
+        "air_base"
+      ],
+      "preferred_missions": [
+        "cable_watch",
+        "deep_hunt",
+        "warning_shot"
+      ],
+      "crisis_pool": [
+        {
+          "crisis_id": "cable_fault",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "cable_survey",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "subsurface_contact",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "layer_contact_loss",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "biological_echo",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "sensor_jamming",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "storm_front",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "ship_machinery_failure",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "communications_outage",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "surface_warning_incident",
+          "base_weight": 1
+        }
+      ],
+      "infrastructure_bindings": [
+        {
+          "archetype_id": "cable_segment",
+          "anchor_selector": "feature:cable_segment",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "air_base",
+          "anchor_selector": "feature:air_base",
+          "creation": "existing_or_authored_anchor_only"
+        }
+      ],
+      "background_flows": {
+        "civil_traffic": "existing_shipping_lane_routes",
+        "port_activity": "bound_port_services",
+        "medical_services": "bound_hospital_capacity",
+        "duplication": "reuse_mission_entities"
+      },
+      "feature_presence": "validate_per_map_variant",
+      "service_graph_id": "north_atlantic_services",
+      "causal_arc_ids": [
+        "asw_watch_and_return"
+      ]
+    },
+    {
+      "id": "gulf_guinea",
+      "label": "Golfe de Guinée",
+      "expected_features": [
+        "port",
+        "quay",
+        "shipping_lane",
+        "coastal_water",
+        "offshore_terminal",
+        "hospital",
+        "road"
+      ],
+      "preferred_missions": [
+        "tanker_held",
+        "humanitarian_convoy"
+      ],
+      "crisis_pool": [
+        {
+          "crisis_id": "tanker_distress",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "boarding_report",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "fast_craft_approach",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "navigation_conflict",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "berth_fire",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "ship_machinery_failure",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "logistics_delay",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "medical_emergency",
+          "base_weight": 1
+        }
+      ],
+      "infrastructure_bindings": [
+        {
+          "archetype_id": "port",
+          "anchor_selector": "feature:port",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "quay",
+          "anchor_selector": "feature:quay",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "offshore_terminal",
+          "anchor_selector": "feature:offshore_terminal",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "hospital",
+          "anchor_selector": "feature:hospital",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "road",
+          "anchor_selector": "feature:road",
+          "creation": "existing_or_authored_anchor_only"
+        }
+      ],
+      "background_flows": {
+        "civil_traffic": "existing_shipping_lane_routes",
+        "port_activity": "bound_port_services",
+        "medical_services": "bound_hospital_capacity",
+        "duplication": "reuse_mission_entities"
+      },
+      "feature_presence": "validate_per_map_variant",
+      "service_graph_id": "gulf_guinea_services",
+      "causal_arc_ids": [
+        "distress_and_safe_arrival"
+      ]
+    },
+    {
+      "id": "aden_red_sea",
+      "label": "Golfe d’Aden et mer Rouge",
+      "expected_features": [
+        "shipping_lane",
+        "chokepoint",
+        "safe_harbor",
+        "quay",
+        "evacuation_area",
+        "hospital",
+        "coastal_water"
+      ],
+      "preferred_missions": [
+        "commercial_corridor",
+        "humanitarian_convoy"
+      ],
+      "crisis_pool": [
+        {
+          "crisis_id": "convoy_drone_alert",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "fast_craft_approach",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "sensor_jamming",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "communications_outage",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "tanker_distress",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "navigation_conflict",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "logistics_delay",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "medical_emergency",
+          "base_weight": 1
+        }
+      ],
+      "infrastructure_bindings": [
+        {
+          "archetype_id": "quay",
+          "anchor_selector": "feature:quay",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "evacuation_area",
+          "anchor_selector": "feature:evacuation_area",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "hospital",
+          "anchor_selector": "feature:hospital",
+          "creation": "existing_or_authored_anchor_only"
+        }
+      ],
+      "background_flows": {
+        "civil_traffic": "existing_shipping_lane_routes",
+        "port_activity": "bound_port_services",
+        "medical_services": "bound_hospital_capacity",
+        "duplication": "reuse_mission_entities"
+      },
+      "feature_presence": "validate_per_map_variant",
+      "service_graph_id": "aden_red_sea_services",
+      "causal_arc_ids": [
+        "convoy_protection_and_delivery"
+      ]
+    },
+    {
+      "id": "eastern_mediterranean",
+      "label": "Méditerranée orientale",
+      "expected_features": [
+        "port",
+        "quay",
+        "evacuation_area",
+        "hospital",
+        "road",
+        "helipad",
+        "coastal_water",
+        "landing_beach",
+        "shipping_lane"
+      ],
+      "preferred_missions": [
+        "evacuation_watch",
+        "humanitarian_convoy",
+        "amphibious_support"
+      ],
+      "crisis_pool": [
+        {
+          "crisis_id": "evacuation_surge",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "convoy_drone_alert",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "fast_craft_approach",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "berth_fire",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "communications_outage",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "logistics_delay",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "medical_emergency",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "drifting_debris",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "ground_access_blocked",
+          "base_weight": 1
+        }
+      ],
+      "infrastructure_bindings": [
+        {
+          "archetype_id": "port",
+          "anchor_selector": "feature:port",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "quay",
+          "anchor_selector": "feature:quay",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "evacuation_area",
+          "anchor_selector": "feature:evacuation_area",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "hospital",
+          "anchor_selector": "feature:hospital",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "road",
+          "anchor_selector": "feature:road",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "helipad",
+          "anchor_selector": "feature:helipad",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "landing_beach",
+          "anchor_selector": "feature:landing_beach",
+          "creation": "existing_or_authored_anchor_only"
+        }
+      ],
+      "background_flows": {
+        "civil_traffic": "existing_shipping_lane_routes",
+        "port_activity": "bound_port_services",
+        "medical_services": "bound_hospital_capacity",
+        "duplication": "reuse_mission_entities"
+      },
+      "feature_presence": "validate_per_map_variant",
+      "service_graph_id": "eastern_mediterranean_services",
+      "causal_arc_ids": [
+        "evacuation_care_and_access"
+      ]
+    },
+    {
+      "id": "malacca_singapore",
+      "label": "Détroit de Malacca et Singapour",
+      "expected_features": [
+        "shipping_lane",
+        "chokepoint",
+        "shallow_water",
+        "cable_segment",
+        "port",
+        "quay",
+        "communications_relay"
+      ],
+      "preferred_missions": [
+        "beneath_strait",
+        "cable_watch"
+      ],
+      "crisis_pool": [
+        {
+          "crisis_id": "mine_suspect",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "navigation_conflict",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "drifting_debris",
+          "base_weight": 2
+        },
+        {
+          "crisis_id": "cable_fault",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "cable_survey",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "sensor_jamming",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "ship_machinery_failure",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "manifest_corruption",
+          "base_weight": 1
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "base_weight": 1
+        }
+      ],
+      "infrastructure_bindings": [
+        {
+          "archetype_id": "cable_segment",
+          "anchor_selector": "feature:cable_segment",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "port",
+          "anchor_selector": "feature:port",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "quay",
+          "anchor_selector": "feature:quay",
+          "creation": "existing_or_authored_anchor_only"
+        },
+        {
+          "archetype_id": "communications_relay",
+          "anchor_selector": "feature:communications_relay",
+          "creation": "existing_or_authored_anchor_only"
+        }
+      ],
+      "background_flows": {
+        "civil_traffic": "existing_shipping_lane_routes",
+        "port_activity": "bound_port_services",
+        "medical_services": "bound_hospital_capacity",
+        "duplication": "reuse_mission_entities"
+      },
+      "feature_presence": "validate_per_map_variant",
+      "service_graph_id": "malacca_singapore_services",
+      "causal_arc_ids": [
+        "channel_inspection_and_flow"
+      ]
+    }
+  ],
+  "mission_profiles": [
+    {
+      "id": "port_recovery",
+      "title": "Port sous tension",
+      "region_ids": [
+        "europe_ports"
+      ],
+      "scene_recipe_id": "port_scene",
+      "scene_recipe_candidates": [
+        "port_scene"
+      ],
+      "tags": [
+        "cyber",
+        "infrastructure",
+        "traffic"
+      ],
+      "objective": "Rétablir un service portuaire sûr et maintenir les flux essentiels.",
+      "route_requirements": [],
+      "has_protected_convoy": false,
+      "finalization": "objective_service",
+      "legacy_id_mapping": "resolve_in_project_without_renaming_existing_mission"
+    },
+    {
+      "id": "cable_watch",
+      "title": "Veille des fonds",
+      "region_ids": [
+        "north_atlantic",
+        "europe_ports",
+        "malacca_singapore"
+      ],
+      "scene_recipe_id": "cable_scene",
+      "scene_recipe_candidates": [
+        "cable_scene",
+        "cable_landing_scene"
+      ],
+      "tags": [
+        "cable",
+        "infrastructure",
+        "asw"
+      ],
+      "objective": "Établir la cause d’une anomalie et préserver ou rétablir la liaison.",
+      "route_requirements": [],
+      "has_protected_convoy": false,
+      "finalization": "objective_service",
+      "legacy_id_mapping": "resolve_in_project_without_renaming_existing_mission"
+    },
+    {
+      "id": "deep_hunt",
+      "title": "Chasse en eaux profondes",
+      "region_ids": [
+        "north_atlantic"
+      ],
+      "scene_recipe_id": "asw_scene",
+      "scene_recipe_candidates": [
+        "asw_scene"
+      ],
+      "tags": [
+        "asw",
+        "escort",
+        "infrastructure"
+      ],
+      "objective": "Maintenir une piste utile et protéger le trafic, selon les informations établies.",
+      "route_requirements": [],
+      "has_protected_convoy": false,
+      "finalization": "objective_service",
+      "legacy_id_mapping": "resolve_in_project_without_renaming_existing_mission"
+    },
+    {
+      "id": "warning_shot",
+      "title": "Tension en mer",
+      "region_ids": [
+        "north_atlantic"
+      ],
+      "scene_recipe_id": "surface_incident_scene",
+      "scene_recipe_candidates": [
+        "surface_incident_scene"
+      ],
+      "tags": [
+        "surface",
+        "information",
+        "ew"
+      ],
+      "objective": "Protéger les navires et maîtriser l’escalade.",
+      "route_requirements": [],
+      "has_protected_convoy": false,
+      "finalization": "objective_service",
+      "legacy_id_mapping": "resolve_in_project_without_renaming_existing_mission"
+    },
+    {
+      "id": "tanker_held",
+      "title": "Pétrolier en difficulté",
+      "region_ids": [
+        "gulf_guinea"
+      ],
+      "scene_recipe_id": "tanker_scene",
+      "scene_recipe_candidates": [
+        "tanker_scene"
+      ],
+      "tags": [
+        "surface",
+        "rescue",
+        "information"
+      ],
+      "objective": "Vérifier la situation, protéger les personnes et rétablir une navigation sûre.",
+      "route_requirements": [],
+      "has_protected_convoy": false,
+      "finalization": "objective_service",
+      "legacy_id_mapping": "resolve_in_project_without_renaming_existing_mission"
+    },
+    {
+      "id": "commercial_corridor",
+      "title": "Corridor commercial",
+      "region_ids": [
+        "aden_red_sea"
+      ],
+      "scene_recipe_id": "corridor_scene",
+      "scene_recipe_candidates": [
+        "corridor_scene"
+      ],
+      "tags": [
+        "air",
+        "surface",
+        "escort",
+        "ew"
+      ],
+      "objective": "Assurer le passage du trafic protégé et traiter les menaces confirmées.",
+      "route_requirements": [],
+      "has_protected_convoy": false,
+      "finalization": "objective_service",
+      "legacy_id_mapping": "resolve_in_project_without_renaming_existing_mission"
+    },
+    {
+      "id": "evacuation_watch",
+      "title": "Évacuation sous surveillance",
+      "region_ids": [
+        "eastern_mediterranean"
+      ],
+      "scene_recipe_id": "evacuation_scene",
+      "scene_recipe_candidates": [
+        "evacuation_scene"
+      ],
+      "tags": [
+        "humanitarian",
+        "rescue",
+        "logistics"
+      ],
+      "objective": "Acheminer les personnes vers une destination sûre en conservant la capacité de soin.",
+      "route_requirements": [],
+      "has_protected_convoy": false,
+      "finalization": "objective_service",
+      "legacy_id_mapping": "resolve_in_project_without_renaming_existing_mission"
+    },
+    {
+      "id": "beneath_strait",
+      "title": "Sous le détroit",
+      "region_ids": [
+        "malacca_singapore"
+      ],
+      "scene_recipe_id": "mine_scene",
+      "scene_recipe_candidates": [
+        "mine_scene"
+      ],
+      "tags": [
+        "mine",
+        "traffic",
+        "cable"
+      ],
+      "objective": "Vérifier les dangers et maintenir un passage sûr.",
+      "route_requirements": [],
+      "has_protected_convoy": false,
+      "finalization": "objective_service",
+      "legacy_id_mapping": "resolve_in_project_without_renaming_existing_mission"
+    },
+    {
+      "id": "humanitarian_convoy",
+      "title": "Passage humanitaire",
+      "region_ids": [
+        "gulf_guinea",
+        "aden_red_sea",
+        "eastern_mediterranean"
+      ],
+      "scene_recipe_id": "convoy_scene",
+      "scene_recipe_candidates": [
+        "convoy_scene"
+      ],
+      "tags": [
+        "humanitarian",
+        "escort",
+        "air",
+        "surface"
+      ],
+      "objective": "Acheminer automatiquement le convoi de A vers B et limiter les pertes.",
+      "route_requirements": [
+        "A",
+        "B"
+      ],
+      "has_protected_convoy": true,
+      "finalization": "objective_service",
+      "legacy_id_mapping": "resolve_in_project_without_renaming_existing_mission"
+    },
+    {
+      "id": "amphibious_support",
+      "title": "Appui depuis la mer",
+      "region_ids": [
+        "eastern_mediterranean"
+      ],
+      "scene_recipe_id": "amphibious_scene",
+      "scene_recipe_candidates": [
+        "amphibious_scene"
+      ],
+      "tags": [
+        "amphibious",
+        "humanitarian",
+        "logistics"
+      ],
+      "objective": "Déployer les moyens autorisés, ouvrir un accès et soutenir la zone à terre.",
+      "route_requirements": [],
+      "has_protected_convoy": false,
+      "finalization": "objective_service",
+      "legacy_id_mapping": "resolve_in_project_without_renaming_existing_mission"
+    }
+  ],
+  "crises": [
+    {
+      "id": "surface_warning_incident",
+      "title": "Incident entre navires de surface",
+      "family": "surface",
+      "severity": "major",
+      "region_ids": [
+        "north_atlantic"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "surface"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "shipping_lane"
+      ],
+      "required_response_any": [
+        [
+          "surface_surveillance",
+          "escort"
+        ],
+        [
+          "surface_surveillance",
+          "local_coordination"
+        ]
+      ],
+      "start_signal": "surface.warning_shot_report_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.surface_warning_incident",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "surface_warning_incident_response_1",
+          "label": "Établir les faits et protéger",
+          "completion_signal": "surface.incident_assessment_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "surface_warning_incident_response_2",
+          "label": "Coordonner la désescalade",
+          "completion_signal": "surface.deescalation_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "surface_escalation_worsened",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "rumor_wave",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "medical_emergency",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "knowledge_flow",
+        "unit_availability",
+        "actor_memory"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "ground_access_blocked",
+      "title": "Accès terrestre interrompu",
+      "family": "ground",
+      "severity": "major",
+      "region_ids": [
+        "eastern_mediterranean"
+      ],
+      "mission_tags_any": [
+        "amphibious",
+        "humanitarian",
+        "logistics"
+      ],
+      "preferred_mission_tags": [
+        "ground"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "road"
+      ],
+      "required_response_any": [
+        [
+          "infrastructure_repair"
+        ],
+        [
+          "route_planning",
+          "logistics_transport"
+        ]
+      ],
+      "start_signal": "ground.access_blockage_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.ground_access_blocked",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "ground_access_blocked_response_1",
+          "label": "Rétablir l’accès",
+          "completion_signal": "ground.access_recovery_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "ground_access_blocked_response_2",
+          "label": "Ouvrir une voie de soutien",
+          "completion_signal": "ground.alternative_access_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "ground_access_service_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "logistics_delay",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "medical_emergency",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "functional_damage",
+        "service_network",
+        "unit_availability"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "port_blackout",
+      "title": "Port privé d’alimentation",
+      "family": "cyber",
+      "severity": "major",
+      "region_ids": [
+        "europe_ports"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "cyber"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "port",
+        "power_node"
+      ],
+      "required_response_any": [
+        [
+          "cyber_recovery"
+        ],
+        [
+          "infrastructure_repair"
+        ]
+      ],
+      "start_signal": "port.power_anomaly_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.port_blackout",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "port_blackout_response_1",
+          "label": "Continuité locale",
+          "completion_signal": "port.safe_manual_service_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "port_blackout_response_2",
+          "label": "Diagnostic et réparation",
+          "completion_signal": "port.power_recovery_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "port_service_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "navigation_conflict",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "logistics_delay",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "functional_damage",
+        "service_network",
+        "knowledge_flow"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "manifest_corruption",
+      "title": "Manifestes incohérents",
+      "family": "cyber",
+      "severity": "minor",
+      "region_ids": [
+        "europe_ports",
+        "malacca_singapore"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "cyber"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "port"
+      ],
+      "required_response_any": [
+        [
+          "cyber_recovery"
+        ]
+      ],
+      "start_signal": "port.manifest_inconsistency_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.manifest_corruption",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "manifest_corruption_response_1",
+          "label": "Recouper les documents",
+          "completion_signal": "port.manifests_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "manifest_corruption_response_2",
+          "label": "Isoler le flux dégradé",
+          "completion_signal": "port.affected_flow_isolated",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "cargo_flow_delayed",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "logistics_delay",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "functional_damage",
+        "service_network",
+        "knowledge_flow"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "cable_fault",
+      "title": "Liaison sous-marine dégradée",
+      "family": "infrastructure",
+      "severity": "major",
+      "region_ids": [
+        "europe_ports",
+        "north_atlantic",
+        "malacca_singapore"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "infrastructure"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "cable_connection"
+      ],
+      "required_response_any": [
+        [
+          "cable_repair"
+        ],
+        [
+          "infrastructure_repair"
+        ]
+      ],
+      "start_signal": "cable.service_degradation_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.cable_fault",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "cable_fault_response_1",
+          "label": "Diagnostiquer et réparer",
+          "completion_signal": "cable.service_restored",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "cable_fault_response_2",
+          "label": "Assurer une continuité",
+          "completion_signal": "cable.continuity_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "communications_service_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "communications_outage",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "logistics_delay",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "functional_damage",
+        "physical_logistics",
+        "service_network"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "cable_survey",
+      "title": "Présence près d’un câble",
+      "family": "cable",
+      "severity": "minor",
+      "region_ids": [
+        "north_atlantic",
+        "malacca_singapore"
+      ],
+      "mission_tags_any": [
+        "cable"
+      ],
+      "preferred_mission_tags": [
+        "cable"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "cable_connection"
+      ],
+      "required_response_any": [
+        [
+          "surface_surveillance"
+        ],
+        [
+          "wide_search"
+        ]
+      ],
+      "start_signal": "cable.nearby_activity_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.cable_survey",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "cable_survey_response_1",
+          "label": "Identifier l’activité",
+          "completion_signal": "cable.activity_classified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "cable_survey_response_2",
+          "label": "Observer et protéger le service",
+          "completion_signal": "cable.safe_monitoring_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "inspection_window_missed",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "cable_fault",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "knowledge_flow",
+        "service_network",
+        "unit_availability"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "subsurface_contact",
+      "title": "Contact sous-marin incertain",
+      "family": "asw",
+      "severity": "major",
+      "region_ids": [
+        "north_atlantic"
+      ],
+      "mission_tags_any": [
+        "asw"
+      ],
+      "preferred_mission_tags": [
+        "asw"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "deep_water"
+      ],
+      "required_response_any": [
+        [
+          "asw_tracking"
+        ]
+      ],
+      "start_signal": "asw.contact_report_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.subsurface_contact",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "subsurface_contact_response_1",
+          "label": "Recouper la localisation",
+          "completion_signal": "asw.tracking_objective_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "subsurface_contact_response_2",
+          "label": "Écarter le trafic de la zone",
+          "completion_signal": "asw.protected_route_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "asw_tracking_objective_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "layer_contact_loss",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "biological_echo",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "knowledge_flow",
+        "unit_availability",
+        "actor_memory"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "layer_contact_loss",
+      "title": "Piste dégradée sous la couche",
+      "family": "asw",
+      "severity": "minor",
+      "region_ids": [
+        "north_atlantic"
+      ],
+      "mission_tags_any": [
+        "asw"
+      ],
+      "preferred_mission_tags": [
+        "asw"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "thermal_layer"
+      ],
+      "required_response_any": [
+        [
+          "asw_tracking"
+        ]
+      ],
+      "start_signal": "asw.tracking_degradation_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.layer_contact_loss",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "layer_contact_loss_response_1",
+          "label": "Adapter la collecte",
+          "completion_signal": "asw.reacquisition_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "layer_contact_loss_response_2",
+          "label": "Maintenir une barrière de veille",
+          "completion_signal": "asw.monitoring_barrier_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "asw_track_lost",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "subsurface_contact",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "knowledge_flow",
+        "unit_availability",
+        "actor_memory"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "biological_echo",
+      "title": "Écho de nature incertaine",
+      "family": "asw",
+      "severity": "minor",
+      "region_ids": [
+        "north_atlantic"
+      ],
+      "mission_tags_any": [
+        "asw"
+      ],
+      "preferred_mission_tags": [
+        "asw"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "deep_water"
+      ],
+      "required_response_any": [
+        [
+          "asw_tracking"
+        ]
+      ],
+      "start_signal": "asw.ambiguous_echo_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.biological_echo",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "biological_echo_response_1",
+          "label": "Analyser les indices",
+          "completion_signal": "asw.nature_analysis_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "biological_echo_response_2",
+          "label": "Recouper avec un autre capteur",
+          "completion_signal": "asw.independent_report_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "asw_classification_unresolved",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [],
+      "system_drivers": [
+        "knowledge_flow",
+        "unit_availability",
+        "actor_memory"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "convoy_drone_alert",
+      "title": "Aéronef non identifié près du passage",
+      "family": "air",
+      "severity": "major",
+      "region_ids": [
+        "aden_red_sea",
+        "eastern_mediterranean"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "air"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "shipping_lane"
+      ],
+      "required_response_any": [
+        [
+          "air_surveillance",
+          "air_interception"
+        ],
+        [
+          "air_surveillance",
+          "route_protection"
+        ]
+      ],
+      "start_signal": "air.approach_report_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.convoy_drone_alert",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "convoy_drone_alert_response_1",
+          "label": "Identifier et protéger",
+          "completion_signal": "air.protection_objective_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "convoy_drone_alert_response_2",
+          "label": "Adapter le passage protégé",
+          "completion_signal": "air.alternative_passage_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "protected_passage_disrupted",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "medical_emergency",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "knowledge_flow",
+        "unit_availability",
+        "functional_damage"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "fast_craft_approach",
+      "title": "Approche de petites embarcations",
+      "family": "surface",
+      "severity": "major",
+      "region_ids": [
+        "gulf_guinea",
+        "aden_red_sea",
+        "eastern_mediterranean"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "surface"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "coastal_water"
+      ],
+      "required_response_any": [
+        [
+          "surface_surveillance",
+          "interception"
+        ],
+        [
+          "surface_surveillance",
+          "escort"
+        ]
+      ],
+      "start_signal": "surface.approach_report_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.fast_craft_approach",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "fast_craft_approach_response_1",
+          "label": "Identifier et escorter",
+          "completion_signal": "surface.approach_safely_managed",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "fast_craft_approach_response_2",
+          "label": "Sécuriser une route de repli",
+          "completion_signal": "surface.alternative_route_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "surface_protection_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "medical_emergency",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "knowledge_flow",
+        "unit_availability",
+        "actor_memory"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "tanker_distress",
+      "title": "Appel de détresse d’un pétrolier",
+      "family": "rescue",
+      "severity": "major",
+      "region_ids": [
+        "gulf_guinea",
+        "aden_red_sea"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "rescue"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "shipping_lane"
+      ],
+      "required_response_any": [
+        [
+          "search_rescue"
+        ]
+      ],
+      "start_signal": "tanker.distress_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.tanker_distress",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "tanker_distress_response_1",
+          "label": "Porter secours",
+          "completion_signal": "tanker.rescue_objective_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "tanker_distress_response_2",
+          "label": "Stabiliser avec l’équipage",
+          "completion_signal": "tanker.crew_stabilization_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "tanker_emergency_worsened",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "medical_emergency",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "ship_machinery_failure",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "unit_availability",
+        "service_network",
+        "physical_logistics"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "boarding_report",
+      "title": "Signalement d’un abordage",
+      "family": "surface",
+      "severity": "major",
+      "region_ids": [
+        "gulf_guinea"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "surface"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "shipping_lane"
+      ],
+      "required_response_any": [
+        [
+          "surface_surveillance",
+          "interception"
+        ],
+        [
+          "surface_surveillance",
+          "escort"
+        ]
+      ],
+      "start_signal": "surface.boarding_report_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.boarding_report",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "boarding_report_response_1",
+          "label": "Vérifier et protéger",
+          "completion_signal": "surface.boarding_assessment_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "boarding_report_response_2",
+          "label": "Coordonner la sauvegarde",
+          "completion_signal": "surface.crew_protection_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "crew_protection_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "medical_emergency",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "knowledge_flow",
+        "unit_availability",
+        "actor_memory"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "evacuation_surge",
+      "title": "Afflux au point d’évacuation",
+      "family": "humanitarian",
+      "severity": "major",
+      "region_ids": [
+        "eastern_mediterranean"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "humanitarian"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "evacuation_area",
+        "quay"
+      ],
+      "required_response_any": [
+        [
+          "humanitarian_transport"
+        ],
+        [
+          "search_rescue",
+          "logistics_transport"
+        ]
+      ],
+      "start_signal": "evacuation.capacity_pressure_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.evacuation_surge",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "evacuation_surge_response_1",
+          "label": "Répartir les embarquements",
+          "completion_signal": "evacuation.boarding_flow_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "evacuation_surge_response_2",
+          "label": "Ouvrir un accès de soutien",
+          "completion_signal": "evacuation.support_access_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "evacuation_capacity_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "medical_emergency",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "logistics_delay",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "physical_logistics",
+        "service_network",
+        "mission_outcomes"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "berth_fire",
+      "title": "Incendie sur une installation",
+      "family": "rescue",
+      "severity": "major",
+      "region_ids": [
+        "europe_ports",
+        "gulf_guinea",
+        "eastern_mediterranean"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "rescue"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "quay"
+      ],
+      "required_response_any": [
+        [
+          "fire_response"
+        ],
+        [
+          "search_rescue",
+          "infrastructure_repair"
+        ]
+      ],
+      "start_signal": "port.fire_report_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.berth_fire",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "berth_fire_response_1",
+          "label": "Engager les secours",
+          "completion_signal": "port.fire_containment_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "berth_fire_response_2",
+          "label": "Évacuer et isoler la zone",
+          "completion_signal": "port.fire_safe_exclusion_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "quay_service_lost",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "medical_emergency",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "logistics_delay",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "unit_availability",
+        "service_network",
+        "physical_logistics"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "navigation_conflict",
+      "title": "Trajectoires civiles convergentes",
+      "family": "traffic",
+      "severity": "minor",
+      "region_ids": [
+        "europe_ports",
+        "gulf_guinea",
+        "aden_red_sea",
+        "malacca_singapore"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "traffic"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "shipping_lane"
+      ],
+      "required_response_any": [
+        [
+          "traffic_coordination"
+        ],
+        [
+          "surface_surveillance",
+          "escort"
+        ]
+      ],
+      "start_signal": "traffic.conflict_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.navigation_conflict",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "navigation_conflict_response_1",
+          "label": "Coordonner les passages",
+          "completion_signal": "traffic.separation_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "navigation_conflict_response_2",
+          "label": "Attendre ou dérouter",
+          "completion_signal": "traffic.safe_reroute_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "traffic_incident_occurred",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "ship_machinery_failure",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "medical_emergency",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "actor_memory",
+        "service_network"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "mine_suspect",
+      "title": "Objet dangereux signalé",
+      "family": "mine",
+      "severity": "major",
+      "region_ids": [
+        "malacca_singapore"
+      ],
+      "mission_tags_any": [
+        "mine"
+      ],
+      "preferred_mission_tags": [
+        "mine"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "shallow_water"
+      ],
+      "required_response_any": [
+        [
+          "mine_inspection"
+        ]
+      ],
+      "start_signal": "mine.suspect_object_report_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.mine_suspect",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "mine_suspect_response_1",
+          "label": "Inspecter la zone",
+          "completion_signal": "mine.inspection_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "mine_suspect_response_2",
+          "label": "Protéger un passage alternatif",
+          "completion_signal": "mine.safe_alternative_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "restricted_passage_unresolved",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "navigation_conflict",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "logistics_delay",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "knowledge_flow",
+        "unit_availability",
+        "service_network"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "sensor_jamming",
+      "title": "Capteurs perturbés",
+      "family": "ew",
+      "severity": "major",
+      "region_ids": [
+        "north_atlantic",
+        "aden_red_sea",
+        "malacca_singapore"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "ew"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "communications"
+      ],
+      "required_response_any": [
+        [
+          "ew_assessment"
+        ],
+        [
+          "independent_observation"
+        ]
+      ],
+      "start_signal": "sensors.interference_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.sensor_jamming",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "sensor_jamming_response_1",
+          "label": "Recouper les capteurs",
+          "completion_signal": "sensors.independent_picture_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "sensor_jamming_response_2",
+          "label": "Adapter les modes autorisés",
+          "completion_signal": "sensors.adapted_coverage_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "sensor_coverage_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "rumor_wave",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "navigation_conflict",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "functional_damage",
+        "knowledge_flow"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "communications_outage",
+      "title": "Liaison opérationnelle interrompue",
+      "family": "cyber",
+      "severity": "major",
+      "region_ids": [
+        "europe_ports",
+        "north_atlantic",
+        "aden_red_sea",
+        "eastern_mediterranean"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "cyber"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "communications"
+      ],
+      "required_response_any": [
+        [
+          "communications_recovery"
+        ],
+        [
+          "local_coordination"
+        ]
+      ],
+      "start_signal": "communications.outage_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.communications_outage",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "communications_outage_response_1",
+          "label": "Rétablir la liaison",
+          "completion_signal": "communications.recovery_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "communications_outage_response_2",
+          "label": "Coordonner localement",
+          "completion_signal": "communications.local_continuity_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "coordination_service_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "logistics_delay",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "functional_damage",
+        "service_network",
+        "knowledge_flow"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "storm_front",
+      "title": "Dégradation de la météo",
+      "family": "weather",
+      "severity": "minor",
+      "region_ids": [
+        "north_atlantic"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "weather"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "shipping_lane"
+      ],
+      "required_response_any": [
+        [
+          "weather_assessment"
+        ],
+        [
+          "route_planning"
+        ]
+      ],
+      "start_signal": "weather.front_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.storm_front",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "storm_front_response_1",
+          "label": "Adapter la route",
+          "completion_signal": "weather.safe_route_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "storm_front_response_2",
+          "label": "Abriter les opérations sensibles",
+          "completion_signal": "weather.exposure_reduction_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "weather_exposure_worsened",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "ship_machinery_failure",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "logistics_delay",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "actor_memory",
+        "unit_availability"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "drifting_debris",
+      "title": "Débris dans le passage",
+      "family": "traffic",
+      "severity": "minor",
+      "region_ids": [
+        "eastern_mediterranean",
+        "malacca_singapore"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "traffic"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "shipping_lane"
+      ],
+      "required_response_any": [
+        [
+          "surface_surveillance",
+          "route_planning"
+        ],
+        [
+          "towing"
+        ]
+      ],
+      "start_signal": "traffic.debris_report_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.drifting_debris",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "drifting_debris_response_1",
+          "label": "Dérouter le passage",
+          "completion_signal": "traffic.debris_avoidance_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "drifting_debris_response_2",
+          "label": "Faire dégager le chenal",
+          "completion_signal": "traffic.debris_clearance_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "navigation_access_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "navigation_conflict",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "actor_memory",
+        "service_network"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "ship_machinery_failure",
+      "title": "Navire immobilisé",
+      "family": "engineering",
+      "severity": "major",
+      "region_ids": [
+        "north_atlantic",
+        "gulf_guinea",
+        "malacca_singapore"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "engineering"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "shipping_lane"
+      ],
+      "required_response_any": [
+        [
+          "towing"
+        ],
+        [
+          "infrastructure_repair"
+        ]
+      ],
+      "start_signal": "ship.machinery_failure_report_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.ship_machinery_failure",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "ship_machinery_failure_response_1",
+          "label": "Organiser un remorquage",
+          "completion_signal": "ship.tow_to_safety_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "ship_machinery_failure_response_2",
+          "label": "Stabiliser et protéger",
+          "completion_signal": "ship.safe_stabilization_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "ship_assistance_failed",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "medical_emergency",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "navigation_conflict",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "functional_damage",
+        "physical_logistics",
+        "unit_availability"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "logistics_delay",
+      "title": "Approvisionnement retardé",
+      "family": "logistics",
+      "severity": "minor",
+      "region_ids": [
+        "europe_ports",
+        "gulf_guinea",
+        "aden_red_sea",
+        "eastern_mediterranean"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "logistics"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "logistics_access"
+      ],
+      "required_response_any": [
+        [
+          "logistics_transport"
+        ],
+        [
+          "logistics_coordination"
+        ]
+      ],
+      "start_signal": "logistics.delay_observed",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.logistics_delay",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "logistics_delay_response_1",
+          "label": "Répartir les stocks disponibles",
+          "completion_signal": "logistics.essential_supply_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "logistics_delay_response_2",
+          "label": "Utiliser un accès alternatif",
+          "completion_signal": "logistics.alternative_delivery_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "supply_service_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [
+        {
+          "crisis_id": "medical_emergency",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        },
+        {
+          "crisis_id": "rumor_wave",
+          "mode": "revalidate_all_prerequisites",
+          "automatic": false
+        }
+      ],
+      "system_drivers": [
+        "physical_logistics",
+        "service_network"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "rumor_wave",
+      "title": "Informations contradictoires",
+      "family": "information",
+      "severity": "minor",
+      "region_ids": [
+        "europe_ports",
+        "gulf_guinea",
+        "aden_red_sea",
+        "eastern_mediterranean",
+        "malacca_singapore"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "information"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "communications"
+      ],
+      "required_response_any": [
+        [
+          "information_verification"
+        ]
+      ],
+      "start_signal": "information.conflicting_reports_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.rumor_wave",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "rumor_wave_response_1",
+          "label": "Vérifier la source initiale",
+          "completion_signal": "information.root_source_checked",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "rumor_wave_response_2",
+          "label": "Publier un état vérifié",
+          "completion_signal": "information.verified_update_delivered",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "public_information_degraded",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [],
+      "system_drivers": [
+        "knowledge_flow",
+        "actor_memory"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "medical_emergency",
+      "title": "Urgence médicale",
+      "family": "humanitarian",
+      "severity": "major",
+      "region_ids": [
+        "europe_ports",
+        "gulf_guinea",
+        "aden_red_sea",
+        "eastern_mediterranean"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "humanitarian"
+      ],
+      "required_mission_flags": [],
+      "required_features": [
+        "medical_access"
+      ],
+      "required_response_any": [
+        [
+          "medical_transport",
+          "medical_care"
+        ],
+        [
+          "search_rescue",
+          "medical_care"
+        ]
+      ],
+      "start_signal": "medical.emergency_report_received",
+      "delivery": "observed_world_fact",
+      "selection": "regional_director",
+      "consumes_optional_slot": true,
+      "once_scope": "mission",
+      "precursor": "observed_and_dated_precursor",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.medical_emergency",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "not_eligible",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "medical_emergency_response_1",
+          "label": "Évacuer vers une capacité de soin",
+          "completion_signal": "medical.patient_transfer_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "medical_emergency_response_2",
+          "label": "Stabiliser avec l’équipe locale",
+          "completion_signal": "medical.local_stabilization_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "medical_objective_failed",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [],
+      "system_drivers": [
+        "physical_logistics",
+        "service_network",
+        "mission_outcomes"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    },
+    {
+      "id": "convoy_half_losses",
+      "title": "Convoi : seuil de pertes atteint",
+      "family": "humanitarian",
+      "severity": "critical",
+      "region_ids": [
+        "europe_ports",
+        "north_atlantic",
+        "gulf_guinea",
+        "aden_red_sea",
+        "eastern_mediterranean",
+        "malacca_singapore"
+      ],
+      "mission_tags_any": [
+        "*"
+      ],
+      "preferred_mission_tags": [
+        "humanitarian"
+      ],
+      "required_mission_flags": [
+        "has_protected_convoy"
+      ],
+      "required_features": [
+        "protected_convoy"
+      ],
+      "required_response_any": [
+        [
+          "search_rescue"
+        ],
+        [
+          "humanitarian_transport"
+        ]
+      ],
+      "start_signal": "convoy.initial_fleet_half_lost",
+      "delivery": "observed_world_fact",
+      "selection": "mandatory_consequence",
+      "consumes_optional_slot": false,
+      "once_scope": "convoy",
+      "precursor": "confirmed_loss_fact",
+      "actors": "bind_existing_or_reserved_in_mission_scene",
+      "presentation": {
+        "illustration_alias": "crisis.convoy_half_losses",
+        "fallback_alias": "current_region",
+        "audio_alias": "crisis_notice",
+        "assets_require_existing_resource_mapping": true
+      },
+      "missing_response_policy": "apply_consequence_and_offer_remaining_available_actions",
+      "deadline": "response_path_time_plus_service_time_plus_profile_margin",
+      "responses": [
+        {
+          "id": "convoy_half_losses_response_1",
+          "label": "Sauver les personnes exposées",
+          "completion_signal": "convoy.rescue_objective_verified",
+          "result": "resolved",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        },
+        {
+          "id": "convoy_half_losses_response_2",
+          "label": "Protéger les navires restants",
+          "completion_signal": "convoy.survivor_protection_verified",
+          "result": "contained",
+          "followup_state": "verify_terminal_objective_or_remaining_consequences"
+        }
+      ],
+      "failure_effect": {
+        "id": "convoy_mission_critical",
+        "scope": "bound_affected_entities",
+        "apply": "existing_world_services_once"
+      },
+      "followup_candidates": [],
+      "system_drivers": [
+        "physical_logistics",
+        "service_network",
+        "mission_outcomes"
+      ],
+      "causal_effect_contract": "apply verified service or actor state; then re-evaluate eligible followups",
+      "decision_preview_fields": [
+        "authorized_means",
+        "known_arrival_estimate",
+        "readiness_conflict",
+        "physical_requirements",
+        "remaining_uncertainty"
+      ]
+    }
+  ],
+  "response_contract": {
+    "criterion": "signal emitted by model only after objective and actor conditions verified",
+    "commands": "existing validators; no direct success from interface selection",
+    "any_of_capability_sets": "At least one inner list is fully available through authorized assets and valid links."
+  },
+  "convoy_loss_contract": {
+    "baseline": "immutable_initial_protected_ship_ids",
+    "loss_definition": "destroyed_or_confirmed_irrecoverably_lost",
+    "trigger": "initial_count > 0 and 2 * lost_initial_count >= initial_count",
+    "once_key": "mission_id:convoy_id:half_losses",
+    "arrived_or_temporarily_unreachable": "not_counted_as_lost",
+    "late_reinforcement": "excluded_from_initial_denominator"
+  },
+  "state_machine": {
+    "states": [
+      "reserved",
+      "forewarned",
+      "active",
+      "contained",
+      "resolved",
+      "failed",
+      "expired"
+    ],
+    "allowed_transitions": {
+      "reserved": [
+        "forewarned",
+        "expired"
+      ],
+      "forewarned": [
+        "active",
+        "resolved",
+        "expired"
+      ],
+      "active": [
+        "contained",
+        "resolved",
+        "failed"
+      ],
+      "contained": [
+        "resolved",
+        "active",
+        "failed"
+      ],
+      "resolved": [],
+      "failed": [],
+      "expired": []
+    },
+    "repeat_effects": "forbidden_by_event_id_and_episode_id",
+    "mandatory_consequence_entry": "active_from_confirmed_fact"
+  },
+  "metric_ranges": {
+    "service_continuity": [
+      0,
+      100
+    ],
+    "supply_pressure": [
+      0,
+      100
+    ],
+    "escalation": [
+      0,
+      100
+    ],
+    "public_trust": [
+      0,
+      100
+    ]
+  },
+  "unresolved_map_policy": "authoring_diagnostic_and_explicit_variant; never_invent_geography",
+  "revision": 2,
+  "depth_extension": "mecaniques_profondeur_v2.json",
+  "analysis_document": "FOGLINE_ANALYSE_FALLING_FRONTIER_ET_GAMEPLAY_V2.txt",
+  "revision_note": "Stable original filenames retained; content revision 2 adds systemic depth and region service arcs."
+}

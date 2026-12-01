@@ -1,0 +1,311 @@
+FOGLINE — SCÉNARIOS VIVANTS, CRISES RÉGIONALES ET MISE EN PLACE DU THÉÂTRE
+Prompt d’intégration pour Claude — Révision 2 — 1er décembre 2026
+
+OBJECTIF
+
+Fais évoluer les missions de FOGLINE vers des situations vivantes. Une région possède un trafic, des infrastructures, des services et des acteurs persistants. Des crises apparaissent lorsque leurs conditions sont réunies, évoluent selon les faits simulés et les décisions du joueur, puis laissent des conséquences. Le scénario alterne les familles d’incidents et ménage des phases de stabilisation.
+
+Livre une intégration dans le dépôt courant. Le présent pack fournit un catalogue de conception structuré ; ses identifiants de signaux et de capacités doivent être reliés aux services effectifs du jeu. Le catalogue ne constitue pas un moteur déjà branché ni un playtest de la version publiée.
+
+Lis catalogue_scenarios_regions_v1.json et GUIDE_INTEGRATION.txt. Conserve les identifiants de mission existants et établis une correspondance explicite avec les profils du pack. Les six théâtres et les huit thèmes de mission montrés dans le projet sont complétés par convoi humanitaire et appui amphibie.
+
+1. AUDITER ET RÉUTILISER LES BASES
+
+Lis les instructions du dépôt, son système de construction, ses cartes et sa sauvegarde. Identifie les services naval, aérien, terrestre, cyber, coordination, connaissance, objectifs, crises, temps, collision, cheminement, audio et rendu. Une fonction décrite dans un ancien prompt reste à vérifier dans les sources.
+
+Le naval fournit les navires, les ports, les capteurs, le suivi ASM et les conditions du milieu. L’aérien fournit les aéronefs, leurs porteurs, leurs consommables et leurs contraintes de mission. Le terrestre fournit les accès, les équipes, les véhicules et les infrastructures à terre. Le cyber gère les états de continuité et les dépendances numériques prévues dans le jeu. La coordination relie événements, provenance, droits de contrôle, groupes, objectifs et conséquences.
+
+Place le directeur de scénario dans la coordination. Il demande des épisodes aux services métier, reçoit leurs événements et fournit une projection filtrée à l’interface. Les services existants conservent leurs responsabilités. Utilise les méthodes réellement disponibles dans la version du moteur et évite de changer de technologie sans dépendance constatée.
+
+2. UN THÉÂTRE VIVANT AVANT LA PREMIÈRE CRISE
+
+Au chargement, crée ou réutilise le décor régional : couloirs de navigation, trafic marchand, ports, quais, câbles, accès terrestres, points d’évacuation et capacités de soin correspondant à la carte. Les infrastructures déjà présentes gardent leur identité. Les autorités, les navires civils et les alliés possèdent leurs droits de contrôle propres.
+
+Chaque acteur possède une activité compréhensible : transit, attente au mouillage, entrée au port, chargement, réparation, relève, retour au porteur ou soutien d’un objectif. Il utilise le cheminement et les limites physiques du jeu. Ses réserves et ses états persistent. La boucle de rendu ne crée ni consommation ni mouvement supplémentaire.
+
+Une accalmie conserve ces activités et les objectifs en cours. Elle permet au joueur de replacer ses moyens, observer, vérifier ou secourir. La fin d’une crise ne réinitialise pas le théâtre.
+
+3. RÉGIONS ET FAMILLES DE CRISES
+
+Europe continentale, Benelux et nord de la France : service portuaire, alimentation, manifestes, câbles d’atterrissement, saturation du trafic, incendie, rumeur et logistique.
+
+Atlantique Nord, Islande, Écosse, Shetland, Bergen et mer de Norvège : suivi ASM, couche thermique lorsque présente, câble, activité de maintenance, perte de liaison, météo et navire immobilisé.
+
+Golfe de Guinée : assistance à un pétrolier, signalement d’abordage, approche de petites embarcations, terminal offshore, secours et circulation côtière.
+
+Golfe d’Aden et mer Rouge : passage commercial ou humanitaire, approche aérienne ou de surface, capteurs perturbés, communications, secours et flux logistiques.
+
+Méditerranée orientale : embarquement, afflux à l’évacuation, hôpital, accès à terre, ravitaillement, incidents au quai, convoi et appui amphibie autorisé.
+
+Détroit de Malacca et Singapour : navigation dense, chenal contraint, objet suspect, débris, câble, navire immobilisé et informations contradictoires.
+
+Les listes du catalogue sont des préférences de gameplay. Elles ne décrivent aucune menace actuelle ni présence réelle de force. Vérifie les objets et le milieu de chaque variante de carte. Un profil de région ne suffit pas à prouver la présence d’une infrastructure.
+
+4. DISPONIBILITÉ RÉGIONALE ET ALTERNANCE
+
+Construis d’abord les candidats autorisés par la région, les tags de mission, les objets réellement liés, les événements observables et les moyens de réponse encore disponibles. Vérifie les accès, les liaisons et le temps de réponse. Applique ensuite l’historique, les délais de répétition et la limite de crises simultanées.
+
+Un tirage pondéré choisit parmi ces candidats. Utilise l’affinité régionale, l’affinité de mission, la pertinence causale connue, la nouveauté et le rythme. Les coefficients proposés sont des réglages de départ à calibrer. Ils ne constituent ni jetons ni monnaie d’action.
+
+Utilise un sac de candidats sans remise et conserve son état. Un candidat temporairement invalide reste disponible pour une évaluation ultérieure. Après épuisement des modèles pertinents, une répétition doit respecter les délais et une pénalité d’historique. Une même crise optionnelle apparaît au plus une fois par mission dans le réglage de départ.
+
+Alterner signifie changer de famille et de choix demandé au joueur : information, navigation, secours, technique, menace, puis stabilisation lorsque les faits le permettent. Préserve la causalité des incidents déjà engagés. Un tirage ne transforme pas une panne en attaque pour atteindre un quota.
+
+Un changement de région en campagne remplace le sac régional. Les infrastructures, pertes, stocks et conséquences conservent le périmètre de persistance défini par la campagne. Un rechargement de sauvegarde conserve la région, la graine et le sac courant.
+
+Un ensemble vide conserve les activités de fond et les objectifs valides. Consigne un diagnostic d’auteur. Ne force pas une crise incompatible pour remplir le temps.
+
+5. RYTHME ET DIFFICULTÉ
+
+Utilise exclusivement le temps simulé. Le catalogue propose une évaluation toutes les dix secondes simulées, une période initiale de préparation, un intervalle entre épisodes optionnels et un délai de répétition par famille.
+
+Accessible : une crise majeure et une mineure au maximum ; préparation initiale de 60 s ; intervalle optionnel minimal de 120 s ; famille espacée de 240 s.
+
+Standard : deux majeures et une mineure ; préparation de 45 s ; intervalle de 90 s ; famille espacée de 180 s.
+
+Exigeant : deux majeures et deux mineures ; préparation de 30 s ; intervalle de 75 s ; famille espacée de 150 s.
+
+Calibre ces valeurs avec les durées des missions du dépôt. Le plafond compte les épisodes actifs et contenus qui demandent encore une intervention. Les étapes réservées susceptibles de démarrer doivent aussi être prises en compte afin de ne pas dépasser le plafond au même pas.
+
+Une conséquence physique obligatoire reste appliquée même au plafond. Elle peut être regroupée dans une crise existante ou mise en file de présentation. Le directeur suspend alors les nouvelles crises optionnelles majeures. La file d’affichage ne retarde pas les effets métier déjà produits.
+
+La difficulté agit sur les paramètres annoncés de mission, les réserves prévues et les marges. Évite de modifier silencieusement les performances des moyens ou de créer un adversaire au voisinage d’une unité pour punir un joueur efficace.
+
+6. CYCLE DE VIE D’UNE CRISE
+
+États : réservé, annoncé, actif, contenu, résolu, échoué et expiré. Utilise les transitions définies dans le catalogue. Une crise réservée peut être abandonnée proprement avant activation si sa scène n’est plus valide.
+
+Une annonce provient d’un fait ou d’un rapport daté : baisse de service, appel de détresse, incohérence documentaire, trajectoire observée, perturbation d’un capteur ou arrivée d’un groupe. Son texte respecte les informations disponibles au joueur.
+
+Le passage actif engage l’objectif et sa fenêtre de réponse. Le joueur peut résoudre la cause, contenir les effets, choisir une autre voie ou accepter un coût explicite. Une crise contenue peut encore nécessiter une réparation ou une vérification finale.
+
+Le simulateur constate la réussite d’un objectif. Cliquer sur une réponse, ouvrir un dossier ou sélectionner un moyen ne produit pas une résolution. Une équipe doit atteindre le lieu, un service doit être vérifié ou un passage doit être effectivement sécurisé selon les règles de la mission.
+
+Résolution, échec et expiration ont des effets datés et idempotents. Les candidats de suite du catalogue sont réévalués ; ils ne sont jamais déclenchés automatiquement par une simple liste de liens.
+
+7. CAUSALITÉ ET CONSÉQUENCES PERSISTANTES
+
+Chaque épisode garde sa cause, son incident parent éventuel, les entités touchées, les observations connues, ses objectifs et ses effets appliqués. La cause privée est choisie ou simulée avant son exploitation. Elle ne change pas pour contredire le joueur.
+
+Une alimentation dégradée peut réduire le service d’un quai. Ce quai peut retarder un embarquement ou une livraison. Une livraison retardée peut réduire une capacité de soin. Chaque lien doit passer par les dépendances et états réels du moteur ; évite d’ajouter une sanction abstraite à la place du changement du monde.
+
+Les services exposent leur capacité actuelle et leurs dépendances : énergie, communications, accès, personnel, stocks ou intégrité selon le modèle existant. Une réparation agit sur la composante liée, puis ses dépendances sont recalculées.
+
+Le bilan explique les causes connues, les mesures prises, les effets constatés et les questions restées ouvertes. Les épisodes non déclenchés ne deviennent pas des fautes du joueur.
+
+8. SCÈNES, PIONS, UNITÉS ET INFRASTRUCTURES
+
+Les pions désignent ici la représentation des objets et contacts sur la carte. Conserve la suppression du système de jetons d’action.
+
+Le catalogue contient des archétypes d’unités, des infrastructures, des marqueurs et des recettes de scène. Résous leurs identifiants de rôle vers les catalogues du pays choisi et les forces alliées prévues dans la région. La capacité demandée est vérifiée sur l’instance autorisée et sur ses équipements actuels.
+
+Une recette décrit un rôle, un archétype, un nombre, un sélecteur d’ancrage, un porteur éventuel et un état de connaissance initial. Un rôle peut réutiliser une unité ou une infrastructure déjà liée à la mission. Une crise liée à cette scène n’en crée pas une copie.
+
+Les demandes de capacité s’interprètent par ensembles alternatifs : il faut disposer de toutes les capacités d’au moins un ensemble intérieur. Les capacités peuvent être distribuées entre plusieurs moyens coordonnables. Le service vérifie aussi leurs liaisons, leurs stocks et leur accès à l’objectif.
+
+Les équipes locales et les services civils doivent être prévus par la mission, avec leurs délais et leurs droits de contrôle. Le catalogue ne donne pas gratuitement toutes les capacités à chaque région. Une capacité manquante exclut une crise optionnelle ou impose une variante explicitement conçue et vérifiée avant le lancement.
+
+Une équipe de forces spéciales ou SEAL reste embarquée jusqu’à un ordre accepté depuis un navire de guerre compatible. Vérifie les places, le moyen de transfert et la destination. Le simple déclenchement d’une crise ne la place pas à terre.
+
+9. ANCRAGES SUR LA CARTE EXISTANTE
+
+Résous feature vers un objet cartographique réel ou un ancrage authored du théâtre. Les variantes câble en haute mer et câble d’atterrissement emploient des recettes différentes. Une station à terre ne doit pas recevoir un navire de réparation posé sur sa cellule terrestre.
+
+Résous zone vers une zone connue du modèle de terrain ; route vers un trajet navigable ; entry vers une entrée prévue ; near vers un voisinage valide ; host et embarked vers un porteur compatible ; service vers un fournisseur logique ; access vers un accès terrestre praticable.
+
+Les sélecteurs du JSON sont des contrats à implémenter, avec une grammaire fermée. Ils ne sont jamais exécutés par eval. Vérifie les références de rôle et l’ordre de résolution. Une dépendance cyclique ou un objet inexistant invalide la recette avant tout placement.
+
+Les infrastructures régionales sont réutilisées ou créées uniquement depuis des ancrages de carte explicitement configurés. Le pack ne fournit pas de coordonnées à inventer au centre d’un continent. La géographie et la bathymétrie proviennent des données du jeu.
+
+10. PLACEMENT PHYSIQUE ET COLLISIONS
+
+Prépare une scène dans une transaction temporaire : rôles, unités disponibles, porteurs, ancrages, trajectoires, services et réservations. Vérifie l’ensemble des éléments obligatoires, puis engage la scène une seule fois.
+
+Surface : eau navigable et séparation physique suffisante. Sous-marin : colonne d’eau, fond, profondeur de coque et environnement valides. Aérien : altitude, départ, carburant, porteur ou base et route compatibles. Terrestre : sol praticable, accès et débarquement autorisés. Logique : liaison explicite avec son infrastructure ou son fournisseur, sans position physique inventée.
+
+La grille donne les décisions et les distances prévues par le jeu. La collision conserve ses volumes physiques et ses couches. Deux objets dans un même hexagone ne doivent pas être automatiquement fusionnés ; un label décalé à l’écran ne déplace pas l’objet du monde.
+
+Les navires civils se croisent avec les règles de priorité simplifiées du moteur. En cas de conflit, un acteur attend, cède le passage ou recalcule une route. Les accès au quai et les chenaux réservent leurs capacités pour éviter les empilements et les blocages permanents.
+
+Une route introuvable produit un état et une cause lisibles. Un obstacle mobile peut conduire à une nouvelle tentative bornée. Une mission qui exige un passage inexistant doit être refusée avant le début ou utiliser une variante valide annoncée.
+
+11. ARRIVÉE DES ACTEURS ET RÉSERVES
+
+Les acteurs peuvent être préplacés hors de la connaissance du joueur ou entrer par une voie physique prévue. Une réserve est une instance disponible et réservée dans le plan de mission ; elle ne figure pas simultanément à deux endroits.
+
+Un acteur entrant suit son trajet et son délai. Le service de connaissance détermine quand il apparaît. Un événement n’autorise pas une apparition instantanée au contact d’une cible avec un effet de dégâts immédiat.
+
+Si une entrée est déjà surveillée, le joueur peut observer l’arrivée. N’impose pas artificiellement l’invisibilité. Si la carte ou les accès ne permettent pas une arrivée cohérente, conserve un acteur préplacé dans une variante valide ou exclue l’épisode optionnel.
+
+Les pertes, les retours au porteur et l’épuisement des stocks persistent. Un nouveau tirage ne ressuscite pas une réserve détruite et ne recharge pas une unité. Les compositions de task group suivent leurs membres réels et leurs disponibilités.
+
+12. FENÊTRES DE RÉPONSE ET MOYENS ACCESSIBLES
+
+Avant une crise optionnelle, vérifie au moins une réponse réalisable avec les moyens autorisés, les voies praticables, les liaisons et les réserves du moment. Le contrôle utilise les conditions connues et les règles de mission.
+
+La fenêtre minimale intègre le délai d’acheminement d’un rapport, le déplacement à allure lente, le déploiement, le temps d’action et une marge de décision du profil. Un signal explicite peut annoncer une situation déjà dégradée prévue au briefing. Le jeu ne doit pas demander une réponse incompatible avec sa propre allure unique.
+
+La faisabilité initiale donne une occasion de réponse. Elle ne garantit pas la réussite après une mauvaise décision, une perte, un retard ou une indisponibilité nouvelle. L’échec conserve alors ses causes et ses conséquences.
+
+Les conséquences obligatoires, dont la perte de la moitié d’un convoi, se produisent lorsque leurs faits sont vérifiés, même si les moyens restants sont insuffisants. Présente les actions encore possibles et le nouvel état de mission.
+
+13. CONVOI HUMANITAIRE
+
+Le convoi possède une identité, une liste initiale immuable de navires protégés, un point A, un point B et un trajet validé. Il avance automatiquement à allure lente. L’escorte, les secours et la destination sont des objets liés, sans changement implicite de droits de contrôle.
+
+Le directeur peut rendre éligibles une approche aérienne, une approche de petites embarcations, une rupture de liaison, une urgence médicale ou une destination encombrée. Les acteurs, leurs intentions privées et leurs trajectoires sont prévus ou générés dans les limites du plan autorisé. Leur nature et leur affiliation sont révélées par les observations du joueur.
+
+Lorsque N0 est le nombre initial de navires protégés et L le nombre de ces navires détruits ou confirmés irrécupérables, la crise obligatoire se déclenche si N0 > 0 et 2 × L >= N0. Pour quatre navires initiaux, le deuxième perdu déclenche le seuil. Pour trois, le deuxième le déclenche. Une flotte initiale vide invalide ce profil de mission.
+
+Un navire arrivé, momentanément sans liaison ou dérouté reste distinct d’une perte confirmée. Un renfort ajouté ensuite ne réduit pas le ratio calculé sur la flotte initiale. La clé missionId:convoyId:half_losses garantit un déclenchement unique, y compris après rechargement.
+
+Le franchissement ouvre une crise dédiée ou actualise la crise du convoi déjà ouverte. Il conserve les possibilités de sauvetage et de protection des survivants. L’état d’objectif distingue arrivée, personnes secourues, pertes et décision de continuation.
+
+14. CHASSE ASM DANS LE SCÉNARIO DYNAMIQUE
+
+Réutilise le prompt ASM V3 et sa mise à jour du 1er décembre 2026. Bouées, pings et autres capteurs produisent des rapports livrés. Ces rapports alimentent la carte thermique P(q,r,d). Les doublons et les relais conservent rootMeasurementId et leur corrélation.
+
+Un indice peut être ambigu, biologique ou lié à une source sous-marine. Les événements peuvent concerner un rapport reçu, une perte de liaison, une bouée épuisée, une dégradation liée au milieu connu ou une réacquisition. Le directeur ne déplace pas le sous-marin vers la prochaine zone dessinée.
+
+À partir de 90 % de confiance de localisation, le contact apparaît ciblable selon le contrat du gabarit local ASM. Ce score est distinct du contour qui contient 90 % de la masse. Le passage sous le seuil retire la ciblabilité. Les vues et le validateur consomment le même instantané.
+
+Le marqueur ciblable reste estimé. Nature, affiliation, fraîcheur et conditions de tir conservent leurs validateurs. Un seuil franchi ne crée ni classification hostile ni tir automatique.
+
+Une perte de contact peut amener le joueur à maintenir une veille tout en protégeant un convoi ou un câble. Le score doit reconnaître ces choix lorsqu’ils répondent aux objectifs et aux indices effectivement reçus.
+
+15. CONNAISSANCE, SIMULATION ET INTERFACE
+
+La simulation conserve la vérité des acteurs et les causes privées. Le directeur utilise une projection publique pour les conseils, la pertinence des épisodes proposés et les messages. Les conséquences physiques sont constatées dans le monde, puis exposées au joueur par le service de connaissance.
+
+La sélection adaptative ne consulte pas la position secrète d’un adversaire pour choisir une crise qui vise l’unité du joueur. Les IA d’acteurs suivent leurs propres connaissances et leurs limites prévues au scénario. Une crise causée par un acteur réel doit rester liée à ses actions simulées.
+
+Les pions, modèles semi-3D, descriptions accessibles, sons, infobulles et dossiers respectent les mêmes informations. Un contact inconnu conserve le cercle gris ; le neutre connu le carré cyan ; le suspect le losange ambre pointillé ; l’hostile confirmé le double losange rouge. Le type et l’affiliation restent indépendants.
+
+Conserve la charte FOGLINE actuelle, la carte dominante, les disques de vision pleins et les menus d’unité lisibles. Le journal donne les indices, les actions et les conséquences utiles. L’interface de jeu n’expose pas les noms internes du directeur ou les probabilités privées de la cause.
+
+16. FENÊTRES DE CRISE ET PAUSE
+
+À l’activation connue d’une crise, ouvre une fenêtre présentant illustration disponible, titre, lieu connu, état, conséquence, objectif et accès aux moyens pertinents. Si une illustration manque, utilise la ressource régionale de repli sans bloquer la mission. Les ressources d’illustration et de son sont référencées par identifiants existants.
+
+Acquiers une raison de pause propre à la fenêtre. La simulation, les déplacements, les armes, les délais, les capteurs et le directeur restent figés. La fermeture libère uniquement cette raison. Une pause manuelle ou celle d’un menu d’ordres reste respectée.
+
+Une file classe ou regroupe les nouvelles crises. L’acquittement d’une fenêtre ne termine pas son épisode. Une mise à jour mineure va au journal ; une étape réellement nouvelle peut faire évoluer le même dossier. Évite les fenêtres répétées à chaque évaluation.
+
+Les ordres déclenchés depuis la fenêtre ouvrent le parcours contextuel existant et conservent la pause de ce parcours jusqu’à sa fin. Le clic de fermeture est consommé. Les sons suivent les événements observables et ne produisent aucune action métier.
+
+17. ÉVÉNEMENTS, DÉTERMINISME ET SAUVEGARDE
+
+Chaque événement possède eventId, episodeId éventuel, missionId, regionId, simulationTime, type, causeId, références d’entités et niveau de connaissance. Utilise un ordre stable pour les événements simultanés et les validations de capacité.
+
+Sauvegarde : version du catalogue, variante de carte, région, graine et état des flux aléatoires, sac de candidats, historique, délais, réservations, liens de scène, objectifs, états d’infrastructure, instances de crise, effets déjà appliqués, pertes du convoi et observations déjà fusionnées.
+
+La restauration reprend au temps simulé sauvegardé, sans rattraper le temps réel. Elle ne relance ni apparition, ni fenêtre acquittée, ni effet, ni score déjà attribué. Les pauses transitoires sont restaurées ou nettoyées par leur propriétaire selon le contrat du projet.
+
+Pour un scénario ancien, ajoute une version de migration et une variante de mise en place. Préserve ses preuves, ses identifiants et son bilan. Une donnée absente produit une limite lisible ou une variante explicite ; elle n’autorise pas un nouveau service créé gratuitement.
+
+18. SCORES ET VALIDATION
+
+Conserve les scores de décision et la suppression des jetons. Évalue les choix selon les indices disponibles, les risques gérés, les objectifs, la continuité et l’escalade. Le nombre de crises tirées et le nombre d’ennemis détruits ne doivent pas définir seuls la performance.
+
+Une crise résolue donne ses effets et son score une seule fois. La normalisation du bilan utilise les occasions réellement proposées par la variante. Une mauvaise décision ne devient pas optimale parce qu’elle génère une chaîne de crises récompensées.
+
+Vérifie les références du catalogue et le mapping des capacités. Pour chaque couple mission–région, valide au moins une scène complète avec les moyens et les accès de la variante ; sinon marque ce couple indisponible avec sa cause avant le lancement.
+
+Teste au minimum : même graine et mêmes commandes ; restauration pendant une crise ; alternance et délais ; sac vide ; concurrence de plusieurs incidents ; conséquence obligatoire au plafond ; aucun temps écoulé pendant les pauses ; aucun doublon de pion, de réserve, de score ou d’effet.
+
+Teste les placements sur eau, terre, côte, faible profondeur et porteur ; les routes impossibles ; les chenaux occupés ; les accès au quai ; la disparition d’un objet lié ; les alliés sans contrôle ; les profils US et France ; l’indisponibilité d’un équipement et les réserves épuisées.
+
+Teste le convoi avec trois et quatre navires initiaux, un renfort tardif, un navire arrivé, une perte de liaison et le rechargement après le seuil de 50 %. Teste les passages ASM à 89,9 %, 90 % et en dégradation, sans fuite de vérité dans l’interface.
+
+Effectue ensuite des parties sur plusieurs graines par profil et relève fréquence des familles, délai d’arrivée, concurrence, taux d’objectifs réalisables, issues et raisons d’échec. Ces contrôles évaluent le comportement du moteur ; des playtests humains restent nécessaires pour juger la lisibilité et la tension ressentie.
+
+19. PROFONDEUR DE JEU — ADAPTATION DE FALLING FRONTIER
+
+Lis FOGLINE_ANALYSE_FALLING_FRONTIER_ET_GAMEPLAY_V2.txt et mecaniques_profondeur_v2.json. Le premier document distingue observations de la vidéo, systèmes annoncés par les sources primaires et conception originale FOGLINE. Le second contient les contrats de profondeur et les arcs régionaux à raccorder. Cette révision enrichit les 26 crises existantes par leurs dépendances et leurs choix.
+
+Le joueur prépare, observe, affecte, agit, vérifie et remet ses moyens en disponibilité. Une crise modifie ce cycle, les services ou les objectifs. Un problème résolu doit changer les possibilités ultérieures, avec un effet observable.
+
+20. RESSOURCES ET TRANSFERTS PHYSIQUES
+
+Gère carburant, munitions compatibles, bouées, pièces, consommables médicaux et fret humanitaire dans les inventaires appropriés. Conserve les unités natives des profils de jeu. Les stocks ont un propriétaire, une localisation, une capacité et une provenance.
+
+Un transfert lie un fournisseur, un transport éventuel, un destinataire et un itinéraire. Il réserve la capacité et le stock au départ, enregistre le chargement, le transit, le déchargement et la réception. Chaque étape utilise le temps simulé et les validations du moteur. Une cargaison réservée ne peut pas être affectée ailleurs simultanément.
+
+La comptabilité conserve les quantités : source, cargaison et destination évoluent dans la même transaction métier. Les pertes, consommations et productions explicitement prévues par le scénario sont des événements typés. Une répétition d’un événement ou une reprise ne doit pas compter deux transferts.
+
+Les réparations, les soins et les services aériens consomment les ressources physiques prévues par leurs profils. Une pièce ou une unité de fret n’est pas convertie arbitrairement en une autre munition. Les ordres et les pings ne reçoivent aucun coût en monnaie abstraite. Les jetons restent supprimés.
+
+Le soutien supplémentaire vient d’une instance planifiée et d’un catalogue autorisé. L’archétype de ravitailleur ajouté au catalogue est une demande de rôle à résoudre ; il n’impose aucune classe réelle ou capacité absente. La mission reste indisponible ou adopte une variante explicite si une fonction obligatoire ne peut pas être fournie.
+
+21. DISPONIBILITÉ DES UNITÉS ET AFFECTATIONS
+
+Utilise les états disponible, affecté, engagé, retour, service et indisponible, en les adaptant aux états existants. Un groupe montre la disponibilité de ses membres. Les droits de contrôle restent distincts de cette disponibilité.
+
+Une unité ne réalise pas deux tâches physiques incompatibles. Réserver un hélicoptère pour une évacuation le rend indisponible pour une autre sortie simultanée. Une annulation libère les réservations encore réversibles ; les déplacements, consommations et actions déjà exécutés conservent leurs effets.
+
+Le plan de sortie vérifie le départ, l’objectif, les réserves, le retour et le porteur ou site de service. L’heure de remise à disposition est une estimation calculée. Elle est actualisée si un trajet, un équipement ou une capacité d’accueil change.
+
+Les équipes possèdent des qualifications et des affectations prévues par le scénario. La relève et la remise en condition sont modélisées à l’échelle temporelle choisie. Une mission courte ne doit pas produire automatiquement une fatigue de campagne en quelques secondes.
+
+L’allure commandable reste lente pour toutes les unités. Une avarie de propulsion entraîne l’état de mobilité prévu par le profil, pouvant être immobilisé. Elle n’ajoute pas de nouvelle allure sélectionnable.
+
+22. SOUS-SYSTÈMES, DÉGÂTS ET RÉPARATION
+
+Relie les dégâts et incidents à six fonctions quand elles existent : propulsion, capteurs, communications, installations aériennes, systèmes de mission et intégrité de plateforme. Les états fonctionnel, dégradé et hors service ont des effets documentés sur les capacités.
+
+Chaque changement doit provenir d’un événement du modèle. La présentation ne tire pas une panne supplémentaire à chaque impact visuel. Si le combat représente déjà un sous-système, réutilise cet état et son identifiant.
+
+Une dégradation de capteur agit sur les observations, leur qualité ou leur disponibilité selon le profil. Une rupture de communications laisse fonctionner les systèmes locaux compatibles et retarde les rapports partagés. Une installation aérienne indisponible bloque les départs ou retours concernés ; une solution de repli nécessite un site réellement autorisé.
+
+Une réparation vérifie le bon technicien, les pièces, l’accès et le lieu de service. Un contournement temporaire peut rétablir une partie de la capacité lorsque le profil le prévoit. L’état réparé conserve la trace de l’incident et ses ressources consommées.
+
+23. GRAPHE DE SERVICES ET FLUX
+
+Relie les infrastructures et unités par des services : énergie, communications, quai, transport, soin, accès terrestre, soutien aérien et collecte de renseignements. Utilise des dépendances explicites et garde les possibilités locales de secours réellement équipées.
+
+Chaque nœud porte sa capacité, son unité de mesure, son état et ses objets fournisseurs. Chaque lien précise sa dépendance, sa route, sa capacité éventuelle et son état connu. Les données privées restent dans la simulation ; l’interface expose les dépendances connues utiles.
+
+Les calculs de débit combinent uniquement des quantités compatibles. Pour une évacuation, convertis les étapes pertinentes en personnes par seconde simulée. Pour une livraison donnée, utilise l’unité de ce fret. Une capacité de soin en places n’est pas directement comparable à un débit de quai en tonnes.
+
+Une file conserve son contenu, sa destination et ses réservations. Un changement de capacité peut retarder le flux ; il n’efface ni les personnes ni le fret. Si une infrastructure est déjà liée à une mission, un nouvel arc la réutilise.
+
+Le recalcul des dépendances est borné et déterministe. Une boucle de service invalide est signalée à l’auteur avant le lancement. Les dégradations produisent les signaux du catalogue seulement lorsque les faits et les conditions de connaissance sont vérifiés.
+
+24. ARCS RÉGIONAUX ET MÉMOIRE DES ACTEURS
+
+Active les arcs du fichier de profondeur après validation de leurs liens de scène. Chaque arc contient un précurseur, un choix entre besoins légitimes, des objectifs vérifiables et des conséquences. Une partie n’est pas tenue de traverser toutes les étapes.
+
+Europe : énergie du port, circulation et capacité de livraison. Atlantique Nord : fraîcheur de piste, retour des moyens et protection d’un objectif. Golfe de Guinée : vérification d’une détresse, moyens de secours et accès à un accueil. Mer Rouge : passage du convoi, liaisons et disponibilité de l’escorte. Méditerranée : accès, quai, évacuation et soin. Malacca : chenal, inspection, trafic et arrivée des livraisons.
+
+Les acteurs civils et de soutien conservent leur destination, leur tâche, leurs réserves et les incidents rencontrés. Leurs itinéraires s’adaptent selon les contraintes du moteur. Les acteurs adverses suivent leurs propres observations et leurs objectifs autorisés. Le directeur ne lit pas une vérité cachée pour déplacer instantanément une menace sur le joueur.
+
+Les réparations, retards et pertes demeurent dans l’état du monde. Le directeur réévalue les suites éligibles avec la même limite de charge et le même délai de répétition. Une résolution peut ouvrir une accalmie et une remise en disponibilité.
+
+25. ORDRES, CHOIX ET RÉSULTATS
+
+Avant la confirmation d’une tâche, présente objectif, moyens réservés, heure d’arrivée estimée, retour ou service requis et conflit d’affectation connu. Les calculs utilisent l’état du moteur. Une information inconnue reste explicitement incertaine.
+
+Un choix doit avoir un bénéfice, un coût physique ou un délai et une conséquence possible. La solution de soutien ou de désescalade peut être pertinente lorsque les faits la justifient. Une intervention ne doit pas être récompensée simplement parce qu’elle a créé une crise supplémentaire.
+
+L’issue de mission distingue objectif atteint, résultat partiel et échec selon le contrat du scénario. Le bilan conserve personnes protégées, service maintenu, pertes, fret livré, réserves et qualité de décision. La continuation de campagne reprend cet état si elle est activée.
+
+Sur la carte, conserve pions connus, infrastructures actives, routes, files et zones estimées. Les disques de vision pleins, l’ASM ciblable à 90 %, le convoi critique à 50 % et la pause d’ordres gardent leurs contrats. Les couches graphiques n’influencent pas la simulation.
+
+26. PROGRESSION DE LA COMPLEXITÉ ET RÉCEPTION
+
+La présentation essentielle montre l’objectif, l’obstacle connu et le prochain moyen disponible. Les dossiers détaillent stocks, états et dépendances. Toute contrainte qui peut faire échouer un ordre doit apparaître au moment utile, y compris dans le mode accessible.
+
+Intègre d’abord une chaîne complète de service par région, les ressources physiques et la disponibilité. Ajoute ensuite dommages fonctionnels, réparation et arcs de campagne. Chaque étape doit rester jouable avec les scènes réellement validées.
+
+Vérifie conservation des stocks, affectation unique, annulation et libération de réserves, service de quai occupé, retard de liaison, indisponibilité du porteur, retour au site alternatif, réparation partielle et effets uniques après sauvegarde.
+
+Avec les mêmes graines, compare : réparation ou report, livraison escortée ou décalée, collecte prolongée ou retour, accès principal ou variante autorisée. Vérifie que le monde et le bilan reflètent les commandes données. Les tests ne doivent pas se limiter au nombre d’alertes affichées.
+
+Mesure le temps sans décision utile, les refus d’ordres mal expliqués, les périodes de saturation, les objectifs réalisables, les pertes et les causes d’échec. La validation du catalogue ne remplace pas ces parties et les playtests humains. Livrer les résultats réellement obtenus, les scénarios non testés et les liens de capacités non résolus.
+
+
+La migration vers les contrats de révision 2 reprend les inventaires, affectations et réservations connus. Une quantité inconnue reste explicitement inconnue ou suit une règle de migration annoncée. Elle ne recharge pas une unité et ne crée pas une capacité de quai, de soin ou de ravitaillement absente. Sauvegarde la version de chaque contrat utilisé.
+
+LIVRAISON
+
+Livre les sources intégrées, le catalogue et les contrats de profondeur adaptés, le registre des signaux et capacités effectivement raccordés, les variantes de mise en place, la migration et un compte rendu des vérifications réellement exécutées. Indique les couples mission–région indisponibles et leur cause. Préserve les contraintes FOGLINE actuelles : hexagones, allure lente unique, scores de décision, pause des menus et vision pleine.

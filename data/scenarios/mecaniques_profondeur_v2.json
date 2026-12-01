@@ -1,0 +1,1219 @@
+{
+  "schema_version": "2.0.0",
+  "revision": 2,
+  "status": "integration_specification",
+  "updated_at": "2026-12-01",
+  "base_catalogue": "catalogue_scenarios_regions_v1.json",
+  "coordinate_mode": "existing_map_bindings",
+  "sources": [
+    {
+      "id": "ff_publisher",
+      "url": "https://www.hoodedhorse.com/games/falling-frontier",
+      "type": "official_publisher",
+      "consulted_at": "2026-12-01"
+    },
+    {
+      "id": "ff_steam",
+      "url": "https://store.steampowered.com/app/1280190/Falling_Frontier/",
+      "type": "official_store_description",
+      "consulted_at": "2026-12-01"
+    },
+    {
+      "id": "user_video",
+      "filename": "videoplayback.m4v",
+      "duration_s": 997.227392,
+      "review": "17 distributed visual samples; four detailed views",
+      "detailed_times_s": [
+        250,
+        310,
+        550,
+        730
+      ],
+      "scope": "visual_interface_and_battle_presentation_only"
+    }
+  ],
+  "design_origin": "Original FOGLINE adaptation; announced reference mechanics are distinguished in analysis document.",
+  "systems": [
+    {
+      "id": "physical_logistics",
+      "label": "Ressources et transferts physiques",
+      "resources": [
+        "fuel",
+        "ammunition",
+        "sonobuoys",
+        "repair_parts",
+        "medical_supplies",
+        "relief_cargo"
+      ],
+      "contract": "Stocks localisés et transferts vérifiés ; conservation des quantités.",
+      "clock": "simulation",
+      "binding_status": "requires_project_mapping"
+    },
+    {
+      "id": "unit_availability",
+      "label": "Disponibilité et affectations",
+      "resources": [],
+      "contract": "Une unité, une tâche physique compatible et un plan de retour ou de service.",
+      "clock": "simulation",
+      "binding_status": "requires_project_mapping"
+    },
+    {
+      "id": "functional_damage",
+      "label": "Dommages fonctionnels et réparation",
+      "resources": [],
+      "contract": "Les états des sous-systèmes déterminent leurs capacités effectives.",
+      "clock": "simulation",
+      "binding_status": "requires_project_mapping"
+    },
+    {
+      "id": "service_network",
+      "label": "Dépendances et flux des services",
+      "resources": [],
+      "contract": "Les infrastructures, routes et équipes fournissent des capacités typées.",
+      "clock": "simulation",
+      "binding_status": "requires_project_mapping"
+    },
+    {
+      "id": "knowledge_flow",
+      "label": "Fraîcheur et transmission des observations",
+      "resources": [],
+      "contract": "Les rapports sont datés, corrélés et livrés par des liaisons valides.",
+      "clock": "simulation",
+      "binding_status": "requires_project_mapping"
+    },
+    {
+      "id": "actor_memory",
+      "label": "Mémoire et continuité des acteurs",
+      "resources": [],
+      "contract": "Tâche, destination, réserves et incidents persistent.",
+      "clock": "simulation",
+      "binding_status": "requires_project_mapping"
+    },
+    {
+      "id": "causal_pacing",
+      "label": "Arcs causaux et rythme",
+      "resources": [],
+      "contract": "Les faits rendent les crises éligibles ; les plafonds et accalmies persistent.",
+      "clock": "simulation",
+      "binding_status": "requires_project_mapping"
+    },
+    {
+      "id": "mission_outcomes",
+      "label": "Résultats et continuation",
+      "resources": [],
+      "contract": "Objectifs, personnes, fret, services et pertes sont suivis séparément.",
+      "clock": "simulation",
+      "binding_status": "requires_project_mapping"
+    }
+  ],
+  "resource_contracts": [
+    {
+      "id": "fuel",
+      "quantity": "native_profile_unit",
+      "location": "platform_or_supplier"
+    },
+    {
+      "id": "ammunition",
+      "quantity": "count_by_compatible_type",
+      "location": "magazine_or_manifest"
+    },
+    {
+      "id": "sonobuoys",
+      "quantity": "integer_count_by_type",
+      "location": "authorized_aircraft_or_stock"
+    },
+    {
+      "id": "repair_parts",
+      "quantity": "count_or_native_profile_unit_by_type",
+      "location": "technician_or_service_stock"
+    },
+    {
+      "id": "medical_supplies",
+      "quantity": "native_medical_profile_unit",
+      "location": "medical_team_or_manifest"
+    },
+    {
+      "id": "relief_cargo",
+      "quantity": "native_manifest_unit_by_item",
+      "location": "cargo_or_receiver"
+    }
+  ],
+  "inventory_invariant": "initial + explicitly_simulated_inputs - consumption - confirmed_losses - exports = current; transfers balance source,cargo,destination",
+  "transfer_states": [
+    "planned",
+    "reserved",
+    "loading",
+    "in_transit",
+    "unloading",
+    "received",
+    "cancelled",
+    "failed"
+  ],
+  "reservation_contract": {
+    "identity": "reservation_id",
+    "exclusive_for_incompatible_tasks": true,
+    "commit": "atomic_world_transaction",
+    "cancel": "release_only_unexecuted_reservations",
+    "reload": "restore_ledger_without_repeating_events"
+  },
+  "availability_states": [
+    "ready",
+    "assigned",
+    "engaged",
+    "returning",
+    "servicing",
+    "unavailable"
+  ],
+  "subsystems": [
+    {
+      "id": "propulsion",
+      "states": [
+        "functional",
+        "degraded",
+        "offline"
+      ],
+      "effect": "existing mobility state; slow remains sole commanded speed; immobilized if profile requires"
+    },
+    {
+      "id": "sensors",
+      "states": [
+        "functional",
+        "degraded",
+        "offline"
+      ],
+      "effect": "observation quality or collection availability from sensor profile"
+    },
+    {
+      "id": "communications",
+      "states": [
+        "functional",
+        "degraded",
+        "offline"
+      ],
+      "effect": "shared report delay; local operations only as permitted by equipment"
+    },
+    {
+      "id": "aviation_support",
+      "states": [
+        "functional",
+        "degraded",
+        "offline"
+      ],
+      "effect": "authorized launch, recovery and servicing slots"
+    },
+    {
+      "id": "mission_systems",
+      "states": [
+        "functional",
+        "degraded",
+        "offline"
+      ],
+      "effect": "equipment-specific role availability"
+    },
+    {
+      "id": "platform_integrity",
+      "states": [
+        "functional",
+        "degraded",
+        "offline"
+      ],
+      "effect": "existing survivability and emergency services"
+    }
+  ],
+  "service_graph_contract": {
+    "binding_prefixes": [
+      "feature",
+      "zone",
+      "role",
+      "service"
+    ],
+    "role": "existing mission binding, never spawn",
+    "required_node_policy": "arc unavailable with authoring reason until all required nodes bind",
+    "optional_node_policy": "remove unsupported branch and its effects; never provide free capacity",
+    "requires_edges": "check dependency cycles before start",
+    "other_edges": "typed workflow or information links; validate according to subsystem",
+    "capacity_arithmetic": "combine only compatible units; convert explicitly before minimum or sum",
+    "service_loss": "preserve people, cargo, queues, identities and known reports",
+    "truth_projection": "public descriptions and advice use knowledge snapshot only"
+  },
+  "regional_service_graphs": [
+    {
+      "id": "europe_ports_services",
+      "region_id": "europe_ports",
+      "nodes": [
+        {
+          "id": "energy",
+          "binding_selector": "feature:power_node",
+          "service": "power",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "port",
+          "binding_selector": "feature:port",
+          "service": "cargo_transfer",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "quay",
+          "binding_selector": "feature:quay",
+          "service": "berthing",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "relay",
+          "binding_selector": "feature:communications_relay",
+          "service": "communications",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "road",
+          "binding_selector": "feature:road",
+          "service": "ground_access",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "receiver",
+          "binding_selector": "service:authorized_cargo_receiver",
+          "service": "supply_receipt",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        }
+      ],
+      "edges": [
+        {
+          "from": "energy",
+          "to": "port",
+          "kind": "requires",
+          "effect": "port_power_capacity",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "relay",
+          "to": "port",
+          "kind": "reports_via",
+          "effect": "manifest_freshness",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "port",
+          "to": "quay",
+          "kind": "workflow",
+          "effect": "cargo_handling",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "quay",
+          "to": "receiver",
+          "kind": "routes_to",
+          "effect": "delivery_time",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "road",
+          "to": "receiver",
+          "kind": "requires",
+          "effect": "last_access_capacity",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        }
+      ],
+      "activation": "only_after_scene_binding_validation"
+    },
+    {
+      "id": "north_atlantic_services",
+      "region_id": "north_atlantic",
+      "nodes": [
+        {
+          "id": "escort",
+          "binding_selector": "role:escort",
+          "service": "surface_protection",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "aircraft",
+          "binding_selector": "role:helicopter",
+          "service": "asw_collect",
+          "optional": true,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "link",
+          "binding_selector": "service:shared_observation_link",
+          "service": "communications",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "track",
+          "binding_selector": "service:selected_asw_track",
+          "service": "asw_estimation",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "supply",
+          "binding_selector": "service:authorized_supply_source",
+          "service": "replenishment",
+          "optional": true,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "objective",
+          "binding_selector": "service:protected_maritime_objective",
+          "service": "mission_progress",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        }
+      ],
+      "edges": [
+        {
+          "from": "escort",
+          "to": "aircraft",
+          "kind": "host_support",
+          "effect": "air_operations_if_compatible",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "aircraft",
+          "to": "track",
+          "kind": "observes",
+          "effect": "fresh_reports_if_aircraft_present",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "link",
+          "to": "track",
+          "kind": "reports_via",
+          "effect": "delivery_delay_and_age",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "supply",
+          "to": "aircraft",
+          "kind": "supplies",
+          "effect": "consumables_and_return_service",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "escort",
+          "to": "objective",
+          "kind": "protects",
+          "effect": "objective_continuity",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        }
+      ],
+      "activation": "only_after_scene_binding_validation"
+    },
+    {
+      "id": "gulf_guinea_services",
+      "region_id": "gulf_guinea",
+      "nodes": [
+        {
+          "id": "tanker",
+          "binding_selector": "role:tanker",
+          "service": "distress_source",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "escort",
+          "binding_selector": "role:escort",
+          "service": "surface_protection",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "rescue",
+          "binding_selector": "role:rescue",
+          "service": "search_rescue",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "harbor",
+          "binding_selector": "service:authorized_safe_destination",
+          "service": "safe_arrival",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "clinic",
+          "binding_selector": "feature:hospital",
+          "service": "medical_capacity",
+          "optional": true,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        }
+      ],
+      "edges": [
+        {
+          "from": "tanker",
+          "to": "rescue",
+          "kind": "requests",
+          "effect": "assistance_objective",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "escort",
+          "to": "rescue",
+          "kind": "protects",
+          "effect": "safe_assistance_window",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "rescue",
+          "to": "harbor",
+          "kind": "routes_to",
+          "effect": "rescue_transport",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "harbor",
+          "to": "clinic",
+          "kind": "routes_to",
+          "effect": "patient_transfer_if_capacity_exists",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        }
+      ],
+      "activation": "only_after_scene_binding_validation"
+    },
+    {
+      "id": "aden_red_sea_services",
+      "region_id": "aden_red_sea",
+      "nodes": [
+        {
+          "id": "convoy",
+          "binding_selector": "role:convoy",
+          "service": "humanitarian_transport",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "escort",
+          "binding_selector": "role:escort",
+          "service": "surface_protection",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "link",
+          "binding_selector": "service:shared_observation_link",
+          "service": "communications",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "quay",
+          "binding_selector": "role:quay",
+          "service": "berthing",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "clinic",
+          "binding_selector": "role:clinic",
+          "service": "medical_capacity",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "supply",
+          "binding_selector": "service:authorized_supply_source",
+          "service": "replenishment",
+          "optional": true,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        }
+      ],
+      "edges": [
+        {
+          "from": "escort",
+          "to": "convoy",
+          "kind": "protects",
+          "effect": "protected_passage",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "link",
+          "to": "escort",
+          "kind": "reports_via",
+          "effect": "shared_picture_age",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "convoy",
+          "to": "quay",
+          "kind": "routes_to",
+          "effect": "arrival_and_queue",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "quay",
+          "to": "clinic",
+          "kind": "supplies",
+          "effect": "delivered_medical_manifest",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "supply",
+          "to": "escort",
+          "kind": "supplies",
+          "effect": "readiness_after_verified_delivery",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        }
+      ],
+      "activation": "only_after_scene_binding_validation"
+    },
+    {
+      "id": "eastern_mediterranean_services",
+      "region_id": "eastern_mediterranean",
+      "nodes": [
+        {
+          "id": "road",
+          "binding_selector": "feature:road",
+          "service": "ground_access",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "assembly",
+          "binding_selector": "role:assembly",
+          "service": "evacuation",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "quay",
+          "binding_selector": "role:quay",
+          "service": "berthing",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "transport",
+          "binding_selector": "role:transport",
+          "service": "humanitarian_transport",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "clinic",
+          "binding_selector": "role:clinic",
+          "service": "medical_capacity",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "supply",
+          "binding_selector": "role:supply",
+          "service": "logistics_transport",
+          "optional": true,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        }
+      ],
+      "edges": [
+        {
+          "from": "road",
+          "to": "assembly",
+          "kind": "routes_to",
+          "effect": "people_arrival_rate",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "assembly",
+          "to": "quay",
+          "kind": "workflow",
+          "effect": "boarding_queue",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "quay",
+          "to": "transport",
+          "kind": "workflow",
+          "effect": "embarkation_rate",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "transport",
+          "to": "clinic",
+          "kind": "routes_to",
+          "effect": "patient_arrival_if_authorized",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "supply",
+          "to": "clinic",
+          "kind": "supplies",
+          "effect": "consumable_availability",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        }
+      ],
+      "activation": "only_after_scene_binding_validation"
+    },
+    {
+      "id": "malacca_singapore_services",
+      "region_id": "malacca_singapore",
+      "nodes": [
+        {
+          "id": "traffic",
+          "binding_selector": "role:trade",
+          "service": "civil_transit",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "inspection",
+          "binding_selector": "role:mine_service",
+          "service": "mine_inspection",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "channel",
+          "binding_selector": "zone:chokepoint",
+          "service": "navigation_capacity",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "arrival",
+          "binding_selector": "service:authorized_cargo_receiver",
+          "service": "supply_receipt",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "cable",
+          "binding_selector": "role:cable",
+          "service": "cable_connection",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        },
+        {
+          "id": "link",
+          "binding_selector": "service:shared_observation_link",
+          "service": "communications",
+          "optional": false,
+          "binding_source": "existing_or_explicitly_authorized_scene_entity",
+          "capacity_unit": "provided_by_service_profile",
+          "known_state": "knowledge_projection"
+        }
+      ],
+      "edges": [
+        {
+          "from": "inspection",
+          "to": "channel",
+          "kind": "verifies",
+          "effect": "known_hazard_state",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "traffic",
+          "to": "channel",
+          "kind": "routes_to",
+          "effect": "channel_queue",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "channel",
+          "to": "arrival",
+          "kind": "routes_to",
+          "effect": "delivery_time",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        },
+        {
+          "from": "cable",
+          "to": "link",
+          "kind": "requires",
+          "effect": "linked_communications_only",
+          "apply": "existing_service_event_once",
+          "flow_units": "validate_if_quantities_are_combined"
+        }
+      ],
+      "activation": "only_after_scene_binding_validation"
+    }
+  ],
+  "regional_arcs": [
+    {
+      "id": "port_continuity",
+      "region_id": "europe_ports",
+      "mission_profile_ids": [
+        "port_recovery"
+      ],
+      "service_graph_id": "europe_ports_services",
+      "required_node_ids": [
+        "energy",
+        "port",
+        "quay",
+        "relay",
+        "road",
+        "receiver"
+      ],
+      "trigger_crisis_ids": [
+        "port_blackout",
+        "manifest_corruption"
+      ],
+      "dilemma": "Réserver une équipe pour la cause ou assurer la continuité d’un flux essentiel.",
+      "options": [
+        {
+          "id": "repair_cause",
+          "label": "Rétablir le service affecté",
+          "benefit": "Capacité durable du port",
+          "physical_cost_or_delay": "Équipe et pièces occupées pendant l’intervention",
+          "completion_signal": "port.power_recovery_verified",
+          "followup_candidates": [
+            "logistics_delay"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        },
+        {
+          "id": "maintain_flow",
+          "label": "Maintenir un flux prioritaire valide",
+          "benefit": "Livraison essentielle protégée",
+          "physical_cost_or_delay": "Traitement limité et réparation différée",
+          "completion_signal": "port.safe_manual_service_verified",
+          "followup_candidates": [
+            "manifest_corruption"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        }
+      ],
+      "stabilization": "Le service rétabli réduit les files par leur débit effectif ; une livraison reçue modifie le stock du destinataire.",
+      "auto_chain": false,
+      "random_truth_rewrite": false
+    },
+    {
+      "id": "asw_watch_and_return",
+      "region_id": "north_atlantic",
+      "mission_profile_ids": [
+        "deep_hunt"
+      ],
+      "service_graph_id": "north_atlantic_services",
+      "required_node_ids": [
+        "escort",
+        "link",
+        "track",
+        "objective"
+      ],
+      "trigger_crisis_ids": [
+        "subsurface_contact",
+        "layer_contact_loss"
+      ],
+      "dilemma": "Prolonger une collecte compatible ou rétablir la disponibilité des moyens tout en protégeant l’objectif.",
+      "options": [
+        {
+          "id": "continue_collection",
+          "label": "Affecter un moyen disponible à la collecte",
+          "benefit": "Indice récent possible",
+          "physical_cost_or_delay": "Temps et consommables de ce moyen",
+          "completion_signal": "asw.tracking_objective_verified",
+          "followup_candidates": [
+            "layer_contact_loss"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        },
+        {
+          "id": "recover_and_cover",
+          "label": "Récupérer le moyen et maintenir la couverture disponible",
+          "benefit": "Retour et service rendus possibles",
+          "physical_cost_or_delay": "Collecte aérienne temporairement réduite si ce moyen était engagé",
+          "completion_signal": "asw.monitoring_barrier_verified",
+          "followup_candidates": [
+            "communications_outage"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        }
+      ],
+      "stabilization": "Le suivi et les retours utilisent les mêmes unités, stocks, rapports et horaires que la scène ; la piste peut rester incertaine.",
+      "auto_chain": false,
+      "random_truth_rewrite": false
+    },
+    {
+      "id": "distress_and_safe_arrival",
+      "region_id": "gulf_guinea",
+      "mission_profile_ids": [
+        "tanker_held"
+      ],
+      "service_graph_id": "gulf_guinea_services",
+      "required_node_ids": [
+        "tanker",
+        "escort",
+        "rescue",
+        "harbor"
+      ],
+      "trigger_crisis_ids": [
+        "tanker_distress",
+        "boarding_report"
+      ],
+      "dilemma": "Répartir l’assistance immédiate et la protection du transfert vers un accueil sûr.",
+      "options": [
+        {
+          "id": "assist_now",
+          "label": "Engager une assistance vérifiée",
+          "benefit": "Personnes prises en charge",
+          "physical_cost_or_delay": "Moyens de secours engagés et trajet restant",
+          "completion_signal": "tanker.rescue_objective_verified",
+          "followup_candidates": [
+            "medical_emergency"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        },
+        {
+          "id": "stabilize_and_protect",
+          "label": "Stabiliser avec les moyens valides et protéger le transit",
+          "benefit": "Fenêtre de transfert préparée",
+          "physical_cost_or_delay": "Délai de prise en charge complète",
+          "completion_signal": "tanker.crew_stabilization_verified",
+          "followup_candidates": [
+            "ship_machinery_failure"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        }
+      ],
+      "stabilization": "Les personnes et le navire gardent leur état ; l’arrivée sûre et la fin du besoin médical sont deux objectifs suivis.",
+      "auto_chain": false,
+      "random_truth_rewrite": false
+    },
+    {
+      "id": "convoy_protection_and_delivery",
+      "region_id": "aden_red_sea",
+      "mission_profile_ids": [
+        "humanitarian_convoy"
+      ],
+      "service_graph_id": "aden_red_sea_services",
+      "required_node_ids": [
+        "convoy",
+        "escort",
+        "link",
+        "quay",
+        "clinic"
+      ],
+      "trigger_crisis_ids": [
+        "convoy_drone_alert",
+        "communications_outage"
+      ],
+      "dilemma": "Répartir l’escorte entre le passage protégé et les soutiens planifiés.",
+      "options": [
+        {
+          "id": "protect_passage",
+          "label": "Maintenir la protection du convoi",
+          "benefit": "Protection pendant la progression",
+          "physical_cost_or_delay": "Autres tâches de cette escorte différées",
+          "completion_signal": "air.protection_objective_verified",
+          "followup_candidates": [
+            "medical_emergency"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        },
+        {
+          "id": "adapt_and_support",
+          "label": "Utiliser un passage autorisé et réaffecter un soutien disponible",
+          "benefit": "Accueil ou continuité améliorés",
+          "physical_cost_or_delay": "Trajet ou arrivée retardés",
+          "completion_signal": "air.alternative_passage_verified",
+          "followup_candidates": [
+            "logistics_delay"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        }
+      ],
+      "stabilization": "Le convoi poursuit son trajet A–B et son bilan de pertes initial ; le fret ne devient disponible qu’après réception.",
+      "auto_chain": false,
+      "random_truth_rewrite": false
+    },
+    {
+      "id": "evacuation_care_and_access",
+      "region_id": "eastern_mediterranean",
+      "mission_profile_ids": [
+        "evacuation_watch"
+      ],
+      "service_graph_id": "eastern_mediterranean_services",
+      "required_node_ids": [
+        "road",
+        "assembly",
+        "quay",
+        "transport",
+        "clinic"
+      ],
+      "trigger_crisis_ids": [
+        "evacuation_surge",
+        "ground_access_blocked",
+        "berth_fire"
+      ],
+      "dilemma": "Affecter les capacités à la remise en état du passage ou à une chaîne de soutien alternative.",
+      "options": [
+        {
+          "id": "restore_access",
+          "label": "Rétablir l’accès ou le quai concerné",
+          "benefit": "Débit nominal accessible après vérification",
+          "physical_cost_or_delay": "Équipe et pièces occupées",
+          "completion_signal": "ground.access_recovery_verified",
+          "followup_candidates": [
+            "medical_emergency"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        },
+        {
+          "id": "alternate_flow",
+          "label": "Organiser une chaîne alternative autorisée",
+          "benefit": "Flux prioritaire maintenu",
+          "physical_cost_or_delay": "Capacité et trajet propres à cette variante",
+          "completion_signal": "evacuation.support_access_verified",
+          "followup_candidates": [
+            "logistics_delay"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        }
+      ],
+      "stabilization": "Les files de personnes et les capacités de soin sont conservées ; une capacité rétablie permet des embarquements effectifs.",
+      "auto_chain": false,
+      "random_truth_rewrite": false
+    },
+    {
+      "id": "channel_inspection_and_flow",
+      "region_id": "malacca_singapore",
+      "mission_profile_ids": [
+        "beneath_strait"
+      ],
+      "service_graph_id": "malacca_singapore_services",
+      "required_node_ids": [
+        "traffic",
+        "inspection",
+        "channel",
+        "arrival",
+        "cable",
+        "link"
+      ],
+      "trigger_crisis_ids": [
+        "mine_suspect",
+        "navigation_conflict"
+      ],
+      "dilemma": "Affecter l’inspection au passage ou maintenir les flux sur une route alternative valide.",
+      "options": [
+        {
+          "id": "inspect",
+          "label": "Vérifier le danger signalé",
+          "benefit": "Incertitude réduite selon les rapports",
+          "physical_cost_or_delay": "Moyen d’inspection et chenal éventuellement réservés",
+          "completion_signal": "mine.inspection_verified",
+          "followup_candidates": [
+            "navigation_conflict"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        },
+        {
+          "id": "reroute",
+          "label": "Protéger un passage alternatif autorisé",
+          "benefit": "Livraisons essentielles maintenues",
+          "physical_cost_or_delay": "Détour et attente calculés",
+          "completion_signal": "mine.safe_alternative_verified",
+          "followup_candidates": [
+            "logistics_delay"
+          ],
+          "prerequisite": "authorized means, stock, compatible route and objective validator",
+          "completion": "verified_by_existing_world_services"
+        }
+      ],
+      "stabilization": "Les arrivées, files et rapports évoluent dans le monde ; une inspection ne réinitialise pas le trafic ni les retards.",
+      "auto_chain": false,
+      "random_truth_rewrite": false
+    }
+  ],
+  "selection_contract": {
+    "uses_base_director": true,
+    "same_26_crises": true,
+    "new_alerts_do_not_define_depth": true,
+    "optional_failure_does_not_cancel_mandatory_consequence": true,
+    "response_feasibility": "world travel, readiness, stock, control rights and known response margin"
+  },
+  "presentation": {
+    "essential_fields": [
+      "current_objective",
+      "known_obstacle",
+      "next_available_means"
+    ],
+    "details": [
+      "inventory",
+      "readiness",
+      "service_dependencies",
+      "known_observation_age"
+    ],
+    "show_material_constraints_before_confirmation": true,
+    "vision_disks": "filled_360",
+    "orders_pause": "owned_reason_covers_entire_order_path"
+  },
+  "invariants": {
+    "action_tokens": false,
+    "decision_scores": true,
+    "speed_mode": "slow_only",
+    "hex_grid": true,
+    "vision_disks": "filled_360",
+    "asw_targetable_at_localization_confidence": 0.9,
+    "special_forces_host": "compatible_warship_only",
+    "fiction_banner": false
+  },
+  "integration_stages": [
+    {
+      "id": "world_integrity",
+      "systems": [
+        "actor_memory",
+        "knowledge_flow"
+      ],
+      "deliverable": "stable identities, placements, pause and event provenance"
+    },
+    {
+      "id": "one_chain_per_region",
+      "systems": [
+        "physical_logistics",
+        "unit_availability",
+        "service_network"
+      ],
+      "deliverable": "one complete validated service chain in each active region"
+    },
+    {
+      "id": "persistent_consequences",
+      "systems": [
+        "functional_damage",
+        "causal_pacing",
+        "mission_outcomes"
+      ],
+      "deliverable": "functional repair, causal branches and campaign persistence"
+    },
+    {
+      "id": "readability_and_balance",
+      "systems": [],
+      "deliverable": "paired seeded playtests, causal briefing and human playtests"
+    }
+  ],
+  "acceptance_cases": [
+    "stock_conservation",
+    "one_physical_task_per_unit",
+    "reservation_release",
+    "berth_queue_capacity",
+    "dated_reports_after_link_recovery",
+    "host_unavailable",
+    "authorized_alternate_recovery",
+    "partial_repair",
+    "reload_no_double_effects",
+    "same_seed_command_counterfactuals",
+    "convoy_half_losses_once",
+    "asw_confidence_threshold_distinct_from_contour"
+  ],
+  "migration_contract": {
+    "from_revision": 1,
+    "to_revision": 2,
+    "stocks": "preserve_known_quantities; no_refill",
+    "unknown_quantity": "retain_unknown_or_explicit_guarded_migration",
+    "services": "bind_existing_authorized_capacity_only",
+    "ledger": "preserve_transfer_and_reservation_identities"
+  }
+}

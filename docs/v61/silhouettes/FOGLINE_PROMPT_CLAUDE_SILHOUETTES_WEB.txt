@@ -1,0 +1,19 @@
+Tu travailles sur FOGLINE. Intègre cette sélection de silhouettes issues de sources Web dans la charte desktop existante.
+
+Lis d’abord LISEZ_MOI.txt, sources-silhouettes-web.json et CREDITS_ET_LICENCES.txt. Le dossier contient 13 SVG : il ne remplace pas toute la bibliothèque. Inspecte le catalogue du projet avant de définir les correspondances. Ne fabrique aucune classe absente.
+
+1. Utilise les profils détaillés dans le menu contextuel et la fiche de l’unité, dans un espace d’environ 300 à 420 px. Garde le rapport largeur/hauteur avec object-fit:contain. Ne coupe pas les mâts, rotors ou canons. Fond graphite #10191d, silhouette menthe #c1d6ce. Les SVG contiennent currentColor et une couleur par défaut ; pour les recolorer via CSS, utiliser un SVG intégré/sanitisé ou une variante précolorée. Une couleur CSS sur la balise img ne traverse pas son document SVG.
+
+2. Sur la carte, utilise uniquement les vues marquées map et respecte orientation=up. Les fichiers de profils sont réservés aux fiches ; conserve le symbole tactique générique quand aucune vue de dessus exacte n’est disponible. En zoom lointain, conserve les pictogrammes tactiques lisibles plutôt qu’un dessin devenu minuscule. Ces seuils sont des choix d’interface, pas une modification des portées.
+
+3. Associe seulement les identités compatibles : Charles de Gaulle à Charles de Gaulle, Mistral à Mistral, Le Triomphant à Le Triomphant, Rafale à Rafale, P-8A à P-8A, SH-60B à SH-60B. Aucun alias SH-60B→MH-60R, Triomphant→Suffren, Nimitz→Ford ou Leopard→Abrams. Si la variante du catalogue est plus précise que le dessin, déclare cette limite dans les données et utilise un repli de famille si nécessaire.
+
+4. Le résolveur visuel ne doit lire que l’état connu du joueur. Un contact inconnu conserve un symbole générique. N’affiche une silhouette de classe qu’après identification de cette classe. La certitude de localisation ASM à 90 % autorise la cible selon les règles du jeu, sans révéler automatiquement la classe ou l’hostilité. Conserve les cadres d’affiliation indépendants du type d’unité.
+
+5. Préserve les disques de vision remplis à la sélection, la pause à l’ouverture du menu contextuel et sa durée pendant le choix d’ordre, les scores de décision et l’allure lente unique. Aucun token ni changement de règle de déplacement. Aucun bandeau « scénario fictif » ou « exercice fictif » à réintroduire.
+
+6. Copie les SVG dans les ressources locales du projet : ne charge pas les fichiers depuis Commons ou Openclipart à l’exécution. Conserve une entrée auteur, URL de source, licence, lien de licence, variante et modifications pour chaque fichier. Publie les adaptations CC BY-SA sous la licence correspondante ; ne les présente pas comme CC0. Ajoute les crédits dans l’écran Crédits du jeu.
+
+7. Les fichiers references sont des documents de recherche. Le PNG Arleigh Burke Flight I n’est pas un dessin Flight IIA/III. Le F-35 n’a qu’une URL de référence ; aucun SVG original n’est livré. Aucun MQ-9 ni profil FREMM exact n’est inclus. Ne prétends pas que les 130 références précédentes sont remplacées.
+
+Vérifie le rendu à 1440p et 4K, les proportions, l’absence de fond opaque, les capteurs de souris sur les SVG décoratifs (pointer-events:none), l’orientation des vues map et l’absence de révélation d’identité adverse. Donne la liste des fichiers effectivement raccordés et celle des replis restants. Ne modifie pas les performances des unités pour les adapter au dessin.

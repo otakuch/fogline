@@ -1,0 +1,98 @@
+FOGLINE — PROFONDEUR DE JEU INSPIRÉE DE FALLING FRONTIER
+Analyse et adaptation — Révision 2 — 1er décembre 2026
+
+BASE DE L’ANALYSE
+
+La vidéo jointe, videoplayback.m4v, dure environ 16 min 37 s et possède une image de 640 × 360 pixels. L’examen visuel repose sur 17 vues réparties dans la vidéo et sur quatre vues détaillées à 04:10, 05:10, 09:10 et 12:10. Ce document distingue les observations visuelles, les systèmes annoncés par les sources officielles et les propositions originales pour FOGLINE. Il ne constitue pas un compte rendu de partie jouée à Falling Frontier.
+
+À 04:10, on observe une unité sélectionnée, un panneau de commandes latéral, des cercles et une destination préparée avec confirmation. À 05:10 et 09:10, les déplacements sont représentés à l’échelle de plusieurs unités, avec trajectoires, obstacles et distances visibles. À 12:10, la scène montre des effets de tirs et des trajectoires tout en gardant un accès au panneau d’unité. Ces images établissent la façon de présenter la décision et le combat ; elles ne suffisent pas à mesurer les règles internes de logistique ou de collision.
+
+Les présentations officielles annoncent une importance forte du renseignement et de la logistique, des capteurs actifs et passifs, des sous-systèmes endommageables, des configurations de vaisseaux et des équipages différenciés. Les pages consultées présentent encore le titre comme à venir. L’analyse retient ces systèmes annoncés, sans leur attribuer un équilibre final vérifié.
+
+Sources primaires consultées le 1er décembre 2026 :
+— Éditeur : https://www.hoodedhorse.com/games/falling-frontier
+— Présentation officielle sur Steam : https://store.steampowered.com/app/1280190/Falling_Frontier/
+— Développeur : https://stutterfoxstudios.com/
+
+CE QUE L’ON ADAPTE À FOGLINE
+
+1. Renseignement utile dans le temps.
+Le choix dépend de ce qui est connu, de la qualité d’une mesure et de sa fraîcheur. Pour FOGLINE, chaque piste conserve sa provenance. Une liaison perturbée retarde les rapports et la carte thermique ASM évolue avec le temps simulé. Le joueur peut chercher un meilleur indice ou protéger un objectif avec l’information disponible.
+
+2. Logistique située sur la carte.
+Des stocks, des transports, un quai et une destination doivent former une chaîne valide. Une unité disponible possède les consommables adaptés à sa tâche. Pour FOGLINE, une escorte peut protéger une livraison qui conditionne ensuite la continuité d’un hôpital ou la remise en service d’un hélicoptère.
+
+3. Dégâts ayant un sens fonctionnel.
+Une avarie est reliée à une capacité. Un capteur endommagé modifie la collecte. Une liaison indisponible affecte les échanges. Un pont d’envol fermé empêche les mouvements aériens concernés. La conséquence devient une contrainte à traiter dans les missions, avec un état lisible et un besoin de réparation vérifié.
+
+4. Complémentarité des moyens.
+Un groupe couvre plusieurs besoins : observer, protéger, transporter, secourir et réparer. Son efficacité dépend de ses membres présents et de leurs réserves. Dans FOGLINE, réserver un hélicoptère pour une évacuation signifie qu’il ne mène pas simultanément une recherche ASM ailleurs.
+
+5. Infrastructures qui structurent le scénario.
+Un port, un relais, un hôpital ou un accès terrestre fournit un service concret. Sa dégradation modifie les capacités du théâtre et peut rendre un autre problème éligible. Une remise en service change réellement les possibilités suivantes.
+
+6. Personnel et continuité.
+Les équipes sont liées à des compétences, à des affectations et à une disponibilité. Une équipe de secours engagée doit être relevée avant une autre intervention. Les états de relève et de remise en condition suivent le temps prévu par la mission ou la campagne. Les personnes secourues conservent une destination et une capacité d’accueil.
+
+7. Choix spatiaux lisibles.
+Le joueur prépare une route, voit les contraintes connues et confirme un ordre. FOGLINE conserve ses hexagones, sa pause d’ordres, sa carte semi-3D et les disques de vision pleins. La présentation rend visibles les conséquences de la décision avec les données du même moteur.
+
+LA BOUCLE DE JEU PROPOSÉE
+
+Préparer les rôles et les réserves ; observer le théâtre ; interpréter les indices ; affecter les moyens ; exécuter les ordres ; vérifier les effets ; remettre les moyens en disponibilité. Les crises traversent cette boucle au lieu d’en constituer toutes les étapes.
+
+Une décision intéressante crée un compromis entre deux besoins légitimes. Protéger un ravitailleur peut limiter l’escorte disponible pour le convoi. Maintenir une collecte ASM peut retarder le retour de son hélicoptère. Réparer un quai peut immobiliser l’équipe qui aurait rétabli une alimentation secondaire. Le joueur doit pouvoir lire les conséquences connues et les incertitudes avant de confirmer.
+
+Les ressources sont physiques : carburant, munitions compatibles, bouées, pièces de réparation, consommables médicaux et fret humanitaire. Les capacités de quai, de soin et d’emport sont des limites de service. Les jetons et les points d’action restent supprimés.
+
+EXEMPLE : CONVOI HUMANITAIRE EN MER ROUGE
+
+Le plan initial lie quatre navires protégés, leur destination, l’escorte, les secours et une source d’approvisionnement autorisée. Un soutien supplémentaire n’existe que s’il figure dans le plan de mission. La route A–B et les capacités d’accueil sont vérifiées.
+
+Le trafic progresse. Une approche aérienne non identifiée est rapportée. Une liaison peut être affectée par un incident simulé, ce qui retarde les rapports partagés. Ces faits peuvent amener le joueur à maintenir la progression, modifier la route ou réaffecter un moyen disponible.
+
+Si le passage est protégé, le convoi conserve sa progression et ses stocks. Si la destination est encombrée, la file d’attente augmente l’exposition et retarde le déchargement. Un quai rétabli ou un autre point autorisé ouvre une branche de stabilisation.
+
+Un navire endommagé peut nécessiter un secours et occuper une capacité d’accueil. Il ne devient pas automatiquement une perte au sens du seuil de convoi. La deuxième perte confirmée parmi les quatre navires initiaux déclenche une seule fois la crise obligatoire de 50 %. L’arrivée, les survivants, le fret et les pertes restent des résultats distincts.
+
+EXEMPLE : CHASSE ASM DANS L’ATLANTIQUE NORD
+
+Une escorte et les moyens aériens autorisés commencent avec leurs stocks, leur porteur et leur plan de retour. Un rapport initial ouvre une zone probable. Les observations effectivement livrées par les bouées et les sonars alimentent la carte thermique.
+
+Le joueur doit décider entre poursuivre une collecte, repositionner un autre capteur compatible ou maintenir la protection d’un objectif. Un hélicoptère qui revient au porteur quitte temporairement la collecte. Les bouées déjà opérationnelles continuent selon leur autonomie et leurs liaisons.
+
+Une rupture de liaison peut rendre la piste partagée plus ancienne tandis que le capteur conserve des rapports locaux. La reconnexion transmet des observations datées : la localisation est recalculée à l’instant courant, avec son incertitude.
+
+Une confiance de localisation atteignant 90 % rend la piste ciblable. Ce score reste distinct du contour de masse à 90 %. L’affiliation et les conditions de tir conservent leurs services. Le passage sous le seuil retire la ciblabilité. Une classification biologique étayée ou une protection réussie peuvent produire une bonne décision sans engagement.
+
+EXEMPLE : ÉVACUATION EN MÉDITERRANÉE ORIENTALE
+
+Les accès terrestres, le quai, les transports et l’hôpital forment un flux de personnes. Chaque capacité est exprimée dans une unité compatible pour calculer son débit. Les files conservent les personnes en attente, leurs destinations et les priorités connues.
+
+Un accès interrompu réduit le nombre de personnes qui atteignent le rassemblement. Un incident au quai réduit les embarquements. L’hôpital peut recevoir une demande supplémentaire. Le joueur réaffecte les équipes ou utilise une solution autorisée, avec ses délais.
+
+La crise se transforme selon les résultats. Un accès rouvert peut désengorger l’évacuation. Un retard peut générer un besoin médical réel. La livraison des consommables peut rétablir une capacité de soin. Le directeur ne force pas toutes ces branches à chaque partie.
+
+SIGNATURES RÉGIONALES
+
+Europe continentale : dépendances du port, vérification documentaire, énergie et continuité des services.
+Atlantique Nord : fraîcheur du renseignement, retour des moyens, écoute, câbles et conditions du milieu.
+Golfe de Guinée : assistance maritime, identification des approches, remorquage et acheminement des secours.
+Aden et mer Rouge : protection d’un passage, liaisons, convoyage et capacité d’arrivée.
+Méditerranée orientale : circulation des personnes, quai, hôpital, accès et appui depuis la mer.
+Malacca et Singapour : capacité du chenal, inspection, navigation, livraison et continuité des câbles.
+
+Dans chaque région, les moyens, infrastructures et services doivent être présents sur une variante de carte valide. La signature modifie les préférences et les dépendances ; elle ne permet aucune création gratuite d’unité ou d’infrastructure.
+
+MISE EN PLACE ET PRIORITÉS
+
+Étape 1 : états du monde persistants, contrats d’événements, connaissance, pause, identités et placement cohérent des scènes.
+Étape 2 : ressources physiques, disponibilité des unités, capacités d’accueil et flux de service. Ajouter d’abord une chaîne complète par région.
+Étape 3 : dommages fonctionnels et réparation, arcs causaux, mémoire des acteurs et continuation de campagne.
+Étape 4 : présentation des choix, débrief causal et réglage du rythme sur plusieurs graines, puis playtests humains.
+
+L’interface garde trois informations principales : objectif actuel, obstacle connu et prochain moyen disponible. Le dossier expose les détails du flux, des stocks et des dépendances. Une contrainte importante doit être visible au moment de donner l’ordre.
+
+PORTÉE DE CETTE RÉVISION
+
+Les données de la révision 2 précisent les systèmes et leurs liens avec le catalogue des 26 crises. Le prompt enrichi décrit les raccordements et les critères de réception. Les contrôles effectués portent sur l’intégrité des fichiers et leurs références. Les performances, les collisions et la profondeur ressentie exigent une intégration et des parties dans le jeu.

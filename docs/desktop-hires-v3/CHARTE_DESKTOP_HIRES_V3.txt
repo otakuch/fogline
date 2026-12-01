@@ -1,0 +1,96 @@
+FOGLINE — CHARTE DESKTOP HI-RES V3
+30 novembre 2026
+
+DIRECTION
+
+Une scène maritime contemporaine occupe l’essentiel de l’écran. Les panneaux utilisent un fond graphite opaque et un en-tête gris menthe. Le cyan sert à la sélection, à la vision et au focus. L’ambre indique la pause ou une restriction connue. Les pictogrammes, les noms d’unités, les classes et les commandes viennent des profils du jeu.
+
+Le concept adapte les principes de hiérarchie, d’espace disponible et de panneaux compacts observés dans les trois références fournies par l’utilisateur. La scène maritime, les modèles représentés et la composition FOGLINE sont une proposition illustrée.
+
+LIVRABLES ET RÉSOLUTIONS
+
+FOGLINE_CONCEPT_DESKTOP.png est un concept illustré de 1672 × 941 pixels. La génération d’image sert à montrer le rendu de scène, la composition et le panneau de la frégate.
+
+FOGLINE_MENUS_UNITES_DESKTOP_4K.png est une planche native de composants en 3840 × 2160 pixels. FOGLINE_MENUS_UNITES_DESKTOP.svg en fournit la source vectorielle dans un repère de 1440 × 810. La composition des quatre exemples permet de comparer leurs commandes.
+
+Les tailles de contrôle du CSS concernent le vrai composant desktop. Le SVG de comparaison présente les cartes à une échelle réduite commune. Le CSS doit être raccordé au jeu et à ses événements.
+
+COMPOSITION DU JEU
+
+Cette règle de marque remplace les anciennes consignes sur le bandeau permanent d’avertissement. Son composant, ses traductions et ses descriptions accessibles sont retirés.
+
+En haut à gauche figure FOGLINE. Le titre de mission et le théâtre occupent la zone centrale. L’heure, l’état du temps et l’accès au journal restent alignés à droite.
+
+Le panneau d’unité se place à droite avec une marge de 24 px. Sa largeur de départ est 380 px, adaptable entre 360 et 420 px selon le contenu. Son placement évite l’unité sélectionnée, les menaces connues et les alertes prioritaires. Si la fenêtre manque de hauteur, le corps défile et garde l’en-tête ainsi que la fermeture accessibles.
+
+Une sélection simple ouvre la fiche compacte avec identité, état, ordre courant et accès aux ordres. Le clic droit, le bouton Ordres, le clavier ou le tactile ouvrent le parcours complet et sa pause automatique.
+
+Une bande basse compacte donne accès aux unités contrôlées et au dernier événement utile. Le journal conserve les événements détaillés et les scores de décision.
+
+MENU CONTEXTUEL
+
+L’en-tête porte un pictogramme de type, l’identifiant, la classe ou le rôle connu, le statut AMI et une fermeture d’au moins 44 × 44 px. Le corps présente deux lignes utiles d’état et d’ordre.
+
+Les onglets Ordres, Capteurs et Armement apparaissent selon les capacités exposées par le profil. Trois commandes prioritaires suffisent au premier niveau. Tous les ordres ouvre le reste dans le même panneau. Les paramètres, le choix d’un capteur et le ciblage conservent Retour et Annuler.
+
+Chaque commande comporte une icône, un verbe, une précision utile et un chevron pour l’étape suivante. Une commande temporairement indisponible garde un motif visible. L’absence définitive d’une capacité retire sa commande.
+
+Les exemples F-01, S-01, H-01 et T-01 sont des données de maquette. Les unités du jeu peuvent utiliser d’autres noms, classes, montages et commandes. Le pays choisi change les profils et les capacités disponibles. Le menu utilise ces données et les droits de contrôle de la mission.
+
+TYPOGRAPHIE ET MESURES
+
+Inter est la police d’interface. IBM Plex Mono sert aux identifiants, à l’heure et aux petits états techniques. Les polices et leurs licences OFL sont incluses dans fonts/.
+
+Les commandes utilisent 18 px, les détails 14 px, les rôles 15 px et l’identifiant principal 28 px. Les contrôles ont une cible d’au moins 44 px. Une commande avec précision utilise environ 76 px de hauteur et peut s’agrandir si le texte le demande.
+
+Les espacements principaux suivent 8, 12, 16, 18 et 24 px. Les panneaux ont un rayon de 6 px, les actions de 3 px. Les surfaces sous les textes restent opaques. Les textures, les effets d’eau et l’éclairage restent dans la scène.
+
+PALETTE
+
+Fond #10191D
+Panneau #1A262B
+Action et surface secondaire #26363C
+Séparateur #41555E
+Texte #EDF2EF
+Texte secondaire #BAC8CD
+Texte atténué #A6B7BE
+En-tête d’identité #C1D6CE
+Texte sur l’en-tête #152B30
+Sélection, vision et focus #88D4E0
+Pause et restriction #EBC284
+Inconnu #AFBAC1
+Hostile confirmé #EDAAA6
+
+CONVENTIONS TACTIQUES
+
+Le type d’unité et son statut connu restent deux informations distinctes. Un contact inconnu utilise un cercle gris. Un neutre identifié utilise un carré cyan. Un suspect utilise un losange ambre pointillé. Un hostile confirmé utilise un double losange rouge. Une unité amie contrôlée porte AMI. La variante APP-6, lorsqu’elle existe dans le jeu, conserve son propre choix de notation.
+
+Une sélection d’unité contrôlée affiche le disque de vision plein sur 360°, rempli du centre au bord. Le cyan est utilisé à 18 % d’opacité avec un contour continu. En vue inclinée, le disque se projette sur le terrain ou la mer et devient une ellipse à l’écran. Sa géométrie vient du moteur et conserve la même portée physique qu’en 2D.
+
+Le calque reste présent pendant les ordres, les paramètres, le ciblage et après la fermeture tant que la sélection existe. Les exclusions connues sont hachurées. Les rayons de capteur connus se distinguent par leurs tracés et labels. Les portées d’armes utilisent leur couche dédiée. Les overlays ne capturent pas les clics destinés à la scène.
+
+Les contrôles Vision et Détection règlent seulement l’affichage des portées. Le mode réel des capteurs et leurs émissions passent par les commandes prévues à cet effet.
+
+PAUSE ET INTERACTION
+
+Le parcours d’ordres acquiert sa raison de pause avant le prochain pas de simulation. La même raison couvre les paramètres, le ciblage, la prévisualisation et la validation, y compris quand le panneau laisse place au choix dans la scène.
+
+La fermeture ou la fin du parcours libère sa propre raison. Les pauses manuelles, de crise et de tutoriel restent prises en compte. Un refus conserve le contexte de correction. La caméra et l’interface restent utilisables. La reprise respecte le temps de simulation et les modes de jeu.
+
+Le clic qui ferme le menu est consommé. Le glisser déplace la caméra selon la convention du jeu. Les clics sur le panneau restent dans le panneau. La sélection, l’unité qui reçoit l’ordre et sa cible sont des états distincts. Le dispatch revalide la capacité et les droits de contrôle.
+
+NETTETÉ À L’ÉCRAN
+
+La taille des textes et des contrôles reste exprimée en pixels CSS. Le rendu DOM et les pictogrammes vectoriels suivent la densité de l’écran. Le canvas ou le rendu 3D ajuste séparément la taille de son buffer à la surface et au ratio de pixels choisi.
+
+Le jeu doit mesurer le coût de rendu aux résolutions visées et proposer une qualité de scène adaptée au matériel. Les coordonnées de clic et de raycast restent calculées depuis la boîte CSS du canvas. Les cercles conservent leurs dimensions dans le monde.
+
+RÈGLES DE JEU
+
+Les scores de décision, la suppression des jetons, l’allure lente unique, la grille hexagonale, les stocks et les règles de mission restent appliqués par le moteur. Les forces spéciales utilisent un navire de guerre compatible comme porteur. Les profils de pays, les alliés, les task groups, les crises et les sons gardent leurs services communs.
+
+PORTÉE DE LA LIVRAISON
+
+La planche SVG et son export 4K ont été inspectés visuellement. Les résolutions, les fichiers de police et les chemins du pack ont été vérifiés. Le concept maritime a reçu une correction du symbole inconnu et du pictogramme d’hélicoptère.
+
+Le CSS fournit les styles des composants. Le branchement au jeu, le comportement des onglets, le dispatch, la pause, les collisions de panneaux et les performances en partie restent à implémenter et à tester dans les sources actuelles.

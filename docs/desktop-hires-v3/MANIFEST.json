@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "file": "CHARTE_DESKTOP_HIRES_V3.txt",
+      "size": 8206,
+      "sha256": "3b952c780cd8497a7ef6a304d2c8cbd5465c79c98e48553a4e18ebc2e99edc05"
+    },
+    {
+      "file": "FOGLINE_CONCEPT_DESKTOP.png",
+      "size": 2034623,
+      "sha256": "dced4120b736a0fb60536a6ee53b5ea72d0914989ae2452fa89c2a1f18babfa5"
+    },
+    {
+      "file": "FOGLINE_MENUS_UNITES_DESKTOP.svg",
+      "size": 27503,
+      "sha256": "c622f17fa9c6e8337154f6c2cc4ba6fa1b4c2bdfb2086a04f7c07b2ca4eaa5f5"
+    },
+    {
+      "file": "FOGLINE_MENUS_UNITES_DESKTOP_4K.png",
+      "size": 515270,
+      "sha256": "1305e8a35a94b500f9f5843816a5382563aa56b5673a60ac572bbf0752b07b55"
+    },
+    {
+      "file": "FOGLINE_PROMPT_CLAUDE_DESKTOP_HIRES_V3.txt",
+      "size": 15116,
+      "sha256": "4e944cbc9f5a6edd2d6930ae1105dab02a6ab7a0f5f77b002ef6a124ff1f7609"
+    },
+    {
+      "file": "LISEZ_MOI.txt",
+      "size": 1113,
+      "sha256": "d2406e027af46fc7b8fb1663dc017b82539a893e22448cd1b505ac6222e33205"
+    },
+    {
+      "file": "SOURCES.txt",
+      "size": 586,
+      "sha256": "26ef9a6351beeafa196cfe6cd38464cf7f8c22f8af5aff82df288d87c1f35f6a"
+    },
+    {
+      "file": "VERIFICATIONS.json",
+      "size": 1339,
+      "sha256": "6922fe3f72270046d8722226fb80f8cb95a6c55c14c2e215c26fd04d10fe780a"
+    },
+    {
+      "file": "fogline-desktop-hires.css",
+      "size": 5295,
+      "sha256": "375c6f6cf702aa31558da7ecf27a05dd65d50227ccea7a79b4a736e2381c6f16"
+    },
+    {
+      "file": "fonts/IBMPlexMono-OFL.txt",
+      "size": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "file": "fonts/IBMPlexMono.ttf",
+      "size": 135580,
+      "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"
+    },
+    {
+      "file": "fonts/Inter-OFL.txt",
+      "size": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "file": "fonts/Inter.ttf",
+      "size": 876576,
+      "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+FOGLINE — PACK SCÉNARIOS DYNAMIQUES — RÉVISION 2
+1er décembre 2026
+
+CONTENU
+
+FOGLINE_PROMPT_CLAUDE_SCENARIOS_DYNAMIQUES_V1.txt : consignes complètes pour intégrer les scénarios, les crises régionales et leur mise en place dans le dépôt courant.
+
+catalogue_scenarios_regions_v1.json : données de conception structurées avec 6 régions, 10 profils de mission, 26 crises, 25 archétypes d’unités, 16 archétypes d’infrastructure, 5 types de marqueur et 11 recettes de scène.
+
+FOGLINE_ANALYSE_FALLING_FRONTIER_ET_GAMEPLAY_V2.txt : analyse visuelle de la vidéo, sources officielles et adaptations originales pour FOGLINE.
+
+mecaniques_profondeur_v2.json : 8 systèmes de profondeur, 6 ressources physiques, 6 graphes régionaux de services et 6 arcs de décision à raccorder.
+
+Les noms historiques V1 des fichiers principaux sont conservés pour continuer le même pack. Leur contenu porte désormais la révision 2, avec schema_version 2.0.0 pour les données. Le navire de soutien ajouté reste optionnel et exige un moyen réellement autorisé dans le plan de mission.
+
+Ce pack est prêt à être remis à Claude avec les sources du jeu et les catalogues US/France existants. Il constitue une spécification et un catalogue à raccorder. Il ne contient pas une modification déjà déployée sur le site FOGLINE.
+
+UTILISATION
+
+1. Lire le prompt, les instructions du dépôt et les contrats déjà implémentés.
+2. Relier les identifiants de profil aux missions existantes en conservant leurs identifiants historiques.
+3. Mapper les capacités, les signaux, les services et les ressources visuelles vers les composants réels du projet.
+4. Résoudre les ancrages de chaque carte et vérifier une variante de scène valide avant de rendre un profil disponible.
+5. Brancher le directeur sur le temps simulé, la connaissance, les objectifs, la pause et la sauvegarde.
+6. Exécuter les contrôles d’intégration et les playtests décrits dans le prompt.
+
+CONTRATS DU JSON
+
+status=integration_specification : ces données expriment un contrat de conception. Les sélecteurs et les identifiants de signal ne sont pas des fonctions exécutables déjà présentes dans le jeu.
+
+expected_features : caractéristiques à chercher dans une variante de région. Leur inscription n’en prouve pas l’existence sur une carte. Les infrastructures viennent d’objets présents ou d’ancrages explicitement configurés par l’auteur de la carte.
+
+scene_recipe_candidates : variantes possibles d’une mission. La recette câble d’atterrissement sert aux cartes où la liaison est représentée à terre. La recette câble en mer exige un segment et une zone navigable. Sélectionner une variante entièrement valide avant tout placement.
+
+near:ROLE : chercher dans le domaine physique compatible à proximité du rôle lié. Un navire associé à un port conserve une cellule d’eau ; une équipe à terre conserve un accès terrestre. Il ne s’agit pas de copier les coordonnées du rôle.
+
+host et embarked : porteur réellement autorisé, capacité disponible et équipement compatible. Une équipe de forces spéciales conserve son obligation de navire de guerre compatible.
+
+required_response_any : liste d’ensembles alternatifs. Toutes les capacités d’au moins un ensemble doivent être disponibles à travers des moyens coordonnables. Le mapping vérifie l’équipement, les réserves, les droits et les liaisons. Une équipe ou un navire ne reçoit pas une capacité simplement parce que le mot apparaît dans le catalogue.
+
+mission_tags_any : au moins un tag doit correspondre. La valeur * autorise tout profil qui remplit les autres prérequis. Les contraintes de région, d’objets et de moyens restent obligatoires.
+
+start_signal : événement observable ou rapport reçu. Si le directeur prépare un incident optionnel, il doit d’abord réserver et valider sa cause et ses acteurs, puis laisser les services métier produire les faits et rapports correspondants. Il ne fabrique pas une preuve indépendante ni un dégât au clic d’une fenêtre.
+
+completion_signal : fait émis par le moteur après vérification de l’objectif. Le clic d’une option n’émet pas directement ce signal. La deuxième réponse aboutit à contenu, avec une vérification finale ou des conséquences restantes ; une crise contenue continue de compter dans la charge active si elle demande une intervention.
+
+followup_candidates : suggestions causales à réévaluer, avec les mêmes contrôles de disponibilité et de rythme. Elles ne constituent pas une chaîne automatique.
+
+failure_effect : intention de conséquence à implémenter par les services métier et à appliquer une seule fois aux objets liés. Les chaînes de service et le bilan doivent rendre cette conséquence explicable.
+
+selection=mandatory_consequence : le fait physique déclenche la conséquence même au plafond ou sans capacité restante. Le contrôle de réponse ne filtre pas son apparition. L’interface propose les mesures encore possibles.
+
+Les délais et coefficients du pack sont des propositions de gameplay. Les marges de réponse doivent être calculées sur les chemins, l’allure lente et les temps du moteur. Aucune valeur n’est une performance de matériel réel ou une présence opérationnelle actuelle.
+
+EXEMPLE D’ÉVOLUTION : MÉDITERRANÉE ORIENTALE
+
+Préparation : réutiliser le quai, l’hôpital, la route et le point de rassemblement. Lier les transports, l’escorte, les équipes locales et les moyens autorisés. Vérifier les trajets et la capacité d’embarquement.
+
+Activité de fond : trafic civil, approche des transports et progression des groupes vers le point de rassemblement.
+
+Précurseur : un rapport signale une pression sur l’embarquement. Le joueur peut répartir les flux ou utiliser un accès de soutien disponible.
+
+Branche stabilisée : la capacité d’embarquement est vérifiée. Le départ progresse ; le directeur laisse une accalmie et les moyens continuent leurs tâches.
+
+Branche dégradée : un accès devient indisponible par un fait simulé. La capacité effective baisse. La logistique peut devenir une crise éligible ; elle ne se déclenche que si ses prérequis et une réponse réalisable existent.
+
+Autre branche : une approche aérienne est observée alors qu’un acteur et une réponse valides sont présents. L’escorte doit concilier protection et évacuation. Le rapport, l’identification et la réaction suivent les services du jeu.
+
+Convoi : si la moitié des navires initiaux est confirmée perdue, l’événement critique se produit une seule fois. La crise donne accès au secours des personnes et à la protection des navires restants.
+
+VÉRIFICATIONS DE CE PACK
+
+Effectuées : parsing du JSON, unicité des identifiants, références région–mission–crise, recettes et variantes, archétypes, préfixes des ancrages, liens de porteur et de proximité, nombre positif d’objets, renvois de crises, obligation de porteur des forces spéciales et présence des contrats de seuils.
+
+À effectuer dans le jeu : disponibilité réelle des capacités, résolution des ancrages, bathymétrie, chemins, collisions, délais, pause, sauvegarde, ressources visuelles, rythme et équilibre sur plusieurs graines. Aucun taux de réussite de mission n’est annoncé par ce pack.
+
+COMPLÉMENTS DE VÉRIFICATION DE LA RÉVISION 2
+
+Effectués : maintien des 26 identifiants de crise, liens des 8 systèmes, références des 6 graphes et des 6 arcs, existence des nœuds et arêtes, absence de cycle dans les dépendances requires, préservation des invariants FOGLINE et des recettes existantes.
+
+À effectuer dans le moteur : conservation effective des inventaires, réservations, affectations uniques, calcul de capacité avec unités compatibles, dommages fonctionnels, retards d’observation, retours, réparation, conséquences, comparaison de graines identiques et playtests humains. Le catalogue ne fournit pas de résultats de ces tests.

@@ -7,7 +7,8 @@
 | [milsymbol](https://github.com/spatialillusions/milsymbol) 3.0.5 | APP-6 symbols | MIT | `proto/milsymbol.LICENSE` |
 | [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas) | Coastlines and borders | Public domain, ISC for world-atlas | |
 | OpenStreetMap contributors, through [geo-maps](https://github.com/simonepri/geo-maps) earth-lands-100m 0.6.0 | Detailed coastlines (`proto/th/hicoast.json`) | ODbL 1.0, © OpenStreetMap contributors | |
-| IBM Plex and Saira Semi Condensed, through Google Fonts | Fonts, loaded at runtime | SIL OFL 1.1 | |
+| [Inter](https://github.com/google/fonts/tree/main/ofl/inter) and [IBM Plex Mono](https://github.com/google/fonts/tree/main/ofl/ibmplexmono), files from the pack FOGLINE Desktop Hi-Res V3 | Interface and data fonts, served beside the page (`assets/fonts/`, unmodified) since version 59 | SIL OFL 1.1 (`assets/fonts/Inter-OFL.txt`, `assets/fonts/IBMPlexMono-OFL.txt`; Reserved Font Name “Plex”) | |
+| Saira Semi Condensed, through Google Fonts | Fonts up to version 58 (no longer loaded since version 59) | SIL OFL 1.1 | |
 
 Mission illustrations (`assets/missions/`): eight fictional atmosphere scenes supplied by Naully Nicolas for the project (pack FOGLINE_MISSIONS_VISUELS_V1). They are not intelligence or evidence. Their licence is not stated here.
 
@@ -48,3 +49,18 @@ Les droits de ce pack n'ont pas été vérifiés ici : ils sont à confirmer par
 The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement. (https://www.dvidshub.net/about/copyright)
 
 Le statut de domaine public est celui affiché par DVIDS d'après le pack ; il n'a pas été revérifié page par page ici. La même liste et cette mention sont affichées dans le menu de partie (« Crédits des sons d'armes »).
+
+## Silhouettes issues de sources Web (version 61)
+
+`assets/silhouettes/` : 13 SVG du pack « FOGLINE Sélection silhouettes Web V1 » fourni par Naully Nicolas le 1er décembre 2026, avec `CREDITS_ET_LICENCES.txt` et `sources-silhouettes-web.json` (auteur, source, licence, modifications pour chaque fichier). Les fichiers sont servis à côté de la page, sans appel aux sites d'origine. Les licences indiquées sont celles du pack ; elles n'ont pas été revérifiées page par page ici.
+
+Deux fichiers sont affichés dans le jeu, sur la fiche de l'unité, avec leur crédit :
+
+- `us-p8a-profile.svg` : P-8A, auteur trygstad (Openclipart), CC0 1.0, https://openclipart.org/detail/325468/p-8a
+- `us-nimitz-top.svg` : contour du pont d'un porte-avions de classe Nimitz, d'après *Aircraft carrier comparison.svg*, auteur Albion (Wikimedia Commons), CC0 1.0, https://commons.wikimedia.org/wiki/File:Aircraft_carrier_comparison.svg
+
+Les onze autres sont rangés sans être affichés, faute de classe correspondante dans le jeu. Parmi eux, les adaptations sous CC BY-SA (Charles de Gaulle de profil, Mistral, Le Triomphant, SH-60B) restent sous leur licence d'origine : CC BY-SA 3.0, CC BY-SA 2.0 FR et CC BY-SA 4.0 ; elles ne sont pas couvertes par la licence MIT du code.
+
+## Catalogue « scénarios dynamiques » (version 61)
+
+`data/scenarios/` : catalogue de conception et contrats de profondeur fournis par Naully Nicolas le 1er décembre 2026. `docs/v61/FOGLINE_ANALYSE_FALLING_FRONTIER_ET_GAMEPLAY_V2.txt` analyse une vidéo du jeu *Falling Frontier* ; aucun contenu de ce jeu n'est repris et il n'a pas été joué.

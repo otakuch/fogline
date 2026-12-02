@@ -18,7 +18,18 @@ th = rd('th/theatres.json')
 for k in json.loads(th):
     if os.path.exists(os.path.join(d, f'th/{k}.jpg')): th = th.replace(f'__THIMG_{k}__', b64(f'th/{k}.jpg'))
 # v56 : modules de la page (son, vue rapprochée 3D), insérés tels quels dans le script principal
-R = [('/*__FENGINE__*/', rd('fogline-engine.js').replace('__AUDLIB__', rd('audio-lib.json'))), ('/*__DIRJS__*/', rd('director.js').replace('__DIRDATA__', rd('director-data.json'))), ('/*__ASMJS__*/', rd('asm.js')), ('/*__DESKJS__*/', rd('desk.js')), ('/*__DESKCSS__*/', rd('desk.css')), ('__NAVALJS__', rd('naval-alloc.js')), ('__NAVAL__', rd('naval-catalogue.json')), ('__MILSYMBOL__', rd('milsymbol.js')),
+def lucide():
+    """v62 : 19 icônes Lucide 1.17.0 (assets/icons-ui) : tracés internes, sans l'enveloppe svg, pour un SVG intégré en currentColor."""
+    import glob as _g, re as _r
+    o = {}
+    for f in sorted(_g.glob(os.path.join(d, '../assets/icons-ui/*.svg'))):
+        x = open(f, encoding='utf-8').read()
+        m = _r.search(r'<svg[^>]*>(.*)</svg>', x, _r.S)
+        o[os.path.basename(f)[:-4]] = _r.sub(r'\s+', ' ', m.group(1)).strip()
+    assert len(o) == 19, len(o)
+    return json.dumps(o)
+
+R = [('/*__FENGINE__*/', rd('fogline-engine.js').replace('__AUDLIB__', rd('audio-lib.json'))), ('/*__DIRJS__*/', rd('director.js').replace('__DIRDATA__', rd('director-data.json'))), ('/*__ASMJS__*/', rd('asm.js')), ('/*__DESKJS__*/', rd('desk.js') + '\n' + rd('console.js').replace('__LUCIDE__', lucide())), ('/*__DESKCSS__*/', rd('desk.css') + '\n' + rd('console.css')), ('__NAVALJS__', rd('naval-alloc.js')), ('__NAVAL__', rd('naval-catalogue.json')), ('__MILSYMBOL__', rd('milsymbol.js')),
      ('__MAPLIBRE__', rd('vendor/maplibre-gl.js').replace('</script', '<\\/script')),
      ('__THREE__', three_quiet(rd('vendor/three.min.js')).replace('</script', '<\\/script')),
      ('__IMG__', b64('../maps/theatre.jpg')), ('__MASK__', rd('mask.rle')), ('__GEO__', rd('geo.json')),

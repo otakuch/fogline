@@ -61,6 +61,10 @@ Deux fichiers sont affichés dans le jeu, sur la fiche de l'unité, avec leur cr
 
 Les onze autres sont rangés sans être affichés, faute de classe correspondante dans le jeu. Parmi eux, les adaptations sous CC BY-SA (Charles de Gaulle de profil, Mistral, Le Triomphant, SH-60B) restent sous leur licence d'origine : CC BY-SA 3.0, CC BY-SA 2.0 FR et CC BY-SA 4.0 ; elles ne sont pas couvertes par la licence MIT du code.
 
+## Icônes de commande (version 62)
+
+`assets/icons-ui/` : 19 icônes de [Lucide](https://lucide.dev) 1.17.0 (paquet npm `lucide-static`), licence ISC, avec des notices MIT pour les icônes dérivées de Feather (texte complet dans `assets/icons-ui/LICENSE-LUCIDE.txt`). Les tracés ne sont pas modifiés ; `build.py` les intègre à la page en SVG monochrome (`currentColor`). Empreintes SHA-256 dans `assets/icons-ui/manifest-icones-ui.json`. Les silhouettes du panneau de commandement sont celles de la version 61 (section précédente), affichées en SVG intégré recoloré, sans autre modification.
+
 ## Catalogue « scénarios dynamiques » (version 61)
 
 `data/scenarios/` : catalogue de conception et contrats de profondeur fournis par Naully Nicolas le 1er décembre 2026. `docs/v61/FOGLINE_ANALYSE_FALLING_FRONTIER_ET_GAMEPLAY_V2.txt` analyse une vidéo du jeu *Falling Frontier* ; aucun contenu de ce jeu n'est repris et il n'a pas été joué.

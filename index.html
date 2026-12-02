@@ -512,6 +512,121 @@ html,body{background:var(--bg);color:var(--fg);font-family:var(--b)}
 .umsil figcaption{margin-top:4px;font:400 11px/1.3 var(--m);color:#9fb3ad;text-align:right}
 @media(max-width:980px){#hThr{display:none}}
 
+
+/* ===== v62 : panneau de commandement V2 (bandeau menthe). Couleurs du prompt du 2 décembre 2026 ; ajouté après desk.css ===== */
+.umpan[data-mode=console]{--cbg:#152127;--cs1:#172328;--cs2:#1d2c31;--cfg:#edf2ef;--csoft:#b2c3c6;--ctagb:#2c4b46;--ctagf:#c1d6ce;--cmint:#a4ccbc;--cink:#132326;--cbtn:#b7cec5;--cmod:#b8d0c4;--cact:#e2af72;--cline:#3d535a;--csen:#88d4e0;--catt:#efc888;
+ width:440px;min-width:0;max-width:calc(100vw - 32px);background:var(--cbg);color:var(--cfg);border:0;border-left:1px solid var(--cline);border-radius:3px;font:400 14px/1.4 Inter,var(--b),system-ui,sans-serif}
+@media (max-width:1500px){.umpan[data-mode=console]{width:414px}}
+.umpan[data-mode=console] .umb{padding:0 15px 12px}
+.umpan[data-mode=console] .umhw{padding:12px 15px 0}
+.cnh{display:flex;align-items:center;gap:8px;min-height:26px}
+.cntag{display:inline-block;max-width:68%;padding:5px 10px;background:var(--ctagb);color:var(--cmint);font:400 11px/1.3 var(--m),"IBM Plex Mono",monospace;letter-spacing:.6px;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cndom{margin-left:auto;font:400 11px/1.4 var(--m),"IBM Plex Mono",monospace;color:var(--csoft);white-space:nowrap}
+.umpan[data-mode=console] .cnx{flex-shrink:0;width:44px;height:44px;margin:-9px -10px -9px 0;background:none!important;color:var(--csoft)!important;border:0}
+.cnplate{position:relative;min-height:55px;margin-top:6px;padding:10px 126px 10px 14px;background:var(--cmint);color:var(--cink);border-right:4px solid #6b9b8b;display:flex;align-items:center}
+.cnplate h2{margin:0;font:500 29px/1.1 Inter,var(--d),sans-serif;color:var(--cink);letter-spacing:1.2px;overflow-wrap:anywhere}
+.cnsil{position:absolute;right:13px;top:7px;width:104px;height:36px;display:flex;align-items:center;justify-content:flex-end;color:var(--cink);pointer-events:none;opacity:.9}
+.cnsil .cnsvg{width:104px;height:36px;display:block;color:var(--cink)}
+.cnsil .cnsvg *{fill:currentColor}
+.cnsil.top .cnsvg{transform:rotate(90deg);width:36px;height:104px;margin-right:34px}
+.cnsil.pic .fzi{width:32px!important;height:32px!important}
+.cnsil.pic .tactical-symbol,.cnsil.pic svg{color:var(--cink)!important}
+.cnsep{height:0;margin:11px 0 0;border-top:1px dashed #7da49677}
+.cng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 20px;margin:0 -15px;padding:14px 17px}
+.cngi{min-width:0}
+.cngl{display:grid;grid-template-columns:13px minmax(0,1fr) auto;align-items:center;gap:7px;margin-bottom:6px;font-size:11px;color:var(--csoft)}
+.cngl b{font:400 11px/1.4 var(--m),"IBM Plex Mono",monospace;color:var(--cfg);text-align:right;white-space:nowrap}
+.cngl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnbar{height:4px;background:#c1d6ce22;overflow:hidden}
+.cnbar i{display:block;height:100%;background:var(--cmint)}
+.cngi.warn .cnbar i{background:var(--catt)}.cngi.warn b{color:var(--catt)}
+.cngi.bad .cnbar i{background:#e58a85}.cngi.bad b{color:#ffaba7}
+.cnp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 -9px 10px}
+.cnpi{position:relative;display:grid;grid-template-columns:15px minmax(0,1fr);grid-template-rows:35px auto;align-items:center;justify-items:center;min-width:0;min-height:54px;padding:0;border:1px solid #3c5956;border-radius:2px;background:#203333}
+.cnpc{grid-row:1/3;align-self:stretch;width:15px;display:flex;align-items:center;justify-content:center;background:#8eb8a9;color:var(--cink);font:500 11px/1 var(--m),"IBM Plex Mono",monospace;letter-spacing:0;writing-mode:vertical-rl;text-orientation:upright}
+.cnpl{font-size:11px;line-height:1.1;letter-spacing:-.04em;color:var(--csoft);white-space:normal;overflow-wrap:normal;text-align:center;max-width:100%;padding:0 0 3px}
+.cnpi[aria-pressed=true]{border-color:var(--cmint);background:#30483f}
+.cnpi[aria-pressed=true] .cnpl{color:var(--cfg)}
+.cnpd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;margin:0 0 4px;padding:8px 10px;background:var(--cs1);border-left:3px solid var(--csen);font-size:13px}
+.cnpd dt{color:var(--csoft)}.cnpd dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.cnord{display:flex;align-items:center;gap:7px;margin:0 -15px;padding:3px 16px 11px;font-size:12px;color:var(--cfg)}
+.cnord>span{flex-shrink:0;font:400 11px/1.4 var(--m),"IBM Plex Mono",monospace;color:var(--csoft)}
+.cnord b{font-weight:500;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnord em{margin-left:auto;font:400 11px/1.4 var(--m),"IBM Plex Mono",monospace;font-style:normal;color:var(--csoft);white-space:nowrap}
+.umpan[data-mode=console] .cntabs{margin:0 0 10px;gap:4px}
+.umpan[data-mode=console] .cntabs button{min-height:44px;font-size:12px;background:var(--cs1);border-color:var(--cline);color:var(--csoft)}
+.umpan[data-mode=console] .cntabs button[aria-selected=true]{background:var(--cmint);border-color:var(--cmint);color:var(--cink)}
+.cnrack{display:grid;grid-template-columns:174px minmax(0,1fr);gap:10px;align-items:start}
+.cns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#77988d;border:1px solid #9dbbb1}
+.cnsi{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:49px;padding:5px 0;border:1px solid #4d7168;border-radius:3px;background:var(--cbtn);color:var(--cink);box-shadow:inset 0 1px #e2eee566;cursor:pointer}
+.cnsl{font:400 11px/1.1 Inter,var(--b),sans-serif;letter-spacing:-.02em;text-align:center;max-width:100%;overflow-wrap:normal}
+.cnsi:hover:not([aria-disabled=true]){background:#d2e0d7}
+.cnsi.insp{background:var(--cbtn);color:var(--cink);border-style:dashed;border-color:#4d7168}
+.cnsi.on{background:var(--cact);border-color:#805735;color:var(--cink)}
+.cnsi.tg{background:var(--cbtn);box-shadow:0 0 0 2px var(--csen);outline:2px dashed var(--cink);outline-offset:-5px}
+.cnsi.off{background:#93aba2;color:var(--cink);border-color:#4d7168;box-shadow:inset 0 -3px var(--catt);cursor:not-allowed}
+.cnsi.off .cnsl{color:var(--cink)}
+.cnsi.na{background:repeating-linear-gradient(130deg,#6e8d8555 0 5px,#93aaa155 5px 10px);border-color:#3e5652;color:var(--csoft);cursor:not-allowed}
+.cnsi.na .cnsl{color:var(--csoft)}
+.cnm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:100px;grid-auto-rows:59px;gap:5px;min-width:0;align-content:start}
+.cnmi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0;padding:8px 4px;border:1px solid #78968a;border-radius:2px;background:var(--cmod);color:var(--cink);text-align:center}
+.cnmi.sm{gap:3px;padding:5px 4px}
+.cnml{font:500 11px/1.2 var(--m),"IBM Plex Mono",monospace;letter-spacing:.5px;text-transform:uppercase}
+.cnmv{font:400 11px/1.25 Inter,var(--b),sans-serif;overflow-wrap:anywhere}
+
+.cnmi:hover{background:#d0e0d6}
+.cnsy{display:grid;grid-template-columns:91px minmax(0,1fr);gap:10px;margin:12px -15px 0;padding:12px 14px;border-top:1px solid var(--cline);background:#121d21;align-items:stretch}
+.cnsyh{display:flex;align-items:center;padding:6px 8px;background:var(--cmint);color:var(--cink);font:500 11px/1.2 var(--m),"IBM Plex Mono",monospace;letter-spacing:.04em;background-image:linear-gradient(var(--cmint),var(--cmint)),repeating-linear-gradient(135deg,var(--cink) 0 2px,transparent 2px 6px);background-size:100% calc(100% - 6px),100% 6px;background-position:top,bottom;background-repeat:no-repeat}
+.cnsyg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.cnsyb{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:44px;padding:5px 2px;border:1px solid #466259;border-radius:0;background:#1a2c2a;color:var(--cmint);font:400 11px/1.2 var(--m),"IBM Plex Mono",monospace}
+.cnsyb>span{font-size:11px;color:var(--csen)}
+.cnsyb.deg>span{color:var(--catt)}.cnsyb.ko>span{color:#ffaba7}.cnsyb.ko{border-color:#e58a85}
+.cnsyb[aria-pressed=true]{background:var(--cmint);border-color:var(--cmint);color:var(--cink)}
+.cnsyd{margin:8px 0 0;padding:7px 10px;background:var(--cs1);border-left:3px solid var(--csen);font-size:13px}
+.cnsyd.deg{border-left-color:var(--catt)}.cnsyd.ko{border-left-color:#e58a85}
+.cncap section{margin:0 0 12px;outline:none}
+.cncap section:focus{box-shadow:0 0 0 2px var(--csen)}
+.cncap h4{margin:0 0 6px;font:500 12px/1.2 var(--m),"IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--csoft)}
+.cnr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:5px 0;border-bottom:1px solid var(--cline);font-size:13px}
+.cnr b{font:500 12px/1.3 var(--m),"IBM Plex Mono",monospace;text-align:right;overflow-wrap:anywhere}
+.cncap .sec{padding:0;border:0;background:none}
+.umpan[data-mode=console] .umc{min-height:64px;background:var(--cs1)}
+.umpan[data-mode=console] .uml{font-size:15px}
+.cnpz{display:flex;gap:7px;align-items:flex-start;width:100%;padding:6px 0 2px;color:var(--csoft);font-size:11px}
+.cnpz b{display:block;font-weight:500}.cnpz small{display:block;color:var(--csoft);font-size:11px}
+.cnfl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;width:100%}
+.cnlk{display:flex;gap:4px}
+.cnlink{min-height:44px;padding:4px 8px;border:0;background:none;color:var(--csoft)!important;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.cnlink:hover{color:var(--cfg)!important}
+.umpan[data-mode=console] .umfoot{border-top:1px solid var(--cline);padding:4px 15px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.umpan[data-mode=console] :focus-visible{outline:2px solid var(--csen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.umpan[data-mode=console] *{transition:none!important}}
+
+/* .umpan button (desk.css) l'emporte sur une classe seule : couleurs des composants reprises avec la même portée */
+.umpan .cnsi{color:var(--cink)}.umpan .cnsi.insp{color:var(--cink)}.umpan .cnsi.on,.umpan .cnsi.tg{color:var(--cink)}.umpan .cnsi.off{color:var(--cink)}.umpan .cnsi.na{color:var(--csoft)}
+.umpan .cnmi{color:var(--cink)}
+/* jauge sans barre (liaison) : libellé et valeur sur toute la largeur */
+.cngi.txt{grid-column:1/-1}.cngi.txt .cngl{grid-template-columns:16px auto minmax(0,1fr)}
+
+/* alignement sur le kit V2 (styles/panneau-commandement-v2.css), 2 décembre 2026 */
+.cnsh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:8px;font:400 11px/1.4 var(--m),"IBM Plex Mono",monospace;color:var(--csoft)}
+.cnsh span:last-child{font-family:Inter,var(--b),sans-serif}
+.cngl svg{width:13px;height:13px;color:var(--cmint)}
+.cnpi svg{width:24px;height:24px;stroke-width:1.3;color:var(--csoft)}
+.cnpi[aria-pressed=true] svg,.cnpi[aria-pressed=true] .cnpl{color:var(--cfg)}
+.cnord svg{width:14px;height:14px;color:var(--cmint);flex-shrink:0}
+.cnsi svg{width:20px;height:20px;stroke-width:1.8;flex-shrink:0}
+.cnmi svg{width:25px;height:25px;stroke-width:1.4}.cnmi.sm svg{width:18px;height:18px}
+.cnsyh{position:relative;justify-content:center;text-align:center;padding:7px 4px 11px!important;background:var(--cmint)!important;font:500 11px/1.45 var(--m),"IBM Plex Mono",monospace!important;letter-spacing:.4px}
+.cnsyh:after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:repeating-linear-gradient(130deg,#1c3231 0 3px,transparent 3px 7px)}
+.cnpz svg{width:13px;height:13px;color:var(--catt);flex-shrink:0;margin-top:2px}
+.cnpz b{color:var(--catt)}
+.umpan[data-mode=console] .umfoot{background:#142026}
+.umpan .cnsyb{color:var(--cmint)}.umpan .cnsyb[aria-pressed=true]{color:var(--cink)}.umpan .cnsyb.deg>span{color:var(--catt)}.umpan .cnsyb.ko>span{color:#ffaba7}
+.umpan .cnpi{color:var(--csoft)}
+@media (max-width:1500px){.cnrack{grid-template-columns:174px minmax(0,1fr)}.cns{gap:3px;padding:3px}.cnsl{letter-spacing:-.035em}.cng{gap:13px 14px}}
+
 </style>
 <div id="app">
  <header id="hud"><span class="brand" id="hBrand" translate="no">FOGLINE</span><span class="mt"><span class="logo" id="hLogo"></span><span class="mtl"><span class="thr" id="hThr"></span><span class="tn" id="hTurn"></span></span><span class="turnbar"><i id="hBar"></i></span></span>
@@ -13214,7 +13329,7 @@ function audExample(){ensureAudio();audInit();if(!AUD.on)return;const P=AUDLIB.p
 /* réglages du menu */
 function audMenu(){const s=AUD.set,row=(k,opts)=>`<div class="qx-r"><span class="m">${t('aud.'+k)}</span><div class="fl">${opts.map(o=>`<button class="btn ${String(s[k])===String(o)?'on':''}" data-a="audset" data-v="${k}:${o}" aria-pressed="${String(s[k])===String(o)}">${t('aud.'+k+'.'+o)}</button>`).join('')}</div></div>`,
  lv=k=>`<label class="ar"><span>${t('aud.l.'+k)}</span><input type="range" min="0" max="100" step="5" value="${Math.round(s[k]*100)}" data-aud="${k}" aria-label="${t('aud.l.'+k)}"><output>${Math.round(s[k]*100)} %</output></label>`;
- return `<details class="more audm" ${dOpen('audm')}><summary>${t('aud.h')}</summary><div class="audset">${['master','ambience','music','ui','sonar','comms','alerts','weapons'].map(lv).join('')}</div>${row('voice',['auto','en','off'])}${row('tts',[0,1])}${row('sub',['auto','fr','en','off'])}${row('detail',[0,1])}${row('mono',[0,1])}${row('comfort',[0,1])}${row('hidden',['fade','keep'])}<p class="q" style="font-size:12px">${t('aud.note')}</p><button class="btn" data-a="audtest">${t('aud.test')}</button></details>${audCredits()}${typeof silCredits==='function'?silCredits():''}`}
+ return `<details class="more audm" ${dOpen('audm')}><summary>${t('aud.h')}</summary><div class="audset">${['master','ambience','music','ui','sonar','comms','alerts','weapons'].map(lv).join('')}</div>${row('voice',['auto','en','off'])}${row('tts',[0,1])}${row('sub',['auto','fr','en','off'])}${row('detail',[0,1])}${row('mono',[0,1])}${row('comfort',[0,1])}${row('hidden',['fade','keep'])}<p class="q" style="font-size:12px">${t('aud.note')}</p><button class="btn" data-a="audtest">${t('aud.test')}</button></details>${audCredits()}${typeof silCredits==='function'?silCredits():''}${typeof cnCredits==='function'?cnCredits():''}`}
 document.addEventListener('input',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.aud;if(!k)return;audSet(k+':'+(+e.target.value/100));const o=e.target.parentNode.querySelector('output');if(o)o.textContent=Math.round(+e.target.value)+' %'});
 function audState(){return{on:AUD.on,load:AUD.load,buf:Object.keys(AUD.buf).length,amb:Object.keys(AUD.amb),q:AUD.q.map(x=>x.id),cur:AUD.cur?AUD.cur.id:null,set:Object.assign({},AUD.set),n:Object.assign({},AUD.n),mode:sndMode,ctx:ac?ac.state:'none',gains:AUD.on?Object.fromEntries(Object.keys(AUD.amb).map(k=>[k,+AUD.amb[k].gain.value.toFixed(3)])):{},w:{v:AUD.w.v.filter(v=>!v.dead).map(v=>({id:v.id,aid:v.aid,ps:v.ps,burst:v.burst})),plans:AUD.w.plans.size,seen:AUD.w.seen.size,bufs:Object.keys(AUD.buf).filter(k=>k.startsWith('w:')).length}}}
 Object.assign(I18N.fr,{'aud.h':'Réglages du son','aud.l.master':'Volume général','aud.l.ambience':'Ambiances','aud.l.music':'Musique de tension','aud.l.ui':'Interface','aud.l.sonar':'Sonar','aud.l.comms':'Voix et radio','aud.l.alerts':'Alertes','aud.l.weapons':'Armes',
@@ -13610,7 +13725,7 @@ Object.assign(I18N.en,{'sil.cr.h':'Silhouette credits','sil.cr.t':'Silhouettes a
 const PZ=new Map();
 function pzHold(r){if(!PZ.has(r))PZ.set(r,performance.now())}
 function pzFree(r){return PZ.delete(r)}
-function pzHeld(){return PZ.size>0}
+function pzHeld(){return PZ.size>0||(typeof cnHeld==='function'&&cnHeld())}
 function pzClear(){PZ.clear()}
 
 /* ---------- réglages d'affichage : disque de vision, contours de détection, qualité de scène ---------- */
@@ -13641,7 +13756,7 @@ const umOpen=()=>UM.open;
 const umUnit=()=>UM.uid&&S?S.units.find(u=>u.id===UM.uid):null;
 const umDosBack=()=>`<button class="btn umback" data-a="umcard">${t('um.card')}</button>`;
 let UMX=null;
-function deskReset(){pzClear();UM.open=false;UM.uid=null;UM.st=null;UM.stk=[];UM.pt=null;UM.msg='';UM.dos=false;UM.last='';JR.open=false;if(UM.el)UM.el.hidden=true;const j=document.getElementById('jpan');if(j)j.hidden=true}
+function deskReset(){pzClear();if(typeof cnReset==='function')cnReset();UM.open=false;UM.uid=null;UM.st=null;UM.stk=[];UM.pt=null;UM.msg='';UM.dos=false;UM.last='';JR.open=false;if(UM.el)UM.el.hidden=true;const j=document.getElementById('jpan');if(j)j.hidden=true}
 
 /* ---------- icônes (traits simples, 24 px, couleur du texte) ---------- */
 const UMI={move:'M5 19L19 5M10 5h9v9',depth:'M6 4v16M3 7l3-3 3 3M3 17l3 3 3-3M12 7h9M12 12h9M12 17h9',ping:'M8 12h2M5 8a6 6 0 0 0 0 8M2 5a10 10 0 0 0 0 14M14 12h8',shield:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',loop:'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6',
@@ -13689,7 +13804,7 @@ function umBrg(u,p){const d=Math.hypot(p.x-u.x,p.y-u.y),b=Math.round((Math.atan2
 
 /* ---------- ouverture et fermeture ---------- */
 /* entrée logique unique : clic droit, bouton Ordres, touche O ou Maj+F10, appui long */
-function umFromCtx(e,kb){const u=S.sel;if(!umCtl(u))return false;let pt=null;if(!kb&&e&&e.clientX!==undefined){const r=cv.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,w=V3D.on?s3dW(sx,sy):toWorld(sx,sy);if(w)pt={x:w[0],y:w[1]}}umOpenMenu(u,pt,kb?document.activeElement:null);return true}
+function umFromCtx(e,kb){const u=S.sel;if(!umCtl(u))return false;CN.tab='ord';CN.closed=null;let pt=null;if(!kb&&e&&e.clientX!==undefined){const r=cv.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,w=V3D.on?s3dW(sx,sy):toWorld(sx,sy);if(w)pt={x:w[0],y:w[1]}}umOpenMenu(u,pt,kb?document.activeElement:null);return true}
 function umOpenMenu(u,pt,was){if(!umCtl(u)||!deskOn())return false;const same=UM.open&&UM.uid===u.id;if(!same){if(UM.open)umClose('swap',true);UM.inst++;UM.tab='ord';UM.was=was||document.activeElement}UM.open=true;UM.uid=u.id;UM.dos=false;UM.st=null;UM.stk=[];UM.pt=pt||null;UM.msg='';/* la raison de pause est prise avant le prochain pas de simulation */pzHold('menu:'+UM.inst);if(typeof ctxHide==='function')ctxHide();umRender(true);umFocus();D();return true}
 function umClose(why,keep){const was=UM.was;if(UM.st&&UM.st.k==='leg'){if(patrolEdit&&UM.st.c.leg==='pat')patrolEdit=null;if(buoyEdit&&UM.st.c.leg==='buoy')buoyEdit=null}pzFree('menu:'+UM.inst);UM.open=false;UM.st=null;UM.stk=[];UM.pt=null;UM.msg=why==='lost'?UM.msg:'';UM.last='';if(keep)return;umRender(true);/* le focus revient au déclencheur */requestAnimationFrame(()=>{let f=null;if(was&&was.dataset&&was.dataset.um==='open')f=UM.el&&UM.el.querySelector('[data-um="open"]');else if(was&&document.contains(was)&&was!==document.body)f=was;if(!f&&UM.el&&!UM.el.hidden)f=UM.el.querySelector('[data-um="open"]');if(f&&f.focus)f.focus({preventScroll:true})});D()}
 function umFocus(){requestAnimationFrame(()=>{if(!UM.el)return;const f=UM.el.querySelector('.umb [data-um]:not([aria-disabled="true"]),.umb [data-um]');if(f)f.focus({preventScroll:true})})}
@@ -13722,14 +13837,14 @@ function umMapClick(e,x,y,sx,sy){if(!UM.open)return false;const u=umUnit();if(!u
  if(st&&st.k==='leg')return false;/* tracé de patrouille ou pose de bouées : la carte garde ses règles */
  if(st&&st.k==='pt'){umPoint(x,y);return true}
  if(st&&st.k==='tg'){let o=null;try{o=V3D.on?v3dHit(sx,sy):pickAt(sx,sy)}catch(_){}if(o&&o.hyp===SHIPHYP)umTarget(o.id);else{UM.msg=t('um.tg.d');umRender(true)}return true}
- /* le clic qui ferme le menu est consommé : ni ordre, ni sélection */
- umClose('out');return true}
-function umKey(e){if(!UM.open||!deskOn())return false;if(e.code==='Escape'){if(UM.st)umBack();else umClose('esc');return true}return false}
+ /* le clic qui ferme le menu est consommé : ni ordre, ni sélection ; v62 : le panneau de commandement reste */
+ umClose('out',true);umRender(true);return true}
+function umKey(e){if(!deskOn()||e.code!=='Escape')return false;if(UM.open){if(UM.st){umBack();if(!UM.st){umClose('back',true);umRender(true)}}else{umClose('esc',true);CN.closed=S.sel;umRender(true);D()}return true}if(S&&cnShown(S.sel)){CN.closed=S.sel;umRender(true);D();return true}return false}
 
 /* ---------- rendu ---------- */
 function umState(u){const T=UT[u.type];if(!usable(u)&&(u.hp||0)<=0)return t('um.st.lost');if(u.aboard)return t('um.st.aboard',{a:u.host||''});if(T.off)return t('um.st.off');if(u.ready>S.t)return t('um.st.ref');if(u.hp!==undefined&&u.hp<100&&u.hp<=50)return t('um.st.dmg',{a:Math.round(u.hp)});if(T.sub)return t('um.st.sub',{a:Math.round(typeof uz==='function'?uz(u):0)});if(T.air)return t('um.st.air');if(T.land)return t('um.st.land');return t('um.st.ok')}
 function umFacts(u){const T=UT[u.type],L=[[t('um.state'),umState(u)],[t('um.order'),unitTask(u)]];if(T.air&&T.fuel&&u.fuel!==undefined)L.push([t('um.fuel'),Math.max(0,Math.round(u.fuel))+' s']);else if(u.hp!==undefined&&!T.off)L.push([t('um.hp'),Math.round(u.hp)+' %']);return `<dl class="umf">${L.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`}
-function umHead(u){return `<div class="umh"><span class="ump">${fzIcon(fzUnit(u),40)}</span><span class="umsep" aria-hidden="true"></span><div class="umid"><div class="umnl"><h2 id="umName" translate="no">${esc(u.id)}</h2><span class="umami">${t('um.ami')}</span></div><div class="umrole">${esc(t('u.'+u.type))}</div></div><button class="umx" data-um="x" aria-label="${esc(t('um.close'))}" title="${esc(t('um.close.d'))}">${umIc('close')}</button></div>`}
+function umHead(u){return cnHead(u)}
 function umCmdBtn(c,i,sub){const dis=!c.ok,id='umw'+i;return `<button class="umc" data-um="${sub?'opt':'cmd'}" data-k="${esc(c.k)}" ${sub?`data-o="${i}"`:''} data-tk="${UM.tok}" ${dis?`aria-disabled="true" aria-describedby="${id}"`:''} ${c.on?'aria-pressed="true"':''}>${umIc(c.ic||'dot')}<span class="umt"><span class="uml">${esc(c.label)}</span>${dis?`<span class="umd umwhy" id="${id}">${esc(c.why||t('um.gone'))}</span>`:c.det?`<span class="umd">${esc(c.det)}</span>`:''}</span>${!sub&&(c.opts||c.param||c.leg)?umIc('chev','umch'):''}</button>`}
 function umDisp(){return `<div class="umdisp" role="group" aria-label="${esc(t('um.disp'))}"><span class="umdl">${t('um.disp')}</span><label><input type="checkbox" data-um="vis" ${DISP.vision?'checked':''}> ${t('um.vision')}</label><label><input type="checkbox" data-um="det" ${DISP.det?'checked':''}> ${t('um.det')}</label></div>`}
 function umBody(u){const st=UM.st;let h='';const C=umCmds(u),tabs=['ord','sen','arm'].filter(k=>C.some(c=>c.tab===k));if(!tabs.includes(UM.tab))UM.tab=tabs[0]||'ord';
@@ -13754,23 +13869,23 @@ function umPlace(u){const el=UM.el;if(!el||el.hidden)return;const m=mapw.getBoun
  let left=m.right-M-W;const sp=umScr(u);if(sp){const cov=sp[0]>left-30&&sp[0]<left+W+30&&sp[1]>top-30&&sp[1]<top+el.offsetHeight+30;if(cov){const L=document.getElementById('left');let l0=m.left+M;if(L&&!L.hidden&&L.offsetParent){const r=L.getBoundingClientRect();l0=Math.max(l0,r.right+M)}const z=document.getElementById('zoom');if(z){const r=z.getBoundingClientRect();if(r.width&&r.left<l0+W&&r.right>l0)l0=r.right+12}if(!(sp[0]>l0-30&&sp[0]<l0+W+30)&&l0+W<m.right-M)left=l0;else if(!V3D.on){/* aucune place libre : la caméra glisse pour dégager l'unité */cam.x+=(sp[0]-(left-90))/cam.z;clampCam()}}}
  el.style.left=Math.round(Math.max(4,Math.min(left,innerWidth-W-M)))+'px';el.style.top=Math.round(top)+'px';const band=document.getElementById('band'),bt=band&&band.offsetParent?band.getBoundingClientRect().top:innerHeight;el.style.maxHeight=Math.max(220,Math.round(Math.min(bt,m.bottom)-top-12))+'px'}
 function umScr(u){if(!u||u.x===undefined)return null;const m=mapw.getBoundingClientRect();try{if(V3D.on){const q=v3dProj(u.x,u.y,0);return q?[q[0]+m.left,q[1]+m.top]:null}const q=toScr(u.x,u.y);return[q[0]+m.left,q[1]+m.top]}catch(_){return null}}
-function umRender(force){if(!UM.el){const el=document.createElement('aside');el.id='um';el.className='umpan';el.setAttribute('role','dialog');el.setAttribute('aria-labelledby','umName');el.hidden=true;el.innerHTML='<div class="umhw"></div><div class="umb"></div><div class="umfoot"></div>';document.getElementById('main').appendChild(el);UM.el=el;el.addEventListener('click',umClick);el.addEventListener('change',umChange);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('keydown',e=>{if(e.code==='Escape'&&UM.open){e.preventDefault();e.stopPropagation();umKey(e)}})}
+function umRender(force){if(!UM.el){const el=document.createElement('aside');el.id='um';el.className='umpan';el.setAttribute('role','dialog');el.setAttribute('aria-labelledby','umName');el.hidden=true;el.innerHTML='<div class="umhw"></div><div class="umb"></div><div class="umfoot"></div>';document.getElementById('main').appendChild(el);UM.el=el;el.addEventListener('click',umClick);el.addEventListener('change',umChange);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('keydown',e=>{if(cnKeyTabs(e))return;if(e.code==='Escape'&&(UM.open||cnShown(S.sel))){e.preventDefault();e.stopPropagation();umKey(e)}})}
  const el=UM.el;if(!deskOn()||!S||!$('over').hidden){if(!el.hidden)el.hidden=true;if(UM.open&&(!S||S.over||HOME))umClose('scene',true);return}
  let u=S.sel;if(UM.open){const mu=umUnit();if(!umCtl(mu)||(mu.hp!==undefined&&mu.hp<=0)){umLost(mu);return}if(u!==mu){/* une autre sélection ferme le panneau */umClose('sel',true);u=S.sel}}
- if(UM.lastSel!==S.sel){UM.lastSel=S.sel;UM.dos=false;if(!UM.open)UM.msg=''}
+ if(UM.lastSel!==S.sel){UM.lastSel=S.sel;UM.dos=false;CN.closed=null;CN.post=null;CN.sys=null;CN.tab='sit';if(!UM.open)UM.msg=''}
  if(UM.open&&UM.st&&UM.st.k==='leg'&&UM.st.go&&!(UM.st.c.leg==='pat'?patrolEdit:buoyEdit)){/* tracé ou pose terminés : ordre accepté */umDone();return}
  if(UM.open&&UM.st&&UM.st.k==='leg'&&!UM.st.go&&(UM.st.c.leg==='pat'?patrolEdit:buoyEdit))UM.st.go=true;
- const show=UM.open||umOwns(u);if(!show){if(!el.hidden){el.hidden=true}return}
- const unit=UM.open?umUnit():u;el.dataset.mode=UM.open?'menu':'card';el.setAttribute('aria-modal','false');
- const hh=umHead(unit),bb=(UM.open?umBody(unit):umCard(unit))+(UM.msg?`<p class="ummsg" role="alert">${esc(UM.msg)}</p>`:''),ff=umDisp()+(UM.open?`<div class="umps" aria-live="polite">${t('ts.orders')}</div>`:''),sig=hh+'|'+bb+'|'+ff;
+ const show=UM.open||cnShown(u);if(!show){if(!el.hidden){el.hidden=true}return}
+ const unit=UM.open?umUnit():u;el.dataset.mode='console';el.dataset.state=UM.open&&UM.st?'step':'root';el.setAttribute('aria-modal','false');
+ const hh=umHead(unit),bb=(UM.open&&UM.st?umBody(unit):cnBody(unit))+(UM.msg?`<p class="ummsg" role="alert">${esc(UM.msg)}</p>`:''),ff=cnFoot(unit),sig=hh+'|'+bb+'|'+ff;
  if(force||sig!==UM.last){const ae=document.activeElement,key=ae&&el.contains(ae)?[ae.dataset.um,ae.dataset.k,ae.dataset.o,ae.dataset.v].join('|'):null,sc=el.querySelector('.umb')?el.querySelector('.umb').scrollTop:0;UM.last=sig;el.children[0].innerHTML=hh;el.children[1].innerHTML=bb;el.children[2].innerHTML=ff;el.children[1].scrollTop=UM.top?0:sc;UM.top=0;if(key){const f=[...el.querySelectorAll('[data-um]')].find(x=>[x.dataset.um,x.dataset.k,x.dataset.o,x.dataset.v].join('|')===key);if(f)f.focus({preventScroll:true})}}
  if(el.hidden)el.hidden=false;umPlace(unit)}
-function umClick(e){const b=e.target.closest('[data-um]');if(!b||!UM.el.contains(b))return;if(b.tagName==='INPUT'){e.stopPropagation();return}e.preventDefault();e.stopPropagation();const k=b.dataset.um,u=UM.open?umUnit():S.sel;if(b.getAttribute('aria-disabled')==='true'){if(k==='cmd'||k==='opt'||k==='tg'){const c=b.querySelector('.umwhy');UM.msg=t('um.refused',{a:c?c.textContent:t('um.gone')});sfx('bad');umRender(true)}return}ensureAudio&&ensureAudio();
- if(k==='x'){if(UM.open)umClose('x');else{S.sel=null;D()}return}
- if(k==='open'){umOpenMenu(u,null,b);return}if(k==='dos'){UM.dos=true;D();return}
+function umClick(e){const b=e.target.closest('[data-um]');if(!b||!UM.el.contains(b))return;if(b.tagName==='INPUT'){e.stopPropagation();return}e.preventDefault();e.stopPropagation();const k=b.dataset.um,u=UM.open?umUnit():S.sel;if(cnClick(b,u))return;if(b.getAttribute('aria-disabled')==='true'){if(k==='cmd'||k==='opt'||k==='tg'){const c=b.querySelector('.umwhy');UM.msg=t('um.refused',{a:c?c.textContent:t('um.gone')});sfx('bad');umRender(true)}return}ensureAudio&&ensureAudio();
+ if(k==='x'){if(UM.open)umClose('x',true);CN.closed=S.sel;umRender(true);D();return}
+ if(k==='open'){umOpenMenu(u,null,b);return}if(k==='dos'){if(UM.open)umClose('dos',true);UM.dos=true;D();return}
  if(k==='tab'){UM.tab=b.dataset.v;umRender(true);return}if(k==='all'){umPush({k:'all'});return}
- if(k==='back'){umBack();return}if(k==='cancel'){umClose('cancel');return}
- if(k==='cmd'){umExec(b.dataset.k,undefined,b.dataset.tk);return}if(k==='opt'){umExec(b.dataset.k,b.dataset.o,b.dataset.tk);return}
+ if(k==='back'){umBack();if(!UM.st){umClose('back',true);umRender(true)}return}if(k==='cancel'){umClose('cancel');return}
+ if(k==='cmd'){if(!UM.open)umOpenMenu(u,null,b);umExec(b.dataset.k,undefined,b.dataset.tk);return}if(k==='opt'){umExec(b.dataset.k,b.dataset.o,b.dataset.tk);return}
  if(k==='usept'){if(+b.dataset.tk!==UM.tok)return;if(UM.pt)umPoint(UM.pt.x,UM.pt.y);return}
  if(k==='tg'){umTarget(b.dataset.v,false,b.dataset.tk);return}if(k==='confok'){umTarget(b.dataset.v,true,b.dataset.tk);return}}
 function umChange(e){const b=e.target.closest('[data-um]');if(!b)return;if(b.dataset.um==='vis')dispSet('vision',b.checked);if(b.dataset.um==='det')dispSet('det',b.checked)}
@@ -13795,9 +13910,231 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(a==='tstate'){if(S.over)return;if(pzHeld()){UM.msg=t('ts.held');umRender(true);return}if(S.tmode==='turn'){turnGo();return}S.twait=false;S.ff=false;S.autoP=false;S.running=!S.running;D();return}
  if(a==='journal'){jrToggle();return}
  if(a==='objs'){leftTab='sit';MV='crises';if(WIN.lmin){WIN.lmin=false;applyWin()}D();requestAnimationFrame(()=>{const o=document.querySelector('#leftC .opord,#leftC [data-s="op"],#leftC h2+h2');const L=[...document.querySelectorAll('#leftC h2')].find(h=>/Ordre d|Operation order/i.test(h.textContent));const tg=L||o;if(tg)tg.scrollIntoView({block:'start'})});return}
- if(a==='bsel'){const u=S.units.find(x=>x.id===b.dataset.v);if(u){S.sel=u;if(typeof audSel==='function')audSel();sfx('click');D()}return}
+ if(a==='bsel'){const u=S.units.find(x=>x.id===b.dataset.v);if(u){S.sel=u;CN.closed=null;if(typeof audSel==='function')audSel();sfx('click');D()}return}
  if(a==='umcard'){UM.dos=false;D();return}
  if(a==='qual'){qualSet(b.dataset.v);return}});
+
+
+/* ===== v62 : panneau de commandement V2 (bandeau menthe, postes de bord, raccourcis, modules, état des systèmes) =====
+   Prompt « FOGLINE — Panneau de commandement : bandeau menthe, postes de bord et modules », version 2 du 2 décembre 2026.
+   Ajouté par build.py à la suite de desk.js, dans la même portée. Il remplace la fiche compacte de la version 59 : même élément (#um),
+   mêmes commandes (umCmds, unitCmds), mêmes étapes (umPush, umExec), même aiguillage d'exécution. Aucune règle, aucun tirage :
+   les jauges, postes, modules et systèmes lisent l'état du moteur ; une donnée absente est retirée, jamais inventée.
+   Pause : tant que le panneau d'une unité contrôlée est ouvert, la boucle ne joue aucun pas (raison dérivée, voir cnHeld). */
+
+Object.assign(I18N.fr,{'cn.close':'Fermer le panneau','cn.close.d':'Fermer le panneau : l’unité reste sélectionnée et le temps reprend s’il était en marche','cn.tag':'{a} · {b}',
+ 'cn.dom.sea':'Surface','cn.dom.sub':'Sous-marin','cn.dom.air':'Aéronef','cn.dom.land':'Terre','cn.dom.cy':'Hors carte','cn.cls':'Classe {a}',
+ 'cn.g.hull':'Coque','cn.g.fuel':'Autonomie','cn.g.def':'Défense','cn.g.ssm':'Tirs','cn.g.torp':'Torpilles','cn.g.buoy':'Bouées','cn.g.link':'Liaison','cn.g.net':'Réseau','cn.g.depth':'Immersion','cn.g.uses':'Emplois',
+ 'cn.link.ok':'Liaison établie','cn.link.cut':'Réseau de commandement coupé','cn.link.net':'Réseau · {a} unités · +{b} %','cn.link.solo':'Hors réseau de capteurs','cn.link.sil':'Silence radar',
+ 'cn.p.h':'Postes de bord','cn.p.CAP':'Comman\u00ADdement','cn.p.NAV':'Navigation','cn.p.ING':'Machines','cn.p.OPS':'Opérations','cn.p.tip':'Afficher le poste {a} ({b})','cn.p.sub':'Fonctions de bord · détail au clic',
+ 'cn.cap.pos':'Posture du camp','cn.cap.doc':'Doctrine de tir','cn.cap.ord':'Ordre en cours','cn.cap.grp':'Groupe','cn.cap.react':'Réaction aux contacts','cn.cap.lead':'chef de groupe','cn.cap.mem':'membre · chef {a}',
+ 'cn.nav.slow':'Allure','cn.nav.slow.v':'lente (0,55 × vitesse de table)','cn.nav.dest':'Destination','cn.nav.none':'aucune · à poste','cn.nav.man':'Manœuvre','cn.nav.pat':'Patrouille','cn.nav.pat.v':'{a} points',
+ 'cn.ing.hull':'Coque','cn.ing.dmg':'Avarie','cn.ing.dmg.v':'vitesse × 0,6 · capteurs × 0,75','cn.ing.dmg.std':'aucun effet en règles standard','cn.ing.none':'aucune','cn.ing.fuel':'Autonomie','cn.ing.fuel.v':'{a} s sur {b} s',
+ 'cn.ops.rad':'Radar','cn.ops.rad.on':'émission · {a} milles','cn.ops.rad.off':'silence · {a} milles','cn.ops.son':'Sonar d’écoute','cn.ops.net':'Réseau de capteurs','cn.ops.na':'sans radar',
+ 'cn.ord':'Ordre','cn.slow':'Allure lente','cn.tab.sit':'Situation','cn.tab.cap':'Capacités','cn.tab.ord':'Ordres','cn.tabs':'Vues du panneau',
+ 'cn.s.h':'Raccourcis','cn.s.move':'Déplacer','cn.s.protect':'Protéger','cn.s.hold':'Tenir','cn.s.helo':'Hélico','cn.s.team':'Équipe','cn.s.rescue':'Secours','cn.s.watch':'Veille','cn.s.link':'Liaison','cn.s.sys':'Systèmes',
+ 'cn.s.buoy':'Bouées','cn.s.eng':'Engager','cn.s.rtb':'Retour','cn.s.depth':'Immersion','cn.s.ping':'Sonar','cn.s.torp':'Torpille','cn.s.follow':'Suivre','cn.s.redep':'Redéployer','cn.s.use':'Emplois',
+ 'cn.s.move.l':'Déplacer : choisir une destination','cn.s.protect.l':'Protéger le convoi','cn.s.hold.l':'Tenir la position','cn.s.helo.l':'Hélicoptère embarqué','cn.s.team.l':'Équipe embarquée','cn.s.rescue.l':'Secours : ouvrir la détresse signalée','cn.s.watch.l':'Veille : capteurs (inspection)','cn.s.link.l':'Liaison : communications (inspection)','cn.s.sys.l':'Systèmes : état (inspection)',
+ 'cn.s.buoy.l':'Larguer des bouées','cn.s.eng.l':'Engager une piste','cn.s.rtb.l':'Retour au porteur','cn.s.depth.l':'Changer d’immersion','cn.s.ping.l':'Sonar actif','cn.s.torp.l':'Lancer une torpille','cn.s.follow.l':'Suivre un contact','cn.s.redep.l':'Redéployer vers un site','cn.s.use.l':'Emplois de l’équipe',
+ 'cn.no.protect':'Aucun convoi à protéger','cn.no.hold':'Déjà à poste','cn.no.holdfix':'Unité fixe : déjà en position','cn.no.helo':'Aucun hélicoptère à bord','cn.no.team':'Aucune équipe à bord','cn.no.rescue':'Aucune détresse signalée','cn.no.buoy':'Aucune bouée à bord','cn.no.eng':'Aucune arme offensive','cn.no.rtb':'Retour automatique à court d’autonomie','cn.no.depth':'Unité de surface','cn.no.ping':'Aucun contact sous-marin entendu','cn.no.torp':'Aucune torpille ou aucun contact localisé','cn.no.follow':'Aucun contact à suivre','cn.no.use':'Aucun emploi possible','cn.no.move':'Unité hors carte',
+ 'cn.st.active':'en cours','cn.st.tg':'choix en cours','cn.st.na':'indisponible','cn.st.dmg':'unité avariée',
+ 'cn.m.h':'Modules','cn.m.link':'Liaison','cn.m.air':'Aéronefs','cn.m.team':'Équipes','cn.m.def':'Défense','cn.m.buoy':'Bouées','cn.m.torp':'Torpilles','cn.m.ssm':'Tirs','cn.m.sonar':'Sonar','cn.m.fuel':'Autonomie',
+ 'cn.m.air.v':'{a} prêts sur {b}','cn.m.team.v':'{a} à bord sur {b}','cn.m.of':'{a} sur {b}','cn.m.ba':'{a} actives · {b} passives','cn.m.tip':'Voir le détail dans Capacités',
+ 'cn.sys.h':'ÉTAT SYSTÈMES','cn.sys.HULL':'COQUE','cn.sys.PROP':'PROP.','cn.sys.RADAR':'RADAR','cn.sys.RADIO':'RADIO','cn.sys.AIR':'AIR','cn.sys.TEAM':'ÉQUIP.','cn.sys.SONAR':'SONAR','cn.sys.ARM':'ARMES','cn.sys.FUEL':'CARB.','cn.sys.MED':'MÉD.',
+ 'cn.sysn.HULL':'Coque','cn.sysn.PROP':'Propulsion','cn.sysn.RADAR':'Radar','cn.sysn.RADIO':'Radio et liaison de commandement','cn.sysn.AIR':'Aéronefs embarqués','cn.sysn.TEAM':'Équipes embarquées','cn.sysn.SONAR':'Sonar','cn.sysn.ARM':'Armement','cn.sysn.FUEL':'Carburant','cn.sysn.MED':'Équipe médicale',
+ 'cn.sy.ok':'Opérationnel','cn.sy.deg':'Dégradé','cn.sy.ko':'En panne','cn.sy.sel':'Sélectionné','cn.sy.note':'Sélectionner un système affiche son état ; ce n’est pas un dégât.',
+ 'cn.sd.HULL':'Intégrité {a} %','cn.sd.HULLd':'Intégrité {a} % : avarie (vitesse × 0,6 et capteurs × 0,75 en règles réalistes)','cn.sd.PROP':'Allure lente, manœuvre {a}','cn.sd.PROPd':'Vitesse réduite par l’avarie (× 0,6)','cn.sd.RADAR':'Émission · portée {a} milles','cn.sd.RADARs':'Silence radar · portée {a} milles ; l’unité ne peut pas intercepter',
+ 'cn.sd.RADIO':'Liaison de commandement établie','cn.sd.RADIOk':'Réseau de commandement coupé : délais d’autorisation allongés','cn.sd.AIR':'{a}','cn.sd.TEAM':'{a}','cn.sd.SONAR':'Écoute passive · {a} milles','cn.sd.ARM':'Tirs {a} · défense {b} · torpilles {c}','cn.sd.ARMe':'Tirs épuisés','cn.sd.FUEL':'Autonomie {a} s sur {b} s','cn.sd.FUELl':'Autonomie faible : {a} s',
+ 'cn.c.sen':'Capteurs','cn.c.arm':'Armement et stocks','cn.c.air':'Aéronefs embarqués','cn.c.team':'Équipes embarquées','cn.c.link':'Liaison et réseau','cn.c.none':'Aucun','cn.c.stock':'{a} sur {b}',
+ 'cn.o.hold':'Tenir la position','cn.o.hold.d':'Arrêter l’unité là où elle est',
+ 'cn.pz':'Temps suspendu pendant le choix des ordres','cn.pz.d':'Fermez le panneau (× ou Échap) pour que le temps reprenne.','cn.dos':'Dossier complet','cn.cr':'Crédits','cn.sil':'Silhouette : {a}','cn.ic':'Icônes de commande : Lucide 1.17.0 (ISC)',
+ 'cn.cr.h':'Crédits des icônes','cn.cr.t':'Icônes de commande : Lucide 1.17.0, licence ISC (notices MIT pour les icônes dérivées de Feather). Fichiers et notice : dossier assets/icons-ui du dépôt.','l.cn.hold':'{a} tient la position'});
+Object.assign(I18N.en,{'cn.close':'Close the panel','cn.close.d':'Close the panel: the unit stays selected and time resumes if it was running','cn.tag':'{a} · {b}',
+ 'cn.dom.sea':'Surface','cn.dom.sub':'Submarine','cn.dom.air':'Aircraft','cn.dom.land':'Land','cn.dom.cy':'Off map','cn.cls':'{a} class',
+ 'cn.g.hull':'Hull','cn.g.fuel':'Endurance','cn.g.def':'Defence','cn.g.ssm':'Shots','cn.g.torp':'Torpedoes','cn.g.buoy':'Buoys','cn.g.link':'Link','cn.g.net':'Network','cn.g.depth':'Depth','cn.g.uses':'Uses',
+ 'cn.link.ok':'Link established','cn.link.cut':'Command network down','cn.link.net':'Network · {a} units · +{b} %','cn.link.solo':'Outside the sensor network','cn.link.sil':'Radar silence',
+ 'cn.p.h':'Stations','cn.p.CAP':'Command','cn.p.NAV':'Navigation','cn.p.ING':'Engineering','cn.p.OPS':'Operations','cn.p.tip':'Show the {a} station ({b})','cn.p.sub':'Command functions · click for detail',
+ 'cn.cap.pos':'Force posture','cn.cap.doc':'Fire doctrine','cn.cap.ord':'Current order','cn.cap.grp':'Group','cn.cap.react':'Contact reaction','cn.cap.lead':'group leader','cn.cap.mem':'member · leader {a}',
+ 'cn.nav.slow':'Speed','cn.nav.slow.v':'slow (0.55 × table speed)','cn.nav.dest':'Destination','cn.nav.none':'none · on station','cn.nav.man':'Handling','cn.nav.pat':'Patrol','cn.nav.pat.v':'{a} points',
+ 'cn.ing.hull':'Hull','cn.ing.dmg':'Damage','cn.ing.dmg.v':'speed × 0.6 · sensors × 0.75','cn.ing.dmg.std':'no effect under standard rules','cn.ing.none':'none','cn.ing.fuel':'Endurance','cn.ing.fuel.v':'{a} s of {b} s',
+ 'cn.ops.rad':'Radar','cn.ops.rad.on':'emitting · {a} miles','cn.ops.rad.off':'silent · {a} miles','cn.ops.son':'Listening sonar','cn.ops.net':'Sensor network','cn.ops.na':'no radar',
+ 'cn.ord':'Order','cn.slow':'Slow speed','cn.tab.sit':'Situation','cn.tab.cap':'Capabilities','cn.tab.ord':'Orders','cn.tabs':'Panel views',
+ 'cn.s.h':'Shortcuts','cn.s.move':'Move','cn.s.protect':'Protect','cn.s.hold':'Hold','cn.s.helo':'Helo','cn.s.team':'Team','cn.s.rescue':'Rescue','cn.s.watch':'Watch','cn.s.link':'Link','cn.s.sys':'Systems',
+ 'cn.s.buoy':'Buoys','cn.s.eng':'Engage','cn.s.rtb':'Return','cn.s.depth':'Depth','cn.s.ping':'Sonar','cn.s.torp':'Torpedo','cn.s.follow':'Follow','cn.s.redep':'Redeploy','cn.s.use':'Uses',
+ 'cn.s.move.l':'Move: choose a destination','cn.s.protect.l':'Protect the convoy','cn.s.hold.l':'Hold position','cn.s.helo.l':'Embarked helicopter','cn.s.team.l':'Embarked team','cn.s.rescue.l':'Rescue: open the reported distress','cn.s.watch.l':'Watch: sensors (inspection)','cn.s.link.l':'Link: communications (inspection)','cn.s.sys.l':'Systems: status (inspection)',
+ 'cn.s.buoy.l':'Drop buoys','cn.s.eng.l':'Engage a track','cn.s.rtb.l':'Return to ship','cn.s.depth.l':'Change depth','cn.s.ping.l':'Active sonar','cn.s.torp.l':'Launch a torpedo','cn.s.follow.l':'Follow a contact','cn.s.redep.l':'Redeploy to a site','cn.s.use.l':'Team uses',
+ 'cn.no.protect':'No convoy to protect','cn.no.hold':'Already on station','cn.no.holdfix':'Fixed unit: already in position','cn.no.helo':'No helicopter on board','cn.no.team':'No team on board','cn.no.rescue':'No distress reported','cn.no.buoy':'No buoy on board','cn.no.eng':'No offensive weapon','cn.no.rtb':'Automatic return when endurance runs low','cn.no.depth':'Surface unit','cn.no.ping':'No submarine contact heard','cn.no.torp':'No torpedo or no located contact','cn.no.follow':'No contact to follow','cn.no.use':'No use possible','cn.no.move':'Off-map unit',
+ 'cn.st.active':'in progress','cn.st.tg':'choosing','cn.st.na':'unavailable','cn.st.dmg':'unit damaged',
+ 'cn.m.h':'Modules','cn.m.link':'Link','cn.m.air':'Aircraft','cn.m.team':'Teams','cn.m.def':'Defence','cn.m.buoy':'Buoys','cn.m.torp':'Torpedoes','cn.m.ssm':'Shots','cn.m.sonar':'Sonar','cn.m.fuel':'Endurance',
+ 'cn.m.air.v':'{a} ready of {b}','cn.m.team.v':'{a} aboard of {b}','cn.m.of':'{a} of {b}','cn.m.ba':'{a} active · {b} passive','cn.m.tip':'See the detail in Capabilities',
+ 'cn.sys.h':'SYSTEMS STATUS','cn.sys.HULL':'HULL','cn.sys.PROP':'PROP.','cn.sys.RADAR':'RADAR','cn.sys.RADIO':'RADIO','cn.sys.AIR':'AIR','cn.sys.TEAM':'TEAM','cn.sys.SONAR':'SONAR','cn.sys.ARM':'WEAP.','cn.sys.FUEL':'FUEL','cn.sys.MED':'MED.',
+ 'cn.sysn.HULL':'Hull','cn.sysn.PROP':'Propulsion','cn.sysn.RADAR':'Radar','cn.sysn.RADIO':'Radio and command link','cn.sysn.AIR':'Embarked aircraft','cn.sysn.TEAM':'Embarked teams','cn.sysn.SONAR':'Sonar','cn.sysn.ARM':'Weapons','cn.sysn.FUEL':'Fuel','cn.sysn.MED':'Medical team',
+ 'cn.sy.ok':'Operational','cn.sy.deg':'Degraded','cn.sy.ko':'Out of service','cn.sy.sel':'Selected','cn.sy.note':'Selecting a system shows its status; it is not damage.',
+ 'cn.sd.HULL':'Integrity {a} %','cn.sd.HULLd':'Integrity {a} %: damaged (speed × 0.6 and sensors × 0.75 under realistic rules)','cn.sd.PROP':'Slow speed, {a} handling','cn.sd.PROPd':'Speed reduced by damage (× 0.6)','cn.sd.RADAR':'Emitting · range {a} miles','cn.sd.RADARs':'Radar silence · range {a} miles; the unit cannot intercept',
+ 'cn.sd.RADIO':'Command link established','cn.sd.RADIOk':'Command network down: authorisation delays are longer','cn.sd.AIR':'{a}','cn.sd.TEAM':'{a}','cn.sd.SONAR':'Passive listening · {a} miles','cn.sd.ARM':'Shots {a} · defence {b} · torpedoes {c}','cn.sd.ARMe':'Shots spent','cn.sd.FUEL':'Endurance {a} s of {b} s','cn.sd.FUELl':'Low endurance: {a} s',
+ 'cn.c.sen':'Sensors','cn.c.arm':'Weapons and stocks','cn.c.air':'Embarked aircraft','cn.c.team':'Embarked teams','cn.c.link':'Link and network','cn.c.none':'None','cn.c.stock':'{a} of {b}',
+ 'cn.o.hold':'Hold position','cn.o.hold.d':'Stop the unit where it is',
+ 'cn.pz':'Time is suspended while you choose orders','cn.pz.d':'Close the panel (× or Escape) to let time run again.','cn.dos':'Full file','cn.cr':'Credits','cn.sil':'Silhouette: {a}','cn.ic':'Command icons: Lucide 1.17.0 (ISC)',
+ 'cn.cr.h':'Icon credits','cn.cr.t':'Command icons: Lucide 1.17.0, ISC licence (MIT notices for icons derived from Feather). Files and notice: assets/icons-ui folder of the repository.','l.cn.hold':'{a} holds position'});
+
+/* ---------- icônes Lucide 1.17.0 (19 tracés, non modifiés, intégrés par build.py) ---------- */
+const LUC={"anchor": "<path d=\"M12 6v16\" /> <path d=\"m19 13 2-1a9 9 0 0 1-18 0l2 1\" /> <path d=\"M9 11h6\" /> <circle cx=\"12\" cy=\"4\" r=\"2\" />", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />", "fuel": "<path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\" /> <path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\" /> <path d=\"M2 21h13\" /> <path d=\"M3 9h11\" />", "life-buoy": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m4.93 4.93 4.24 4.24\" /> <path d=\"m14.83 9.17 4.24-4.24\" /> <path d=\"m14.83 14.83 4.24 4.24\" /> <path d=\"m9.17 14.83-4.24 4.24\" /> <circle cx=\"12\" cy=\"12\" r=\"4\" />", "minus": "<path d=\"M5 12h14\" />", "navigation": "<polygon points=\"3 11 22 2 13 21 11 13 3 11\" />", "pause": "<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /> <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "radar": "<path d=\"M19.07 4.93A10 10 0 0 0 6.99 3.34\" /> <path d=\"M4 6h.01\" /> <path d=\"M2.29 9.62A10 10 0 1 0 21.31 8.35\" /> <path d=\"M16.24 7.76A6 6 0 1 0 8.23 16.67\" /> <path d=\"M12 18h.01\" /> <path d=\"M17.99 11.66A6 6 0 0 1 15.77 16.67\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"m13.41 10.59 5.66-5.66\" />", "radio-tower": "<path d=\"M4.9 16.1C1 12.2 1 5.8 4.9 1.9\" /> <path d=\"M7.8 4.7a6.14 6.14 0 0 0-.8 7.5\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" /> <path d=\"M16.2 4.8c2 2 2.26 5.11.8 7.47\" /> <path d=\"M19.1 1.9a9.96 9.96 0 0 1 0 14.1\" /> <path d=\"M9.5 18h5\" /> <path d=\"m8 22 4-11 4 11\" />", "radio": "<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />", "settings-2": "<path d=\"M14 17H5\" /> <path d=\"M19 7h-9\" /> <circle cx=\"17\" cy=\"17\" r=\"3\" /> <circle cx=\"7\" cy=\"7\" r=\"3\" />", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />", "ship": "<path d=\"M12 10.189V14\" /> <path d=\"M12 2v3\" /> <path d=\"M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6\" /> <path d=\"M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76\" /> <path d=\"M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />"};
+const lic=(n,s)=>`<svg class="lci" viewBox="0 0 24 24" width="${s||18}" height="${s||18}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${LUC[n]||LUC.minus}</svg>`;
+
+/* ---------- état du panneau ---------- */
+const CN={closed:null,tab:'sit',post:null,sys:null,focus:null,last:null};
+/* le panneau est affiché pour l'unité contrôlée sélectionnée, sauf si le joueur l'a fermé ou ouvert le dossier complet */
+function cnShown(u){return umOwns(u)&&CN.closed!==u&&(u.hp===undefined||u.hp>0)}
+/* raison de pause dérivée : aucune variable à libérer, donc ni oubli ni reprise d'un pas entre deux panneaux.
+   Hors tutoriel et hors tour par tour (le temps y est déjà commandé par le joueur). */
+function cnHeld(){return !!S&&!HOME&&!S.over&&!S.tuto&&S.tmode!=='turn'&&!(typeof CW!=='undefined'&&CW.cur)&&cnShown(S.sel)}
+function cnReset(){CN.closed=null;CN.tab='sit';CN.post=null;CN.sys=null;CN.focus=null;CN.last=null}
+
+/* ---------- silhouette : profil exact seulement (SILW), en SVG intégré recolorable (currentColor), contenus actifs retirés ---------- */
+const SILC={};
+function silClean(x){if(!/^\s*(<\?xml[^>]*>\s*)?<svg[\s>]/.test(x))return null;return x.replace(/<\?xml[^>]*>/,'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi,'').replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/(href|xlink:href)\s*=\s*("(?!#)[^"]*"|'(?!#)[^']*')/gi,'').replace(/<(title|desc)>[\s\S]*?<\/\1>/gi,'').replace(/<svg\b/,'<svg aria-hidden="true" focusable="false" class="cnsvg"')}
+function cnSilLoad(f){if(SILC[f]!==undefined)return;SILC[f]=0;try{fetch(silBase()+f+'.svg').then(r=>r.ok?r.text():Promise.reject()).then(x=>{SILC[f]=silClean(x)||'err';if(UM)UM.last=''},()=>{SILC[f]='err'})}catch(_){SILC[f]='err'}}
+function cnSil(u){const q=SILW[u.type];if(q){cnSilLoad(q[0]);const v=SILC[q[0]];if(v&&v!=='err')return `<span class="cnsil${/-top$/.test(q[0])?' top':''}" title="${esc(t('cn.sil',{a:q[1]+' · '+q[2]}))}">${v}</span>`}
+ /* repli explicite : pictogramme tactique de l'unité, sombre sur le menthe (aucune silhouette inventée) */
+ return `<span class="cnsil pic">${fzIcon(fzUnit(u),32)}</span>`}
+
+/* ---------- libellés ---------- */
+function cnDom(u){const T=UT[u.type];return T.off?'cy':T.sub?'sub':T.air?'air':T.land||T.fixed||u.type==='sof'?'land':'sea'}
+function cnClass(u){const c=u.cls&&NAVAL_CAT&&NAVAL_CAT.classes?NAVAL_CAT.classes.find(x=>x.id===u.cls):null;if(c)return {cat:c.hull||UT[u.type].code||'',cls:t('cn.cls',{a:c.name.replace(/^(LCS|DDG|CG|SSN|SSGN|LHD|LPD|T-AKE|T-ARC|MCM|CVN)\s+/,'')})};return {cat:UT[u.type].code||'',cls:t('u.'+u.type)}}
+function cnHead(u){const k=cnClass(u),tag=[k.cat,k.cls].filter(Boolean).join(' · '),dom=t('cn.dom.'+cnDom(u));
+ return `<div class="cnh"><span class="cntag" translate="no">${esc(tag)}</span><span class="cndom">${esc(dom)} · ${t('um.ami')}</span><button class="umx cnx" data-um="x" aria-label="${esc(t('cn.close'))}" title="${esc(t('cn.close.d'))}">${lic('x',18)}</button></div>
+ <div class="cnplate"><h2 id="umName" translate="no">${esc(u.id)}</h2>${cnSil(u)}</div><div class="cnsep" aria-hidden="true"></div>`}
+
+/* ---------- jauges (valeurs du moteur ; une donnée absente est retirée) ---------- */
+function cnLink(u){if(svcDown('c2'))return{v:t('cn.link.cut'),bad:1};if(radK(u.type)&&u.active===false)return{v:t('cn.link.sil'),warn:1};const g=netGrp(u);if(g&&g.length>1)return{v:t('cn.link.net',{a:g.length,b:Math.round((netF(u)-1)*100)})};return{v:t('cn.link.ok')}}
+function cnGauges(u){const T=UT[u.type],G=[],g=(ic,l,v,m,txt,st)=>G.push({ic,l,v,m,txt,st});
+ if(u.hp!==undefined&&!T.off)g('shield',t('cn.g.hull'),u.hp,100,Math.round(u.hp)+' %',u.hp<=50?'bad':u.hp<100?'warn':'');
+ if(T.air&&T.fuel&&u.fuel!==undefined){const f=Math.max(0,u.fuel),m=T.fuel*(S.supFuel||1);g('fuel',t('cn.g.fuel'),f,Math.max(m,f),Math.round(f)+' s',f<m*.25?'warn':'')}
+ if(T.sub){g('anchor',t('cn.g.depth'),null,null,Math.round(uz(u))+' m','')}
+ if(T.def)g('shield',t('cn.g.def'),u.def||0,T.def,(u.def||0)+'/'+T.def,(u.def||0)===0?'warn':'');
+ if(T.ssm)g('send',t('cn.g.ssm'),u.ssm||0,T.ssm,(u.ssm||0)+'/'+T.ssm,(u.ssm||0)===0?'warn':'');
+ if(T.torp&&(u.torp!==undefined))g('send',t('cn.g.torp'),u.torp||0,T.torp,(u.torp||0)+'/'+T.torp,'');
+ if(T.buoys&&u.buoys!==undefined)g('life-buoy',t('cn.g.buoy'),u.buoys||0,T.buoys,String(u.buoys||0),'');
+ if(!T.off){const L=cnLink(u);g('radio',t('cn.g.link'),null,null,L.v,L.bad?'bad':L.warn?'warn':'')}
+ return G.slice(0,6)}
+function cnGHtml(u){const G=cnGauges(u);if(!G.length)return '';return `<div class="cng">${G.map(x=>`<div class="cngi ${x.st}${x.m===null?' txt':''}"><div class="cngl">${lic(x.ic,16)}<span>${esc(x.l)}</span><b translate="no">${esc(x.txt)}</b></div>${x.m!==null?`<div class="cnbar" role="progressbar" aria-label="${esc(x.l)}" aria-valuemin="0" aria-valuemax="${Math.round(x.m)}" aria-valuenow="${Math.round(x.v)}"><i style="width:${clamp(x.v/(x.m||1))*100}%"></i></div>`:''}</div>`).join('')}</div>`}
+
+/* ---------- postes de bord : fonctions de commandement, sans personnage ni effectif ---------- */
+const CNP=[['CAP','user-round'],['NAV','compass'],['ING','settings-2'],['OPS','radar']];
+function cnPost(u,k){const T=UT[u.type],R=[],r=(a,b)=>R.push([a,b]);
+ if(k==='CAP'){r(t('cn.cap.ord'),unitTask(u));if(!S.guided){r(t('cn.cap.pos'),t('pos.'+S.posture));if(S.doc)r(t('cn.cap.doc'),t('doc.'+S.doc))}if(u.grpL)r(t('cn.cap.grp'),t('cn.cap.lead'));else if(u.grp)r(t('cn.cap.grp'),t('cn.cap.mem',{a:u.grp.lead}));if(u.react&&u.react.lvl)r(t('cn.cap.react'),t('react.'+u.react.lvl))}
+ if(k==='NAV'){if(!T.fixed&&!T.off)r(t('cn.nav.slow'),t('cn.nav.slow.v'));const p=u.path&&u.path.length?u.path[u.path.length-1]:null;r(t('cn.nav.dest'),p?umBrg(u,{x:p[0]!==undefined?p[0]:p.x,y:p[1]!==undefined?p[1]:p.y}):t('cn.nav.none'));const I=typeof inrOf==='function'?inrOf(u.type):null;if(I)r(t('cn.nav.man'),t('inr.'+I.k));if(u.patrol&&u.patrol.length)r(t('cn.nav.pat'),t('cn.nav.pat.v',{a:u.patrol.length}))}
+ if(k==='ING'){if(u.hp!==undefined)r(t('cn.ing.hull'),Math.round(u.hp)+' %');r(t('cn.ing.dmg'),u.hp!==undefined&&u.hp<=50?(S.real?t('cn.ing.dmg.v'):t('cn.ing.dmg.std')):t('cn.ing.none'));if(T.air&&T.fuel&&u.fuel!==undefined)r(t('cn.ing.fuel'),t('cn.ing.fuel.v',{a:Math.round(Math.max(0,u.fuel)),b:Math.round(T.fuel*(S.supFuel||1))}))}
+ if(k==='OPS'){if(radK(u.type))r(t('cn.ops.rad'),t(u.active===false?'cn.ops.rad.off':'cn.ops.rad.on',{a:mi(covR(u))}));else r(t('cn.ops.rad'),t('cn.ops.na'));const so=typeof sonR==='function'?sonR(u):0;if(so)r(t('cn.ops.son'),t('v.mi',{a:mi(so)}));const g=netGrp(u);r(t('cn.ops.net'),g&&g.length>1?t('cn.link.net',{a:g.length,b:Math.round((netF(u)-1)*100)}):t('cn.link.solo'))}
+ return R}
+function cnPHtml(u){const sel=CN.post;return `<div class="cnsh"><span>${t('cn.p.h')}</span><span>${t('cn.p.sub')}</span></div><div class="cnp" role="group" aria-label="${esc(t('cn.p.h'))}">${CNP.map(([k,ic])=>`<button class="cnpi" data-um="post" data-v="${k}" aria-pressed="${sel===k}" aria-label="${esc(t('cn.p.tip',{a:t('cn.p.'+k),b:k}))}"><span class="cnpc" aria-hidden="true">${k}</span>${lic(ic,24)}<span class="cnpl">${esc(t('cn.p.'+k))}</span></button>`).join('')}</div>${sel?`<dl class="cnpd" aria-live="polite">${cnPost(u,sel).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}`}
+
+/* ---------- raccourcis : six ordres, trois inspections ; une case n'existe que si la commande réelle existe ---------- */
+const CNS={sea:['move','protect','hold','helo','team','rescue','watch','link','sys'],air:['move','buoy','hold','eng','torp','rtb','watch','link','sys'],sub:['move','depth','hold','ping','torp','follow','watch','link','sys'],land:['redep','hold','protect','use','team','rescue','watch','link','sys']};
+const CNI={move:'navigation',redep:'navigation',protect:'shield',hold:'anchor',helo:'plus',team:'users',rescue:'life-buoy',buoy:'life-buoy',eng:'send',torp:'send',rtb:'ship',depth:'anchor',ping:'radio-tower',follow:'compass',use:'users',watch:'radar',link:'radio',sys:'wrench'};
+function cnRescue(){return S.crises.find(c=>!c.closed&&!c.silent&&['sar','evac','hcloss'].includes(c.type))}
+function cnIdle(u){return !(u.path&&u.path.length)&&!u.task&&!u.escort&&!(u.patrol&&u.patrol.length)&&!u.chase&&!u.seek&&!u.follow}
+function cnSlot(u,k,C){const f=p=>C.find(p),c=(o)=>Object.assign({k,ic:CNI[k]},o);
+ if(k==='watch'||k==='link'||k==='sys')return c({insp:1,ok:true});
+ if(k==='move'){const x=f(q=>q.k==='move');return x?c({cmd:'move',ok:x.ok,why:x.why}):c({ok:false,na:1,why:t('cn.no.move')})}
+ if(k==='redep'){const x=f(q=>q.k==='move');return x?c({cmd:'move',ok:x.ok,why:x.why}):c({ok:false,na:1,why:t('cn.no.holdfix')})}
+ if(k==='protect'){const x=f(q=>q.k==='escort');return x?c({cmd:'escort',ok:x.ok,why:x.why,on:!!u.escort}):c({ok:false,na:1,why:t('cn.no.protect')})}
+ if(k==='hold'){const T=UT[u.type];if(T.fixed||T.off||u.type==='sof')return c({ok:false,na:1,why:t('cn.no.holdfix')});const x=f(q=>q.k==='move');if(!x)return c({ok:false,na:1,why:t('cn.no.move')});if(!x.ok)return c({run:'hold',ok:false,why:x.why});return c({run:'hold',ok:!cnIdle(u),why:t('cn.no.hold')})}
+ if(k==='helo'){const x=f(q=>q.k==='emb');const has=(u.air&&u.air.length)||UT[u.type].helo;if(!has)return c({ok:false,na:1,why:t('cn.no.helo')});return x?c({cmd:'emb',ok:x.ok!==false,why:x.why}):c({ok:false,why:t('cn.no.helo')})}
+ if(k==='team'){const x=f(q=>q.k==='emb');if(u.teams&&u.teams.length)return x?c({cmd:'emb',ok:x.ok!==false,why:x.why}):c({ok:false,why:t('cn.no.team')});const sf=S.units.find(v=>v.type==='sof'&&v.aboard&&v.host===u.id);if(sf)return c({sel:sf.id,ok:true});return c({ok:false,na:1,why:t('cn.no.team')})}
+ if(k==='rescue'){const cr=cnRescue();return cr?c({crisis:cr.id,ok:true}):c({ok:false,na:!UT[u.type].naval&&!UT[u.type].land,why:t('cn.no.rescue')})}
+ if(k==='buoy'){const x=f(q=>q.k==='buoy');return x?c({cmd:'buoy',ok:x.ok,why:x.why}):c({ok:false,na:!UT[u.type].buoys,why:t('cn.no.buoy')})}
+ if(k==='eng'){const x=f(q=>q.k==='eng');return x?c({cmd:'eng',ok:x.ok,why:x.why}):c({ok:false,na:1,why:t('cn.no.eng')})}
+ if(k==='torp'){const x=f(q=>/^uact:torpu/.test(q.k));return x?c({cmd:x.k,ok:x.ok,why:x.why}):c({ok:false,na:!UT[u.type].torp,why:t('cn.no.torp')})}
+ if(k==='rtb'){const x=f(q=>q.k==='rtb');return x?c({cmd:'rtb',ok:x.ok,why:x.why}):c({ok:false,na:1,why:t('cn.no.rtb')})}
+ if(k==='depth'){const x=f(q=>q.k==='depth');return x?c({cmd:'depth',ok:x.ok!==false,why:x.why}):c({ok:false,na:1,why:t('cn.no.depth')})}
+ if(k==='ping'){const x=f(q=>/^uact:ping:/.test(q.k));return x?c({cmd:x.k,ok:x.ok,why:x.why}):c({ok:false,why:t('cn.no.ping')})}
+ if(k==='follow'){const x=f(q=>/^uact:follow/.test(q.k));return x?c({cmd:x.k,ok:x.ok,why:x.why,on:!!u.follow}):c({ok:false,why:t('cn.no.follow')})}
+ if(k==='use'){const x=f(q=>/^uact:/.test(q.k));return x?c({cmd:x.k,ok:x.ok,why:x.why}):c({ok:false,why:t('cn.no.use')})}
+ return c({ok:false,na:1,why:''})}
+function cnSlots(u){const C=umCmds(u);return (CNS[cnDom(u)]||CNS.sea).map(k=>cnSlot(u,k,C))}
+function cnSHtml(u){const L=cnSlots(u),st=UM.open&&UM.st&&UM.st.c?UM.st.c.k:null;return `<div class="cns" role="group" aria-label="${esc(t('cn.s.h'))}">${L.map((s,i)=>{const id='cnw'+i,act=s.on||(st&&s.cmd===st),cls=['cnsi',s.insp?'insp':'',s.na?'na':'',!s.ok&&!s.na?'off':'',act?(st&&s.cmd===st?'tg':'on'):''].filter(Boolean).join(' '),lab=t('cn.s.'+s.k+'.l')+(act?' · '+t(st&&s.cmd===st?'cn.st.tg':'cn.st.active'):'');
+  return `<button class="${cls}" data-um="slot" data-v="${s.k}" data-tk="${UM.tok}" aria-label="${esc(lab)}" title="${esc(s.ok?lab:lab+' · '+(s.why||t('cn.st.na')))}" ${s.ok?'':`aria-disabled="true" aria-describedby="${id}"`} ${act?'aria-pressed="true"':''}>${lic(s.ic,18)}<span class="cnsl">${esc(t('cn.s.'+s.k))}</span>${s.ok?'':`<span class="sr" id="${id}">${esc(s.why||t('cn.st.na'))}</span>`}</button>`}).join('')}</div>`}
+
+/* ---------- modules : moyens réels de l'unité (aucun emplacement inventé ; pas de cases « non affecté » : le jeu n'a pas d'emplacements configurables) ---------- */
+function cnMods(u){const T=UT[u.type],M=[],m=(k,ic,v,sec)=>M.push({k,ic,v,sec});
+ if(u.air&&u.air.length){const r=u.air.filter(a=>a.st==='aboard'&&!(a.readyAt>S.t)).length;m('air','plus',t('cn.m.air.v',{a:r,b:u.air.length}),'cnAir')}else if(T.helo){const h=S.units.find(v=>v.type==='helo'&&v.par===u.id&&v.x!==undefined);m('air','plus',t('cn.m.air.v',{a:h||u.heloUp?0:1,b:1}),'cnAir')}
+ if(!T.off)m('link','radio',cnLink(u).v,'cnLink');
+ if(u.teams&&u.teams.length){const r=u.teams.filter(x=>x.st==='aboard').length;m('team','users',t('cn.m.team.v',{a:r,b:u.teams.length}),'cnTeam')}
+ if(T.buoys&&u.buoys!==undefined)m('buoy','life-buoy',typeof bStock==='function'?t('cn.m.ba',{a:bStock(u,'a'),b:bStock(u,'p')}):String(u.buoys),'cnArm');
+ if(T.def)m('def','shield',t('cn.m.of',{a:u.def||0,b:T.def}),'cnArm');
+ if(T.torp&&u.torp!==undefined)m('torp','send',t('cn.m.of',{a:u.torp||0,b:T.torp}),'cnArm');
+ const so=typeof sonR==='function'?sonR(u):0;if(so&&T.sub)m('sonar','radio-tower',t('v.mi',{a:mi(so)}),'cnSen');
+ if(T.air&&T.fuel&&u.fuel!==undefined&&!M.some(x=>x.k==='buoy'))m('fuel','fuel',Math.round(Math.max(0,u.fuel))+' s','cnArm');
+ return M.slice(0,4)}
+function cnMHtml(u){const M=cnMods(u);if(!M.length)return '<div class="cnm"></div>';return `<div class="cnm" role="group" aria-label="${esc(t('cn.m.h'))}">${M.map((x,i)=>`<button class="cnmi${i>1?' sm':''}" data-um="mod" data-v="${x.sec}" title="${esc(t('cn.m.tip'))}">${lic(x.ic,i>1?18:24)}<span class="cnml">${esc(t('cn.m.'+x.k))}</span><span class="cnmv" translate="no">${esc(x.v)}</span></button>`).join('')}</div>`}
+
+/* ---------- état des systèmes : seulement les sous-systèmes que le modèle connaît ---------- */
+function cnSys(u){const T=UT[u.type],L=[],s=(k,st,d)=>L.push({k,st,d});
+ if(u.hp!==undefined&&!T.off)s('HULL',u.hp<=0?'ko':u.hp<=50?'deg':'ok',t(u.hp<=50?'cn.sd.HULLd':'cn.sd.HULL',{a:Math.round(u.hp)}));
+ if(!T.off&&!T.fixed&&!T.air&&u.type!=='sof'){const I=typeof inrOf==='function'?inrOf(u.type):null,dg=S.real&&u.hp!==undefined&&u.hp<=50;s('PROP',dg?'deg':'ok',dg?t('cn.sd.PROPd'):t('cn.sd.PROP',{a:I?t('inr.'+I.k).split(/[ :]/)[0]:'—'}))}
+ if(T.air&&T.fuel&&u.fuel!==undefined){const m=T.fuel*(S.supFuel||1),f=Math.max(0,u.fuel);s('FUEL',f<m*.25?'deg':'ok',f<m*.25?t('cn.sd.FUELl',{a:Math.round(f)}):t('cn.sd.FUEL',{a:Math.round(f),b:Math.round(m)}))}
+ if(radK(u.type))s('RADAR',u.active===false?'deg':'ok',t(u.active===false?'cn.sd.RADARs':'cn.sd.RADAR',{a:mi(covR(u))}));
+ const so=typeof sonR==='function'?sonR(u):0;if(so)s('SONAR','ok',t('cn.sd.SONAR',{a:mi(so)}));
+ if(!T.off)s('RADIO',svcDown('c2')?'ko':'ok',t(svcDown('c2')?'cn.sd.RADIOk':'cn.sd.RADIO'));
+ if(u.air&&u.air.length)s('AIR',u.air.every(a=>a.st==='lost')?'ko':'ok',t('cn.sd.AIR',{a:u.air.map(a=>a.id.replace(u.id+'-','')+' '+(typeof nvStL==='function'?nvStL(a):a.st)).join(' · ')}));
+ if(u.teams&&u.teams.length){s('TEAM','ok',t('cn.sd.TEAM',{a:u.teams.map(x=>x.id.replace(u.id+'-','')+' '+(typeof nvTeamL==='function'?nvTeamL(x.kind):x.kind)+' · '+x.st).join(' · ')}));if(u.teams.some(x=>x.kind==='med'))s('MED','ok',t('cn.sd.TEAM',{a:u.teams.filter(x=>x.kind==='med').map(x=>x.id+' · '+x.st).join(' · ')}))}
+ if(T.ssm||T.def||T.torp)s('ARM',T.ssm&&!(u.ssm>0)&&!(u.def>0)?'deg':'ok',t('cn.sd.ARM',{a:T.ssm?(u.ssm||0)+'/'+T.ssm:'—',b:T.def?(u.def||0)+'/'+T.def:'—',c:T.torp?(u.torp||0)+'/'+T.torp:'—'}));
+ return L.slice(0,8)}
+const CNSY={ok:'●',deg:'◆',ko:'✕'};
+function cnSyHtml(u){const L=cnSys(u);if(!L.length)return '';const sel=L.find(x=>x.k===CN.sys);return `<div class="cnsy"><div class="cnsyh">${t('cn.sys.h')}</div><div class="cnsyg" role="group" aria-label="${esc(t('cn.sys.h'))}">${L.map(x=>`<button class="cnsyb ${x.st}" data-um="sys" data-v="${x.k}" aria-pressed="${CN.sys===x.k}" aria-label="${esc(t('cn.sysn.'+x.k)+' · '+t('cn.sy.'+x.st))}"><span aria-hidden="true">${CNSY[x.st]}</span>${esc(t('cn.sys.'+x.k))}</button>`).join('')}</div></div>${sel?`<p class="cnsyd ${sel.st}" aria-live="polite"><b>${esc(t('cn.sysn.'+sel.k))}</b> · ${esc(t('cn.sy.'+sel.st))} · ${esc(sel.d)}</p>`:''}`}
+
+/* ---------- onglet Capacités : inventaire réel ---------- */
+function cnCap(u){const T=UT[u.type],row=(a,b)=>`<div class="cnr"><span>${esc(a)}</span><b translate="no">${esc(b)}</b></div>`;let h='';
+ h+=`<section id="cnSen" tabindex="-1"><h4>${t('cn.c.sen')}</h4>${unitSensors(u.type).map(([k,v])=>row(t(k),v)).join('')||row(t('cn.c.none'),'')}${radK(u.type)?row(t('cn.ops.net'),cnLink(u).v):''}</section>`;
+ const A=[];if(T.ssm)A.push([t('arm.ssm'),t('cn.c.stock',{a:u.ssm||0,b:T.ssm})]);if(T.def)A.push([t('arm.def'),t('cn.c.stock',{a:u.def||0,b:T.def})]);if(T.torp)A.push([t('arm.torp'),t('cn.c.stock',{a:u.torp||0,b:T.torp})]);if(T.buoys&&u.buoys!==undefined)A.push([t('cn.g.buoy'),typeof bStock==='function'?t('cn.m.ba',{a:bStock(u,'a'),b:bStock(u,'p')}):String(u.buoys)]);
+ h+=`<section id="cnArm" tabindex="-1"><h4>${t('cn.c.arm')}</h4>${A.map(([a,b])=>row(a,b)).join('')||row(t('cn.c.none'),'')}</section>`;
+ if((u.air&&u.air.length)||T.helo)h+=`<section id="cnAir" tabindex="-1"><h4>${t('cn.c.air')}</h4>${u.air&&u.air.length?u.air.map(a=>row(a.id+' · '+(typeof nvAirL==='function'?nvAirL(a.kind):a.kind),typeof nvStL==='function'?nvStL(a):a.st)).join(''):row('MH-60R',u.heloUp?t('um.st.air'):t('um.st.ok'))}</section>`;
+ if(u.teams&&u.teams.length)h+=`<section id="cnTeam" tabindex="-1"><h4>${t('cn.c.team')}</h4>${u.teams.map(x=>row(x.id+' · '+(typeof nvTeamL==='function'?nvTeamL(x.kind):x.kind),x.st)).join('')}</section>`;
+ h+=`<section id="cnLink" tabindex="-1"><h4>${t('cn.c.link')}</h4>${row(t('cn.sysn.RADIO'),svcDown('c2')?t('cn.link.cut'):t('cn.link.ok'))}${typeof netHtml==='function'?netHtml(u):''}</section>`;
+ return `<div class="cncap">${h}</div>`}
+
+/* ---------- onglet Ordres : toutes les commandes de umCmds, plus « Tenir la position » ---------- */
+function cnOrd(u){const C=umCmds(u),tabs=['ord','sen','arm'].filter(k=>C.some(c=>c.tab===k));let h='';const hold=cnSlot(u,'hold',C);
+ tabs.forEach(k=>{h+=`<h4 class="umgh">${t('um.tab.'+k)}</h4><div class="umlist">${C.filter(c=>c.tab===k).sort((a,b)=>a.pr-b.pr).map(c=>umCmdBtn(c,C.indexOf(c))).join('')}${k==='ord'&&!hold.na?`<button class="umc" data-um="slot" data-v="hold" data-tk="${UM.tok}" ${hold.ok?'':'aria-disabled="true" aria-describedby="cnhw"'}>${lic('anchor',24)}<span class="umt"><span class="uml">${t('cn.o.hold')}</span>${hold.ok?`<span class="umd">${t('cn.o.hold.d')}</span>`:`<span class="umd umwhy" id="cnhw">${esc(hold.why)}</span>`}</span></button>`:''}</div>`});
+ return h||`<p class="umq">${t('um.none')}</p>`}
+
+/* ---------- corps du panneau (racine) ---------- */
+function cnBody(u){const tabs=['sit','cap','ord'];if(!tabs.includes(CN.tab))CN.tab='sit';
+ let h=cnGHtml(u)+cnPHtml(u);
+ h+=`<div class="cnord">${lic('navigation',14)}<span>${t('cn.ord')}</span><b>${esc(unitTask(u))}</b>${!UT[u.type].fixed&&!UT[u.type].off?`<em>${t('cn.slow')}</em>`:''}</div>`;
+ h+=`<div class="umtabs cntabs" role="tablist" aria-label="${esc(t('cn.tabs'))}">${tabs.map(k=>`<button role="tab" id="cnt-${k}" data-um="ctab" data-v="${k}" aria-selected="${CN.tab===k}" aria-controls="cnpanel" tabindex="${CN.tab===k?0:-1}">${t('cn.tab.'+k)}</button>`).join('')}</div>`;
+ h+=`<div id="cnpanel" role="tabpanel" aria-labelledby="cnt-${CN.tab}">`;
+ if(CN.tab==='sit')h+=`<div class="cnrack">${cnSHtml(u)}${cnMHtml(u)}</div>`;
+ if(CN.tab==='cap')h+=cnCap(u);
+ if(CN.tab==='ord')h+=cnOrd(u);
+ return h+'</div>'+cnSyHtml(u)}
+function cnFoot(u){return `${cnHeld()||pzHeld()?`<div class="cnpz" aria-live="polite">${lic('pause',16)}<span><b>${t('cn.pz')}</b><small>${t('cn.pz.d')}</small></span></div>`:''}<div class="cnfl">${umDisp()}<span class="cnlk"><button class="cnlink" data-um="dos">${t('cn.dos')}</button><button class="cnlink" data-um="cred">${t('cn.cr')}</button></span></div>`}
+
+/* ---------- actions du panneau ---------- */
+function cnFocusSec(id){CN.tab='cap';CN.focus=id;umRender(true);requestAnimationFrame(()=>{const e=document.getElementById(id);if(e){e.scrollIntoView({block:'nearest'});e.focus({preventScroll:true})}})}
+function cnHold(u){const m=unitCmds(u,{x:u.x,y:u.y}).find(c=>c.id==='move');if(!m||!m.ok){umRefuse(m&&m.why);return false}UM.tok++;m.run();logm(t('l.cn.hold',{a:u.id}));return true}
+function cnSlotGo(u,k,tok,btn){if(tok!==undefined&&+tok!==UM.tok)return;const s=cnSlots(u).find(x=>x.k===k)||(k==='hold'?cnSlot(u,'hold',umCmds(u)):null);if(!s)return;
+ if(s.insp){if(k==='watch')cnFocusSec('cnSen');else if(k==='link')cnFocusSec('cnLink');else{CN.tab='sit';CN.sys=CN.sys||(cnSys(u)[0]||{}).k||null;umRender(true);requestAnimationFrame(()=>{const b=UM.el&&UM.el.querySelector('[data-um="sys"][aria-pressed="true"]');if(b)b.focus({preventScroll:true})})}return}
+ if(!s.ok){UM.msg=t('um.refused',{a:s.why||t('cn.st.na')});sfx('bad');umRender(true);return}
+ if(s.run==='hold'){if(UM.open)umClose('ok',true);if(cnHold(u)){if(typeof resumeAfterOrder==='function')resumeAfterOrder()}umRender(true);D();return}
+ if(s.crisis){const c=S.crises.find(x=>x.id===s.crisis);if(c){S.sel=c;D()}return}
+ if(s.sel){const v=S.units.find(x=>x.id===s.sel);if(v){S.sel=v;D()}return}
+ if(s.cmd){if(!UM.open)umOpenMenu(u,null,btn);umExec(s.cmd,undefined,UM.tok)}}
+/* clic dans le panneau (racine) : traité avant l'aiguillage de la version 59 */
+function cnClick(b,u){const k=b.dataset.um;
+ if(k==='post'){CN.post=CN.post===b.dataset.v?null:b.dataset.v;umRender(true);return true}
+ if(k==='ctab'){CN.tab=b.dataset.v;CN.focus=null;umRender(true);requestAnimationFrame(()=>{const f=UM.el&&UM.el.querySelector('[data-um="ctab"][aria-selected="true"]');if(f)f.focus({preventScroll:true})});return true}
+ if(k==='sys'){CN.sys=CN.sys===b.dataset.v?null:b.dataset.v;umRender(true);return true}
+ if(k==='mod'){cnFocusSec(b.dataset.v);return true}
+ if(k==='slot'){if(b.getAttribute('aria-disabled')==='true'){const s=cnSlots(u).find(x=>x.k===b.dataset.v)||cnSlot(u,b.dataset.v,umCmds(u));UM.msg=t('um.refused',{a:(s&&s.why)||t('cn.st.na')});sfx('bad');umRender(true);return true}cnSlotGo(u,b.dataset.v,b.dataset.tk,b);return true}
+ if(k==='cred'){openMenu();setTimeout(()=>{DOPEN.silcr=true;DOPEN.cncr=true;if(typeof renderMenu==='function')renderMenu();const d=document.querySelector('#over details.cncr');if(d){d.open=true;d.scrollIntoView({block:'center'})}},0);return true}
+ return false}
+/* clavier : flèches dans les onglets */
+function cnKeyTabs(e){const b=e.target.closest&&e.target.closest('[data-um="ctab"]');if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return false;const L=['sit','cap','ord'],i=L.indexOf(b.dataset.v),n=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;CN.tab=L[n];umRender(true);requestAnimationFrame(()=>{const f=UM.el.querySelector('[data-um="ctab"][aria-selected="true"]');if(f)f.focus()});e.preventDefault();return true}
+
+/* crédits du menu : icônes Lucide à la suite des silhouettes */
+function cnCredits(){return `<details class="more audm cncr" ${dOpen('cncr')}><summary>${t('cn.cr.h')}</summary><p class="q" style="font-size:12px">${t('cn.cr.t')}</p></details>`}
 
 /* ---------- boucle ---------- */
 const STEP=1/60;

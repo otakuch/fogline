@@ -72,6 +72,8 @@ seuil-projet/
     ├── asm.js              version 61 : carte thermique ASM, contact ciblable à 90 %, instantané public de piste, module inséré au marqueur ASMJS
     ├── desk.js, desk.css   version 59 bis : interface desktop haute résolution, modules insérés aux marqueurs DESKJS et DESKCSS
     ├── uiv61.js            version 61 : 84 contrôles, servi en HTTP (FR 1440, EN 390)
+    ├── console.js, console.css  version 62 : panneau de commandement V2 (bandeau menthe, postes, raccourcis, modules, état des systèmes), ajoutés par build.py à la suite de desk.js et desk.css ; icônes Lucide de `assets/icons-ui/` intégrées au marqueur `__LUCIDE__`
+    ├── uiv62.js            version 62 : 52 contrôles, servi en HTTP (QHD 2560 FR, 1440 EN, 390, tour par tour) ; SHOT=1 écrit des captures dans /tmp
     ├── v61m.js             version 61 : ancien tirage des crises contre directeur, mêmes graines, par mission
     ├── uiv57.js            version 57 : mode semi-3D (49 contrôles, FR 1440 souris et EN 390 toucher)
     ├── v58same.js          version 58 : même partie par la vraie boucle sous cinq réglages audio ; résultats identiques
@@ -2244,6 +2246,37 @@ Demande de Naully du 1er décembre 2026 : « ajoute ces nouveaux éléments et d
 
 **Non vérifié :** aucun vrai joueur, aucun vrai téléphone, ni Safari ni Firefox. Rien ne dit que l'alternance des familles se sent, que le rythme convient, ni que la carte thermique se lit. Les scripts ne regardent pas la carte ASM. Les affinités régionales viennent du catalogue et de la table de correspondance écrite par Claude, pas de parties humaines. Le dossier de conception, le manuel et les captures du README ne sont pas mis à jour.
 
+### 5.62 Panneau de commandement V2 (version 62)
+
+Demande de Naully du 2 décembre 2026 : prompt « FOGLINE — Panneau de commandement : bandeau menthe, postes de bord et modules », version 2, et sa note « Sources graphiques ». Branche `v62-console`, partie de `main` (version 61), non fusionnée. Aucune règle de jeu, aucun tirage, aucun score ne change, sauf la pause à la sélection (ci-dessous).
+
+**Kit reçu.** Le 2 décembre 2026, Naully a envoyé le kit `FOGLINE_UI_QHD_CLAUDE_V2` (charte JSON, feuille de style de référence, image de composition, 13 silhouettes, 19 icônes). Contrôle : les 19 icônes ont les mêmes tracés que celles de `assets/icons-ui/` (Lucide 1.17.0, en-têtes seuls différents) ; les 13 silhouettes sont identiques octet par octet à `assets/silhouettes/`. L'image de composition n'est pas intégrée au jeu (« NE_PAS_INTEGRER ») ; aucun portrait, modèle ni icône n'en est extrait. Le panneau suit maintenant les valeurs de la feuille de référence : rangée de classe (étiquette, domaine à droite, fermeture), bandeau à liseré droit `#6b9b8b`, filet tireté, jauges (icônes de 13 px, barres menthe), postes à bande de code verticale, ligne d'ordre, grille de raccourcis sur fond `#77988d`, modules centrés (rangées de 100 et 59 px), bande « ÉTAT SYSTÈMES » pleine largeur à hachures, rappel de pause.
+
+**Écarts avec la feuille de référence, pour tenir les libellés français à 11 px sans troncature :** colonne des raccourcis de 174 px au lieu de 148 (144 à 414 px), bande de code des postes de 15 px au lieu de 17, « Commandement » avec césure possible à 414 px, cases d'état des systèmes et fermeture à 44 px (24 px dans la feuille, 44 px demandés par le prompt pour les cibles). Les raccourcis d'inspection (Veille, Liaison, Systèmes) ont une bordure tiretée ; un raccourci indisponible pour l'instant a un liseré ambre (la feuille de référence l'estompe à 50 %).
+
+**Ce qui remplace la fiche compacte de la version 59 (`console.js`, `console.css`).** Même élément `#um`, mêmes commandes (`umCmds`, `unitCmds`), mêmes étapes (`umPush`, `umExec`, jeton `UM.tok`). Les styles sont scopés sur `.umpan[data-mode=console]` ; `desk.css` reste dessous.
+
+- **Ordre :** étiquette catégorie · classe (26 px, `#2c4b46` sur `#c1d6ce`), domaine et AMI ; bandeau menthe `#a4ccbc` de 55 px, nom de l'unité à 29 px, boîte de silhouette 104 × 36 à droite ; jauges sur deux colonnes, barres de 4 px ; postes CAP, NAV, ING, OPS ; ordre en cours et « Allure lente » ; onglets Situation, Capacités, Ordres ; raccourcis 3 × 3 et modules ; « ÉTAT SYSTÈMES » ; rappel de pause, Vision et Détection, « Dossier complet », « Crédits ». Largeur 440 px, 414 px sous 1500 px de large ; absent à 980 px et moins.
+- **Jauges (`cnGauges`) :** coque, autonomie (aéronefs), immersion (sous-marin), défense, tirs, torpilles, bouées, liaison. Valeurs de l'unité ; une donnée absente retire la jauge. Aucun équipage, chaleur ni vivres.
+- **Postes (`cnPost`) :** CAP ordre, posture, doctrine, groupe, réaction ; NAV allure, destination et relèvement, manœuvre, patrouille ; ING coque, avarie (effet en règles réalistes), autonomie ; OPS radar et portée, sonar, réseau de capteurs. Afficher un poste ne change rien. Ce sont des fonctions, pas des personnages.
+- **Raccourcis (`CNS`, `cnSlot`) :** surface Déplacer, Protéger, Tenir, Hélico, Équipe, Secours, Veille, Liaison, Systèmes ; aéronef Déplacer, Bouées, Tenir, Engager, Torpille, Retour ; sous-marin Déplacer, Immersion, Tenir, Sonar, Torpille, Suivre ; terre Redéployer, Tenir, Protéger, Emplois, Équipe, Secours. Les trois derniers sont toujours des inspections (Capacités ou état des systèmes). Chaque case renvoie à une commande de `umCmds` ; sans commande, case hachurée avec sa raison (capacité absente) ou case ambre avec sa raison (indisponible pour l'instant) ; ordre actif en ambre, étape en cours encadrée.
+  - **Tenir** n'existait pas : c'est la commande « Déplacer » de `unitCmds` vers la position de l'unité (`cnHold`), journal « tient la position ». Refusée si l'unité est déjà à poste ou fixe.
+  - **Secours** sélectionne la crise `sar`, `evac` ou `hcloss` ouverte (son dossier), sans donner d'ordre.
+  - **Équipe** sur un bâtiment sans équipe catalogue sélectionne l'équipe SEAL embarquée sur lui, si elle existe.
+- **Modules (`cnMods`) :** moyens réels de l'unité (aéronefs prêts, liaison, équipes à bord, bouées actives et passives, défense, torpilles, sonar, autonomie), quatre au plus. Un clic ouvre Capacités sur la section. Pas de case « non affecté » : le jeu n'a pas d'emplacements configurables.
+- **État des systèmes (`cnSys`) :** COQUE, PROP., RADAR, SONAR, RADIO, AIR, ÉQUIP., MÉD., ARMES, CARB., seulement si le modèle les connaît pour l'unité. État par forme et texte (● opérationnel, ◆ dégradé, ✕ en panne) et nom complet accessible. Sélectionner un système affiche son état ; ce n'est pas un dégât.
+- **Silhouette (`cnSil`) :** seulement les correspondances exactes de `SILW` (P-8A profil, Nimitz vue de dessus, en vignette tournée). Le SVG est chargé, nettoyé (scripts, `foreignObject`, attributs `on*`, liens externes) et intégré en `currentColor`, encre `#132326` sur le menthe. Sinon, pictogramme tactique de l'unité (`fzIcon`) : aucune silhouette empruntée (le MH-60R ne prend pas le SH-60B). Hors HTTP (page ouverte depuis le disque), repli sur le pictogramme.
+- **Clavier et accessibilité :** onglets au clavier (flèches, Origine, Fin), cases indisponibles en `aria-disabled` avec raison reliée, cibles de 44 px pour onglets, fermeture, systèmes et liens ; raccourcis de 52 px.
+- **Crédits :** lien du pied, qui ouvre le menu sur « Crédits des icônes » (Lucide, ISC), sous les crédits des sons et des silhouettes ; `NOTICE.md`.
+
+**Pause (changement de comportement).** Tant que le panneau d'une unité contrôlée est affiché, la boucle ne joue aucun pas : raison dérivée `cnHeld()`, ajoutée à `pzHeld()`. Elle ne demande ni prise ni libération, donc changer d'unité ne laisse passer aucun pas. Fermer (×, Échap sans étape) libère cette seule raison : la sélection reste, la pause manuelle et les autres raisons aussi. Resélectionner l'unité rouvre le panneau. La réserve de pause n'est pas consommée. Pas de pause dérivée au tutoriel, au tour par tour, pendant la fenêtre de crise ni sur téléphone. **Avant :** la fiche compacte ne suspendait rien ; seul le menu d'ordres le faisait (5.59 bis).
+
+**Ordres.** Un raccourci, une commande de l'onglet Ordres, le clic droit, Maj+F10, O ou l'appui long ouvrent la même mécanique d'étapes (`umOpenMenu`, `umExec`). Une étape (point, cible, options, tracé, confirmation) s'affiche dans le panneau ; Échap ou Retour l'abandonne et rend la racine du panneau, pause conservée. Un ordre accepté laisse le panneau ouvert. Le clic qui ferme un menu ouvert par clic droit ou par O reste consommé ; à la racine, un clic sur la carte suit les règles habituelles.
+
+**Tests.** `uiv62.js` (52 contrôles) ; `uiv59.js` adapté à la nouvelle pause (144 contrôles, dont 600 gestes au hasard sans rupture de l'invariant « pause ⇔ panneau »).
+
+**Non vérifié :** aucun vrai joueur ; comparaison avec l'image de composition faite à l'œil sur capture, sans mesure ; rendu sous Chromium seulement ; lisibilité réelle des libellés de 11 px sur un écran QHD ; lecteur d'écran.
+
 ## 6. Structure du code
 
 `src.html` est volontairement compact : certaines lignes sont très longues. Cherche par nom de fonction ou par chaîne exacte. Ne reformate pas tout le fichier, sauf si Naully demande une migration.
@@ -2271,6 +2304,7 @@ Demande de Naully du 1er décembre 2026 : « ajoute ces nouveaux éléments et d
 | Version 60 | `NET`, `NETC`, `radK`, `netNode`, `netBuild`, `netUpdate`, `netC`, `netGrp`, `netF`, `covR`, `shipR`, `awOf`, `samU`, `awSees`, `netHtml`, `netDraw`, `UT.awacs`, `S.icR`, `S.icRok`, `S.swR`, `m.icR` ; modèle `e2d` dans `fogline-engine.js` |
 | Version 59 | `FE` (`FE.on`, `FE.off`, `FE.emit`, `FE.core`, `FE.view`, `FE.ranges`, `FE.tracks`, `FE.commands`, `FE.order`, `FE.crisis`, `FE.act`, `FE.tick`, `FE.draw`, `FE.state`, `FE.errors`, `FE.stats`, `FE.mute`), `fxEv` ; module `fogline-engine.js` |
 | Version 58 | `AUD.w`, `audOid`, `audWExt`, `audWLoad`, `audWProf`, `audWPersp`, `audWPick`, `audWPre`, `audWeapon`, `audWStart`, `audWStop`, `audWStopAll`, `audWTick`, `audWExample`, `audCredits`, `AUDLIB.arm`, `AUDLIB.wp`, `AUDLIB.wmap`, `AUDLIB.cr` ; `tools/audio/armes-unites.json` ; `assets/audio/web/armes/` |
+| Version 62 | `CN`, `cnShown`, `cnHeld`, `cnReset`, `LUC`, `lic`, `SILC`, `silClean`, `cnSil`, `cnDom`, `cnClass`, `cnHead`, `cnLink`, `cnGauges`, `CNP`, `cnPost`, `CNS`, `CNI`, `cnSlot`, `cnSlots`, `cnHold`, `cnMods`, `cnSys`, `cnCap`, `cnOrd`, `cnBody`, `cnFoot`, `cnClick`, `cnSlotGo`, `cnKeyTabs`, `cnCredits` ; modules `console.js`, `console.css` ; `assets/icons-ui/` |
 | Version 61 | `DIRD`, `DIR`, `dirOn`, `dirInit`, `dirR`, `dirProf`, `dirFam`, `dirSeen`, `dirWhy`, `dirTurn`, `epState`, `dirEnd`, `S.dir` ; `DT.tg`, `HMAP`, `ASMPAL`, `asmPct`, `asmTgt`, `asmKey`, `asmStep`, `dtSnap`, `asmList`, `asmCol`, `asmToggle`, `asmSensors`, `asmDraw`, `asmRender`, `c.tgt`, `c.tgtN`, `S.asmTg` ; `SILW`, `silBase`, `umSil` ; raison de pause `cw` ; modules `director.js`, `asm.js` ; `#asmp` |
 | Version 57 | `S3D`, `s3dMkCam`, `s3dCamSet`, `s3dW`, `s3dCur`, `s3dLayers`, `s3dSurf`, `s3dBeam`, `s3dDef`, `s3dHost`, `s3dX`, `s3dCross`, `s3dFx`, `s3dTag`, `s3dLand`, `s3dMini`, `s3dCtl`, `s3dHide`, `s3dLost`, `s3dState`, `V3D.out` ; module `semi3d.js` |
 | Version 59 | `PZ`, `pzHold`, `pzFree`, `pzHeld`, `pzClear`, `DISP`, `dispSet`, `VIS`, `QUAL`, `qualPR`, `qualPR3`, `qualSet`, `FONTS`, `UM`, `deskOn`, `umCtl`, `umOwns`, `umOpen`, `umUnit`, `umHarv`, `umCmds`, `umEng`, `umFromCtx`, `umOpenMenu`, `umClose`, `umPush`, `umBack`, `umDispatch`, `umExec`, `umPoint`, `umTarget`, `umMapClick`, `umKey`, `umRender`, `umPlace`, `umCard`, `umBody`, `deskHud`, `jrRender`, `jrToggle`, `deskReset`, `unitDosHtml` (extrait de `renderRight`) ; modules `desk.js`, `desk.css` ; `#um`, `#jpan`, `#band`, `#hClock`, `#hState`, `#hJour`, `#hObj` |
@@ -2386,6 +2420,7 @@ node uiv60.js                                      # version 60 : réseau de cap
 node uife.js                                       # version 59 : Fogline-engine (module unique, événements, abonnés, ordres refusés avec motif, mêmes résultats)
 node uiv58.js; node v58same.js                     # version 58 : effets d'armes enregistrés (profils, dédoublonnage, proche ou éloigné, rafale, pause, accéléré, repli de format)
 node uiv61.js; node v61m.js 8; python3 ../tools/scenarios/build_director.py   # version 61 : directeur de scénario, carte thermique ASM, fenêtre de crise, silhouettes ; ancien tirage contre nouveau ; registre de raccordement
+node uiv62.js                                      # version 62 : panneau de commandement V2, aucun libellé tronqué à 440 et 414 px (bandeau, jauges, postes, raccourcis, modules, systèmes, pause, silhouettes, crédits), servi en HTTP ; SHOT=1 pour les captures
 node uiv57.js                                      # version 57 : mode semi-3D (caméra, ordres dans la vue, surfaces, faisceaux, croix, bouées, mini-carte, téléphone)
 node uiv59.js                                      # version 59 : en-tête, bande basse, fiche compacte, panneau d'ordres et sa pause, disque de vision 2D et 3D, netteté, pointage à plusieurs densités (servi en HTTP ; PERF=1 temps par image, MONKEY=300 gestes au hasard)
 node uiv56.js; node v56speed.js; node v56monkey.js   # version 56 : vue rapprochée 3D ; vitesse neutre (×¼, ×1, ×4, images irrégulières) ; gestes au hasard avec la vue
@@ -2937,6 +2972,14 @@ La note de projet `claude/FOGLINE-v59.md` décrit une autre « version 59 » (in
 204. **Silhouettes :** deux fichiers reliés sur treize. Ajouter des classes au jeu pour les autres (France, alliés, chars) est un changement de contenu, pas d'affichage.
 205. **Crédits des silhouettes :** ajoutés au menu de partie, sous ceux des sons d'armes. Faire un écran de crédits commun accessible depuis l'accueil, ou garder ainsi.
 206. **Mission d'appui amphibie :** demandée par le prompt, absente. À écrire comme une dixième mission, ou à laisser.
+
+### Décisions ouvertes de la version 62
+
+207. **Pause à la sélection :** sélectionner une de vos unités arrête le temps tant que son panneau est ouvert, à tous les niveaux, sans entamer la réserve. C'est ce que demande le prompt V2 ; au niveau Complet, cela rend la pression du temps facile à contourner. Garder, limiter par la réserve de pause, ou réserver au niveau Simple.
+208. **Tenir la position :** ajouté comme déplacement vers la position de l'unité. Le garder, ou en faire une vraie consigne (« rester sur zone » qui suspend la patrouille et la réaction).
+209. **Secours :** ouvre le dossier de la détresse. Le prompt parle d'un ordre ; le jeu traite le secours par les réponses de la crise.
+210. **Silhouettes :** deux exactes seulement (P-8A, Nimitz). Destroyer, LCS, sous-marins, MH-60R et drones gardent leur pictogramme. Faire dessiner des silhouettes, ou garder.
+211. **Kit graphique :** reçu le 2 décembre 2026 et appliqué, avec les écarts de largeur listés en 5.62. Valider sur capture, ou demander l'application stricte des 148 px (libellés tronqués).
 
 ### Demandes à garder en mémoire
 

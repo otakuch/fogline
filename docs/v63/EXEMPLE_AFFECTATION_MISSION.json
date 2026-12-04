@@ -1,0 +1,96 @@
+{
+  "schema": "fogline.briefing.design.v1",
+  "status": "illustrative_design_data_requires_real_catalog_mapping",
+  "mission_id": "baltic_cables_cut_v1",
+  "player_country_example": "FR",
+  "units": [
+    {
+      "id": "F-01",
+      "type_fr": "Frégate ASM",
+      "domain": "naval",
+      "availability": "on_station",
+      "control": "direct",
+      "parent_id": null,
+      "capabilities": [
+        "escort",
+        "asw_sensing",
+        "air_platform"
+      ]
+    },
+    {
+      "id": "H-01",
+      "type_fr": "Hélicoptère naval",
+      "domain": "air",
+      "availability": "embarked",
+      "control": "direct",
+      "parent_id": "F-01",
+      "capabilities": [
+        "observation",
+        "asw_if_equipped",
+        "sar_if_equipped"
+      ]
+    },
+    {
+      "id": "D-01",
+      "type_fr": "Drone d’inspection",
+      "domain": "subsurface",
+      "availability": "embarked",
+      "control": "direct",
+      "parent_id": "F-01",
+      "capabilities": [
+        "underwater_inspection"
+      ]
+    },
+    {
+      "id": "P-02",
+      "type_fr": "Patrouilleur allié",
+      "domain": "naval",
+      "availability": "on_station",
+      "control": "allied_coordination",
+      "parent_id": null,
+      "capabilities": [
+        "surface_observation",
+        "rescue_coordination"
+      ]
+    },
+    {
+      "id": "C-01",
+      "type_fr": "Câblier",
+      "domain": "civilian_naval",
+      "availability": "requestable",
+      "control": "operator_request",
+      "parent_id": null,
+      "capabilities": [
+        "repair_preparation"
+      ]
+    },
+    {
+      "id": "CY-01",
+      "type_fr": "Équipe cyber",
+      "domain": "cyber",
+      "availability": "onshore_available",
+      "control": "coordination",
+      "parent_id": null,
+      "capabilities": [
+        "defensive_diagnostics",
+        "service_continuity"
+      ]
+    }
+  ],
+  "task_groups": [
+    {
+      "id": "TG-PROTECTION",
+      "label_fr": "Groupe de protection",
+      "member_ids": [
+        "F-01",
+        "H-01",
+        "D-01",
+        "P-02"
+      ]
+    }
+  ],
+  "count_policy": "unique unit ids; groups and embarked relations do not add units",
+  "known_only": true,
+  "class_ids": "must_be_resolved_from_actual_country_catalog",
+  "snapshot_policy": "created from actual mission assignment or current saved state, not from this sample in production"
+}

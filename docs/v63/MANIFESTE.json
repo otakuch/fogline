@@ -1,0 +1,25 @@
+{
+  "files": {
+    "CHARTE_BRIEFING_QHD.json": {
+      "bytes": 1453,
+      "sha256": "4b1a1ad3bd3319d59ddd1bf27ae12ed652b668583f83e02e78f3596fe377997b"
+    },
+    "EXEMPLE_AFFECTATION_MISSION.json": {
+      "bytes": 2357,
+      "sha256": "f7c52f9e49a829a30c5caae61731efa103954ec693c8ed86f834137a14649a26"
+    },
+    "LISEZ_MOI.txt": {
+      "bytes": 1285,
+      "sha256": "43478079cd8f065ab814da4f705b6e67cbab2dead720dc6ec87171180eafa470"
+    },
+    "PROMPT_CLAUDE_BRIEFING_MISSION.txt": {
+      "bytes": 14632,
+      "sha256": "2e893298a9acf17af5b863e55eb5a8a514157d30a75885633741c71e08d0a747"
+    },
+    "SOURCES_GRAPHIQUES.txt": {
+      "bytes": 992,
+      "sha256": "e9c33d9defd0d0d28fe006c1733083d2b45750c57e2a59b4c7c5c8790d7ce965"
+    }
+  },
+  "design_only": true
+}

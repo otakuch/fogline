@@ -1,0 +1,458 @@
+Tu interviens sur FOGLINE, un jeu de commandement multidomaine dans un navigateur.
+
+Retravaille la fenêtre de présentation des missions pour rendre visibles les objectifs, les unités disponibles et leurs conditions d’emploi dès son ouverture.
+
+Réalise la modification dans le code existant. Ne te limite pas à une proposition graphique.
+
+Appuie-toi sur :
+- la charte FOGLINE QHD validée ;
+- le panneau d’unité V2 ;
+- les catalogues d’unités et de pays ;
+- les affectations du scénario ;
+- les données de disponibilité, d’embarquement et de contrôle ;
+- les fichiers du pack de briefing, lorsqu’ils sont fournis.
+
+Le scénario Baltique « Câbles coupés » sert d’exemple. Le composant doit fonctionner pour toutes les missions : navales, aériennes, terrestres, humanitaires, cyber et multidomaines.
+
+
+1. OBJECTIF DE LA REFONTE
+
+Avant de commencer une mission, le joueur doit comprendre :
+
+- Quelle est la situation connue ?
+- Quels objectifs doit-il atteindre ?
+- Quelles unités contrôle-t-il directement ?
+- Quels moyens alliés doit-il coordonner ?
+- Quels moyens civils doit-il mobiliser ?
+- Quelles unités sont embarquées, sur zone ou en transit ?
+- Quelles capacités sont disponibles pour répondre à la mission ?
+
+Le joueur doit pouvoir examiner une unité et son groupe de mission sans quitter le briefing.
+
+Concentre l’interface sur ces décisions. Évite les grandes images décoratives, les informations répétées et les statistiques sans effet utile.
+
+
+2. EXAMINER LE CODE EXISTANT
+
+Avant toute modification, repère :
+
+- le composant actuel de présentation des missions ;
+- la navigation entre sélection, briefing et lancement ;
+- les données des scénarios ;
+- les catalogues d’unités par pays ;
+- les affectations des unités alliées et civiles ;
+- les relations entre plateformes et unités embarquées ;
+- les structures des groupes de mission ;
+- le gestionnaire de pause ;
+- la création et la reprise d’une session ;
+- les traductions françaises et anglaises.
+
+Réutilise les structures et composants existants.
+
+Ne crée pas de deuxième catalogue, de deuxième horloge ou de gestionnaire d’état parallèle.
+
+Les identifiants présents dans les exemples de ce prompt servent à expliquer le fonctionnement. Relie-les aux identifiants réels du projet.
+
+
+3. COMPOSITION DE LA FENÊTRE
+
+Référence officielle desktop :
+2560 × 1440 pixels, format 16:9.
+
+Prévois une fenêtre centrale d’environ 1640 pixels de large, adaptée à la hauteur disponible.
+
+Cette largeur doit rester une valeur maximale, pas une dimension imposée aux petits écrans.
+
+La fenêtre comprend :
+
+A. Un en-tête discret
+- FOGLINE.
+- Identifiant de mission.
+- État : « En préparation ».
+
+B. Un bandeau principal
+- Nom de la mission.
+- Théâtre et secteur.
+- Pays du joueur.
+- Durée ou échéance, si le scénario en possède une.
+
+C. Deux colonnes
+- À gauche : situation, objectifs et cadre d’engagement.
+- À droite : moyens disponibles, groupes et détail de sélection.
+
+D. Un pied de fenêtre
+- Retour aux missions.
+- État de préparation.
+- Bouton « Commencer la mission ».
+
+Sur desktop, réserve environ 480 pixels à la colonne de gauche. La colonne des moyens utilise l’espace restant.
+
+Le briefing doit afficher les unités dès son ouverture. Ne les cache pas derrière un onglet obligatoire.
+
+
+4. CONTENU DE LA COLONNE MISSION
+
+Présente la situation initiale en deux ou trois phrases.
+
+Affiche ensuite les objectifs prioritaires avec :
+- un titre court ;
+- une description concrète ;
+- les conditions de réussite utiles.
+
+Exemple pour la Baltique :
+
+Situation :
+« Une liaison sous-marine est interrompue. Le réseau de secours fonctionne, mais sa capacité est limitée. La cause reste indéterminée. »
+
+Objectif 1 — Maintenir les services
+Coordonner la continuité avec l’opérateur.
+
+Objectif 2 — Sécuriser l’intervention
+Inspecter la zone et protéger le câblier.
+
+Objectif 3 — Établir les faits
+Recouper les indices avant toute attribution.
+
+Adapte ces textes aux données réelles du scénario.
+
+Les conditions d’échec importantes doivent rester visibles. Les objectifs secondaires et les précisions peuvent être regroupés dans des sections repliables.
+
+Ajoute une section « Cadre d’engagement » pour les règles applicables :
+- priorité aux secours ;
+- protection des civils ;
+- conditions d’inspection ;
+- restrictions d’engagement ;
+- coordination avec les autorités concernées.
+
+Ne révèle pas les crises futures, les variantes cachées ou la présence d’ennemis non détectés.
+
+Distingue les faits établis des informations incertaines.
+
+
+5. LISTE DES MOYENS DISPONIBLES
+
+Utilise une liste compacte avec une ligne par entité réelle.
+
+Chaque ligne affiche :
+
+- une silhouette compacte ou un pictogramme de catégorie ;
+- le nom ou le type connu ;
+- l’identifiant ;
+- le pays ou l’appartenance, lorsque cette information est disponible ;
+- l’état de disponibilité ;
+- le mode de contrôle ;
+- la plateforme d’embarquement, si nécessaire.
+
+Sépare trois notions :
+
+A. Appartenance
+Joueur, allié, opérateur civil ou autre organisation connue.
+
+B. Disponibilité
+Sur zone, embarqué, à terre, en transit, mobilisable ou indisponible.
+
+C. Contrôle
+Contrôle direct, coordination alliée ou demande à un opérateur.
+
+Ces notions ne doivent pas être fusionnées dans un unique badge « Disponible ».
+
+Exemples :
+- Un hélicoptère embarqué peut être contrôlé directement, mais doit encore décoller.
+- Un patrouilleur allié peut être sur zone sans recevoir d’ordres directs.
+- Un câblier mobilisable n’est pas encore présent sur le lieu d’intervention.
+- Une équipe cyber à terre n’a pas besoin d’être représentée comme un navire.
+
+Affiche les délais uniquement lorsqu’ils existent dans la simulation. Ne fabrique pas une heure d’arrivée précise pour compléter la présentation.
+
+
+6. SÉLECTION ET DÉTAIL D’UNE UNITÉ
+
+Un clic sur une ligne :
+- sélectionne le moyen ;
+- met à jour son détail dans la même fenêtre ;
+- conserve les objectifs et la liste visibles.
+
+Une seule unité est sélectionnée à la fois.
+
+Le détail comprend :
+- le nom et l’identifiant ;
+- le rôle dans la mission ;
+- deux à quatre capacités utiles ;
+- le mode de contrôle ;
+- l’état de disponibilité ;
+- la plateforme ou la base ;
+- les contraintes de mise en œuvre.
+
+Exemple :
+
+H-01 — Hélicoptère naval
+Contrôle direct
+État : embarqué sur F-01
+
+Capacités :
+Observation, appui ASM et secours selon l’équipement réel.
+
+Contrainte :
+« Le lancement dépend de sa plateforme. Une seule tâche incompatible peut être réalisée à la fois. »
+
+Les capacités, armements, munitions et autonomies doivent provenir du modèle de l’unité.
+
+Ne donne pas automatiquement un sonar immergé, un MAD, des torpilles ou une capacité de secours à tous les hélicoptères.
+
+Sélectionner une unité sert uniquement à consulter ses informations. Cette action ne doit ni la déployer, ni modifier ses ordres, ni consommer ses ressources.
+
+
+7. GROUPES DE MISSION / TASK GROUPS
+
+Ajoute une présentation compacte des groupes affectés à la mission.
+
+Chaque groupe possède :
+- un identifiant ;
+- un nom ;
+- un rôle ;
+- une liste de références vers ses membres.
+
+Exemple :
+« Groupe de protection — 4 moyens »
+
+Son ouverture affiche :
+F-01, H-01, D-01 et P-02.
+
+Les membres restent les mêmes entités que celles de la liste principale.
+
+Ne crée aucune copie d’unité.
+
+Calcule les effectifs sur les identifiants uniques :
+- une unité appartenant à plusieurs groupes compte une fois ;
+- un hélicoptère embarqué compte une fois ;
+- une plateforme n’inclut pas implicitement ses aéronefs dans son propre effectif.
+
+L’appartenance à un groupe ne change pas les permissions.
+
+Un patrouilleur allié reste soumis à coordination. Un moyen civil reste soumis à l’opérateur.
+
+Si le jeu autorise des ordres collectifs, applique chaque ordre uniquement aux membres compatibles et contrôlables. Explique les exclusions utiles.
+
+
+8. ADAPTATION AUX MISSIONS ET AUX PAYS
+
+Construis le briefing à partir :
+- de la mission choisie ;
+- du pays du joueur ;
+- des moyens alliés autorisés ;
+- des capacités nécessaires ;
+- du mode ;
+- de la sauvegarde, en cas de reprise.
+
+Les classes doivent venir du catalogue du pays sélectionné.
+
+Ne remplace pas une classe française par une classe américaine sur la seule base de son nom ou de sa catégorie. Vérifie les capacités requises.
+
+Exemple de présentation pour la Baltique :
+- F-01 : frégate ASM, sur zone, contrôle direct ;
+- H-01 : hélicoptère embarqué sur F-01, contrôle direct ;
+- D-01 : drone d’inspection embarqué sur F-01 ;
+- P-02 : patrouilleur allié, sur zone, coordination ;
+- C-01 : câblier civil, mobilisable sur demande ;
+- CY-01 : équipe cyber à terre, coordination.
+
+Cet exemple explique la présentation. Il ne garantit pas la disponibilité de ces moyens dans le catalogue actuel.
+
+Pour les autres missions, affiche uniquement les domaines et les moyens présents.
+
+Ne crée pas de cases vides pour des unités absentes.
+
+N’ajoute pas de système d’achat, de construction de flotte ou de budget si ce mécanisme n’existe pas dans le jeu.
+
+
+9. CHARTE GRAPHIQUE
+
+Conserve la direction graphique FOGLINE et la palette du panneau d’unité V2 :
+
+Fond : #10191d
+Panneaux : #152127
+Surfaces secondaires : #1d2c31
+Texte principal : #edf2ef
+Texte secondaire : #b2c3c6
+Bordures : #3d535a
+Bandeau menthe : #a4ccbc
+Texte sur menthe : #132326
+Accent cyan : #88d4e0
+Attention : #efc888
+
+La couleur accompagne toujours un texte ou un symbole compréhensible.
+
+Typographies :
+- Inter pour les titres, textes et commandes ;
+- IBM Plex Mono pour les identifiants et les données ;
+- polices système en repli ;
+- graisses 400 et 500.
+
+À la référence QHD :
+- titre autour de 36 pixels ;
+- texte principal autour de 16 pixels ;
+- données secondaires de 13 à 14 pixels.
+
+La version compacte ne descend pas sous 11 pixels pour les petits libellés.
+
+Conserve des silhouettes de taille réduite :
+- environ 104 × 36 pixels au maximum ;
+- proportions préservées ;
+- fond transparent ;
+- aucun agrandissement destiné à remplir un espace.
+
+Utilise la silhouette exacte lorsque le catalogue la possède.
+
+Sinon, affiche un pictogramme de catégorie accompagné du nom. Ne représente pas une frégate par un porte-hélicoptères ou une variante d’appareil par une autre variante présentée comme exacte.
+
+Réutilise les actifs locaux et conserve leurs crédits.
+
+Falling Frontier reste une référence d’organisation visuelle. Ne copie pas ses images ou ses composants.
+
+Sources graphiques complémentaires :
+- Lucide : https://lucide.dev/
+- Licence Lucide : https://lucide.dev/license
+- Inter : https://github.com/rsms/inter
+- IBM Plex : https://github.com/IBM/plex
+
+Ne rends pas le fonctionnement du briefing dépendant de ressources graphiques chargées depuis des sites tiers.
+
+Supprime les mentions suivantes dans l’interface :
+« Fiche unité », « Illustration », « Démo », « Maquette »,
+« Exercice fictif » et « Scénario fictif ».
+
+
+10. PRÉPARATION ET LANCEMENT
+
+Calcule l’état de préparation à partir des capacités nécessaires à la mission.
+
+Distingue :
+- une condition réellement bloquante ;
+- un avertissement ;
+- une information de disponibilité.
+
+Un moyen sous demande ne compte comme solution garantie que si le scénario permet sa mobilisation dans un délai compatible.
+
+Une capacité théorique n’est pas disponible si son porteur est :
+- hors zone ;
+- indisponible ;
+- non équipé ;
+- endommagé ;
+- occupé par une tâche incompatible.
+
+Si un moyen essentiel manque, indique :
+- le rôle concerné ;
+- la cause ;
+- l’action possible, lorsqu’elle existe.
+
+N’invente pas de condition de départ ou de victoire fondée sur un effectif arbitraire.
+
+Le bouton « Commencer la mission » doit :
+- valider une affectation cohérente ;
+- créer une seule session ;
+- empêcher un double lancement pendant le chargement ;
+- conserver le briefing si une erreur survient ;
+- permettre une nouvelle tentative propre.
+
+Le lancement ne déploie pas automatiquement tous les moyens embarqués.
+
+En cours de partie, afficher « Reprendre la mission ». Cette action ne recrée pas le monde et ne réinitialise pas les unités.
+
+
+11. PAUSE ET RÈGLES DE JEU À CONSERVER
+
+Avant le départ, l’horloge de mission ne progresse pas.
+
+Consulter le briefing ne doit pas :
+- déclencher une crise ;
+- consommer de l’autonomie ;
+- déplacer les unités ;
+- faire évoluer des dégâts ;
+- attribuer des points de décision.
+
+En cours de mission, ouvrir le briefing ajoute une raison de pause propre à cette fenêtre.
+
+Le fermer retire uniquement cette raison.
+
+Préserve les autres raisons de pause :
+- pause manuelle ;
+- menu contextuel ;
+- ciblage ;
+- fenêtre de crise.
+
+Évite l’empilement de fenêtres et les vols de focus.
+
+Conserve les règles déjà validées :
+- aucun token ni point d’action ;
+- maintien des scores de décision ;
+- une seule allure lente par type d’unité ;
+- maintien des hexagones ;
+- forces spéciales embarquées déployées depuis un navire de guerre compatible ;
+- disques de vision pleins et translucides lors de la sélection ;
+- aucune détection supplémentaire accordée par l’affichage d’un cercle ;
+- seuil ASM de 90 % pour une solution de localisation ciblable ;
+- séparation entre ciblabilité, classification, hostilité et autorisation d’engagement.
+
+
+12. ACCESSIBILITÉ ET ADAPTATION AUX ÉCRANS
+
+Dans le jeu, utilise une véritable fenêtre modale accessible :
+- titre identifié ;
+- focus à l’ouverture ;
+- navigation clavier ;
+- focus contenu dans la fenêtre lorsqu’elle bloque le jeu ;
+- retour du focus au contrôle initial à la fermeture.
+
+Les unités doivent être sélectionnables au clavier.
+
+Les détails essentiels et les raisons d’indisponibilité restent accessibles sans survol.
+
+Prévois des cibles tactiles d’environ 44 pixels.
+
+Lorsque les deux colonnes ne tiennent plus :
+- empile les sections ;
+- conserve une taille de texte lisible ;
+- autorise le défilement nécessaire ;
+- garde l’action principale accessible ;
+- évite tout débordement horizontal.
+
+Vérifie les textes français et anglais, les noms longs et un zoom navigateur à 200 %.
+
+
+13. VÉRIFICATIONS ATTENDUES
+
+Vérifie dans le véritable jeu :
+
+1. Le briefing affiche uniquement les moyens affectés et connus.
+2. Le changement de pays conserve des classes et capacités cohérentes.
+3. La sélection modifie le détail sans modifier le monde.
+4. Les unités embarquées gardent leur plateforme et leur état.
+5. Les groupes ne créent aucun doublon.
+6. Les alliés ne deviennent pas contrôlables par simple inclusion dans un groupe.
+7. Une indisponibilité est expliquée sans unité de remplacement inventée.
+8. La fermeture du briefing préserve les autres raisons de pause.
+9. Un double clic sur le départ crée une seule session.
+10. Une erreur de chargement reste récupérable.
+11. Une reprise affiche l’état courant de la sauvegarde.
+12. Une silhouette absente possède un repli propre.
+13. Les conditions de départ reflètent les capacités réellement disponibles.
+14. La fenêtre reste lisible sur QHD, sur des écrans plus petits et à 200 % de zoom.
+15. Le retour aux missions et la reprise fonctionnent sans réinitialisation involontaire.
+
+
+14. LIVRAISON
+
+Livre :
+- la refonte du composant existant ;
+- son branchement aux données réelles ;
+- la gestion des groupes et des unités embarquées ;
+- les états de disponibilité et de contrôle ;
+- les traductions FR/EN ;
+- les vérifications ciblées ;
+- un aperçu du résultat.
+
+Indique les fichiers modifiés, les contrôles exécutés et les limites restantes.
+
+Distingue les vérifications de présentation des tests réalisés dans le moteur du jeu.
+
+Le résultat doit être un briefing fonctionnel, réutilisable pour toutes les missions de FOGLINE.

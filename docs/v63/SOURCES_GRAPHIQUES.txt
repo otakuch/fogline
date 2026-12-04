@@ -1,0 +1,13 @@
+Référence de conception : charte FOGLINE_UI_QHD_CLAUDE_V2, notamment palette, typographies, silhouettes compactes, absence de tokens et règles de pause. Cette version de briefing complète le panneau d’unité, sans le remplacer.
+
+Bibliothèque d’icônes : Lucide. Les pictogrammes de catégories sont utilisés dans la proposition de conversation par le moteur d’affichage. Aucune icône tierce n’est redistribuée dans ce ZIP.
+https://lucide.dev/
+https://lucide.dev/license
+
+Polices souhaitées : Inter et IBM Plex Mono, avec replis système. Aucun fichier de police n’est inclus.
+https://github.com/rsms/inter
+https://github.com/IBM/plex
+
+Les captures de Falling Frontier ne sont pas des actifs du jeu et ne sont pas incluses. Le design reprend des principes généraux d’organisation et la charte originale de FOGLINE.
+
+Les sources web ne sont pas des assertions de disponibilité militaire. Les unités d’exemple sont des rôles de gameplay à relier au catalogue réel.

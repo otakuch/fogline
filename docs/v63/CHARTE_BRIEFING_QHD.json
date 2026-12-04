@@ -1,0 +1,65 @@
+{
+  "reference_pixels": [
+    2560,
+    1440
+  ],
+  "window_max_width_css_px": 1640,
+  "desktop_left_column_css_px": 480,
+  "body_columns_compact_ratio": [
+    0.84,
+    1.16
+  ],
+  "reflow_policy": "stack when readable content does not fit; preserve text and controls",
+  "colors": {
+    "background": "#10191d",
+    "panel": "#152127",
+    "secondary": "#1d2c31",
+    "text": "#edf2ef",
+    "muted": "#b2c3c6",
+    "border": "#3d535a",
+    "mint": "#a4ccbc",
+    "ink_on_mint": "#132326",
+    "accent": "#88d4e0",
+    "attention": "#efc888"
+  },
+  "typography": {
+    "main": "Inter",
+    "data": "IBM Plex Mono",
+    "weights": [
+      400,
+      500
+    ],
+    "title_desktop_px": 36,
+    "body_desktop_px": 16,
+    "secondary_desktop_px": [
+      13,
+      14
+    ],
+    "minimum_compact_px": 11
+  },
+  "silhouette_max_css_px": [
+    104,
+    36
+  ],
+  "missing_silhouette_fallback": "honest_category_icon_with_visible_unit_name",
+  "visible_roster_fields": [
+    "known_name_or_type",
+    "unique_id",
+    "domain",
+    "availability",
+    "control_mode",
+    "parent_if_embarked"
+  ],
+  "selection_action": "inspect_only_no_deployment",
+  "groups_are_references": true,
+  "pause_reason": "briefing",
+  "pause_release": "owned_reason_only",
+  "layout": [
+    "header",
+    "mission_nameplate",
+    "objectives_and_roster",
+    "selected_unit_detail",
+    "preparation_and_start"
+  ],
+  "runtime_integration": "not performed by this design pack"
+}

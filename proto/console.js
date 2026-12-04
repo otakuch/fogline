@@ -78,13 +78,13 @@ function cnReset(){CN.closed=null;CN.tab='sit';CN.post=null;CN.sys=null;CN.focus
 const SILC={};
 function silClean(x){if(!/^\s*(<\?xml[^>]*>\s*)?<svg[\s>]/.test(x))return null;return x.replace(/<\?xml[^>]*>/,'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi,'').replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/(href|xlink:href)\s*=\s*("(?!#)[^"]*"|'(?!#)[^']*')/gi,'').replace(/<(title|desc)>[\s\S]*?<\/\1>/gi,'').replace(/<svg\b/,'<svg aria-hidden="true" focusable="false" class="cnsvg"')}
 function cnSilLoad(f){if(SILC[f]!==undefined)return;SILC[f]=0;try{fetch(silBase()+f+'.svg').then(r=>r.ok?r.text():Promise.reject()).then(x=>{SILC[f]=silClean(x)||'err';if(UM)UM.last=''},()=>{SILC[f]='err'})}catch(_){SILC[f]='err'}}
-function cnSil(u){const q=SILW[u.type];if(q){cnSilLoad(q[0]);const v=SILC[q[0]];if(v&&v!=='err')return `<span class="cnsil${/-top$/.test(q[0])?' top':''}" title="${esc(t('cn.sil',{a:q[1]+' · '+q[2]}))}">${v}</span>`}
+function cnSil(u){const q=(typeof natOf==="function"&&natOf(u))?null:SILW[u.type];if(q){cnSilLoad(q[0]);const v=SILC[q[0]];if(v&&v!=='err')return `<span class="cnsil${/-top$/.test(q[0])?' top':''}" title="${esc(t('cn.sil',{a:q[1]+' · '+q[2]}))}">${v}</span>`}
  /* repli explicite : pictogramme tactique de l'unité, sombre sur le menthe (aucune silhouette inventée) */
  return `<span class="cnsil pic">${fzIcon(fzUnit(u),32)}</span>`}
 
 /* ---------- libellés ---------- */
 function cnDom(u){const T=UT[u.type];return T.off?'cy':T.sub?'sub':T.air?'air':T.land||T.fixed||u.type==='sof'?'land':'sea'}
-function cnClass(u){const c=u.cls&&NAVAL_CAT&&NAVAL_CAT.classes?NAVAL_CAT.classes.find(x=>x.id===u.cls):null;if(c)return {cat:c.hull||UT[u.type].code||'',cls:t('cn.cls',{a:c.name.replace(/^(LCS|DDG|CG|SSN|SSGN|LHD|LPD|T-AKE|T-ARC|MCM|CVN)\s+/,'')})};return {cat:UT[u.type].code||'',cls:t('u.'+u.type)}}
+function cnClass(u){const np=typeof natOf==='function'?natOf(u):null;if(np&&(np.cls||np.gen))return {cat:natCode(np,UT[u.type].code||''),cls:natName(np)};const c=u.cls&&NAVAL_CAT&&NAVAL_CAT.classes?NAVAL_CAT.classes.find(x=>x.id===u.cls):null;if(c)return {cat:c.hull||UT[u.type].code||'',cls:t('cn.cls',{a:c.name.replace(/^(LCS|DDG|CG|SSN|SSGN|LHD|LPD|T-AKE|T-ARC|MCM|CVN)\s+/,'')})};return {cat:UT[u.type].code||'',cls:t('u.'+u.type)}}
 function cnHead(u){const k=cnClass(u),tag=[k.cat,k.cls].filter(Boolean).join(' · '),dom=t('cn.dom.'+cnDom(u));
  return `<div class="cnh"><span class="cntag" translate="no">${esc(tag)}</span><span class="cndom">${esc(dom)} · ${t('um.ami')}</span><button class="umx cnx" data-um="x" aria-label="${esc(t('cn.close'))}" title="${esc(t('cn.close.d'))}">${lic('x',18)}</button></div>
  <div class="cnplate"><h2 id="umName" translate="no">${esc(u.id)}</h2>${cnSil(u)}</div><div class="cnsep" aria-hidden="true"></div>`}

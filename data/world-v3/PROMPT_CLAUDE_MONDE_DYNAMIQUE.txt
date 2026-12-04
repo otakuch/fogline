@@ -1,0 +1,203 @@
+Tu interviens sur FOGLINE. Intègre le choix du pays après le choix de mission, le catalogue France–États-Unis, des crises dynamiques dans chaque mission et une diplomatie qui ouvre des moyens supplémentaires tout en faisant évoluer la contestation de zones précises.
+
+Le pack joint contient une véritable base SQLite, son export JSON pour le navigateur, le schéma SQL, les sources et un module JavaScript de référence avec ses tests. Ce module n’est pas encore branché au moteur FOGLINE : inspecte le dépôt et adapte-le aux conventions existantes avant intégration. Ne crée pas une seconde simulation parallèle.
+
+OBJECTIF ET PARCOURS
+
+Respecter cet ordre :
+1. Choisir la mission.
+2. Choisir le pays joueur : France ou États-Unis.
+3. Calculer les moyens compatibles avec la mission et son environnement.
+4. Afficher le briefing et les appuis diplomatiques mobilisables.
+5. Commencer une session unique.
+
+Le pays change les classes, les capacités et les relations de commandement, pas seulement le drapeau. Le changement de pays avant départ ne doit pas rerouler les causes des crises ni révéler les forces cachées. Conserver la graine du scénario tant que le joueur ne demande pas explicitement une nouvelle partie.
+
+Dans la sélection du pays, afficher pour chaque choix les rôles proposés, leurs principales contraintes et les moyens alliés disponibles, sans promettre des renforts non accordés. Après un changement de pays, recalculer puis remplacer proprement l’affectation non lancée. Aucun cumul France + États-Unis par navigation arrière.
+
+EXAMEN DU PROJET
+
+Repérer les données des missions, le catalogue national, le lancement, les sauvegardes, les unités embarquées, les groupes, les crises, le brouillard de guerre, la pause, les contacts, les déplacements et les collisions.
+
+Deux identifiants de mission antérieurs sont connus et conservés dans le pack : convoy_humanitarian et coastal_relay. Les autres identifiants fournis sont des profils de conception à relier aux identifiants réels du dépôt. Ne pas supposer qu’une route ou un composant du même nom existe déjà.
+
+Conserver les identifiants des vingt classes navales héritées de la base V2. Les anciens noms de rôles génériques disposent d’alias pour la préparation de nouvelles missions. Ne pas convertir silencieusement une unité déjà présente dans une sauvegarde en une autre classe avec des armes ou une autonomie différentes. Prévoir une migration versionnée ou conserver son ancien profil pour cette session.
+
+BASE DE DONNÉES
+
+Utiliser fogline-world.json pour une intégration web statique sans serveur. Le fichier fogline-world.sqlite et son export SQL servent à l’édition, au contrôle et à une éventuelle intégration serveur. Ne pas ajouter un serveur ou un moteur SQLite dans le navigateur si le chargement JSON suffit au projet.
+
+Les tables séparent :
+— pays et statut jouable ;
+— sources et périmètre de vérification ;
+— classes réelles, archétypes civils et équipes abstraites ;
+— capacités et correspondances de rôles ;
+— compatibilités d’embarquement ;
+— régions et paramètres d’environnement ;
+— missions, emplacements logiques et zones ;
+— groupes de mission et références de membres ;
+— acteurs, réserves d’appui et actions diplomatiques ;
+— crises et règles d’éligibilité ;
+— aliases et structures de sauvegarde.
+
+Le catalogue initial n’est pas une liste exhaustive des armées françaises et américaines. Les rôles documentés sont distingués des paramètres de jeu. Aucune disponibilité opérationnelle actuelle, position de déploiement, dotation de combat ou portée réelle n’est supposée. Les champs de performance réelle non vérifiés restent vides.
+
+Les nombres de profondeur, vitesse, délais et probabilités du pack sont des paramètres ludiques. Les remplacer par des données vérifiées uniquement si le projet exige cette fidélité et dispose d’une source adaptée. Ne pas présenter ces nombres comme les caractéristiques réelles des plateformes.
+
+ADAPTATION AU PAYS PAR CAPACITÉ
+
+Résoudre les emplacements de mission par rôle et par pays, puis vérifier les capacités nécessaires. Une équivalence de rôle n’est pas une égalité de performances ni d’emport.
+
+Exemples du catalogue :
+— escorte ASM : FREMM de type Aquitaine et Caïman Marine pour la France ; Arleigh Burke de référence Flight IIA/III et MH-60R pour les États-Unis ;
+— patrouille maritime : Atlantique 2 et P-8A ;
+— chasse d’identification depuis une base terrestre : Rafale B/C et F-16C/D ;
+— chasse embarquée : Rafale M et F/A-18E/F sur des porte-avions compatibles ;
+— transport protégé : Griffon ou VBCI selon le rôle, et Stryker ICV ;
+— appui blindé : Leclerc et M1A2 Abrams, uniquement dans les missions autorisant cet emploi ;
+— équipes spécialisées : commandos marine et SEALs, avec origine navale compatible ;
+— cyber et soutien électromagnétique : équipes de gameplay identifiées, sans leur attribuer une organisation réelle non documentée.
+
+Ne pas attribuer une capacité ASM de coque à tous les LCS. Les modules, variantes et équipements comptent. Ne pas confondre NH90 TTH et NFH. Le P-8A ou l’ATL2 peut contribuer à la recherche de naufragés mais ne remplace pas un moyen de récupération. L’America Flight 0 ne reçoit pas un radier par défaut.
+
+ADAPTATION À L’ENVIRONNEMENT
+
+Avant affectation et avant arrivée d’un renfort, vérifier :
+— domaine de déplacement ;
+— profondeur de route et contrôle local de bathymétrie ;
+— accès aux bases aériennes ;
+— compatibilité de la plateforme d’embarquement ;
+— possibilité d’opérations de pont ;
+— météo et état de mer pris en charge par le moteur ;
+— présence de glace et restrictions de route ;
+— accès terrestre, routes et sites de débarquement ;
+— mandat, permissions et disponibilité de la mission.
+
+Le contrôle de profondeur du catalogue est un premier filtre. Le moteur doit vérifier ensuite chaque route et cellule traversée. Une valeur moyenne du théâtre n’autorise pas un navire à traverser un haut-fond. Les hélicoptères ne naissent pas en vol parce qu’ils sont comptés dans le briefing.
+
+Exemples :
+— Atlantique Nord : moyens ASM et capteurs adaptés aux conditions locales ;
+— Baltique : trafic dense, inspection d’infrastructures, couche acoustique locale et contraintes de profondeur ; aucun layer universel à 150 m ;
+— détroit de Malacca : chenaux, trafic civil, guerre des mines et moyens adaptés aux passages ;
+— golfe de Guinée : surveillance, inspection maritime, secours et coordination ;
+— mer Rouge : protection du trafic et identification des menaces aériennes ;
+— évacuation : transport, protection des points d’embarquement et accueil ;
+— mission portuaire : continuité, cyber et soutien à terre, sans ajouter des chars pour remplir le roster.
+
+Une mission doit rester réalisable sans renfort diplomatique discrétionnaire. Si un accès indispensable manque avant lancement, proposer une composition valide, une permission explicitement intégrée au scénario ou une explication bloquante. Ne pas lancer un scénario condamné à l’échec par son affectation.
+
+MOYENS DISPONIBLES ET GROUPES
+
+Conserver le briefing en deux volets : objectifs à gauche, moyens à droite. Afficher le contrôle, la disponibilité, les moyens embarqués et leur plateforme. Sélectionner une ligne ne déploie rien.
+
+Les groupes de mission référencent les mêmes instances que la liste d’unités. Aucune copie ni double comptage. Un allié inclus dans un groupe garde ses permissions de coordination ; il ne devient pas directement contrôlable.
+
+Les moyens civils restent des opérateurs et des services distincts. Un câblier n’est pas un navire de guerre ; il ne devient pas une plateforme de déploiement de SEALs.
+
+DIPLOMATIE
+
+Employer quatre états distincts :
+— confiance de chaque partenaire ;
+— légitimité ou solidité du mandat dans le scénario ;
+— tension de la mission ;
+— contestation de chaque zone.
+
+Ces valeurs sont des états et des seuils, jamais une monnaie. Une demande de renfort ne dépense pas des points de confiance. Les contraintes portent sur les accords, les moyens réellement réservés, les délais et la capacité de coordination du scénario.
+
+Actions possibles : partager des preuves vérifiées, coordonner des secours, ouvrir une liaison, organiser la séparation des circulations aériennes, publier une mise à jour limitée et demander un appui. Les effets viennent d’un résultat ou d’un engagement concret, pas de clics répétés.
+
+Une accusation sans preuve peut dégrader confiance et mandat. Une communication prudente peut préserver la coopération. Ne pas récompenser une accusation simplement parce que la vérité cachée finit par lui donner raison : évaluer la décision sur les informations disponibles au moment du choix.
+
+Les accords du scénario ne sont pas une représentation des traités ou accès réels actuels. Les partenaires régionaux et leurs autorisations doivent être décrits dans les données de mission, sans présumer un droit d’accès mondial pour un pays joueur.
+
+RENFORTS ET APPUIS
+
+Prévoir la chaîne : demande, examen, accord ou refus, transit, arrivée à l’approche, placement valide, disponibilité effective.
+
+Le module de référence utilise under_review, in_transit, arrival_ready et arrived. Relier ces états aux libellés lisibles du jeu. L’état arrival_ready signifie qu’un placement par le moteur est encore nécessaire ; il ne signifie pas que l’unité a été téléportée sur la carte.
+
+Les appuis disponibles comprennent selon le profil : escorte supplémentaire, identification aérienne, patrouille ASM, écran sous-marin, secours et soutien terrestre. Les appuis non physiques comprennent accès à une base et partage d’informations. Ils ne nécessitent pas la création d’un pion de navire.
+
+Chaque réserve possède un propriétaire, un nombre fini de moyens, des conditions et un délai. Réserver atomiquement. Un double clic ou un rechargement ne crée pas un deuxième moyen. Les réserves d’une mission ne sont pas la totalité du catalogue national.
+
+Un refus doit avoir un motif connu : accord insuffisant, mandat, preuve nécessaire, base non autorisée, météo, route ou arrivée trop tardive. Un changement de situation peut permettre une nouvelle demande ; répéter la même demande sans changement ne doit pas provoquer un nouveau tirage favorable.
+
+Avant l’arrivée, revalider le domaine, la permission et le point d’entrée. Un avion vient d’une base autorisée, un bâtiment d’une limite navigable et une équipe d’un site cohérent. Conserver le trajet, les ressources et les délais du moteur. Une unité détruite pendant le transit n’arrive pas normalement.
+
+La mission peut limiter les appuis simultanés selon ses moyens de coordination et sa réserve déclarée. Cette limite doit être expliquée et ne doit pas devenir un système de tokens caché.
+
+ZONES CONTESTÉES
+
+Utiliser des zones identifiées avec une géométrie valide : secteur maritime, secteur aérien et secteur terrestre lorsque la mission en possède un. La base fournit les identifiants et domaines ; relier leur géométrie aux hexagones de la carte existante.
+
+La contestation locale représente les présences concurrentes, les informations contradictoires et les difficultés de coordination. Elle ne modifie pas magiquement la propriété d’un territoire ni la puissance des armes.
+
+Une présence militaire supplémentaire peut accroître la contestation du secteur concerné, selon le scénario. L’arrivée de secours civils ne doit pas être punie automatiquement de la même façon. Les décisions de coordination peuvent réduire la pression locale.
+
+Une hausse peut rendre éligibles davantage de survols, d’observations concurrentes, de manœuvres proches ou de demandes d’explication. Garder un effet borné sur les poids d’événements. Ne pas déclencher une attaque à chaque renfort ni adapter arbitrairement l’adversaire pour annuler un bon choix.
+
+SURVOLS ET AÉRONEFS NON IDENTIFIÉS
+
+Créer une véritable entité aérienne ou une piste issue d’un signalement, avec trajectoire, altitude, état de transpondeur connu et niveau de localisation selon le modèle. Le rendu commence par un symbole générique. Il ne révèle ni le modèle exact ni le pays à partir de la vérité cachée.
+
+Réponses : suivre, tenter un contact radio, recouper les informations civiles, coordonner le secteur, demander une identification ou déployer une interception compatible si elle est autorisée et disponible.
+
+La cause peut être une panne civile, une observation militaire non attribuée ou un comportement hostile. L’absence de transpondeur ne suffit pas à autoriser un tir. L’expiration du délai ne transforme pas le contact en ennemi.
+
+La notion d’approche ou de survol de la zone d’opération ne prouve pas une violation d’espace national. La mission doit définir sa juridiction et ses limites ; ne pas assimiler une FIR à une frontière souveraine ni appliquer la même règle à tout espace aérien.
+
+En cas d’interception, conserver les portées, trajectoires, délais, identification et règles d’engagement du moteur. Les systèmes sol-air et CIWS ne tirent pas automatiquement sur une piste inconnue.
+
+DIRECTEUR DE CRISES PAR MISSION
+
+Chaque mission combine un noyau d’objectifs, un environnement, un ensemble d’événements compatibles et des branches conditionnelles. Le pack contient douze familles communes et les dix crises du module Baltique V1, avec leurs identifiants conservés.
+
+Les thèmes comprennent : aéronef non identifié, perturbation GNSS, détresse civile, météo, panne portuaire, drones, rupture de liaison, conduite sous alerte, objet de fond, anomalie acoustique, information contradictoire et manœuvre maritime inexpliquée.
+
+Fixer les causes à l’initialisation, avec la graine sauvegardée. Séparer ce tirage de la sélection du pays et de l’interface. Les preuves doivent révéler progressivement des éléments du monde, pas déterminer rétroactivement la cause qui avantage le scénario.
+
+L’admission vérifie les préconditions, capacités de réponse, trajets lents, durées des tâches, délai restant et nombre de crises actives. Les estimations de temps du module doivent être remplacées ou complétées par le calcul effectif du moteur. Une crise ne doit pas exiger une unité absente ou un renfort qui arrivera après son échéance.
+
+Réglage initial : au plus deux crises majeures, une mineure et une d’information actives ; au moins 120 secondes de simulation entre nouvelles annonces ; au plus six événements du directeur dans une mission standard. Ce sont des réglages proposés, pas un équilibrage validé.
+
+Les conséquences physiques d’une crise active continuent lorsque le monde tourne. Un plafond de fenêtres n’efface pas un incendie ou une collision. Mettre les annonces en file et prioriser les périls réellement en cours.
+
+Conserver le point d’entrée scénarisé de la mission lorsqu’il existe. Le directeur aléatoire du module ne remplace pas le déclencheur initial de BAL_01 ou les événements déjà écrits dans le scénario ; brancher ceux-ci séparément avec déduplication et la même graine.
+
+La résolution dépend de tâches réellement terminées. Un choix dans une fenêtre crée un ordre, une affectation ou une demande ; il ne répare pas instantanément un câble et ne sauve pas une foule par simple sélection.
+
+PAUSE, SAUVEGARDE ET CONNAISSANCE
+
+Toutes les échéances utilisent l’horloge de simulation. Une pause de briefing, de menu contextuel ou de crise ne consomme ni transit, ni autonomie, ni délai diplomatique. Fermer une fenêtre retire uniquement sa propre raison de pause.
+
+Sauvegarder la graine, les causes, l’état des zones, les relations, preuves, demandes, réservations, unités en transit, incidents, échéances et effets déjà appliqués. La recharge ne reroule pas les causes et ne double ni renfort ni bonus.
+
+Séparer l’état réel du monde et la connaissance du joueur. Le rendu doit consommer une vue publique filtrée, pas l’objet de simulation complet. Le fait qu’un sous-marin existe dans le moteur ne l’affiche pas dans le briefing. Une information alliée ne fournit pas automatiquement une position exacte.
+
+RÈGLES FOGLINE À PRÉSERVER
+
+Aucun token ni point d’action. Maintenir les scores de décision existants. Une allure lente unique par type d’unité, avec les vitesses de son profil. Cartes hexagonales dans les modes concernés, déplacements continus cohérents, disques de vision pleins et translucides à la sélection.
+
+Maintenir la carte thermique ASM, les bouées actives par défaut sur les unités équipées et la couche acoustique locale. À 90 % de confiance de localisation, une piste devient ciblable ; classification, hostilité, compatibilité d’arme et autorisation d’engagement restent séparées.
+
+La flotte humanitaire conserve son trajet automatique A vers B et son manifeste initial. Déclencher une seule crise quand les navires perdus représentent au moins 50 % de ce manifeste, sans confondre perte de coque et pourcentage de points de vie. Le directeur ne doit ni effacer ce seuil ni le compter deux fois.
+
+Pour les SEALs et équipes spéciales embarquées, vérifier le parent de guerre compatible. Un type d’unité, une appartenance à un groupe ou une autorisation diplomatique ne remplace pas cette vérification.
+
+INTERFACE
+
+Conserver la référence QHD 2560 × 1440, la palette FOGLINE et les silhouettes compactes. Ajouter au briefing une étape claire de pays, puis les moyens adaptés, les groupes, les partenaires et les appuis demandables avec leurs contraintes. Ne pas remplir le roster avec tout le catalogue.
+
+En jeu, une vue Diplomatie présente les partenaires et demandes. Une zone sélectionnée indique sa contestation et les faits qui la font évoluer. Les crises ouvrent une fenêtre lisible avec faits connus, incertitude, délai et ordres possibles. Les libellés internes de programmation ne doivent pas apparaître dans les parcours du joueur.
+
+Retirer les mentions de « scénario fictif », « exercice fictif », « fiche unité » et « illustration » de l’interface. Prévoir les textes FR/EN et une navigation clavier correcte.
+
+VALIDATION ET LIVRAISON
+
+Les tests fournis valident le module de référence : 24 affectations initiales et 1 200 simulations de son directeur. Ils ne constituent pas des playtests de FOGLINE ni une validation des collisions ou de l’équilibre en combat.
+
+Dans le vrai jeu, tester : parcours mission–pays–briefing ; retour arrière sans cumul ; pays et classes ; affectations incompatibles ; unités embarquées ; double demande ; refus puis changement de conditions ; accès à une base ; transit et arrivée ; alliés non contrôlables ; incident aérien civil ; deconfliction ; contestation locale ; pause combinée ; sauvegarde au milieu d’un accord ; seuil ASM ; pertes humanitaires ; apparition d’unités sans collision ; conservation des scénarios existants.
+
+Effectuer des parties avec décisions différentes et relever les moyens réellement utiles, les crises sans solution, les temps de réponse et les pertes. Ajuster les paramètres à partir de ces observations. Ne pas annoncer un équilibrage validé sur la seule réussite des tests de structure.
+
+Livrer l’intégration réelle dans le dépôt, les données adaptées, les migrations nécessaires, les textes FR/EN, les contrôles exécutés et les limites restantes. Préciser les identifiants de profils reliés aux missions existantes et ceux qui correspondent à de nouveaux scénarios. Ne pas affirmer que le site public est modifié tant que cette étape n’a pas été effectuée.

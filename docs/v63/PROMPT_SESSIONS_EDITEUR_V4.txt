@@ -1,0 +1,141 @@
+Tu interviens sur FOGLINE. Complète la base V3 France–États-Unis avec des sessions de partie indépendantes, un mode individuel, une préparation au multijoueur coopératif et un mode de création de scénario. Réalise l’intégration dans le dépôt existant et distingue les composants réellement fonctionnels des contrats encore à raccorder.
+
+Le pack V4 comprend une base SQLite, son export JSON, une migration SQL, une autorité de session et un atelier de scénario de référence. Les modules ont des tests en mémoire, mais aucun serveur réseau ni interface d’éditeur n’a été déployé. Ne présente pas ces fichiers comme un multijoueur déjà accessible en ligne.
+
+1. CONSERVER LES FONDATIONS FOGLINE
+
+Conserver le parcours mission puis pays, le catalogue France–États-Unis, l’adaptation des moyens à l’environnement, les groupes, les crises, la diplomatie et les zones contestées. Les unités alliées gardent leur chaîne de commandement. Ne pas introduire des points d’action ou de diplomatie consommables.
+
+Maintenir les scores de décision, une allure lente unique par type d’unité, les hexagones, les silhouettes compactes, les disques de vision pleins, la carte thermique ASM et les bouées actives par défaut sur les unités équipées. À 90 % de localisation, une piste devient ciblable sans devenir automatiquement hostile. Les SEALs et équipes spéciales embarquées gardent leur navire de guerre compatible comme origine de déploiement.
+
+2. SÉPARER MODÈLE, VERSION ET PARTIE
+
+Un modèle de scénario décrit une mission. Son brouillon est éditable. Une version publiée est immuable. Une session construit son propre monde à partir d’une version figée. Une vue personnelle décrit uniquement l’interface du participant.
+
+Deux parties du même scénario ne doivent partager aucun état mutable : unités, crises, preuves, diplomatie, réservations, score, pause et horloge sont propres à leur session. Chaque partie a un identifiant opaque généré par l’autorité, une graine, un état, des participants et une sauvegarde.
+
+Qualifier les commandes, unités, événements et lignes de sauvegarde par session_id. Un identifiant d’unité identique dans deux parties ne doit jamais permettre de commander l’autre partie. Ne pas utiliser un unique objet global de mission pour toutes les connexions.
+
+3. PARCOURS D’UTILISATION
+
+Prévoir dans l’interface un accès Jouer et un accès Créer un scénario.
+
+Pour jouer : mission → pays → type de session → briefing ou salon → départ. Le pays reste choisi après la mission. Le salon peut être préparé avant cette sélection, mais il ne démarre pas le monde ni l’horloge.
+
+Présenter deux types : Session individuelle et Coopération. Le solo conserve une sauvegarde propre à sa partie. La coopération propose de créer ou rejoindre une session privée, puis choisir un poste attribué par l’hôte.
+
+Dans cette première version, le pays est choisi pour la session et les joueurs coopèrent dans le même camp. Les moyens alliés disponibles restent ceux du scénario. Ne pas annoncer un mode PvP ou un choix indépendant de pays par joueur tant que le modèle de plusieurs coalitions et ses règles de connaissance ne sont pas implémentés.
+
+Changer de pays dans le salon remplace l’affectation non lancée et remet les confirmations de préparation à zéro, sans cumuler les forces ni rerouler les causes des crises. Après départ, le choix est verrouillé pour cette session.
+
+4. SESSION INDIVIDUELLE
+
+Le solo doit pouvoir rester local dans l’application actuelle. Une nouvelle partie crée une nouvelle session. Reprendre recharge sa sauvegarde, ses causes et son état courant. Dupliquer une partie ne modifie pas l’original.
+
+Les menus contextuels, le briefing et les fenêtres de crise conservent leurs raisons de pause indépendantes. Fermer un menu ne supprime pas une pause manuelle. L’horloge ne consomme aucune autonomie ni échéance pendant la pause ou lorsque la partie attend son lancement.
+
+Le modèle de session doit être le même conceptuellement en solo et coopération ; le solo n’a pas besoin d’un service réseau pour fonctionner. Les fichiers d’autorité et d’édition Node du pack ne s’importent pas tels quels dans un navigateur : prévoir l’adaptateur local et le hachage web nécessaires, ou exécuter ces fonctions dans le service du projet selon son architecture.
+
+5. SALON MULTIJOUEUR COOPÉRATIF
+
+Prévoir jusqu’à huit participants dans le premier réglage, avec invitation ou admission par l’hôte. Connaître le nom d’une session ne suffit pas à la rejoindre. Réutiliser le système de connexion du projet lorsqu’il existe ; ne pas accepter une identité ou un rôle déclaré librement dans le contenu d’un message client.
+
+Le salon affiche mission, pays, version de scénario, participants, postes, connexion, préparation, moyens disponibles et politique de pause. Le départ exige un commandant connecté et les joueurs actifs prêts. Les observateurs ne bloquent pas le départ.
+
+Rôles : commandement, naval, aérien, terrestre, cyber, diplomatie, observation et instructeur. L’hôte administre le salon ; cette fonction n’accorde pas automatiquement une vue de la vérité cachée. Le poste instructeur n’est disponible que s’il a été activé explicitement avant la partie.
+
+Un joueur spécialisé reçoit les unités compatibles avec son poste. Il ne commande pas celles d’un autre domaine et ne transforme pas un allié en unité directement contrôlable. Prévoir un transfert explicite d’affectation et conserver les ordres courants tant qu’une nouvelle instruction valide ne les remplace pas.
+
+Le commandant peut coordonner et reprendre une affectation selon les règles annoncées, avec journalisation. Un observateur ne donne aucun ordre, ne demande pas de renfort et ne bloque pas la simulation par un menu.
+
+6. AUTORITÉ PARTAGÉE ET COMMANDES
+
+En coopération, une autorité partagée possède le monde et l’horloge. Les clients envoient des intentions. Le moteur valide et exécute. Ne pas simuler séparément les mêmes crises sur chaque navigateur et tenter de les recoller ensuite.
+
+Chaque commande porte un identifiant unique dans la session. L’identité de l’émetteur provient de la connexion authentifiée. Vérifier session, appartenance, rôle, unité, capacité, révision, cible et état avant tout effet. Un doublon identique reçoit le même accusé ; un même identifiant utilisé pour un autre contenu est refusé.
+
+Les ordres d’une même unité portent une révision attendue afin de refuser un ordre périmé. Les ordres concernant des unités différentes ne doivent pas se bloquer inutilement. Préserver la séquence serveur des événements, les réponses et la sauvegarde dans une transaction cohérente.
+
+Le module fourni marque les ordres awaiting_game_validation : raccorder cette étape aux vérifications réelles de terrain, trajectoire, portée, capteurs, munitions, disponibilité et règles d’engagement. Ne pas considérer l’acceptation d’un message comme une autorisation de tir ou une réussite de mission.
+
+tick, les injections de preuves, validations de placement, snapshots serveur et accès à la définition privée ne sont pas des commandes accessibles au joueur. Les rôles se vérifient à chaque opération, pas uniquement à l’ouverture de la connexion.
+
+7. CONNAISSANCE ET VUE PERSONNELLE
+
+Les joueurs reçoivent uniquement la situation connue de leur camp. Ne pas diffuser la graine, les causes des crises, les positions adverses cachées ou la mise en place privée du scénario puis compter sur une interface qui ne les dessine pas.
+
+L’observateur suit la connaissance autorisée de la coalition. La vue instructeur reçoit les informations supplémentaires uniquement si le poste et la configuration le permettent. L’hôte ordinaire reste soumis au brouillard de guerre.
+
+La sélection, la caméra, la couche de carte et les onglets restent individuels. Sélectionner une unité ne change pas celle de tous les joueurs et ne crée aucun ordre. Une action partagée, notamment une pause ou un ordre collectif, doit être annoncée comme telle.
+
+8. PAUSE EN COOPÉRATION
+
+Conserver en solo le comportement validé des menus. En coopération, annoncer avant départ la pause tactique partagée. Les menus des joueurs actifs peuvent demander une pause commune gérée par l’autorité, avec propriétaire et motif visibles.
+
+La référence fournit des pauses de menu renouvelables pendant 30 secondes serveur sans renouvellement, une pause manuelle de l’hôte distincte et une libération à la déconnexion. Ce délai sert aux connexions et ne fait pas progresser le temps de mission.
+
+Chaque joueur ferme uniquement sa raison. L’hôte peut lever les pauses partagées selon les droits annoncés, sans effacer une pause de crise ou une raison détenue par le moteur. La disparition d’un client ne doit pas immobiliser indéfiniment la partie. Une expiration de connexion ne provoque aucun rattrapage des crises pendant la période pausée.
+
+Éviter l’empilement de modales entre joueurs. Une nouvelle crise peut être annoncée à tous, tandis que le poste autorisé prend la décision. Les autres peuvent consulter et proposer, sans appliquer deux fois la résolution.
+
+9. SAUVEGARDE, RECONNEXION ET FIN DE PARTIE
+
+Sauvegarder la session, ses participants, la version de scénario figée, la version du catalogue, le monde, la graine, les preuves, les réservations, affectations, révisions, échéances et reçus de commandes.
+
+Une reconnexion retrouve le même participant et son poste, sans créer un nouveau joueur. Après redémarrage de l’autorité, revalider les connexions et demander une reprise explicite, sans avancer le monde du temps écoulé hors ligne.
+
+Fermer une session n’affecte pas les autres parties. Conserver un bilan commun et, si le projet le prévoit, les décisions par poste, sans attribuer des points aux simples clics. L’archivage des sauvegardes ne modifie jamais le modèle de scénario publié.
+
+10. MODE CRÉATION DE SCÉNARIO
+
+Prévoir trois entrées : créer un brouillon vierge, partir d’un profil existant, dupliquer un scénario personnel. L’éditeur ne fait pas tourner une session de joueurs lorsqu’on modifie la carte.
+
+Organiser l’écran QHD avec une palette d’outils, la carte hexagonale dominante et un panneau de propriétés. Conserver la charte FOGLINE, des silhouettes compactes et des libellés lisibles. Un bandeau de validation signale les erreurs et permet de les centrer sur la carte.
+
+L’auteur configure : titre, description, région, pays autorisés, durée, environnement, objectifs, infrastructures, unités et groupes, embarquement, points de départ, routes prévues, disponibilité, appuis diplomatiques et crises. Réutiliser les classes et actifs locaux ; ne pas accepter un nom de classe arbitraire comme une capacité valide.
+
+La première version peut composer les crises déclaratives existantes et leurs conditions. Ne pas ajouter un éditeur de scripts exécutant du JavaScript importé. Les objectifs et déclencheurs doivent employer une liste de types autorisés avec des références vérifiées.
+
+Le changement de pays dans l’éditeur permet de vérifier chaque affectation nationale. Un pays sans composition viable doit être corrigé ou retiré explicitement des pays proposés. Ne pas publier un scénario qui annonce France et États-Unis mais ne fonctionne que pour l’un des deux.
+
+11. VALIDATION D’UN SCÉNARIO
+
+Autoriser la sauvegarde de brouillons incomplets. Pour publier, vérifier au minimum :
+— pays, identifiants, classes et capacités ;
+— présence d’objectifs et validité de leurs références ;
+— absence de cycle dans les liens d’embarquement ;
+— navire de guerre compatible pour les équipes spéciales ;
+— plateforme adaptée à chaque aéronef et drone ;
+— hexagones, profondeur, domaine, bases et points de départ ;
+— absence de chevauchement physique au départ, avec exception d’embarquement explicite ;
+— présence et points d’ancrage des infrastructures nécessaires ;
+— fenêtres de crises, moyens de réponse et réserves diplomatiques ;
+— permissions d’emploi et faisabilité des objectifs pour chaque pays.
+
+Les contrôles de données ne remplacent pas le calcul des routes, les virages, les collisions balayées ni les capteurs du jeu. Relier la publication et le test de scénario aux validations du vrai moteur. La grille de contrôle jointe au pack est schématique et ne doit pas être présentée comme une carte réelle de Baltique.
+
+12. PUBLICATION ET ESSAI
+
+Une publication produit une version immuable, son identifiant et une empreinte de contenu. Le double clic sur une publication identique ne crée pas deux versions. Modifier le brouillon produit ensuite une autre version ; les sessions déjà lancées restent sur la précédente.
+
+Prévoir sauvegarder, charger, dupliquer, importer et exporter un scénario personnel. Un import valide le format, la taille et la structure. Aucun HTML ou script importé ne doit être exécuté. Afficher les textes comme du texte. Les positions et causes privées du scénario ne figurent pas dans son simple catalogue public.
+
+Le bouton Tester en session individuelle crée une session séparée de l’éditeur, à partir de la version ou du brouillon figé pour cet essai. Les pertes, crises et ordres du test ne modifient pas le brouillon. Une prévisualisation auteur avec vérité visible reste distincte d’une partie de joueur.
+
+13. BASE ET MIGRATION
+
+Conserver le catalogue V3 et appliquer la migration_v3_v4.sql aux structures du projet. Elle ajoute les modes et rôles, modèles, brouillons, révisions, rapports de validation, sessions, joueurs, invitations, affectations, commandes, événements, pauses et vues locales.
+
+Les tables V3 ne doivent pas être supprimées. Les anciennes sauvegardes doivent passer par une migration versionnée ou leur adaptateur existant, sans recréation de la mission. La version du schéma de base V4 et celle du sous-système de monde V3 peuvent rester distinctes.
+
+Les modules du pack utilisent un stockage en mémoire pour leurs tests. Raccorder les méthodes de snapshot aux tables, avec concurrence et transactions. Ne pas remplacer un serveur partagé par un objet global ou une simple clé localStorage en prétendant fournir un multijoueur.
+
+Le frontend peut conserver son hébergement statique. La coopération entre ordinateurs nécessite un transport et une autorité disponibles côté service. Le pack ne fournit pas ce service : intégrer le transport du projet ou un adaptateur documenté, avec état de connexion visible. Le solo doit continuer à fonctionner selon les capacités locales du jeu.
+
+14. CONTRÔLES D’ACCEPTATION
+
+Tester dans le jeu : deux parties simultanées isolées ; sélection mission–pays ; départ unique ; rôles et invitations ; refus d’un joueur extérieur ; unité assignée ; conflits et doublons ; confidentialité des contacts ; observateur et instructeur ; pause de plusieurs participants ; déconnexion et reconnexion ; sauvegarde au milieu d’un renfort ; fermeture d’une seule session ; brouillon vierge ; duplication ; import invalide ; carte et embarquement ; deux pays viables ; publication figée ; test solo indépendant ; évolution du scénario sans modification d’une partie en cours.
+
+Les 42 contrôles du nouveau module et les 29 contrôles de base sont fournis, ainsi que 1 200 simulations du directeur V3. Ils ne constituent pas une validation du réseau, de la sécurité de production, de la latence, de l’interface ou des combats. Exécuter les vérifications correspondantes après intégration et rapporter précisément leurs résultats.
+
+Livrer les composants réels, la migration, les vues FR/EN, le branchement au moteur et à la persistance, les contrats de transport et les tests. Identifier ce qui fonctionne localement, ce qui fonctionne entre postes et ce qui reste à déployer. Ne pas annoncer un mode réseau ou un éditeur visuel opérationnel sur le site public sans cette intégration effective.

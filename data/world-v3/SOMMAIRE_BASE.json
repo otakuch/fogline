@@ -1,0 +1,37 @@
+{
+  "metadata": 8,
+  "countries": 4,
+  "sources": 23,
+  "capabilities": 32,
+  "unit_classes": 59,
+  "unit_capabilities": 199,
+  "roles": 17,
+  "role_candidates": 47,
+  "host_compatibility": 29,
+  "regions": 9,
+  "mission_profiles": 12,
+  "mission_zones": 28,
+  "mission_slots": 64,
+  "task_groups": 13,
+  "task_group_members": 30,
+  "actors": 11,
+  "support_pools": 142,
+  "diplomatic_actions": 6,
+  "crisis_templates": 22,
+  "mission_crises": 138,
+  "legacy_aliases": 30,
+  "profiles_by_country": {
+    "US": 26,
+    "FR": 21,
+    "neutral": 6,
+    "GB": 3,
+    "CA": 3
+  },
+  "checks": {
+    "sqlite_integrity": "ok",
+    "foreign_keys": "ok",
+    "json_sqlite_equal": true,
+    "sql_rebuild": "ok",
+    "portable_generator_rebuild": "ok"
+  }
+}

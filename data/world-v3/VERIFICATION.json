@@ -1,0 +1,63 @@
+{
+  "passed": 29,
+  "checks": [
+    "France et États-Unis seuls pays jouables",
+    "24 affectations initiales réalisables, uniques et liées à leurs parents",
+    "Classes et hélicoptères ASM différents selon le pays",
+    "Présence littorale adaptée et absence de capacité ASM automatique sur LCS",
+    "Absence de base : avion optionnel exclu, mission encore réalisable",
+    "Contrainte de profondeur et glace empêche une affectation inadaptée",
+    "SEAL et commandos : navire de guerre obligatoire",
+    "Un hélicoptère ne peut pas être embarqué sur une plateforme incompatible",
+    "Groupes : références uniques et effectif inchangé",
+    "Pause indépendante : ni délais, ni diplomatie, ni crise ne progressent",
+    "Renforts : accord puis transit, pas d’apparition immédiate",
+    "Réservation finie et double demande idempotente",
+    "Avis défavorable si les conditions diplomatiques changent avant accord",
+    "Les preuves ont des sources et une indépendance, pas des clics",
+    "Confiance utile mais non dépensée et pas de spam de bonus",
+    "Accès à une base négocié avant un appui aérien",
+    "Demande trop tardive refusée avec un motif",
+    "La présence militaire peut accroître la contestation, pas les secours civils",
+    "Causes fixées avant les observations et indépendantes du pays joueur",
+    "Avion inconnu : pas de classe ni d’hostilité révélées, même après délai",
+    "Pas de crise admise si l’estimation de réponse dépasse le délai",
+    "Le pas temporel ne change pas les résultats du directeur",
+    "Sauvegarde/reprise conserve graine, preuves, pauses, renforts et déduplication",
+    "Seuil ASM 90 % séparé de l’autorisation d’engagement",
+    "Seuil humanitaire : 50 % du manifeste initial, événement unique",
+    "Contestation locale : une variation aérienne ne modifie pas le secteur maritime",
+    "Un accès déjà accordé ne génère pas une nouvelle demande inutile",
+    "Intervalle de directeur invalide refusé avant simulation",
+    "1200 simulations du directeur : plafonds et intervalles respectés"
+  ],
+  "stress": {
+    "sessions": 1200,
+    "missionCountryPairs": 24,
+    "seedsPerPair": 50,
+    "observedIncidentFamilies": {
+      "weather": 672,
+      "sar": 818,
+      "information": 1200,
+      "ship_anomaly": 868,
+      "gnss": 616,
+      "port": 286,
+      "drones": 916,
+      "unknown_air": 988,
+      "seabed": 150,
+      "cable": 244,
+      "asw": 412,
+      "pipeline": 30
+    },
+    "unready": 0,
+    "violations": 0
+  },
+  "scope": "Tests du module de référence et des données, pas de playtests du jeu public ni de simulation de combat ou collisions.",
+  "not_verified": [
+    "game UI",
+    "actual repository adapter",
+    "physical pathfinding and collisions",
+    "empirical mission balance",
+    "real-world force readiness"
+  ]
+}

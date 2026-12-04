@@ -1,0 +1,81 @@
+{
+  "version": "3.0.0",
+  "files": {
+    "APERCU_BASE.txt": {
+      "bytes": 4480,
+      "sha256": "456e8e850158b5df062ad9d61d6dc0ccbc28fc555634848e04fd4f4f41ce3e5e"
+    },
+    "EXEMPLES_BRIEFING_FR_US.json": {
+      "bytes": 9120,
+      "sha256": "5d8ae493082515f67a3726b0f470e53e6687991bf58b8db86052c6dc4ddae230"
+    },
+    "EXEMPLE_INTEGRATION.mjs": {
+      "bytes": 1516,
+      "sha256": "ed7af01b9e006528a57f60ce2b6a7c52bcf8324df3b48fd88f3c0e55d807068f"
+    },
+    "PROMPT_CLAUDE_MONDE_DYNAMIQUE.txt": {
+      "bytes": 20040,
+      "sha256": "53e09045a2a7ffb4882a809497c8541d5463d796b78391d9ff433ac2c9612f09"
+    },
+    "PROVENANCE_IMPORTS.json": {
+      "bytes": 643,
+      "sha256": "992e66efbdd21c216f22ca2bc654b0be7fd3213987b185ffad6304c23527d480"
+    },
+    "README.txt": {
+      "bytes": 4888,
+      "sha256": "31d690de9569b6e79c452342e8cea95e3c594490f2786934961cf7ea6c93d53d"
+    },
+    "SOMMAIRE_BASE.json": {
+      "bytes": 747,
+      "sha256": "c1850e08773dac0825e26df656d0e25e0238d2860e1060a112ccfd1096cb9b9d"
+    },
+    "SOURCES_ET_LIMITES.txt": {
+      "bytes": 3866,
+      "sha256": "5ccb5814a1f2fc6a4a21813b5847f68ec9da8f36a3094e88442d7e408b15c3d9"
+    },
+    "VERIFICATION.json": {
+      "bytes": 2874,
+      "sha256": "54758544cdd49119d66723897cfcf2b6397a1cdcc0f52170eb77b3c3b0a06957"
+    },
+    "build_database.py": {
+      "bytes": 41421,
+      "sha256": "14fb5a57f7e7cb62dca367d814ac16fc64c43610a1edbaf0778ae592726e0c51"
+    },
+    "fogline-world.json": {
+      "bytes": 304676,
+      "sha256": "98e840511b25ee8399cec66fa9a3821904bb04a4ab8bfbaee72b4384d341e2a0"
+    },
+    "fogline-world.mjs": {
+      "bytes": 21683,
+      "sha256": "6f72d680a684d998aeceab87f03b0df3271841a8f28032d11b47ba73af152fe3"
+    },
+    "fogline-world.sql": {
+      "bytes": 177603,
+      "sha256": "4f8abe1eed82b3b7780c18197478c3c516cd7ea47a617d64e6bc2913cae67a43"
+    },
+    "fogline-world.sqlite": {
+      "bytes": 389120,
+      "sha256": "d88bdce00961cac09552e523be9d99bc5759ea1a8c6ec0fb03719f7cfa8c3c08"
+    },
+    "fogline-world.test.mjs": {
+      "bytes": 14608,
+      "sha256": "0e5e0fceb6d40f776c231f22bbcb46b4cc3acc18bd7a7919ea4c565d67e5cdc4"
+    },
+    "imports/FOGLINE_BALTIQUE_CRISES_V1.zip": {
+      "bytes": 25941,
+      "sha256": "6317beef28792273df724e28dcf21d904c5a81e204b6b5eb58097db3319ef6c2"
+    },
+    "imports/FOGLINE_Base_Navale_US_FR_V2.zip": {
+      "bytes": 11158,
+      "sha256": "70966e9646eef8960ed496170293e4d9490aaf255962c0614904543e054d0127"
+    },
+    "imports/FOGLINE_Base_Unites_US_FR_V1.zip": {
+      "bytes": 7520,
+      "sha256": "b43be25c520c6cf5a04c28e253ef5c0573bc3541d900a25479eda83b46dfbdf4"
+    },
+    "schema.sql": {
+      "bytes": 7213,
+      "sha256": "ede5ef6ed63cb2fc7d2b58d112c2c4998796beb5ddd1c117d1748223d73d7245"
+    }
+  }
+}

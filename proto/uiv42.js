@@ -21,7 +21,7 @@ const { chromium } = require('playwright');
     need(new Set(ms.th).size === 9, tag + ' neuf thèmes distincts : ' + ms.th.join(' | '));
     need(ms.rg.length === 6, tag + ' six régions : ' + ms.rg);
     need([1, 2, 3].every(d => ms.diff.includes(d)), tag + ' trois niveaux de difficulté : ' + ms.diff);
-    need(ms.sw[0] <= ms.sw[1] && ms.fict, tag + ' pas de défilement horizontal, mention fictive : ' + ms.sw);
+    need(ms.sw[0] <= ms.sw[1] && !ms.fict, tag + ' pas de défilement horizontal, aucune mention fictive : ' + ms.sw);
     // chaque carte ouvre son briefing
     for (const id of ms.ids) { await p.evaluate(() => __S.screenMissions()); await p.click(`.ms-card[data-v="${id}"]`); await p.waitForTimeout(150); const ok = await p.evaluate(id => !!document.querySelector('[data-a=startgame],[data-a=deck],[data-a=go],.go') && document.getElementById('over').innerText.includes(__S.L10(__S.SC[id].title)), id); need(ok, tag + ' briefing de ' + id) }
     // tirage au hasard et catalogue d'un théâtre limités aux missions

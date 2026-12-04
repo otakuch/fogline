@@ -1,0 +1,11 @@
+FOGLINE — BRIEFING DE MISSION AVEC MOYENS DISPONIBLES
+
+Cette proposition remplace la fenêtre de présentation par un briefing en deux volets : situation et objectifs à gauche, moyens et détail de sélection à droite. Les groupes renvoient à des unités existantes. Contrôle, disponibilité et plateforme d’embarquement sont séparés.
+
+Transmettre PROMPT_CLAUDE_BRIEFING_MISSION.txt à Claude avec les deux JSON et le véritable dépôt FOGLINE. Les JSON sont des données de conception et un exemple d’affectation, pas un format de moteur présumé ni un ordre de bataille réel. Aucun site n’est modifié par ce pack.
+
+La version interactive est montrée dans la conversation. Elle permet de sélectionner un moyen, consulter les règles, ouvrir le groupe et valider localement le briefing. Le bouton ne lance pas le jeu en ligne.
+
+Les pictogrammes de la proposition représentent des catégories. Pour l’intégration, employer les silhouettes exactes du catalogue lorsqu’elles existent, avec un pictogramme de repli quand elles manquent. Ne pas réutiliser un dessin d’une autre classe en le présentant comme exact.
+
+Ce pack contient les spécifications et le prompt ; il n’inclut pas le fragment interactif de la conversation, ni un nouveau jeu déployable.

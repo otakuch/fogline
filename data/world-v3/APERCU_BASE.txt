@@ -1,0 +1,87 @@
+FOGLINE — APERÇU DU CATALOGUE V3
+
+Pays jouables : France et États-Unis. Profils de jeu, pas ordre de bataille actuel.
+
+FRANCE
+fr.charles_de_gaulle | Charles de Gaulle | surface | real_class
+fr.horizon | Horizon | surface | real_class
+fr.alsace | FREMM DA · type Alsace | surface | real_class
+fr.aquitaine | FREMM · type Aquitaine | surface | real_class
+fr.floreal | Floréal | surface | real_class
+fr.mistral | Mistral | surface | real_class
+fr.suffren | Suffren | subsurface | real_class
+fr.jacques_chevallier | Jacques Chevallier | surface | real_class
+fr.atl2 | Atlantique 2 | air | real_class
+fr.nh90_nfh | Caïman Marine — NH90 NFH | air | real_class
+fr.nh90_tth | Caïman Terre — NH90 TTH | air | real_class
+fr.rafale_c | Rafale B/C — base terrestre | air | real_class
+fr.rafale_m | Rafale M — aviation embarquée | air | real_class
+fr.vbci | VBCI | land | real_class
+fr.griffon | VBMR Griffon | land | real_class
+fr.leclerc | Leclerc | land | real_class
+fr.infantry | Section d’infanterie | land | abstract_team
+fr.relay_team | Équipe de soutien transmissions FR | land | abstract_team
+fr.continuity_team | Cellule de défense cyber FR | cyber | abstract_team
+fr.ew_team | Cellule de soutien électromagnétique FR | electronic | abstract_team
+fr.commandos_marine | Détachement de commandos marine | land | abstract_team
+
+ÉTATS-UNIS
+us.nimitz | Nimitz | surface | real_class
+us.gerald_r_ford | Gerald R. Ford | surface | real_class
+us.arleigh_burke | Arleigh Burke | surface | real_class
+us.freedom | Freedom | surface | real_class
+us.independence | Independence | surface | real_class
+us.wasp | Wasp | surface | real_class
+us.america | America | surface | real_class
+us.san_antonio | San Antonio | surface | real_class
+us.virginia | Virginia | subsurface | real_class
+us.john_lewis | John Lewis | surface | real_class
+us.henry_j_kaiser | Henry J. Kaiser | surface | real_class
+us.lewis_b_puller | Lewis B. Puller | surface | real_class
+us.p8a | P-8A Poseidon | air | real_class
+us.mh60r | MH-60R Seahawk | air | real_class
+us.mv22b | MV-22B Osprey | air | real_class
+us.f16cd | F-16C/D — base terrestre | air | real_class
+us.fa18ef | F/A-18E/F Super Hornet | air | real_class
+us.c130j | C-130J Super Hercules | air | real_class
+us.stryker | Stryker ICV | land | real_class
+us.abrams | M1A2 Abrams | land | real_class
+us.infantry | Groupe d’infanterie US | land | abstract_team
+us.relay_team | Équipe de soutien transmissions US | land | abstract_team
+us.continuity_team | Cellule de défense cyber US | cyber | abstract_team
+us.ew_team | Cellule de soutien électromagnétique US | electronic | abstract_team
+us.seal_team | Détachement SEAL | land | abstract_team
+us.marines | Détachement de Marines | land | abstract_team
+
+ARCHÉTYPES NEUTRES
+civil.inspection_vessel | Navire d’inspection opérateur | surface | civilian_archetype
+civil.inspection_rov | Drone sous-marin d’inspection | subsurface | civilian_archetype
+civil.cable_repair | Câblier opérateur | surface | civilian_archetype
+civil.rescue_vessel | Vedette de secours civile | surface | civilian_archetype
+civil.humanitarian_freighter | Transport humanitaire | surface | civilian_archetype
+civil.ferry | Ferry civil | surface | civilian_archetype
+
+APPUIS HÉRITÉS GB — NON JOUABLES
+gb.escort_ship | Appui régional escort_ship GB | surface | legacy_archetype
+gb.support_ship | Appui régional support_ship GB | surface | legacy_archetype
+gb.patrol_aircraft | Appui régional patrol_aircraft GB | air | legacy_archetype
+
+APPUIS HÉRITÉS CA — NON JOUABLES
+ca.support_ship | Appui régional support_ship CA | surface | legacy_archetype
+ca.rescue_helicopter | Appui régional rescue_helicopter CA | air | legacy_archetype
+ca.continuity_team | Appui régional continuity_team CA | cyber | legacy_archetype
+
+PROFILS DE MISSION
+
+port_cyberattack | Port en panne | continental_europe
+seabed_watch | Le fond marin | north_atlantic
+asw_deep_hunt | Chasse en eaux profondes | north_atlantic
+naval_escalation | Coup de semonce | norwegian_arctic
+tanker_seizure | Pétrolier retenu | gulf_guinea
+commercial_corridor | Corridor commercial | aden_red_sea
+national_evacuation | Évacuation sous surveillance | east_med
+mine_strait | Sous le détroit | malacca
+baltic_cables_cut_v1 | Baltique — Câbles coupés | baltic
+convoy_humanitarian | Passage boréal | north_atlantic
+coastal_relay | Relais côtier | western_channel
+amphibious_landing | Débarquement et sécurisation | east_med

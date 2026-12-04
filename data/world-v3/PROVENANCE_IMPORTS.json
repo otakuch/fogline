@@ -1,0 +1,20 @@
+{
+  "imports": {
+    "FOGLINE_Base_Unites_US_FR_V1.zip": {
+      "bytes": 7520,
+      "sha256": "b43be25c520c6cf5a04c28e253ef5c0573bc3541d900a25479eda83b46dfbdf4"
+    },
+    "FOGLINE_Base_Navale_US_FR_V2.zip": {
+      "bytes": 11158,
+      "sha256": "70966e9646eef8960ed496170293e4d9490aaf255962c0614904543e054d0127"
+    },
+    "FOGLINE_BALTIQUE_CRISES_V1.zip": {
+      "bytes": 25941,
+      "sha256": "6317beef28792273df724e28dcf21d904c5a81e204b6b5eb58097db3319ef6c2"
+    }
+  },
+  "legacy_naval_class_ids_preserved": 20,
+  "legacy_roles_migrated_with_aliases": 8,
+  "baltic_crises_preserved": 10,
+  "ui_classification_banner_removed": true
+}

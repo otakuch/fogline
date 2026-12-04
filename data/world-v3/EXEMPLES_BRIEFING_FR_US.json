@@ -1,0 +1,323 @@
+{
+  "FR": {
+    "missionId": "baltic_cables_cut_v1",
+    "title": "Baltique — Câbles coupés",
+    "countryId": "FR",
+    "simTime": 0,
+    "duration": 1800,
+    "uniqueUnitCount": 7,
+    "directUnitCount": 3,
+    "units": [
+      {
+        "id": "baltic_cables_cut_v1:FR:cable_ship:1",
+        "classId": "civil.cable_repair",
+        "name": "Câblier opérateur",
+        "domain": "surface",
+        "countryId": null,
+        "controlMode": "operator",
+        "availability": "requestable",
+        "parentId": null,
+        "capabilities": [
+          "radio_coordination",
+          "repair_service"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:FR:inspection_ship:1",
+        "classId": "civil.inspection_vessel",
+        "name": "Navire d’inspection opérateur",
+        "domain": "surface",
+        "countryId": null,
+        "controlMode": "operator",
+        "availability": "on_station",
+        "parentId": null,
+        "capabilities": [
+          "inspection_host",
+          "radio_coordination"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:FR:escort:1",
+        "classId": "fr.aquitaine",
+        "name": "FREMM · type Aquitaine",
+        "domain": "surface",
+        "countryId": "FR",
+        "controlMode": "direct",
+        "availability": "on_station",
+        "parentId": null,
+        "capabilities": [
+          "active_sonar",
+          "air_observe",
+          "asw_sensing",
+          "boarding",
+          "escort",
+          "helicopter_host",
+          "radio_coordination",
+          "surface_observe"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:FR:civil_rescue:1",
+        "classId": "civil.rescue_vessel",
+        "name": "Vedette de secours civile",
+        "domain": "surface",
+        "countryId": null,
+        "controlMode": "coordinate",
+        "availability": "on_station",
+        "parentId": null,
+        "capabilities": [
+          "radio_coordination",
+          "sar"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:FR:cyber:1",
+        "classId": "fr.continuity_team",
+        "name": "Cellule de défense cyber FR",
+        "domain": "cyber",
+        "countryId": "FR",
+        "controlMode": "direct",
+        "availability": "onshore",
+        "parentId": null,
+        "capabilities": [
+          "cyber_defense",
+          "radio_coordination"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:FR:inspection_rov:1",
+        "classId": "civil.inspection_rov",
+        "name": "Drone sous-marin d’inspection",
+        "domain": "subsurface",
+        "countryId": null,
+        "controlMode": "operator",
+        "availability": "embarked",
+        "parentId": "baltic_cables_cut_v1:FR:inspection_ship:1",
+        "capabilities": [
+          "underwater_inspection"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:FR:asw_helo:1",
+        "classId": "fr.nh90_nfh",
+        "name": "Caïman Marine — NH90 NFH",
+        "domain": "air",
+        "countryId": "FR",
+        "controlMode": "direct",
+        "availability": "embarked",
+        "parentId": "baltic_cables_cut_v1:FR:escort:1",
+        "capabilities": [
+          "active_sonar",
+          "asw_sensing",
+          "sar",
+          "sonobuoys",
+          "surface_observe"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "baltic_cables_cut_v1:TG:protection",
+        "label": "Groupe de protection",
+        "memberIds": [
+          "baltic_cables_cut_v1:FR:escort:1",
+          "baltic_cables_cut_v1:FR:asw_helo:1"
+        ],
+        "uniqueCount": 2
+      },
+      {
+        "id": "baltic_cables_cut_v1:TG:inspection",
+        "label": "Groupe d’inspection",
+        "memberIds": [
+          "baltic_cables_cut_v1:FR:cable_ship:1",
+          "baltic_cables_cut_v1:FR:inspection_ship:1",
+          "baltic_cables_cut_v1:FR:inspection_rov:1"
+        ],
+        "uniqueCount": 3
+      }
+    ],
+    "zones": [
+      {
+        "id": "baltic_cables_cut_v1:zone:surface",
+        "label": "Zone maritime d’opération",
+        "domain": "surface",
+        "jurisdiction": "to_be_defined_by_actual_scenario_geometry",
+        "contestation": 20
+      },
+      {
+        "id": "baltic_cables_cut_v1:zone:air",
+        "label": "Secteur de surveillance aérienne",
+        "domain": "air",
+        "jurisdiction": "to_be_defined_by_actual_scenario_geometry",
+        "contestation": 30
+      }
+    ],
+    "incidents": [],
+    "contacts": [],
+    "support": [],
+    "tension": 25,
+    "contestation": 25,
+    "legitimacy": 60
+  },
+  "US": {
+    "missionId": "baltic_cables_cut_v1",
+    "title": "Baltique — Câbles coupés",
+    "countryId": "US",
+    "simTime": 0,
+    "duration": 1800,
+    "uniqueUnitCount": 7,
+    "directUnitCount": 3,
+    "units": [
+      {
+        "id": "baltic_cables_cut_v1:US:cable_ship:1",
+        "classId": "civil.cable_repair",
+        "name": "Câblier opérateur",
+        "domain": "surface",
+        "countryId": null,
+        "controlMode": "operator",
+        "availability": "requestable",
+        "parentId": null,
+        "capabilities": [
+          "radio_coordination",
+          "repair_service"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:US:inspection_ship:1",
+        "classId": "civil.inspection_vessel",
+        "name": "Navire d’inspection opérateur",
+        "domain": "surface",
+        "countryId": null,
+        "controlMode": "operator",
+        "availability": "on_station",
+        "parentId": null,
+        "capabilities": [
+          "inspection_host",
+          "radio_coordination"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:US:escort:1",
+        "classId": "us.arleigh_burke",
+        "name": "Arleigh Burke",
+        "domain": "surface",
+        "countryId": "US",
+        "controlMode": "direct",
+        "availability": "on_station",
+        "parentId": null,
+        "capabilities": [
+          "active_sonar",
+          "air_defense",
+          "air_observe",
+          "asw_sensing",
+          "boarding",
+          "escort",
+          "helicopter_host",
+          "radio_coordination",
+          "surface_observe"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:US:civil_rescue:1",
+        "classId": "civil.rescue_vessel",
+        "name": "Vedette de secours civile",
+        "domain": "surface",
+        "countryId": null,
+        "controlMode": "coordinate",
+        "availability": "on_station",
+        "parentId": null,
+        "capabilities": [
+          "radio_coordination",
+          "sar"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:US:cyber:1",
+        "classId": "us.continuity_team",
+        "name": "Cellule de défense cyber US",
+        "domain": "cyber",
+        "countryId": "US",
+        "controlMode": "direct",
+        "availability": "onshore",
+        "parentId": null,
+        "capabilities": [
+          "cyber_defense",
+          "radio_coordination"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:US:inspection_rov:1",
+        "classId": "civil.inspection_rov",
+        "name": "Drone sous-marin d’inspection",
+        "domain": "subsurface",
+        "countryId": null,
+        "controlMode": "operator",
+        "availability": "embarked",
+        "parentId": "baltic_cables_cut_v1:US:inspection_ship:1",
+        "capabilities": [
+          "underwater_inspection"
+        ]
+      },
+      {
+        "id": "baltic_cables_cut_v1:US:asw_helo:1",
+        "classId": "us.mh60r",
+        "name": "MH-60R Seahawk",
+        "domain": "air",
+        "countryId": "US",
+        "controlMode": "direct",
+        "availability": "embarked",
+        "parentId": "baltic_cables_cut_v1:US:escort:1",
+        "capabilities": [
+          "active_sonar",
+          "asw_sensing",
+          "sar",
+          "sonobuoys",
+          "surface_observe"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "baltic_cables_cut_v1:TG:protection",
+        "label": "Groupe de protection",
+        "memberIds": [
+          "baltic_cables_cut_v1:US:escort:1",
+          "baltic_cables_cut_v1:US:asw_helo:1"
+        ],
+        "uniqueCount": 2
+      },
+      {
+        "id": "baltic_cables_cut_v1:TG:inspection",
+        "label": "Groupe d’inspection",
+        "memberIds": [
+          "baltic_cables_cut_v1:US:cable_ship:1",
+          "baltic_cables_cut_v1:US:inspection_ship:1",
+          "baltic_cables_cut_v1:US:inspection_rov:1"
+        ],
+        "uniqueCount": 3
+      }
+    ],
+    "zones": [
+      {
+        "id": "baltic_cables_cut_v1:zone:surface",
+        "label": "Zone maritime d’opération",
+        "domain": "surface",
+        "jurisdiction": "to_be_defined_by_actual_scenario_geometry",
+        "contestation": 20
+      },
+      {
+        "id": "baltic_cables_cut_v1:zone:air",
+        "label": "Secteur de surveillance aérienne",
+        "domain": "air",
+        "jurisdiction": "to_be_defined_by_actual_scenario_geometry",
+        "contestation": 30
+      }
+    ],
+    "incidents": [],
+    "contacts": [],
+    "support": [],
+    "tension": 25,
+    "contestation": 25,
+    "legitimacy": 60
+  }
+}

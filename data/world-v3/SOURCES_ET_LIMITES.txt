@@ -1,0 +1,37 @@
+FOGLINE — PÉRIMÈTRE DE LA BASE V3
+Préparation : 4 décembre 2026.
+
+Les tables sources et unit_classes conservent la provenance et le statut des profils. Le catalogue réunit des classes publiques, des équipes abstraites et des archétypes civils. Une donnée de jeu n’est pas présentée comme une donnée opérationnelle réelle.
+
+RÉUTILISATION
+FOGLINE_Base_Unites_US_FR_V1.zip : rôles et deux identifiants de mission historiques.
+FOGLINE_Base_Navale_US_FR_V2.zip : vingt classes navales et correspondances de rôles.
+FOGLINE_BALTIQUE_CRISES_V1.zip : dix crises et leurs variantes d’origine, conservées dans legacy_payload_json.
+Les empreintes des archives historiques figurent dans PROVENANCE_IMPORTS.json.
+
+VÉRIFICATION DOCUMENTAIRE
+Les rôles principaux ont été rapprochés de sources institutionnelles françaises et américaines : ministère des Armées, U.S. Navy, NAVAIR, U.S. Air Force, U.S. Army et état-major espagnol pour la police du ciel. Certaines pages ont été ouvertes ; d’autres n’étaient consultables que par leur contenu indexé. Le champ verification_scope indique cette limite. Les classes héritées sans nouvelle vérification restent signalées comme références antérieures.
+
+Une source publique de rôle ne confirme ni l’équipement d’une instance précise, ni sa disponibilité, ni une autorisation d’emploi ou une présence dans la région choisie. Les profils doivent être configurés par le scénario. Les catalogues ne constituent pas une liste exhaustive des forces armées.
+
+PARAMÈTRES LUDIQUES
+Les vitesses en hexagones, profondeurs minimales de planification, délais d’accord et de transit, états de mer, seuils diplomatiques, probabilités et limites de crises sont des paramètres de jeu. Aucun chiffre n’est présenté comme une performance physique vérifiée. Le champ real_performance_json est volontairement vide.
+
+Les profondeurs de scénario ne remplacent pas une bathymétrie. Les juridictions des zones doivent être définies par la géométrie du scénario. Une zone d’opération ou une FIR ne prouve pas une violation d’espace national.
+
+VALIDATION TECHNIQUE
+Les clés étrangères, le schéma SQLite et la cohérence de l’export sont contrôlés. Les tests Node examinent les affectations, la diplomatie, les délais, la pause, les connaissances, la sauvegarde et les plafonds du directeur sur plusieurs graines.
+
+Les 1 200 simulations portent uniquement sur ce directeur logique, sans stratégie de joueur, mouvement physique ni combat. Elles ne valident pas l’équilibre de FOGLINE. Les collisions, capteurs, interceptions, interfaces, cartes, langues et performances du jeu réel doivent être vérifiés après intégration.
+
+SOURCES PRINCIPALES
+FREMM et Caïman : https://www.defense.gouv.fr/sites/default/files/ministere-armees/14.11.2023%20Admission%20au%20service%20actif%20de%20la%20FREMM-DA%20Lorraine.pdf
+P-8A : https://www.navair.navy.mil/product/P-8A-Poseidon
+DDG 51 : https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169871/destroyers-ddg-51/
+MH-60R : https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2166679/mh-60r-sea-hawk/mh-60r-seahawk/
+F/A-18E/F : https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2383479/fa-18a-d-hornet-and-fa-18ef-super-hornet-strike-fighter/
+F-16 : https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104505/f-16-fighting-falcon/
+C-130J : https://www.af.mil/About-Us/Fact-Sheets/Display/Article/1555054/c-130-hercules/
+Stryker : https://www.army.mil/article/283533/upgraded_vehicles_arrive_for_56th_stryker_brigade_combat_team
+Police du ciel : https://emad.defensa.gob.es/en/operaciones/operaciones-en-el-exterior/36_Persistent_Effort/36.4_Enhanced_Air_Policing/index.html_2063069299.html
+Les autres références figurent dans la table sources du JSON et de SQLite.

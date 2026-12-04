@@ -21,6 +21,7 @@ Le jeu entraîne à décider sous incertitude. Il oblige à estimer avant d'agir
 | Maquettes d'interface (anciennes valeurs) | https://claude.ai/artifact/HcNzWdmRQuTLhextmHsFQZ |
 | Base de scénarios | `proto/scenarios.json`, générée par `proto/gen_db.py` |
 | Catalogues des cinq bases (non branchés) | `data/bases/`, contrôlés par `tools/bases/validate.js` |
+| Monde V3 France–États-Unis | `data/world-v3/` (pack tel quel), extrait `proto/world-data.json` |
 
 ## 2. Comment travailler avec Naully
 
@@ -35,7 +36,7 @@ Le jeu entraîne à décider sous incertitude. Il oblige à estimer avant d'agir
 
 Ces règles valent même si une demande semble les contourner. Si un besoin les heurte, explique le conflit et propose une version compatible.
 
-1. **Géographie réelle, événements fictifs.** Tout scénario reste signalé comme un exercice fictif. Le bandeau permanent a été retiré le 19 novembre 2026 à la demande de Naully (version 41). Le 24 novembre 2026, Naully a demandé de retirer aussi les étiquettes « EXERCICE FICTIF » restantes (version 49) : barre de titre, accueil, écran des missions, briefing, préparation, catalogue naval, menu et bilan. Restent des phrases dans les textes : pied de l'accueil, description de cinq crises, « Géographie réelle, événements fictifs » à l'écran des missions, note de la légende. Depuis la version 59, le composant du bandeau (`#fict`) et ses traductions sont supprimés du code. Ne remets pas d'étiquette ni de bandeau sans demande de Naully.
+1. **Géographie réelle, événements fictifs.** Les événements restent fictifs. Le bandeau permanent a été retiré le 19 novembre 2026 à la demande de Naully (version 41). Le 24 novembre 2026, Naully a demandé de retirer aussi les étiquettes « EXERCICE FICTIF » restantes (version 49) : barre de titre, accueil, écran des missions, briefing, préparation, catalogue naval, menu et bilan. Le 4 décembre 2026, Naully a demandé de retirer partout les mentions restantes (version 63) : pied de l'accueil, descriptions de crises, écran des missions, écran du monde, diplomatie, bilan, légende et briefings des scénarios (`gen_db.py`). Restent les mentions « valeurs de jeu fictives » et « groupe fictif », qui ne sont pas des étiquettes d'exercice (garde-fous 2 et 5). `uiv63.js` vérifie l'absence dans tous les textes et scénarios. Depuis la version 59, le composant du bandeau (`#fict`) et ses traductions sont supprimés du code. Ne remets pas d'étiquette ni de bandeau sans demande de Naully.
 2. **Armes abstraites, noms réels.** Le combat a été décidé par Naully le 4 novembre 2026, avec des valeurs de jeu fictives. Depuis le 7 novembre 2026, Naully autorise les noms réels des plateformes américaines (classes de navires, types d'aéronefs). Leurs valeurs restent fictives, et les navires gardent des numéros fictifs (DDG-1, LCS-1), sans nom de bâtiment réel. N'ajoute aucun paramètre réel d'armement : portée, charge, guidage, vulnérabilité, signature, procédure de tir ou nom d'arme réel (missile, torpille). Les tirs restent génériques.
 3. **Pas de mode d'emploi offensif.** La cyberattaque, le sabotage, le brouillage et la désinformation restent décrits par leurs effets sur la décision. N'écris jamais de technique, d'outil, d'exploit ou de recette réutilisable.
 4. **Pas de frappe stratégique jouable.** Pas d'arme nucléaire et pas de frappe contre des villes. La destruction n'est jamais un spectacle ni une source directe de points.
@@ -73,6 +74,9 @@ seuil-projet/
     ├── desk.js, desk.css   version 59 bis : interface desktop haute résolution, modules insérés aux marqueurs DESKJS et DESKCSS
     ├── uiv61.js            version 61 : 84 contrôles, servi en HTTP (FR 1440, EN 390)
     ├── console.js, console.css  version 62 : panneau de commandement V2 (bandeau menthe, postes, raccourcis, modules, état des systèmes), ajoutés par build.py à la suite de desk.js et desk.css ; icônes Lucide de `assets/icons-ui/` intégrées au marqueur `__LUCIDE__`
+    ├── briefing.js, briefing.css  version 63 : briefing de mission QHD, ajoutés par build.py après console.js et console.css
+    ├── world.js, world-data.json  version 63 : pays France–États-Unis ; world-data.json généré par tools/world/build_world.py depuis data/world-v3/ (pack V3 tel quel) et tools/world/engine-map.json
+    ├── uiv63.js, shot63.js  version 63 : 150 contrôles du briefing et du pays ; captures QHD, 1440, 390
     ├── uiv62.js            version 62 : 52 contrôles, servi en HTTP (QHD 2560 FR, 1440 EN, 390, tour par tour) ; SHOT=1 écrit des captures dans /tmp
     ├── v61m.js             version 61 : ancien tirage des crises contre directeur, mêmes graines, par mission
     ├── uiv57.js            version 57 : mode semi-3D (49 contrôles, FR 1440 souris et EN 390 toucher)
@@ -2277,6 +2281,33 @@ Demande de Naully du 2 décembre 2026 : prompt « FOGLINE — Panneau de command
 
 **Non vérifié :** aucun vrai joueur ; comparaison avec l'image de composition faite à l'œil sur capture, sans mesure ; rendu sous Chromium seulement ; lisibilité réelle des libellés de 11 px sur un écran QHD ; lecteur d'écran.
 
+### 5.63 Briefing de mission QHD et choix du pays France–États-Unis (version 63)
+
+Demande de Naully du 4 décembre 2026, avec trois prompts (« Briefing de mission », « Monde dynamique France–États-Unis », « Sessions et éditeur V4 ») et deux packs (`FOGLINE_BRIEFING_MISSION_QHD_V1.zip`, rangé dans `docs/v63/` ; `FOGLINE_MONDE_DYNAMIQUE_FR_US_V3.zip`, rangé tel quel dans `data/world-v3/`). Branche `v63-briefing-pays`, partie de `main` (version 62), fusionnée dans `main` le 4 décembre 2026 à la demande de Naully : le site public sert la version 63. Aucune règle de combat, aucun tirage du moteur ne change.
+
+**Ce qui est fait**
+
+- **Briefing (`briefing.js`, `briefing.css`, insérés par build.py après `console.js` et `console.css`) :** remplace `screenBrief` (l'ancien reste sous le nom `screenBriefV1`, sans appel). Une fenêtre modale : en-tête (FOGLINE, mission, « En préparation » ou « En cours · tour »), bandeau menthe (titre, théâtre, secteur, pays, durée en tours de 30 s simulées), colonne gauche de 480 px au plus (situation, objectifs de la phase 1, objectifs secondaires repliés, conditions de réussite et d'échec visibles, cadre d'engagement replié avec la doctrine, hypothèses, réglages de la partie), colonne droite (pays, profil naval, liste des moyens, groupes, appuis demandables, détail). Largeur 1640 px au plus, empilement sous 860 px, défilement sans débordement horizontal.
+- **Moyens :** une ligne par instance réelle, calculée avant départ par la même allocation que le lancement (`draft`, `nvFleet`, `allocateMissionResources`) et avec les mêmes identifiants (`natPlan`) ; en partie, lue dans `S`. Appartenance, disponibilité (sur zone, à la base, embarqué, à terre, appui distant, en vol, en route, retour, indisponible, perdu) et contrôle (direct, coordination alliée, demande à l'opérateur) sont séparés. Aéronefs et équipes embarqués sous leur plateforme ; force spéciale sous son navire de guerre compatible (règle `sofWar`). Le patrouilleur allié n'est pas listé comme unité : il figure dans « Appuis demandables » (sur demande, un tour après l'accord, 4 tours).
+- **Détail :** nom, identifiant, rôle (rôle V3), disponibilité et contrôle, 2 à 4 capacités (catalogue V3, sinon catalogue naval), position ou base, plateforme, valeurs de jeu du modèle (`unitSensors`, `unitArms`, stocks de l'allocation), contraintes réelles (6 s de départ et de récupération, 8 s pour une équipe, plafonds du profil, 255 milles pour la force spéciale, unité fixe, écoute sur ordre). Silhouette seulement si exacte (`SILW`, États-Unis), 104 × 36 au plus ; sinon pictogramme.
+- **Groupes :** références aux lignes (aucune copie, membres uniques) ; groupe du catalogue naval si la composition recommandée est gardée, sinon « Groupe naval de la mission » ; en partie, groupes tactiques formés.
+- **Préparation :** bloquant (validation de flotte, unité obligatoire `sc.req`, force spéciale sans navire de guerre compatible), réserve (avertissements du profil, coût d'escalade du groupe aéronaval, profils génériques et capacités absentes en France), information. Bouton « Commencer la mission » désactivé avec la cause ; « Composer la flotte » reste l'action de correction.
+- **Lancement :** graine tirée à l'ouverture du briefing (`BF.seed`), gardée tant que la mission ne change pas ; changer de pays ne la change pas. Double clic : un seul monde (`BF.busy`, jeton de signature). Composition changée depuis l'affichage : départ refusé, avertissement, nouvel affichage. Erreur pendant `begin` : briefing conservé avec le motif, nouvelle tentative propre.
+- **En partie :** menu « Briefing de la mission » ; raison de pause `brief` (`pzHold`, `pzFree`) ; les autres raisons et la pause manuelle restent ; Échap ferme, focus rendu ; « Reprendre la mission » ne recrée rien. La fenêtre de crise ne s'empile pas (`cwTick` attend `#over` libre).
+- **Pays (`world.js`, `world-data.json` extrait par `tools/world/build_world.py` de `data/world-v3/fogline-world.json`, raccordement `tools/world/engine-map.json`) :** France ou États-Unis pour les huit missions reliées à un profil V3 (`c1` port_cyberattack, `f2` seabed_watch, `asw` asw_deep_hunt, `l12` naval_escalation, `g3` tanker_seizure, `a4` commercial_corridor, `e6` national_evacuation, `m6` mine_strait) ; `hc` et le tutoriel restent américains, avec le motif. Choix gardé dans `seuil.nat`. Pour chaque instance, `natPick` choisit parmi les candidats V3 du rôle la classe qui couvre les capacités exigées (embarquement d'hélicoptère, visite, lutte sous-marine ou défense aérienne selon les crises du scénario) ; un aéronef embarqué doit être compatible avec son porteur (`host_compatibility`). Exemples : LCS SUW porteur d'hélicoptère → FREMM (le Floréal n'en porte pas au catalogue) ; MH-60R → NH90 NFH ; P-8A → Atlantique 2 ; SEAL → commandos marine ; câblier → câblier opérateur (archétype civil). Sans classe nationale (MQ-4C, MQ-9A, E-2D, batterie, Avenger, Mercy, cellules), profil générique nommé comme tel. Les indicatifs suivent le pays (`ucode`, identifiants de flotte), `S.nat` et `S.natInfo` sont sauvegardés ; le panneau d'unité affiche la classe française sans silhouette empruntée.
+- **Mentions :** toutes les mentions « exercice fictif », « scénario fictif » et « événements fictifs » sont retirées des textes et des scénarios, en français et en anglais (demande de Naully du 4 décembre 2026, garde-fou 1) ; plus de grande illustration dans le briefing (elle reste sur la carte de mission).
+
+**Pas fait (à dire tel quel)**
+
+- **Valeurs de jeu identiques quel que soit le pays :** la FREMM garde la défense, les torpilles et les capteurs de l'instance du scénario. Le briefing le dit et liste les capacités absentes au catalogue ; le moteur ne les retire pas.
+- **Monde dynamique :** diplomatie à quatre états, chaîne de renforts (`under_review` → `arrived`), zones contestées, aéronefs non identifiés, directeur V3 : non branchés. Le jeu garde sa diplomatie et son directeur (version 61). Les appuis V3 ne sont pas affichés, pour ne pas promettre ce qui n'est pas jouable.
+- **Sessions et éditeur V4 :** non faits. Le pack V4 (migration `migration_v3_v4.sql`, autorité de session, atelier de scénario, 42 contrôles) n'était pas dans les fichiers reçus : seul le prompt l'était (`docs/v63/PROMPT_SESSIONS_EDITEUR_V4.txt`). Aucune coopération entre ordinateurs, aucun éditeur.
+- **Textes de scénario :** le briefing d'`asw` parle encore de « destroyer » en France.
+
+**Tests :** `uiv63.js` (150 contrôles, servi en HTTP) : huit missions × deux pays, identifiants du briefing égaux aux instances créées, un seul monde au double clic, graine et pays repris, aucun aéronef en vol au départ ; aller-retour de pays sans cumul ; classes françaises et capacités ; silhouettes ; `hc` ; commandos sur navire de guerre ; sélection sans effet sur le monde ; pause propre ; focus contenu ; Échap ; perte puis sauvegarde et reprise ; erreur récupérable ; mise en page QHD, 1440, 390, DPR 2, anglais ; mentions interdites ; textes manquants. `shot63.js` : captures. Pack V3 : `node --test fogline-world.test.mjs` réussi (copie hors dépôt). Adaptés : `uiv47.js` (départ bloqué au briefing avec sa cause ; `startF` rouvre le briefing après avoir changé la flotte), `uiv49.js` (briefing sans image).
+
+**Non vérifié :** aucun vrai joueur ; lisibilité réelle sur un écran QHD ; lecteur d'écran ; noms et capacités du catalogue V3 relus par une personne compétente.
+
 ## 6. Structure du code
 
 `src.html` est volontairement compact : certaines lignes sont très longues. Cherche par nom de fonction ou par chaîne exacte. Ne reformate pas tout le fichier, sauf si Naully demande une migration.
@@ -2304,6 +2335,7 @@ Demande de Naully du 2 décembre 2026 : prompt « FOGLINE — Panneau de command
 | Version 60 | `NET`, `NETC`, `radK`, `netNode`, `netBuild`, `netUpdate`, `netC`, `netGrp`, `netF`, `covR`, `shipR`, `awOf`, `samU`, `awSees`, `netHtml`, `netDraw`, `UT.awacs`, `S.icR`, `S.icRok`, `S.swR`, `m.icR` ; modèle `e2d` dans `fogline-engine.js` |
 | Version 59 | `FE` (`FE.on`, `FE.off`, `FE.emit`, `FE.core`, `FE.view`, `FE.ranges`, `FE.tracks`, `FE.commands`, `FE.order`, `FE.crisis`, `FE.act`, `FE.tick`, `FE.draw`, `FE.state`, `FE.errors`, `FE.stats`, `FE.mute`), `fxEv` ; module `fogline-engine.js` |
 | Version 58 | `AUD.w`, `audOid`, `audWExt`, `audWLoad`, `audWProf`, `audWPersp`, `audWPick`, `audWPre`, `audWeapon`, `audWStart`, `audWStop`, `audWStopAll`, `audWTick`, `audWExample`, `audCredits`, `AUDLIB.arm`, `AUDLIB.wp`, `AUDLIB.wmap`, `AUDLIB.cr` ; `tools/audio/armes-unites.json` ; `assets/audio/web/armes/` |
+| Version 63 | `BF`, `bfPre`, `bfLiveRows`, `bfGroups`, `bfReady`, `bfSig`, `bfRender`, `bfCountry`, `bfRow`, `bfDetail`, `bfLeft`, `bfSettings`, `bfLive`, `bfClose`, `bfLaunch`, `bfAct`, `screenBrief` (nouveau), `screenBriefV1` ; `FW`, `NAT`, `natSet`, `natOpts`, `natFor`, `natNeeds`, `natPick`, `natCode`, `natName`, `natPlan`, `natAttach`, `natOf`, `ucode`, `S.nat`, `S.natInfo`, `CFG.nat`, `CFG.natPlan` ; modules `briefing.js`, `briefing.css`, `world.js`, `world-data.json` |
 | Version 62 | `CN`, `cnShown`, `cnHeld`, `cnReset`, `LUC`, `lic`, `SILC`, `silClean`, `cnSil`, `cnDom`, `cnClass`, `cnHead`, `cnLink`, `cnGauges`, `CNP`, `cnPost`, `CNS`, `CNI`, `cnSlot`, `cnSlots`, `cnHold`, `cnMods`, `cnSys`, `cnCap`, `cnOrd`, `cnBody`, `cnFoot`, `cnClick`, `cnSlotGo`, `cnKeyTabs`, `cnCredits` ; modules `console.js`, `console.css` ; `assets/icons-ui/` |
 | Version 61 | `DIRD`, `DIR`, `dirOn`, `dirInit`, `dirR`, `dirProf`, `dirFam`, `dirSeen`, `dirWhy`, `dirTurn`, `epState`, `dirEnd`, `S.dir` ; `DT.tg`, `HMAP`, `ASMPAL`, `asmPct`, `asmTgt`, `asmKey`, `asmStep`, `dtSnap`, `asmList`, `asmCol`, `asmToggle`, `asmSensors`, `asmDraw`, `asmRender`, `c.tgt`, `c.tgtN`, `S.asmTg` ; `SILW`, `silBase`, `umSil` ; raison de pause `cw` ; modules `director.js`, `asm.js` ; `#asmp` |
 | Version 57 | `S3D`, `s3dMkCam`, `s3dCamSet`, `s3dW`, `s3dCur`, `s3dLayers`, `s3dSurf`, `s3dBeam`, `s3dDef`, `s3dHost`, `s3dX`, `s3dCross`, `s3dFx`, `s3dTag`, `s3dLand`, `s3dMini`, `s3dCtl`, `s3dHide`, `s3dLost`, `s3dState`, `V3D.out` ; module `semi3d.js` |
@@ -2420,6 +2452,7 @@ node uiv60.js                                      # version 60 : réseau de cap
 node uife.js                                       # version 59 : Fogline-engine (module unique, événements, abonnés, ordres refusés avec motif, mêmes résultats)
 node uiv58.js; node v58same.js                     # version 58 : effets d'armes enregistrés (profils, dédoublonnage, proche ou éloigné, rafale, pause, accéléré, repli de format)
 node uiv61.js; node v61m.js 8; python3 ../tools/scenarios/build_director.py   # version 61 : directeur de scénario, carte thermique ASM, fenêtre de crise, silhouettes ; ancien tirage contre nouveau ; registre de raccordement
+node uiv63.js; node shot63.js /tmp/s63          # version 63 : briefing QHD et pays France–États-Unis (150 contrôles, HTTP) ; captures
 node uiv62.js                                      # version 62 : panneau de commandement V2, aucun libellé tronqué à 440 et 414 px (bandeau, jauges, postes, raccourcis, modules, systèmes, pause, silhouettes, crédits), servi en HTTP ; SHOT=1 pour les captures
 node uiv57.js                                      # version 57 : mode semi-3D (caméra, ordres dans la vue, surfaces, faisceaux, croix, bouées, mini-carte, téléphone)
 node uiv59.js                                      # version 59 : en-tête, bande basse, fiche compacte, panneau d'ordres et sa pause, disque de vision 2D et 3D, netteté, pointage à plusieurs densités (servi en HTTP ; PERF=1 temps par image, MONKEY=300 gestes au hasard)
@@ -2980,6 +3013,19 @@ La note de projet `claude/FOGLINE-v59.md` décrit une autre « version 59 » (in
 209. **Secours :** ouvre le dossier de la détresse. Le prompt parle d'un ordre ; le jeu traite le secours par les réponses de la crise.
 210. **Silhouettes :** deux exactes seulement (P-8A, Nimitz). Destroyer, LCS, sous-marins, MH-60R et drones gardent leur pictogramme. Faire dessiner des silhouettes, ou garder.
 211. **Kit graphique :** reçu le 2 décembre 2026 et appliqué, avec les écarts de largeur listés en 5.62. Valider sur capture, ou demander l'application stricte des 148 px (libellés tronqués).
+
+### Décisions de la version 63
+
+**Tranché le 4 décembre 2026** (« retire partout les mentions « exercice fictif », sinon valide les autres points »), lu comme la validation des choix en place pour 212 à 215 et 217 à 219 ; 216 : mentions retirées partout. Le pack V4 (219) reste à renvoyer avant tout travail sur les sessions et l'éditeur.
+
+212. **Capacités par pays dans le moteur :** aujourd'hui seuls la classe, l'indicatif et les capacités documentées changent ; les valeurs de jeu sont celles du scénario. Retirer réellement une capacité absente au catalogue (défense aérienne de la FREMM, par exemple) change l'équilibre de la France.
+213. **Moyens sans classe française :** profils génériques (drones, guet aérien, batterie, chasseur de mines, navire-hôpital, cellules). Les garder, les remplacer par des appuis partenaires en coordination (moteur à adapter), ou retirer la France des missions concernées.
+214. **Câblier opérateur :** archétype civil commandé directement, comme le câblier américain. Le passer en « demande à l'opérateur » change la mission `f2`.
+215. **Patrouilleur allié :** ordres directs dans le moteur une fois arrivé, alors que les prompts demandent une coordination. À trancher.
+216. **Textes fictifs restants :** le briefing les masque ; l'accueil, cinq descriptions de crise, l'écran des missions et la légende les gardent (garde-fou 1). Les retirer partout, ou non.
+217. **Image de mission :** retirée du briefing, gardée sur la carte de mission.
+218. **Départ bloqué :** le bouton est désactivé quand la flotte est invalide (avant : refus au clic, puis écran de composition).
+219. **Pack V4 :** renvoyer l'archive (migration, autorité, atelier) avant de traiter sessions et éditeur ; un multijoueur entre ordinateurs demande en plus un service et un transport.
 
 ### Demandes à garder en mémoire
 

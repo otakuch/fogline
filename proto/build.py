@@ -29,7 +29,7 @@ def lucide():
     assert len(o) == 19, len(o)
     return json.dumps(o)
 
-R = [('/*__FENGINE__*/', rd('fogline-engine.js').replace('__AUDLIB__', rd('audio-lib.json'))), ('/*__DIRJS__*/', rd('director.js').replace('__DIRDATA__', rd('director-data.json'))), ('/*__ASMJS__*/', rd('asm.js')), ('/*__DESKJS__*/', rd('desk.js') + '\n' + rd('console.js').replace('__LUCIDE__', lucide())), ('/*__DESKCSS__*/', rd('desk.css') + '\n' + rd('console.css')), ('__NAVALJS__', rd('naval-alloc.js')), ('__NAVAL__', rd('naval-catalogue.json')), ('__MILSYMBOL__', rd('milsymbol.js')),
+R = [('/*__FENGINE__*/', rd('fogline-engine.js').replace('__AUDLIB__', rd('audio-lib.json'))), ('/*__DIRJS__*/', rd('director.js').replace('__DIRDATA__', rd('director-data.json'))), ('/*__ASMJS__*/', rd('asm.js')), ('/*__DESKJS__*/', rd('desk.js') + '\n' + rd('console.js').replace('__LUCIDE__', lucide()) + '\n' + rd('world.js').replace('__FWORLD__', rd('world-data.json')) + '\n' + rd('briefing.js')), ('/*__DESKCSS__*/', rd('desk.css') + '\n' + rd('console.css') + '\n' + rd('briefing.css')), ('__NAVALJS__', rd('naval-alloc.js')), ('__NAVAL__', rd('naval-catalogue.json')), ('__MILSYMBOL__', rd('milsymbol.js')),
      ('__MAPLIBRE__', rd('vendor/maplibre-gl.js').replace('</script', '<\\/script')),
      ('__THREE__', three_quiet(rd('vendor/three.min.js')).replace('</script', '<\\/script')),
      ('__IMG__', b64('../maps/theatre.jpg')), ('__MASK__', rd('mask.rle')), ('__GEO__', rd('geo.json')),

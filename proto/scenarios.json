@@ -8282,8 +8282,8 @@
     "en": "Platforms, stations and terminal: the threat is on the surface, not the seabed."
    },
    "brief": {
-    "fr": "Aucun câble dans ce scénario fictif : les sites isolés dépendent de vos patrouilles et de la confiance du public.",
-    "en": "No cable in this fictional scenario: isolated sites depend on your patrols and on public trust."
+    "fr": "Aucun câble dans ce scénario : les sites isolés dépendent de vos patrouilles et de la confiance du public.",
+    "en": "No cable in this scenario: isolated sites depend on your patrols and on public trust."
    },
    "turns": 31,
    "budget": 62,
@@ -8612,8 +8612,8 @@
     "en": "Rumour and intrusion target the gas sites, not the seabed."
    },
    "brief": {
-    "fr": "Ce scénario fictif laisse les câbles de côté. Le plan suppose que les opérateurs partagent leurs données.",
-    "en": "This fictional scenario leaves cables aside. The plan assumes operators share their data."
+    "fr": "Ce scénario laisse les câbles de côté. Le plan suppose que les opérateurs partagent leurs données.",
+    "en": "This scenario leaves cables aside. The plan assumes operators share their data."
    },
    "turns": 22,
    "budget": 40,
@@ -8940,8 +8940,8 @@
     "en": "Every partner is watching the evacuation, and a rumour may complicate everything."
    },
    "brief": {
-    "fr": "Des ressortissants attendent à Limassol, dans un scénario fictif. L’accord de l’État hôte reste indispensable pour une évacuation navale.",
-    "en": "Nationals are waiting in Limassol, in a fictional scenario. The host state’s agreement remains vital for a naval evacuation."
+    "fr": "Des ressortissants attendent à Limassol. L’accord de l’État hôte reste indispensable pour une évacuation navale.",
+    "en": "Nationals are waiting in Limassol. The host state’s agreement remains vital for a naval evacuation."
    },
    "turns": 31,
    "budget": 62,
@@ -9320,8 +9320,8 @@
     "en": "Six aid ships cross the gulf. They leave by themselves; you protect them from the unexpected."
    },
    "brief": {
-    "fr": "Exercice fictif. Un convoi humanitaire quitte Abidjan pour Libreville. Des messages non vérifiés prêtent des intentions hostiles au « Cercle d’Haren », groupe entièrement fictif. Le plan suppose que les alertes arrivent à temps et que le port d’arrivée reste ouvert.",
-    "en": "Fictional exercise. A humanitarian convoy leaves Abidjan for Libreville. Unverified messages credit the “Haren Circle”, an entirely fictional group, with hostile intent. The plan assumes alerts arrive in time and the arrival port stays open."
+    "fr": "Un convoi humanitaire quitte Abidjan pour Libreville. Des messages non vérifiés prêtent des intentions hostiles au « Cercle d’Haren », groupe entièrement fictif. Le plan suppose que les alertes arrivent à temps et que le port d’arrivée reste ouvert.",
+    "en": "A humanitarian convoy leaves Abidjan for Libreville. Unverified messages credit the “Haren Circle”, an entirely fictional group, with hostile intent. The plan assumes alerts arrive in time and the arrival port stays open."
    },
    "turns": 31,
    "budget": 62,

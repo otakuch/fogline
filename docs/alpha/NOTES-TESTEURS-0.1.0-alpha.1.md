@@ -1,6 +1,6 @@
 # FOGLINE 0.1.0-alpha.1 : notes de version (build interne)
 
-**Date :** 11 décembre 2026 · **Branche :** `alpha-0.1.0` · **Base :** `main` `668fa1b` (version 63)
+**Date :** 11 décembre 2026 · **Branche :** `alpha-0.1.0` · **Révision du build :** `41de4aa` · **Base :** `main` `668fa1b` (version 63)
 **Statut :** build interne de test. Ce n'est **pas** un build testeur A1 : plusieurs critères de sortie manquent (voir `DOSSIER-ALPHA.md`, section 5). La coopération (A2) n'est pas incluse.
 
 ## Installer et lancer (Windows 10/11, x64)

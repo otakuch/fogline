@@ -64,7 +64,46 @@ Voir `QA-MATRICE.md`, section 4, pour la fiche complète de chaque anomalie (bui
 - **FL-A1-002 (P2)** : à graine égale, le résultat dépend du pays alors que les valeurs de jeu sont identiques (seuls les identifiants changent). Effet de bord d'un tri ou d'un départage par identifiant ; à localiser.
 - **FL-A1-003 (P1)** : rythme des crises hors de la cible V5 (jusqu'à 13 crises, ouvertures à moins de 120 s).
 - **FL-A1-004 (P1)** : la mission Baltique `c4` ne contient ni incident de câble, ni survol non identifié, ni soutien diplomatique : seulement brouillage, cyber et désinformation.
+- **FL-A1-009 (P3, outillage)** : `v56speed.js` attend l'événement `load` de la page ouverte depuis le disque et échoue au bout de 30 s ; avec `domcontentloaded`, le test passe. Outil à corriger, pas le jeu.
 - **FL-A1-005 (P2)** : stratégie « offensive » (tir sans vérifier) : seuil 1 franchi dans 40 à 100 % des parties, ce qui est voulu ; mais sur `c4` elle réussit encore 60 % des parties. À relire avec des joueurs.
+
+### 1.4 Systèmes examinés, preuves courantes (11 décembre 2026)
+
+| Système | Constat | Preuve rejouée sur cette branche |
+|---|---|---|
+| Simulation | `step(dt)` dans `src.html`, hasard unique `R()` à graine, directeur avec son propre générateur sauvegardé | `stress.js inv` : 616 parties finies, 0 non reproductible |
+| Rendu | Canevas 2D (unités, zones), MapLibre (terre, frontières), three.js (globe, vue semi-3D) ; le rendu ne modifie pas l'état | `uiv57` à `uiv63` ; l'interpolation est rendue après dessin (version 56) |
+| Commandes | Une seule source d'actions (`crisisActions`, `shipActions`, `unitCmds`) lue par l'interface, le conseil et les scripts ; refus avec motif | `uife.js` (ordre impossible refusé avec le motif du jeu), clics au hasard 53 900 sans blocage |
+| Persistance | Un emplacement `localStorage`, version 1, sans copie de secours ni migration | `tools/alpha/saveload.js` : 6 couples × 10 cycles identiques à la partie d'un trait |
+| Horloge | Pas fixe de 1/60 s ; vitesse et fluidité sans effet sur le résultat | `v56speed.js` : `c1` et `asw` identiques à ×¼, ×1, ×4 et en images irrégulières (`hc` non terminé dans le temps imparti) |
+| Collisions | Grille de navigation d'une unité de carte tirée des côtes affichées | `colm.js 3 2` (26 scénarios × 2) : 0 relevé sur la terre affichée sur 76 440 (nos navires) et 973 427 (autres) ; 4 paires de navires superposées sur 69 039 ; 2 de nos navires immobiles 3 s avec une route (`i9`, `g4`) |
+| Connaissance des contacts | Étapes détecté / classé / identifié, estimation par preuves, présomption sans effet sur l'estimation ; aucune lecture de `truth` hors bilan | `uiv41`, `uiv48`, `uiv52`, `uiv61` (même affichage quand la vérité change) |
+| Sessions | Une partie = l'état `S` en mémoire et un emplacement ; pas de modèle, brouillon, révision ni session isolée ; aucun réseau | Lecture du code ; aucune fonction à tester |
+
+### 1.5 Lecture par couche : interface visible, simulation effective, donnée préparatoire
+
+Un bouton ou un fichier n'est pas compté comme fonction jouable : seule la colonne « simulation » le prouve.
+
+| Fonction | Interface visible | Simulation effective | Donnée préparatoire seulement |
+|---|---|---|---|
+| Choix du pays FR/US | Oui (briefing) | Classe, nom, indicatif changent ; valeurs de combat identiques | Capacités du catalogue V3 (`data/world-v3/`) non appliquées |
+| Diplomatie | Onglet Coalition, demandes | Relations, cohésion, soutiens, canal adverse | Chaîne V3 demande → transit → arrivée, zones contestées |
+| Crises Baltique | Mission `c4` | Brouillage, cyber, désinformation | Câble, survol, GNSS, pipeline du catalogue `data/scenarios/` |
+| Profondeur de jeu | Aucune | Aucune | `mecaniques_profondeur_v2.json` (ressources, services, arcs) |
+| Cinq bases | Aucune | Aucune | `data/bases/` (191 identifiants contrôlés par `validate.js`) |
+| Catalogue naval | Bouton retiré | Allocation et profils utilisés au lancement | 26 fiches (`naval-catalogue.json`) |
+| Campagne, multijoueur | Boutons grisés | Aucune | Aucune |
+| Éditeur | Aucune | Aucune | Prompt V4 seul ; pack jamais reçu |
+| Voix d'unités | Aucune | Aucune | Pack Fenrir hors dépôt |
+| Coque Windows | Fenêtre Electron | Même page, solo hors ligne | Installateur non construit |
+
+### 1.6 Dépendances
+
+Exécution : aucune dépendance réseau ; bibliothèques intégrées à la page (`proto/vendor/` : MapLibre GL 4.7.1 BSD-3, three.js r159 MIT ; milsymbol 3.0.5 MIT). Outillage : Python 3 (Pillow pour les dérivés d'images), Node.js 22, Playwright 1.63 avec Chromium (pas de `package.json` à la racine : Playwright est installé hors dépôt). Desktop : Electron 45.7.0 et electron-builder 26.18.0 (`desktop/package-lock.json`). Ressources servies à côté de la page : audio 49 Mo d'origine (dérivés Web 4,9 Mo), crises 26 Mo, missions 19 Mo, polices 1 Mo.
+
+### 1.7 Migration de moteur
+
+Aucune proposée. Aucun blocage démontré : boucle complète, collisions et horloge tiennent leurs contrôles. Les limites relevées (grille hexagonale, sessions, coopération) sont du travail de conception dans la pile actuelle, pas une impossibilité de la pile. Une migration ne se discute qu'avec une mesure de performance en QHD sur une vraie carte graphique (jamais faite) ou un besoin réseau démontré pour A2.
 
 ## 2. Jalons
 

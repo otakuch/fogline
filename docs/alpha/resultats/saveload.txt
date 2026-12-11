@@ -1,0 +1,8 @@
+ok   c4 US : 10 cycles, état identique à la partie d'un trait=true, écarts après chargement=aucun, doublons unités=0 crises=0, pays=US, t=330.00000000000654/330, score 550/550
+ok   c4 FR : 10 cycles, état identique à la partie d'un trait=true, écarts après chargement=aucun, doublons unités=0 crises=0, pays=FR, t=330.00000000000654/330, score 550/550
+ok   asw US : 10 cycles, état identique à la partie d'un trait=true, écarts après chargement=aucun, doublons unités=0 crises=0, pays=US, t=330.00000000000654/330, score 550/550
+ok   asw FR : 10 cycles, état identique à la partie d'un trait=true, écarts après chargement=aucun, doublons unités=0 crises=0, pays=FR, t=330.00000000000654/330, score 550/550
+ok   hc US : 10 cycles, état identique à la partie d'un trait=true, écarts après chargement=aucun, doublons unités=0 crises=0, pays=US, t=330.00000000000654/330, score 550/550
+ok   hc FR : 10 cycles, état identique à la partie d'un trait=true, écarts après chargement=aucun, doublons unités=0 crises=0, pays=FR, t=330.00000000000654/330, score 550/550
+
+6/6 contrôles réussis

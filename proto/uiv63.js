@@ -52,9 +52,13 @@ const FORBID = /Fiche d’unité|Fiche d'unité|Fiche unité|Illustration|Maquet
     need(!T.errs.length, 'pays : aucune erreur'); await T.ctx.close() }
 
   /* 3. Mission sans profil : France refusée avec motif ; SEAL sur navire de guerre */
-  { const T = await open({ w: 1920, h: 1080, m: 'hc', nat: 'FR' }), { st } = T;
-    need(await st(() => !document.querySelector('[data-a=bfnat][data-v=FR]') && /France indisponible/.test(document.querySelector('.bf-nat').textContent) && BF.R.c === 'US'), 'hc : France indisponible, motif affiché, États-Unis retenus');
+  { const T = await open({ w: 1920, h: 1080, m: 'd3', nat: 'FR' }), { st } = T;
+    need(await st(() => !document.querySelector('[data-a=bfnat][data-v=FR]') && /France indisponible/.test(document.querySelector('.bf-nat').textContent) && BF.R.c === 'US'), 'd3 : France indisponible, motif affiché, États-Unis retenus');
     await T.ctx.close() }
+  /* alpha 0.1.0 : les trois missions de l'alpha (c4 Baltique, asw, hc) proposent la France */
+  for (const m of ['c4', 'hc']) { const T = await open({ w: 1920, h: 1080, m, nat: 'FR' }), { st } = T;
+    need(await st(() => !!document.querySelector('[data-a=bfnat][data-v=FR]') && BF.R.c === 'FR'), m + ' : France proposée et retenue (profil V3 relié)');
+    need(!T.errs.length, m + ' : aucune erreur'); await T.ctx.close() }
   { const T = await open({ w: 2560, h: 1440, m: 'g3', nat: 'FR' }), { st } = T;
     const sof = await st(() => { const r = BF.R.rows.find(x => x.sof); return r && { par: r.par, host: BF.R.rows.find(x => x.id === r.par) } });
     need(sof && sof.par && sof.host && sof.host.ship, `g3 : commandos marine embarqués sur un navire de guerre (${sof && sof.par})`);

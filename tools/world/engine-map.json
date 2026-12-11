@@ -8,7 +8,9 @@
     "g3": "tanker_seizure",
     "a4": "commercial_corridor",
     "e6": "national_evacuation",
-    "m6": "mine_strait"
+    "m6": "mine_strait",
+    "c4": "baltic_cables_cut_v1",
+    "hc": "convoy_humanitarian"
   },
   "needs": {
     "_note": "Capacités qu'une mission exige d'un bâtiment de combat, déduites des types de crise du script et du tirage.",

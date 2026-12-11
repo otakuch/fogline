@@ -1,0 +1,38 @@
+### ui5
+m [ 390, 390 ]
+m [ 390, 390 ]
+valid [] manq [] [] errs []
+EXIT 0
+### uit fr 390
+fr 390 étapes 0,1,2,3,4,5,6,7,8,9,10,11,12,13 {"over":true,"t":150,"objs":["ob.patrol:1","ob.desinfo:1","ob.ghost:1"],"s":946,"st":3,"again":true} manq [] errs []
+EXIT 0
+### uit en 1440
+en 1440 étapes 0,1,2,3,4,5,6,7,8,9,10,11,12,13 {"over":true,"t":150,"objs":["ob.patrol:1","ob.desinfo:1","ob.ghost:1"],"s":946,"st":3,"again":true} manq [] errs []
+EXIT 0
+### uiv62
+ok   390 px : panneau de bureau absent, aucune pause, pas de défilement horizontal
+ok   aucune erreur de page (390)
+ok   tour par tour : panneau affiché sans pause dérivée
+TOUT VA BIEN · 55 contrôles
+EXIT 0
+### uiv61
+uiv61 : 84 contrôles réussis
+EXIT 0
+### uiv51
+ÉCHEC fr1440 illustration chargée, sans libellé « Illustration » visible (instruction V5), texte alternatif présent, boutons de 44 px, focus, pas de défilement {"open":true,"modal":true,"run":false,"cur":"seize","sev":"3","img":620,"alt":"","lab":false,"title":"Site capturé : Terminal gazier du golfe","btn":[44,44,44],"focus":"dos","sw":true,"truth":true,"t":0,"pl":90}
+ÉCHEC en390 illustration chargée, sans libellé « Illustration » visible (instruction V5), texte alternatif présent, boutons de 44 px, focus, pas de défilement {"open":true,"modal":true,"run":false,"cur":"seize","sev":"3","img":480,"alt":"","lab":false,"title":"Site captured: Gulf gas terminal","btn":[44,44,44],"focus":"dos","sw":true,"truth":false,"t":0,"pl":90}
+2 ÉCHEC(S) sur 53
+EXIT 0
+### uiv50
+ok    en 390 · aucun texte manquant · []
+ok    en 390 · aucune erreur · []
+
+53/53 contrôles réussis
+EXIT 0
+### uimenu
+{"fr1440":{"surOrdre":false,"pause":[false,0,true],"reserve":90,"langue":["en","☰ Menu"],"son":"2","sym":"0","pon":true,"touches":8,"legende":1,"retourMenu":1,"hs":false,"echap":[false,true,2],"toucheM":true,"confirme":1,"recommence":[true,0,false],"quitte1":false,"quitte2":[true,false,true],"manque":[]},"en390":{"surOrdre":false,"pause":[false,0,true],"reserve":90,"langue":["fr","☰ Menu"],"son":"2","sym":"0","pon":true,"touches":8,"legende":1,"retourMenu":1,"hs":false,"echap":[false,true,2],"toucheM":true,"confirme":1,"recommence":[true,0,false],"quitte1":false,"quitte2":[true,false,true],"manque":[]}}
+errs []
+EXIT 0
+
+### uiv51, relancé après correction du contrôle (image décorative : texte alternatif vide attendu)
+uiv51 : 53 contrôles réussis

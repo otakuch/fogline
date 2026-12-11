@@ -1,0 +1,163 @@
+ok   US c1 : un seul monde créé malgré le double clic
+ok   US c1 : graine du briefing (696527) et pays (US) repris au lancement
+ok   US c1 : chaque instance créée figure au briefing avec le même identifiant (4 sur carte ou à bord, 3 hors carte)
+ok   US c1 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   US c1 : aucune erreur ()
+ok   US f2 : un seul monde créé malgré le double clic
+ok   US f2 : graine du briefing (964129) et pays (US) repris au lancement
+ok   US f2 : chaque instance créée figure au briefing avec le même identifiant (8 sur carte ou à bord, 0 hors carte)
+ok   US f2 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   US f2 : aucune erreur ()
+ok   US asw : un seul monde créé malgré le double clic
+ok   US asw : graine du briefing (158198) et pays (US) repris au lancement
+ok   US asw : chaque instance créée figure au briefing avec le même identifiant (12 sur carte ou à bord, 0 hors carte)
+ok   US asw : aucun aéronef embarqué en vol au départ, temps à 0
+ok   US asw : aucune erreur ()
+ok   US l12 : un seul monde créé malgré le double clic
+ok   US l12 : graine du briefing (478868) et pays (US) repris au lancement
+ok   US l12 : chaque instance créée figure au briefing avec le même identifiant (10 sur carte ou à bord, 0 hors carte)
+ok   US l12 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   US l12 : aucune erreur ()
+ok   US g3 : un seul monde créé malgré le double clic
+ok   US g3 : graine du briefing (587861) et pays (US) repris au lancement
+ok   US g3 : chaque instance créée figure au briefing avec le même identifiant (6 sur carte ou à bord, 0 hors carte)
+ok   US g3 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   US g3 : aucune erreur ()
+ok   US a4 : un seul monde créé malgré le double clic
+ok   US a4 : graine du briefing (794733) et pays (US) repris au lancement
+ok   US a4 : chaque instance créée figure au briefing avec le même identifiant (11 sur carte ou à bord, 2 hors carte)
+ok   US a4 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   US a4 : aucune erreur ()
+ok   US e6 : un seul monde créé malgré le double clic
+ok   US e6 : graine du briefing (164961) et pays (US) repris au lancement
+ok   US e6 : chaque instance créée figure au briefing avec le même identifiant (11 sur carte ou à bord, 2 hors carte)
+ok   US e6 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   US e6 : aucune erreur ()
+ok   US m6 : un seul monde créé malgré le double clic
+ok   US m6 : graine du briefing (743432) et pays (US) repris au lancement
+ok   US m6 : chaque instance créée figure au briefing avec le même identifiant (4 sur carte ou à bord, 0 hors carte)
+ok   US m6 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   US m6 : aucune erreur ()
+ok   FR c1 : un seul monde créé malgré le double clic
+ok   FR c1 : graine du briefing (628874) et pays (FR) repris au lancement
+ok   FR c1 : chaque instance créée figure au briefing avec le même identifiant (4 sur carte ou à bord, 3 hors carte)
+ok   FR c1 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   FR c1 : en partie, le panneau d’unité affiche la classe française sans silhouette empruntée
+ok   FR c1 : aucune erreur ()
+ok   FR f2 : un seul monde créé malgré le double clic
+ok   FR f2 : graine du briefing (540948) et pays (FR) repris au lancement
+ok   FR f2 : chaque instance créée figure au briefing avec le même identifiant (8 sur carte ou à bord, 0 hors carte)
+ok   FR f2 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   FR f2 : en partie, le panneau d’unité affiche la classe française sans silhouette empruntée
+ok   FR f2 : aucune erreur ()
+ok   FR asw : un seul monde créé malgré le double clic
+ok   FR asw : graine du briefing (760890) et pays (FR) repris au lancement
+ok   FR asw : chaque instance créée figure au briefing avec le même identifiant (12 sur carte ou à bord, 0 hors carte)
+ok   FR asw : aucun aéronef embarqué en vol au départ, temps à 0
+ok   FR asw : en partie, le panneau d’unité affiche la classe française sans silhouette empruntée
+ok   FR asw : aucune erreur ()
+ok   FR l12 : un seul monde créé malgré le double clic
+ok   FR l12 : graine du briefing (134259) et pays (FR) repris au lancement
+ok   FR l12 : chaque instance créée figure au briefing avec le même identifiant (10 sur carte ou à bord, 0 hors carte)
+ok   FR l12 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   FR l12 : en partie, le panneau d’unité affiche la classe française sans silhouette empruntée
+ok   FR l12 : aucune erreur ()
+ok   FR g3 : un seul monde créé malgré le double clic
+ok   FR g3 : graine du briefing (10962) et pays (FR) repris au lancement
+ok   FR g3 : chaque instance créée figure au briefing avec le même identifiant (6 sur carte ou à bord, 0 hors carte)
+ok   FR g3 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   FR g3 : en partie, le panneau d’unité affiche la classe française sans silhouette empruntée
+ok   FR g3 : aucune erreur ()
+ok   FR a4 : un seul monde créé malgré le double clic
+ok   FR a4 : graine du briefing (934374) et pays (FR) repris au lancement
+ok   FR a4 : chaque instance créée figure au briefing avec le même identifiant (11 sur carte ou à bord, 2 hors carte)
+ok   FR a4 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   FR a4 : en partie, le panneau d’unité affiche la classe française sans silhouette empruntée
+ok   FR a4 : aucune erreur ()
+ok   FR e6 : un seul monde créé malgré le double clic
+ok   FR e6 : graine du briefing (758490) et pays (FR) repris au lancement
+ok   FR e6 : chaque instance créée figure au briefing avec le même identifiant (11 sur carte ou à bord, 2 hors carte)
+ok   FR e6 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   FR e6 : en partie, le panneau d’unité affiche la classe française sans silhouette empruntée
+ok   FR e6 : aucune erreur ()
+ok   FR m6 : un seul monde créé malgré le double clic
+ok   FR m6 : graine du briefing (148996) et pays (FR) repris au lancement
+ok   FR m6 : chaque instance créée figure au briefing avec le même identifiant (4 sur carte ou à bord, 0 hors carte)
+ok   FR m6 : aucun aéronef embarqué en vol au départ, temps à 0
+ok   FR m6 : en partie, le panneau d’unité affiche la classe française sans silhouette empruntée
+ok   FR m6 : aucune erreur ()
+ok   pays : classes françaises (FREMM, Suffren, Atlantique 2) à la place des classes américaines
+ok   pays : aller-retour sans cumul (12 et 12 moyens)
+ok   pays : la graine ne change pas
+ok   pays : le LCS porteur d’hélicoptère devient une FREMM (le Floréal n’en porte pas au catalogue)
+ok   pays : hélicoptères NH90 NFH compatibles avec la FREMM
+ok   silhouette : l’Atlantique 2 n’emprunte pas celle du P-8A
+ok   silhouette : P-8A exacte, 104 × 36 au plus, chargée
+ok   pays : aucune erreur
+ok   d3 : France indisponible, motif affiché, États-Unis retenus
+ok   c4 : France proposée et retenue (profil V3 relié)
+ok   c4 : aucune erreur
+ok   hc : France proposée et retenue (profil V3 relié)
+ok   hc : aucune erreur
+ok   g3 : commandos marine embarqués sur un navire de guerre (FREMM-1)
+ok   pause : raison « brief » ajoutée, autres raisons et pause manuelle conservées
+ok   en partie : « Reprendre la mission », pas de relancement
+ok   sélection : aucune ligne ne modifie le monde, les stocks ni l’horloge
+ok   clavier : le focus reste dans la fenêtre
+ok   fermeture : seule la raison « brief » est retirée, la pause manuelle reste
+ok   reprise : le briefing montre l’unité perdue, pas le roster initial
+ok   en partie : aucune erreur ()
+ok   erreur : briefing conservé avec motif, nouvelle tentative propre
+ok   2560×1440 fr e6 : pas de débordement horizontal
+ok   2560×1440 fr e6 : fenêtre 1640 px, colonne gauche 480 px, titre 36 px
+ok   2560×1440 fr e6 : plus petit texte 11 px
+ok   2560×1440 fr e6 : bouton principal de 44 px au moins
+ok   2560×1440 fr e6 : aucune mention interdite
+ok   2560×1440 fr e6 : aucun texte manquant
+ok   2560×1440 fr e6 : aucune mention « exercice fictif » dans les textes et les scénarios
+ok   2560×1440 fr e6 : aucune erreur ()
+ok   1440×900 fr asw : pas de débordement horizontal
+ok   1440×900 fr asw : plus petit texte 11 px
+ok   1440×900 fr asw : bouton principal de 44 px au moins
+ok   1440×900 fr asw : aucune mention interdite
+ok   1440×900 fr asw : aucun texte manquant
+ok   1440×900 fr asw : aucune mention « exercice fictif » dans les textes et les scénarios
+ok   1440×900 fr asw : aucune erreur ()
+ok   390×844 fr asw : pas de débordement horizontal
+ok   390×844 fr asw : plus petit texte 11 px
+ok   390×844 fr asw : bouton principal de 44 px au moins
+ok   390×844 fr asw : aucune mention interdite
+ok   390×844 fr asw : aucun texte manquant
+ok   390×844 fr asw : aucune mention « exercice fictif » dans les textes et les scénarios
+ok   390×844 fr asw : aucune erreur ()
+ok   1280×720 DPR 2 fr a4 : pas de débordement horizontal
+ok   1280×720 DPR 2 fr a4 : plus petit texte 11 px
+ok   1280×720 DPR 2 fr a4 : bouton principal de 44 px au moins
+ok   1280×720 DPR 2 fr a4 : aucune mention interdite
+ok   1280×720 DPR 2 fr a4 : aucun texte manquant
+ok   1280×720 DPR 2 fr a4 : aucune mention « exercice fictif » dans les textes et les scénarios
+ok   1280×720 DPR 2 fr a4 : aucune erreur ()
+ok   2560×1440 en e6 : pas de débordement horizontal
+ok   2560×1440 en e6 : fenêtre 1640 px, colonne gauche 480 px, titre 36 px
+ok   2560×1440 en e6 : plus petit texte 11 px
+ok   2560×1440 en e6 : bouton principal de 44 px au moins
+ok   2560×1440 en e6 : aucune mention interdite
+ok   2560×1440 en e6 : aucun texte manquant
+ok   2560×1440 en e6 : aucune mention « exercice fictif » dans les textes et les scénarios
+ok   2560×1440 en e6 : aucune erreur ()
+ok   390×844 en hc : pas de débordement horizontal
+ok   390×844 en hc : plus petit texte 11 px
+ok   390×844 en hc : bouton principal de 44 px au moins
+ok   390×844 en hc : aucune mention interdite
+ok   390×844 en hc : aucun texte manquant
+ok   390×844 en hc : aucune mention « exercice fictif » dans les textes et les scénarios
+ok   390×844 en hc : aucune erreur ()
+ok   1920×1080 fr hc : pas de débordement horizontal
+ok   1920×1080 fr hc : plus petit texte 11 px
+ok   1920×1080 fr hc : bouton principal de 44 px au moins
+ok   1920×1080 fr hc : aucune mention interdite
+ok   1920×1080 fr hc : aucun texte manquant
+ok   1920×1080 fr hc : aucune mention « exercice fictif » dans les textes et les scénarios
+ok   1920×1080 fr hc : aucune erreur ()
+
+161/161 contrôles réussis

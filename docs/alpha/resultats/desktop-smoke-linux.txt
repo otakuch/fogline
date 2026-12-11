@@ -1,0 +1,12 @@
+ok   titre de fenêtre FOGLINE
+ok   version affichée à l’accueil : FOGLINE 0.1.0-alpha.1
+ok   silhouette servie par app:// (200)
+ok   requête externe refusée (err)
+ok   polices locales chargées : Inter,"IBM Plex Mono"
+ok   partie asw France lancée et sauvegardée (t=60 s)
+ok   aucune erreur de page
+ok   sauvegarde retrouvée après relance : {"sc":"asw","turn":3,"nat":"FR"}
+ok   reprise : même mission, même pays, même horloge (aucun temps écoulé pendant la fermeture) {"e":null,"sc":"asw","nat":"FR","t":60}
+ok   aucune requête réseau
+
+réussi (0 échec(s))

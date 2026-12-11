@@ -2308,6 +2308,17 @@ Demande de Naully du 4 décembre 2026, avec trois prompts (« Briefing de missio
 
 **Non vérifié :** aucun vrai joueur ; lisibilité réelle sur un écran QHD ; lecteur d'écran ; noms et capacités du catalogue V3 relus par une personne compétente.
 
+### 5.64 Préparation de l'alpha 0.1.0 (11 décembre 2026)
+
+Demande de Naully du 11 décembre 2026 : « préparer et mettre en place la version alpha », instruction maître V5, et « fais des playtests ». Branche `alpha-0.1.0`, partie de `main` (version 63). Dossier complet : `docs/alpha/` (dossier, backlog, matrice QA, protocole de playtest, notes de version). **A1 n'est pas validée** : voir `docs/alpha/DOSSIER-ALPHA.md`, section 5.
+
+- **Pays sur les trois missions de l'alpha :** `tools/world/engine-map.json` relie `c4` à `baltic_cables_cut_v1` et `hc` à `convoy_humanitarian` ; la France y est proposée. Les valeurs de jeu restent celles du scénario (décision 212 toujours ouverte, rouverte par la demande alpha).
+- **Version affichée :** `proto/BUILD.json` (`v`, `date`, `stage`), inséré par `build.py` au marqueur `__FBUILD__` (constante `FBUILD`), affiché à l'accueil et dans le menu (`.fl-build`). Changer la version : modifier `BUILD.json`, puis `python3 build.py`.
+- **Libellé « Illustration d'ambiance » retiré** de la fenêtre de crise (instruction V5) ; l'image y est décorative (texte alternatif vide), comme avant.
+- **Coque desktop (`desktop/`) :** Electron 45.7.0. `npm install`, puis `npm run dist:win` (copie `index.html` et les ressources servies dans `desktop/app/` par `stage.js`, puis construit `dist/FOGLINE-<version>-win-x64.zip`). Protocole `app://fogline/` servi depuis le paquet ; toute requête externe refusée ; permissions refusées ; une instance ; F11 plein écran ; sauvegarde dans `%APPDATA%\FOGLINE`. Installateur NSIS non construit (Wine absent). `xvfb-run -a node smoke.js` : essai de fumée sous Linux. **Jamais lancée sous Windows.**
+- **Outils de QA :** `tools/alpha/matrix.js [graines] [missions]` joue mission × pays × graine × stratégie (référence, prudence, offensive, conseil, inaction) par le même lancement que le briefing (`natPlan`, flotte, pays) ; `tools/alpha/summarize.py` résume (FR contre US, convoi à 50 %, ASM à 90 %, rythme des crises) ; `tools/alpha/saveload.js` fait 10 cycles sauvegarde/chargement et compare à la partie jouée d'un trait.
+- **Constats :** le pays ne change pas les valeurs de jeu (empreinte identique) ; à graine égale, le résultat change pourtant entre FR et US, alors que seuls les identifiants diffèrent (effet de bord à localiser) ; 107 parties sur 150 hors de 4 à 6 crises, ouvertures à moins de 120 s dans toutes ; convoi : aucune incohérence du seuil de 50 % ; ASM : contact ciblable dans 47 parties sur 50.
+
 ## 6. Structure du code
 
 `src.html` est volontairement compact : certaines lignes sont très longues. Cherche par nom de fonction ou par chaîne exacte. Ne reformate pas tout le fichier, sauf si Naully demande une migration.
@@ -2453,6 +2464,7 @@ node uife.js                                       # version 59 : Fogline-engine
 node uiv58.js; node v58same.js                     # version 58 : effets d'armes enregistrés (profils, dédoublonnage, proche ou éloigné, rafale, pause, accéléré, repli de format)
 node uiv61.js; node v61m.js 8; python3 ../tools/scenarios/build_director.py   # version 61 : directeur de scénario, carte thermique ASM, fenêtre de crise, silhouettes ; ancien tirage contre nouveau ; registre de raccordement
 node uiv63.js; node shot63.js /tmp/s63          # version 63 : briefing QHD et pays France–États-Unis (150 contrôles, HTTP) ; captures
+node ../tools/alpha/saveload.js; node ../tools/alpha/matrix.js 5 > /tmp/m.json && python3 ../tools/alpha/summarize.py /tmp/m.json   # alpha 0.1.0 : 10 cycles de sauvegarde ; matrice mission × pays × graine × stratégie
 node uiv62.js                                      # version 62 : panneau de commandement V2, aucun libellé tronqué à 440 et 414 px (bandeau, jauges, postes, raccourcis, modules, systèmes, pause, silhouettes, crédits), servi en HTTP ; SHOT=1 pour les captures
 node uiv57.js                                      # version 57 : mode semi-3D (caméra, ordres dans la vue, surfaces, faisceaux, croix, bouées, mini-carte, téléphone)
 node uiv59.js                                      # version 59 : en-tête, bande basse, fiche compacte, panneau d'ordres et sa pause, disque de vision 2D et 3D, netteté, pointage à plusieurs densités (servi en HTTP ; PERF=1 temps par image, MONKEY=300 gestes au hasard)

@@ -19,7 +19,8 @@ const need = (c, m) => { n++; if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ')
         const A = __S, SC = A.SC, out = {};
         const withAw = Object.values(SC).filter(x => x.rec.includes('awacs')).map(x => x.id);
         out.ut = A.UT.awacs && A.UT.awacs.aew === 1 && A.UT.awacs.air === 1;
-        out.recOk = withAw.every(id => SC[id].script.some(e => e[1] === 'salvo' || e[1] === 'swarm')) && Object.values(SC).filter(x => x.id !== 'tuto' && x.script.some(e => e[1] === 'salvo' || e[1] === 'swarm')).every(x => x.rec.includes('awacs'));
+        /* alpha 0.1.0 : l'E-2D sert aussi aux survols inconnus (incursion au script ou au tirage) */ const awWhy = x => x.script.some(e => e[1] === 'salvo' || e[1] === 'swarm' || e[1] === 'incursion') || !!(x.pool && x.pool.incursion);
+        out.recOk = withAw.every(id => awWhy(SC[id])) && Object.values(SC).filter(x => x.id !== 'tuto' && x.script.some(e => e[1] === 'salvo' || e[1] === 'swarm')).every(x => x.rec.includes('awacs'));
         out.nAw = withAw.length;
         // réseau : partie l12 (destroyer, LCS, P-8, batterie, E-2D)
         A.newGame(7, { sc: 'l12', deck: SC.l12.rec, guided: false, novar: true }); let S = A.s;
@@ -85,7 +86,7 @@ const need = (c, m) => { n++; if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ')
         return out;
       });
       need(r.ut, tag + ' unité E-2D déclarée (guet aérien)');
-      need(r.recOk, tag + ` E-2D dans les ${r.nAw} scénarios qui prévoient une salve ou un essaim, et seulement eux`);
+      need(r.recOk, tag + ` E-2D dans les ${r.nAw} scénarios qui prévoient une salve, un essaim ou un survol inconnu, et seulement eux`);
       need(r.alone, tag + ' unités isolées : pas de bonus');
       need(r.pair, tag + ' deux unités radar à moins de 70 : même réseau, couverture +10 %');
       need(r.three, tag + ' trois unités radar proches : +20 %');

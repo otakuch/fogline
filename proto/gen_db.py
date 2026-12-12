@@ -326,6 +326,16 @@ for x in S:
 for x in S:
     if x['id'] != 'tuto' and {e[1] for e in x['script']} & {'salvo', 'swarm'}:
         x['rec'] = x['rec'] + ['awacs']
+# Alpha 0.1.0 (12 décembre 2026) : survol inconnu (crise incursion au script ou au tirage) -> avion de guet aérien (E-2D)
+# et chasseurs d'interception contrôlables ; deux patrouilles de chasseurs si le script prévoit au moins deux survols.
+for x in S:
+    if x['id'] == 'tuto':
+        continue
+    n = sum(1 for e in x['script'] if e[1] == 'incursion')
+    if n or x.get('pool', {}).get('incursion'):
+        if 'awacs' not in x['rec']:
+            x['rec'] = x['rec'] + ['awacs']
+        x['rec'] = x['rec'] + ['fighter'] * max(0, (2 if n >= 2 else 1) - x['rec'].count('fighter'))
 # Version 48 (22 novembre 2026) : scénarios variables pour les huit missions jouables (idée tirée du format de mission de la démo de Fleet Command).
 # Une entrée de script peut porter : une fenêtre de tours [a, b] ; une liste de cibles possibles ; en 4e position {'p': probabilité d'inclusion} ou {'g': groupe}.
 # 'grp' fixe pour chaque groupe [minimum, maximum] d'entrées retenues. Tours donnés après allongement (LONG). Le moteur tire la variante avec un générateur séparé (varScript).

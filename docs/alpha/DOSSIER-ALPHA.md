@@ -41,7 +41,7 @@ Légende : **Opérationnel** (intégré à la simulation, parcouru par un test) 
 | Directeur de crises (graine, préconditions, délais) | Opérationnel | Version 61 ; générateur propre sauvegardé |
 | Rythme 4–6 crises, 120 s entre annonces | **Écart mesuré** | 107 parties sur 150 hors de 4–6 crises ; écart minimal entre deux ouvertures sous 120 s dans toutes les parties (scripts de mission + directeur) |
 | Diplomatie demande → examen → accord → transit → arrivée | Partiel | Diplomatie à relations et soutiens ; la chaîne V3 n'est pas branchée |
-| Survol inconnu : suivi, appel, identification avant interception | Partiel | Crise `incursion` à hypothèses ; pas de FIR ni d'espace souverain distincts |
+| Survol inconnu : suivi, appel, identification avant interception | Opérationnel hors alpha (12/12) | Crise `incursion` : E-2D et chasseurs contrôlables dans les 13 missions à survol ; suivi par capteur aérien, appel radio, identification à vue, interception refusée avec motif tant qu'une étape manque (`proto/uiinc.js`). Aucune des trois missions de l'alpha n'a de survol (A1-05) ; pas de FIR ni d'espace souverain distincts |
 | Terrestre / amphibie contrôlable | Absent | Unités terrestres fixes (peloton, batterie) ; profil amphibie déclaré indisponible |
 | Cyber / guerre électronique comme états de jeu | Partiel | Brouillage, cyberattaque, services SAT/PNT/C2 dégradés ; pas de graphe de services ni de restauration détaillée |
 | Interface QHD « Veille satellitaire » | Opérationnel, non vérifié par un humain | `uiv59` à `uiv63` ; captures QHD, 1440, 390, DPR 2, zooms jusqu'à 200 % |

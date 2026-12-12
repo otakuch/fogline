@@ -1387,7 +1387,8 @@
     "patrol",
     "patrol",
     "fighter",
-    "repair"
+    "repair",
+    "awacs"
    ],
    "hyp": [
     "info.share",
@@ -1551,7 +1552,8 @@
     "fighter",
     "repair",
     "team",
-    "guard"
+    "guard",
+    "awacs"
    ],
    "hyp": [
     "comm.sat",
@@ -1716,7 +1718,8 @@
     "patrol",
     "recon",
     "fighter",
-    "repair"
+    "repair",
+    "awacs"
    ],
    "hyp": [
     "mis.zone",
@@ -1868,7 +1871,8 @@
     "fighter",
     "comm",
     "analysis",
-    "repair"
+    "repair",
+    "awacs"
    ],
    "hyp": [
     "info.late",
@@ -2000,7 +2004,8 @@
     "comm",
     "battery",
     "guard",
-    "awacs"
+    "awacs",
+    "fighter"
    ],
    "hyp": [
     "ally.slow",
@@ -2259,7 +2264,8 @@
     "patrol",
     "fighter",
     "team",
-    "repair"
+    "repair",
+    "awacs"
    ],
    "hyp": [
     "ally.none",
@@ -2540,7 +2546,9 @@
     "frigate",
     "fighter",
     "patrol",
-    "repair"
+    "repair",
+    "awacs",
+    "fighter"
    ],
    "hyp": [
     "sup.fuel",
@@ -3217,7 +3225,9 @@
     "patrol",
     "recon",
     "drone",
-    "repair"
+    "repair",
+    "awacs",
+    "fighter"
    ],
    "hyp": [
     "sup.air",
@@ -6034,7 +6044,9 @@
     "recon",
     "team",
     "comm",
-    "analysis"
+    "analysis",
+    "awacs",
+    "fighter"
    ],
    "hyp": [
     "info.share",
@@ -7830,7 +7842,9 @@
     "team",
     "patrol",
     "comm",
-    "battery"
+    "battery",
+    "awacs",
+    "fighter"
    ],
    "hyp": [
     "adv.cycle",

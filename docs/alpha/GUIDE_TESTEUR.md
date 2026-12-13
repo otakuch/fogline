@@ -1,0 +1,6 @@
+# Guide testeur — protocole à utiliser après autorisation de diffusion
+Ce document n'est pas une invitation à installer une alpha existante. Le build Windows n'est pas encore disponible.
+Pour chaque session, noter version/SHA, OS, CPU/GPU/RAM, résolution, pays, mission, graine, temps et langue. Utiliser une sauvegarde de test et jamais de données réelles sensibles.
+Parcours : lancer sans aide technique ; sélectionner mission et pays ; lire briefing, tutoriel ou Passer ; donner un ordre et traiter un contact incertain ; gérer une crise ; sauvegarder et reprendre ; atteindre le bilan ; noter si les raisons du résultat sont comprises.
+Observer 3 à 5 nouveaux joueurs : temps de première action autonome, erreurs de sélection/ordre, demandes d'aide, compréhension du refus, des contacts, de la pause et du bilan. Ne pas guider sauf blocage ; noter les interventions. Demander ce qui était clair, frustrant, et ce qui inciterait à rejouer. Pas de score RH, ni d'interprétation de la compétence réelle.
+Rapport de défaut : build, machine/OS, mission, pays, mode, graine, étapes minimales, attendu/observé, gravité P0/P1/P2/P3 et preuve. Masquer toute donnée personnelle. Un score est un modèle de jeu, pas une mesure scientifique.

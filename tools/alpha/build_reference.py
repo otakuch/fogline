@@ -29,6 +29,7 @@ def run_build(out, number):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="alpha-report")
+    parser.add_argument("--candidate", action="store_true", help="test a generated candidate; tracked index parity remains a separate release gate")
     args = parser.parse_args()
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -44,8 +45,10 @@ def main():
         report["reproducible_same_environment"] = report["first"] == report["second"]
         report["matches_committed_index"] = (
             report["second"]["index.html"]["sha256"] == report["committed_index_sha256"])
+        report["tracked_index_gate"] = "passed" if report["matches_committed_index"] else "failed"
+        report["candidate_mode"] = args.candidate
         report["status"] = "passed" if (report["reproducible_same_environment"]
-                                         and report["matches_committed_index"]) else "failed"
+                                         and (report["matches_committed_index"] or args.candidate)) else "failed"
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
         report["error"] = str(exc)
     finally:

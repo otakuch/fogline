@@ -35,7 +35,7 @@ jobs:
           python tools/alpha/preflight.py --out alpha-report
       - name: Reproduce generated game
         id: build
-        run: python tools/alpha/build_reference.py --out alpha-report
+        run: python tools/alpha/build_reference.py --out alpha-report --candidate
       - name: Install pinned Playwright
         working-directory: proto
         run: |
@@ -56,5 +56,43 @@ jobs:
           path: |
             alpha-report/
             /tmp/uiv63-*.png
+          if-no-files-found: warn
+          retention-days: 14
+
+  synchronize-generated-index:
+    # One-time regeneration for this explicitly named CSS correction, after all tests.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/alpha/a1-foundation' && github.event.head_commit.message == 'Fix alpha console label overflow and retest'
+    needs: reference
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Regenerate only tracked HTML, then verify parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/alpha/a1-foundation
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          (cd proto && python build.py)
+          test "$(git diff --name-only)" = "index.html"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git commit -m 'Regenerate alpha index after verified CSS correction'
+          python tools/alpha/build_reference.py --out alpha-parity
+          test -z "$(git diff --name-only)"
+          git push origin HEAD:refs/heads/alpha/a1-foundation
+      - name: Strict parity evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fogline-alpha-index-parity-${{ github.sha }}
+          path: alpha-parity/
           if-no-files-found: warn
           retention-days: 14

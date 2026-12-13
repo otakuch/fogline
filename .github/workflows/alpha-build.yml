@@ -1,0 +1,60 @@
+name: FOGLINE A1 reference build
+on:
+  push:
+    branches:
+      - 'alpha/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: alpha-build-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: startsWith(github.ref, 'refs/heads/alpha/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CI: 'true'
+      ALPHA_REPORT: ${{ github.workspace }}/alpha-report
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Toolchain and foundation checks
+        run: |
+          mkdir -p alpha-report
+          { git rev-parse HEAD; python --version; node --version; npm --version; uname -a; } > alpha-report/toolchain.txt
+          python -m unittest discover -s tools/alpha -p 'test_*.py'
+          python tools/alpha/preflight.py --out alpha-report
+      - name: Reproduce generated game
+        id: build
+        run: python tools/alpha/build_reference.py --out alpha-report
+      - name: Install pinned Playwright
+        working-directory: proto
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx --no-install playwright install --with-deps chromium
+          npx --no-install playwright --version >> ../alpha-report/toolchain.txt
+      - name: Production page smoke test with external network blocked
+        id: smoke
+        run: node proto/alpha-smoke.js
+      - name: Existing regression suite
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && (steps.smoke.outcome == 'success' || steps.smoke.outcome == 'failure') }}
+        run: python tools/alpha/preflight.py --out alpha-report --run
+      - name: Collect technical evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fogline-a1-qa-${{ github.sha }}
+          path: |
+            alpha-report/
+            /tmp/uiv63-*.png
+          if-no-files-found: warn
+          retention-days: 14

@@ -160,6 +160,7 @@ const Watch=(()=>{
    }
    if(notice<performance.now())el('notice').hidden=true;
    el('record').hidden=!WatchView.recording;
+   if(S.ships.includes(u)&&(!WatchView.known(u)||!u.visible&&detail===u)){detail=null;UM.dos=false;if(!WatchView.known(u))S.sel=null;D()}
    if(panel&&['forces','track','log'].includes(panel)&&!el('panel').matches(':focus-within')&&!el('panel').matches(':hover'))panelHTML();
    card(u)
  }
@@ -184,7 +185,8 @@ const Watch=(()=>{
    const heading=`<div class="wt-title"><div><h2>${esc(u.id)}</h2><span>${esc(ty.cls)}</span></div>${fzIcon(fzUnit(u),36)}</div>
    <div class="wt-location"><b>${esc(umState(u))}</b><span>${pos(coords)}</span></div>`;
    const model=v3dModel({o:u,kd:'u',c:fzUnit(u)})!=='pin';
-   const shape=`<div class="wt-figure">${model?`<canvas id="wt-sil" width="760" height="214" aria-label="${T('Vue schématique de catégorie','Category schematic')}"></canvas><div>${btn('rotate','-1','↶',T('Pivoter à gauche','Rotate left'))}${btn('rotate','1','↷',T('Pivoter à droite','Rotate right'))}</div>`:fzIcon(fzUnit(u),70)}<small>${T('Schéma de catégorie','Category schematic')}</small></div>
+   const pins=subsystems.map((s,i)=>`<button data-wt="sys" data-val="${s.k}" title="${esc(t('cn.sysn.'+s.k)+' · '+t('cn.sy.'+s.st))}" aria-label="${esc(t('cn.sysn.'+s.k))}" aria-pressed="${s.k===sys}" class="wt-pin ${s.st}">${i+1}</button>`).join('');
+   const shape=`<div class="wt-figure">${model?`<canvas id="wt-sil" width="760" height="214" aria-label="${T('Vue schématique de catégorie','Category schematic')}"></canvas><section class="wt-pins">${pins}</section><div>${btn('rotate','-1','↶',T('Pivoter à gauche','Rotate left'))}${btn('rotate','1','↷',T('Pivoter à droite','Rotate right'))}</div>`:fzIcon(fzUnit(u),70)}<small>${T('Schéma de catégorie','Category schematic')}</small></div>
      <div class="wt-zones">${zones}</div>${selected?`<p class="wt-outcome ${selected.st}"><strong>${esc(t('cn.sysn.'+selected.k))} · ${esc(t('cn.sy.'+selected.st))}</strong><br>${esc(selected.d)}</p>`:''}`;
    const gauges=cnGauges(u).map(a=>`<div class="${a.st}"><span>${esc(a.l)}</span><b>${esc(a.txt)}</b>${a.m?`<i><em style="width:${Math.round(100*clamp(a.v/a.m))}%"></em></i>`:''}</div>`).join('');
    const order=`<div class="wt-order">${ic('move')}<span>${esc(unitTask(u))}</span><b title="${T('Trajet à allure nominale, hors attente imprévue','Nominal transit, delays excluded')}">ETA ${eta(u)}</b></div>`;
@@ -339,7 +341,7 @@ const Watch=(()=>{
    if(panel)openPanel(panel,false);A.cine=true;A.follow=V3D.anchor;root.inert=true;document.body.classList.add('wt-cinema')
  }
  function mapClick(e,forced){
-   if(A.cine||wheel.open)return true;
+   if(A.cine||wheel.open||S?.over||!$('over').hidden||CW.cur||lesson)return true;
    if(UM.open||exclEdit||buoyEdit||patrolEdit)return false;
    const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
    const u=forced||WatchView.pick(x,y);
@@ -353,7 +355,10 @@ const Watch=(()=>{
      const plan=targets.map(u=>({u,x:q[0]+u.x-leader.x,y:q[1]+u.y-leader.y}));
      if(plan.some(p=>!usable(p.u)||p.u.grp||p.u.grpL||UT[p.u.type].fixed||p.x<0||p.y<0||p.x>W||p.y>H||(!UT[p.u.type].air&&!seaAt(p.x,p.y)))){
        notify('Groupe indisponible ou destination incompatible','Group unavailable or incompatible destination');return true}
-     for(const pt of plan)FE.order(pt.u,'move',pt);
+     const check=plan.map(pt=>unitCmds(pt.u,pt).find(c=>c.id==='move'));
+     if(check.some(c=>!c?.ok)){const why=check.find(c=>c&&!c.ok)?.why;notify(why||'Ordre de groupe refusé',why||'Group order refused');return true}
+     let done=0;for(const pt of plan)if(FE.order(pt.u,'move',pt).ok)done++;
+     notify(done+' / '+plan.length+' ordres transmis',done+' / '+plan.length+' orders issued');
      A.multi.clear();select(null);return true
    }
    return false
@@ -384,7 +389,7 @@ const Watch=(()=>{
    return cats
  }
  function radial(e,kb=false){
-   if(!A.on||!$('over').hidden||CW.cur||A.cine||UM.open||patrolEdit||buoyEdit||exclEdit)return;
+   if(!A.on||!$('over').hidden||CW.cur||A.cine||lesson||UM.open||patrolEdit||buoyEdit||exclEdit)return;
    const box=cv.getBoundingClientRect(),x=kb?box.width/2:e.clientX-box.left,y=kb?box.height/2:e.clientY-box.top;
    const hit=kb?S.sel:WatchView.pick(x,y);
    if(hit){select(hit);if(!direct(hit)){notify('Consultation uniquement','Read only');return}}
@@ -484,7 +489,7 @@ const Watch=(()=>{
  document.addEventListener('click',e=>{
    const b=e.target.closest?.('[data-wt]');if(!b)return;e.stopPropagation();e.preventDefault();
    const k=b.dataset.wt,v=b.dataset.val;if(b.getAttribute('aria-disabled')==='true'){if(el('wheel-help'))text('wheel-help',b.title);return}
-   if(A.on&&CW.cur)return;
+   if(A.on&&(CW.cur||lesson&&!['skip','next'].includes(k)))return;
    ensureAudio();click(k,v,b)
  },true);
  document.addEventListener('change',e=>{
@@ -512,7 +517,7 @@ const Watch=(()=>{
    if(bind){eat();if(/^Key[A-Z]$/.test(code)&&!['KeyH','KeyQ','KeyK','KeyR','KeyO','KeyF','KeyJ','KeyM'].includes(code)&&!Object.values(camKeys).includes(code)){camKeys[bind]=code;keep('keys',JSON.stringify(camKeys))}else notify('Touche réservée ou invalide','Reserved or invalid key');bind=null;panelHTML();return}
    if(e.target.matches('input,select,textarea')){e.stopPropagation();if(code==='Escape')e.target.blur();return}
    if(e.metaKey||e.ctrlKey||e.altKey||e.code==='Tab')return;
-   if(lesson&&code==='Escape'){eat();guide(0);return}
+   if(lesson){if(code==='Escape'){eat();guide(0)}else if(code==='Tab'){eat();const buttons=[...el('guide').querySelectorAll('button')];buttons[(buttons.indexOf(document.activeElement)+1)%buttons.length]?.focus()}else if(code==='Space'||code==='Enter')e.stopPropagation();else eat();return}
    if(A.cine){
      eat();if(code==='KeyH'||code==='Escape')stopCine();
      if(code==='KeyQ'||code==='KeyK')WatchView.shot(code==='KeyQ'?2560:3840);

@@ -153,3 +153,9 @@ body.wt-cinema #c{cursor:grab!important}
 .wt-large .wt-radial{width:min(610px,92dvh)}.wt-large .wt-radial button{font-size:clamp(14px,2.1vh,18px)}.wt-large .wt-radial>div{font-size:21px}
 @media(max-width:980px){.wt-missions{grid-template-columns:1fr}.fl-build,.wt-deck header .wt-cap{display:none}.wt-missions img{max-height:160px}.wt-home{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.wt *{transition:none!important;animation:none!important}}
+/* Index de fonctions au survol ou à la prise de focus du schéma. */
+.wt-pins{position:absolute;inset:4px 14px auto;display:flex;justify-content:center;gap:4px;opacity:0;transition:opacity .15s}
+.wt-figure:is(:hover,:focus-within) .wt-pins{opacity:1}
+.wt-pins .wt-pin{font:500 13px var(--m);width:29px;height:29px;min-height:0;padding:0;border-radius:50%;background:#10252c;color:var(--wt-mint)}
+.wt-pins .wt-pin.deg{color:#ffcb86}.wt-pins .wt-pin.ko{color:#ff9396}
+.wt-pins .wt-pin[aria-pressed=true]{border-color:currentColor;background:#12434a}

@@ -1,0 +1,39 @@
+FOGLINE  ·  0.1.0-alpha.2  ·  Veille satellitaire
+Version de travail pour essais privés. Solo hors ligne. Français / English.
+
+Démarrage
+1. Extraire l’archive entière dans un dossier accessible en écriture.
+2. Version Windows x64, lancer FOGLINE.exe. Version Web, ouvrir index.html
+   dans un navigateur de bureau avec WebGL 2. Garder les fichiers ensemble.
+3. Choisir « Veille satellitaire », puis une mission et un pays.
+   Lire le briefing et commencer. Une alerte peut mettre le jeu en pause.
+4. Cliquer sur un symbole, puis faire un clic droit pour voir les ordres.
+   Échap permet de revenir. Espace change la pause manuelle. F11 change
+   le plein écran. Les autres causes de pause restent indépendantes.
+5. Les touches F1 à F4 changent la vue. Glisser pour déplacer la carte.
+   En 3D, Maj + glisser fait pivoter et incline la caméra.
+6. O ouvre les ordres. J ouvre le journal. F recentre la caméra.
+   Le panneau Commandes donne accès au guide, au texte et aux animations.
+7. En vue rapprochée, H masque l’interface. Q et K déclenchent une
+   capture QHD ou 4K. R démarre ou arrête la vidéo WebM 1080p sans son.
+   Échap permet de quitter l’observation.
+
+Le profil est local. Le navigateur et l’application ont des sauvegardes
+distinctes. Éviter d’écraser une partie existante durant les tests.
+Fermer le jeu et retirer le dossier extrait pour supprimer le programme.
+La suppression du programme conserve les données du profil.
+Le paquet Windows est non signé. Il a fait l’objet de contrôles d’archive.
+Le lancement Windows reste à tester. Aucune intégration Steam requise.
+Les crédits et licences sont dans NOTICE.md et docs/third-party du jeu
+(sous resources/app/app dans la version Windows).
+
+Getting started
+Extract all files. Open FOGLINE.exe on Windows x64 or index.html from
+the Web package in a desktop browser with WebGL 2. Select English on
+the home screen, then Satellite watch, a mission and a country.
+Click a symbol and right-click for orders. Escape goes back. Space
+toggles manual pause. F1–F4 change view. In 3D use Shift-drag to rotate
+and tilt. H hides the HUD in close-up. Q/K save QHD/4K stills. R starts
+or stops silent 1080p WebM recording. Select Controls to open the guide.
+This is an unsigned internal alpha. Windows launch is unverified.
+Saves are local to each application profile. Steam is not required.

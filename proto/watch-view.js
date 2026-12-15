@@ -13,6 +13,7 @@ const WatchView=(()=>{
    return null;
  };
  function items(){
+   if(!S||S.over||HOME)return [];
    const l=Watch.layer;
    return fzItems('detail').filter(i=>{
      if(!xy(i))return false;
@@ -78,6 +79,7 @@ const WatchView=(()=>{
  const overlap=(a,b)=>a.x+a.w+4>b.x&&a.x<b.x+b.w+4&&a.y+a.h+3>b.y&&a.y<b.y+b.h+3;
  function paint(){
    if(!canvas)return;
+   if(!S||S.over||HOME){stop();return}
    if(canvas.width!==cv.width||canvas.height!==cv.height){canvas.width=cv.width;canvas.height=cv.height}
    const q=ctx,v=vc(),l=Watch.layer,near=V3D.on&&V3D.k>.45,metric=Watch.scale;
    q.setTransform(dpr,0,0,dpr,0,0);q.clearRect(0,0,v.w,v.h);icons=[];boxes=[];
@@ -133,9 +135,10 @@ const WatchView=(()=>{
      for(const c of S.crises)if(c.type==='sub'&&!c.closed&&!c.silent&&!hid(c)&&c.zone){
        const D=c.dt;
        if(!near&&D&&D.n&&D.p?.length){
-         const mx=Math.max(.0000001,...D.p);
+         const N=D.n*D.n,values=Array.from({length:N},(_,i)=>(D.p[i]||0)+(D.p[i+N]||0));
+         const mx=Math.max(.0000001,...values);
          q.fillStyle=amber;
-         D.p.forEach((value,i)=>{if(value<mx*.05)return;q.globalAlpha=.4*value/mx;
+         values.forEach((value,i)=>{if(value<mx*.05)return;q.globalAlpha=.4*value/mx;
            const [x,y]=p(D.x0+i%D.n*D.g,D.y0+Math.floor(i/D.n)*D.g);
            q.fillRect(x,y,D.g*cam.z,D.g*cam.z)});q.globalAlpha=1
        }
@@ -177,8 +180,8 @@ const WatchView=(()=>{
      if(x<-35||y<-35||x>v.w+35||y>v.h+35)continue;
      const af=fzAffOf(it.c),color=own?(u.type==='ally'?cyan:mint):FZA[af],size=me?40:32;
      if(!near){
-       for(let j=0;j<20&&icons.some(a=>Math.hypot(x-a.x,y-a.y)<size+2);j++){
-         const a=j*2.4,r=22+Math.sqrt(j+1)*11;x=sx+r*Math.cos(a);y=sy+r*Math.sin(a)
+       for(let j=0;j<90&&icons.some(a=>Math.hypot(x-a.x,y-a.y)<size/2+a.r+2);j++){
+         const a=j*2.4,r=24+Math.sqrt(j+1)*22;x=sx+r*Math.cos(a);y=sy+r*Math.sin(a)
        }
        if(x!==sx)leg([sx,sy],[x,y],color,.65);
      }

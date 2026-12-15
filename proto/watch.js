@@ -46,7 +46,7 @@ const Watch=(()=>{
    dip:[T('Zones diplomatiques','Diplomatic zones'),T('Relations et zone d’exclusion déclarée','Relations and declared exclusion zone'),'#c8afff']
  });
  const A={on:false,tilt:null,orbit:false,cine:false,scale:clamp(+storage('scale',1)||1,1,2),multi:new Set(),layer:Object.fromEntries(Object.keys(legend()).map(k=>[k,storage(k,'1')==='1']))};
- let session,root,wheel,panel='',collapsed=false,angle=-.28,sys='',filter='all',domain='all',contactId='',cardId='',focusFrom=null,eventIndex=-1,notice=0,refresh=0,camGoal=null,activeGroup=0,lesson=0,detail=null,disabled=false,camKeys={};
+ let session,root,wheel,panel='',collapsed=false,angle=-.28,sys='',filter='all',domain='all',contactId='',cardId='',focusFrom=null,eventItem=null,notice=0,refresh=0,camGoal=null,activeGroup=0,lesson=0,detail=null,disabled=false,camKeys={};
  try{camKeys=JSON.parse(storage('keys','{}'))||{}}catch(_){}
  const direct=u=>!!u&&S.units.includes(u)&&u.type!=='ally'&&!UT[u.type].off&&!u.aboard&&!u.recov;
  const current=()=>S.units.filter(direct);
@@ -112,7 +112,7 @@ const Watch=(()=>{
    if(!wanted)return;
    if(!A.on){
      mount();A.on=window.fogWatch=true;session=S;root.hidden=false;window.fogNote=note;
-     document.body.classList.add('watch');activeGroup=0;filter=domain='all';contactId='';eventIndex=-1;collapsed=false;sys='';
+     document.body.classList.add('watch');activeGroup=0;filter=domain='all';contactId='';eventItem=null;collapsed=false;sys='';
      build();resize();applyCam();
      if(!S.watchLog){S.watchLog=[];for(const m of [...S.log].reverse())note(m.m,m.cat,m.warn,'')}
      if(!S.watchGroups)S.watchGroups={};
@@ -151,7 +151,7 @@ const Watch=(()=>{
    const d=[1,2,5,10,20,50,100,200,500].filter(d=>d*cam.z/1.7<=110).at(-1)||1;
    set(el('scale'),`<span style="width:${d*cam.z/1.7}px"></span>${d} ${t('miles')}　·　×${fzFactor().toFixed(1)}`);
    const goals=S.objs.filter(o=>o.ph<=S.phaseI&&!o.extra&&o.st!==3),done=goals.filter(o=>o.st===1).length;
-   const alerts=S.crises.filter(c=>!c.closed&&!c.silent).sort((a,b)=>(a.deadline||1e9)-(b.deadline||1e9));
+   const alerts=S.crises.filter(c=>!c.closed&&!c.silent&&!hid(c)).sort((a,b)=>(a.deadline||1e9)-(b.deadline||1e9));
    const brief=el('brief'),al=el('alert');brief.hidden=!!panel;al.hidden=!!panel||!alerts.length;
    if(!panel){
      set(brief,`<header><span class="wt-cap">${T('Objectifs','Objectives')}　${done}/${goals.length}</span>${tool('panel','mission','chevron',tags().mission)}</header>`+
@@ -167,10 +167,12 @@ const Watch=(()=>{
  function eta(u){
    const list=u.path||[];if(!list.length||!uSpd(u)||!usable(u)||u.escort||u.chase||u.grp||u.patrol)return '—';
    let a=u,d=0;for(const b of list){d+=Math.hypot(b.x-a.x,b.y-a.y);a=b}
-   return '≈ '+Math.ceil(d/uSpd(u)+Math.max(0,(u.ready||0)-S.t))+' s'
+   const speed=uSpd(u)*SLOW*MORS[morT()]*dmgF(u);if(!(speed>0))return '—';
+   return '≈ '+Math.ceil(d/speed+Math.max(0,(u.ready||0)-S.t))+' s'
  }
  function card(u){
    const e=el('card');if(cardId!==u){cardId=u;collapsed=false;sys='';angle=-.28;if(detail!==u)detail=null}
+   if(u&&S.ships.includes(u)&&!WatchView.known(u)){e.hidden=true;return}
    if(!u||UM.open||UM.dos||A.cine||!noDossier(u)){e.hidden=true;return}
    e.hidden=false;e.classList.toggle('wt-mini',collapsed);
    const head=`<header><span class="wt-cap">${esc(u.id||'—')}　/　${S.units.includes(u)?(direct(u)?S.nat||'US':T('Coordination','Coordination')):T('Contact','Contact')}</span><div>${tool('center','','focus',T('Centrer','Centre'))}${tool('fold','',collapsed?'plus':'minus',collapsed?T('Développer','Expand'):T('Réduire','Collapse'))}${tool('clear','','close',T('Fermer','Close'))}</div></header>`;
@@ -197,7 +199,8 @@ const Watch=(()=>{
    const at=sub?u.obsT??u.seenT:u.visible?S.t:u.last?.t,age=at==null?null:Math.max(0,Math.round(S.t-at));
    const r=sub?loc?.r:u.visible?0:age!=null?6+age*(u.v||6)*.7:null;
    const obs=ev.slice(-8).reverse().map(e=>`<li>T${esc(e.t??'—')}　${esc(t('src.'+e.kind))}</li>`).join('');
-   const actions=(sub?crisisActions(u):shipActions(u)).filter(a=>a.ok).slice(0,4);
+   const live=sub||u.visible;
+   const actions=live?(sub?crisisActions(u):shipActions(u)).filter(a=>a.ok):[];
    const row=(a,b)=>`<div class="wt-kv"><span>${a}</span><b>${esc(b)}</b></div>`;
    return `<div class="wt-body"><div class="wt-title"><div><h2>${esc(fzAL(fzAffOf(f)))}</h2><span>${esc(fzTL(fzKnownType(f)))}</span></div>${fzIcon(f,40)}</div>
    ${row(T('Classification','Classification'),sub?T('Estimation','Estimate'):t('stg.'+stgOf(u)))}
@@ -207,7 +210,7 @@ const Watch=(()=>{
    ${row(T('Position connue','Known position'),pos(loc))}
    ${row(T('Rayon estimé','Estimated radius'),r?mi(r)+' '+t('miles'):r===0?T('Observé','Observed'):'—')}
    <h3>${T('Observations et sources','Observations and sources')}</h3><ul>${obs||T('Aucune preuve consignée','No recorded evidence')}</ul>
-   <h3>${T('Actions autorisées','Permitted actions')}</h3>${actions.map(a=>`<p>${esc(a.label)}</p>`).join('')||'—'}</div><footer>${btn('dossier','',T('Consulter le dossier','Open dossier')+ic('chevron'),'','wt-accent')}</footer>`
+   <h3>${T('Actions autorisées','Permitted actions')}</h3>${actions.map(a=>`<p>${esc(a.label)}</p>`).join('')||'—'}</div><footer>${live?btn('dossier','',T('Consulter le dossier','Open dossier')+ic('chevron'),'','wt-accent'):T('Contact perdu','Contact lost')}</footer>`
  }
  function openPanel(k,focus=true){
    panel=panel===k?'':k;document.body.classList.toggle('wt-left',panel==='mission');
@@ -251,7 +254,7 @@ const Watch=(()=>{
  }
  function logHTML(){
    const kinds={radio:T('Communications','Communications'),comm:T('Diplomatie','Diplomacy'),move:T('Opérations','Operations'),track:T('Détections','Detections'),mission:T('Objectifs','Objectives'),shield:T('Alertes et incidents','Alerts and incidents')};
-   return S.watchLog.map((m,i)=>btn('event',i,ic(m.kind)+`<span><small>${fmtClock(m.at)} · ${kinds[m.kind]} ${m.n>1?'×'+m.n:''}</small>${esc(m.m)}${i===eventIndex?`<b>${T('Position archivée','Recorded position')}　${pos(m.point)}</b>`:''}</span>`+(m.point?ic('focus'):''),'','wt-item '+(m.warn?'warn':''))).join('')||'—'
+   return S.watchLog.map((m,i)=>btn('event',i,ic(m.kind)+`<span><small>${fmtClock(m.at)} · ${kinds[m.kind]} ${m.n>1?'×'+m.n:''}</small>${esc(m.m)}${m===eventItem?`<b>${T('Position archivée','Recorded position')}　${pos(m.point)}</b>`:''}</span>`+(m.point?ic('focus'):''),'','wt-item '+(m.warn?'warn':''))).join('')||'—'
  }
  const toggle=(k,label,sub,c,on)=>`<label class="wt-layer"><i style="background:${c}"></i><span>${label}<small>${sub}</small></span><input type="checkbox" data-wchange="${k}" ${on?'checked':''}></label>`;
  function layerHTML(){return Object.entries(legend()).map(([k,[label,sub,c]])=>toggle(k,label,sub,c,A.layer[k])).join('')}
@@ -281,7 +284,7 @@ const Watch=(()=>{
  }
  function select(u,recenter=false){
    if(UM.open)umClose('selection',true);
-   if(u&&!S.units.includes(u)&&!WatchView.known(u)&&!S.crises.includes(u)&&!u.bid)return;
+   if(u&&!S.units.includes(u)&&!WatchView.known(u)&&(!S.crises.includes(u)||u.silent||hid(u)||u.closed)&&!u.bid)return;
    S.sel=u;detail=null;UM.dos=false;UM.lastSel=u;CN.closed=null;collapsed=false;
    if(u&&direct(u)&&!A.multi.has(u.id))A.multi.clear();
    if(recenter)centre(WatchView.known(u));if(u)audSel();D();render()
@@ -444,7 +447,7 @@ const Watch=(()=>{
      case 'pause':$('hState').click();break;
      case 'speed':umDispatch({a:'speed',v});break;
      case 'all':if(direct(S.sel)){CN.tab='cap';umOpenMenu(S.sel,null,b);umPush({k:'all'})}break;
-     case 'dossier':detail=S.sel;D();break;
+     case 'dossier':if(S.sel&&(S.sel.visible||S.crises.includes(S.sel)&&WatchView.known(S.sel))){detail=S.sel;D()}break;
      case 'sys':sys=sys===v?'':v;break;
      case 'fold':collapsed=!collapsed;break;
      case 'clear':A.multi.clear();select(null);break;
@@ -452,7 +455,7 @@ const Watch=(()=>{
      case 'unit':case 'locate':select(S.units.find(u=>u.id===v),k==='locate');panelHTML();break;
      case 'contact':select([...S.ships,...S.crises].find(u=>String(u.id)===v),true);break;
      case 'crisis':select(S.crises.find(c=>String(c.id)===v),true);detail=S.sel;D();break;
-     case 'event':{eventIndex=+v;const m=S.watchLog[eventIndex];if(m?.point)centre(m.point);panelHTML();break}
+     case 'event':{const m=eventItem=S.watchLog[+v];if(m?.point)centre(m.point);panelHTML();break}
      case 'recall':case 'rename':recall(v,k==='rename');break;
      case 'delete':delete groupData()[v];activeGroup=0;panelHTML();break;
      case 'savegroup':assign(el('num').value);break;
@@ -468,7 +471,7 @@ const Watch=(()=>{
      case 'cine':cine();break;
      case 'orbit':if(reduced()){notify('Animations réduites','Reduced motion');break}if(!V3D.on)zoom(3);A.orbit=!A.orbit;panelHTML();break;
      case 'shot':WatchView.shot(+v);break;
-     case 'record':if(!A.cine&&!WatchView.recording)cine();if(A.cine)WatchView.record();break;
+     case 'record':if(!V3D.on||V3D.k<.99){zoom(3);notify('Relancez la capture en vue 3D','Start recording once in 3D');break}if(!A.cine&&!WatchView.recording)cine();if(A.cine)WatchView.record();break;
      case 'legacy':disabled=S;leave();break;
      case 'guide':if(panel)openPanel(panel);guide(1);break;
      case 'skip':guide(0);break;

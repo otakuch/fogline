@@ -2,14 +2,14 @@
 // aucune requête réseau, sauvegarde gardée après fermeture et relance. Ne remplace pas un essai sous Windows.
 const { _electron: electron } = require('playwright'); const path = require('path'), fs = require('fs'), os = require('os');
 const UD = fs.mkdtempSync(path.join(os.tmpdir(), 'fogline-ud-')); let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'ÉCHEC ') + m); if (!c) fails++ };
-const launch = () => electron.launch({ executablePath: require('electron'), args: [__dirname, '--user-data-dir=' + UD, '--no-sandbox'], env: { ...process.env } });
+const launch = () => electron.launch({ executablePath: process.env.FOG_ELECTRON || require('electron'), args: [...(process.env.FOG_HEADLESS ? ['--headless','--ozone-platform=headless','--enable-unsafe-swiftshader'] : []), __dirname, '--user-data-dir=' + UD, '--no-sandbox'], env: { ...process.env } });
 (async () => {
   let app = await launch(), w = await app.firstWindow(), errs = [], net = [];
   w.on('pageerror', e => errs.push(e.message)); w.on('request', r => { if (!/^(app|data|blob):/.test(r.url()) && !/example\.com/.test(r.url())) net.push(r.url()) });
   await w.waitForFunction(() => !!document.querySelector('.fl-build'), null, { timeout: 30000 }).catch(() => {});
   ok(/FOGLINE/.test(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getTitle())), 'titre de fenêtre FOGLINE');
   const ver = await w.evaluate(() => (document.querySelector('.fl-build') || {}).textContent || '');
-  ok(/0\.1\.0-alpha\.1/.test(ver), 'version affichée à l’accueil : ' + ver);
+  ok(/0\.1\.0-alpha\.2/.test(ver), 'version affichée à l’accueil : ' + ver);
   const res = await w.evaluate(async () => { const g = async u => { try { const r = await fetch(u); return r.status } catch (e) { return 'err' } };
     return { aud: await g('assets/audio/web/' + (window.__smokeAud || '')), font: await g('assets/fonts/'), sil: await g('assets/silhouettes/us-p8a-profile.svg'), ext: await g('https://example.com/') } });
   ok(res.sil === 200, 'silhouette servie par app:// (' + res.sil + ')');

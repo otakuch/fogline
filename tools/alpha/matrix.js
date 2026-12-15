@@ -11,7 +11,16 @@ const seeds = +(process.argv[2] || 5), MIS = (process.argv[3] || 'c4,asw,hc').sp
   await p.goto('file://' + P + '/seuil-prototype.html'); await p.addScriptTag({ path: P + '/bots.js' }); await p.waitForTimeout(400);
   const out = await p.evaluate(({ seeds, MIS }) => {
     const A = window.__S, rows = [];
-    const STRAT = { reference: () => mkBot(), prudence: () => mkBot({ noFire: true }), offensive: () => mkBot({ trigger: true, posture: 4 }), conseil: () => mkAdvisor(), inaction: () => null };
+    const STRAT = { prudence: () => mkBot({ noFire: true }), offensive: () => mkBot({ trigger: true, posture: 4 }), secours: () => {
+      const base = mkBot({noFire:true, support:true});
+      return S => {
+        for(const c of S.crises.filter(c=>!c.closed&&!c.choice&&!c.silent&&['hcloss','evac','sar'].includes(c.type))){
+          const a=A.crisisActions(c).find(a=>a.ok&&/^(resc|rescue|evac|help|lift|assist)$/.test(a.id));
+          if(a) A.doAct(a);
+        }
+        base(S);
+      };
+    }, inaction: () => null };
     const play = (seed, sc, nat, pol) => {
       window.__noEsc = 1; window.__subZone = 0; window.__noDir = 0;
       const pf = (typeof nvProf === 'function' && !SC[sc].tuto) ? nvProf(sc) : null;
@@ -37,11 +46,11 @@ const seeds = +(process.argv[2] || 5), MIS = (process.argv[3] || 'c4,asw,hc').sp
         minGap: Number.isFinite(gap) ? Math.round(gap) : null, hcloss: cr.filter(c => c.type === 'hcloss').length,
         convoyLost: S.hc ? S.hc.lostIds.length : undefined, convoyN0: S.hc ? S.hc.initialProtectedShipIds.length : undefined, convoyThr: S.hc ? (S.hc.thr ? 1 : 0) : undefined, convoyState: S.hc ? S.hc.state : undefined,
         asmMax: +tgtMax.toFixed(3), asmTg: S.asmTg || 0,
-        nat: S.nat, fp, codes };
+        fuel: S.units.reduce((n,u)=>n+Math.round(u.fuel||0),0), remaining:Math.round((S.turns||0)*30-S.t), nat: S.nat, fp, codes };
     };
     for (const sc of MIS) for (const nat of ['US', 'FR']) for (const [sn, mk] of Object.entries(STRAT)) for (let sd = 1; sd <= seeds; sd++) {
-      let r; try { r = play(sd * 17 + 3, sc, nat, mk()) } catch (e) { r = { err: String(e && e.message || e) } }
-      rows.push({ sc, nat, strat: sn, seed: sd * 17 + 3, ...r });
+      let r; try { r = play(sd + 100, sc, nat, mk()) } catch (e) { r = { err: String(e && e.message || e) } }
+      rows.push({ sc, nat, strat: sn, seed: sd + 100, ...r });
     }
     return rows;
   }, { seeds, MIS });

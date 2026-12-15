@@ -155,7 +155,7 @@ function umMapClick(e,x,y,sx,sy){if(!UM.open)return false;const u=umUnit();if(!u
  if(st&&st.k==='tg'){let o=null;try{o=V3D.on?v3dHit(sx,sy):pickAt(sx,sy)}catch(_){}if(o&&o.hyp===SHIPHYP)umTarget(o.id);else{UM.msg=t('um.tg.d');umRender(true)}return true}
  /* le clic qui ferme le menu est consommé : ni ordre, ni sélection ; v62 : le panneau de commandement reste */
  umClose('out',true);umRender(true);return true}
-function umKey(e){if(!deskOn()||e.code!=='Escape')return false;if(UM.open){if(UM.st){umBack();if(!UM.st){umClose('back',true);umRender(true)}}else{umClose('esc',true);CN.closed=S.sel;umRender(true);D()}return true}if(S&&cnShown(S.sel)){CN.closed=S.sel;umRender(true);D();return true}return false}
+function umKey(e){if(window.fogWatch&&!UM.open)return false;if(!deskOn()||e.code!=='Escape')return false;if(UM.open){if(UM.st){umBack();if(!UM.st){umClose('back',true);umRender(true)}}else{umClose('esc',true);CN.closed=S.sel;umRender(true);D()}return true}if(S&&cnShown(S.sel)){CN.closed=S.sel;umRender(true);D();return true}return false}
 
 /* ---------- rendu ---------- */
 function umState(u){const T=UT[u.type];if(!usable(u)&&(u.hp||0)<=0)return t('um.st.lost');if(u.aboard)return t('um.st.aboard',{a:u.host||''});if(T.off)return t('um.st.off');if(u.ready>S.t)return t('um.st.ref');if(u.hp!==undefined&&u.hp<100&&u.hp<=50)return t('um.st.dmg',{a:Math.round(u.hp)});if(T.sub)return t('um.st.sub',{a:Math.round(typeof uz==='function'?uz(u):0)});if(T.air)return t('um.st.air');if(T.land)return t('um.st.land');return t('um.st.ok')}
@@ -191,7 +191,7 @@ function umRender(force){if(!UM.el){const el=document.createElement('aside');el.
  if(UM.lastSel!==S.sel){UM.lastSel=S.sel;UM.dos=false;CN.closed=null;CN.post=null;CN.sys=null;CN.tab='sit';if(!UM.open)UM.msg=''}
  if(UM.open&&UM.st&&UM.st.k==='leg'&&UM.st.go&&!(UM.st.c.leg==='pat'?patrolEdit:buoyEdit)){/* tracé ou pose terminés : ordre accepté */umDone();return}
  if(UM.open&&UM.st&&UM.st.k==='leg'&&!UM.st.go&&(UM.st.c.leg==='pat'?patrolEdit:buoyEdit))UM.st.go=true;
- const show=UM.open||cnShown(u);if(!show){if(!el.hidden){el.hidden=true}return}
+ const show=UM.open||(!window.fogWatch&&cnShown(u));if(!show){if(!el.hidden){el.hidden=true}return}
  const unit=UM.open?umUnit():u;el.dataset.mode='console';el.dataset.state=UM.open&&UM.st?'step':'root';el.setAttribute('aria-modal','false');
  const hh=umHead(unit),bb=(UM.open&&UM.st?umBody(unit):cnBody(unit))+(UM.msg?`<p class="ummsg" role="alert">${esc(UM.msg)}</p>`:''),ff=cnFoot(unit),sig=hh+'|'+bb+'|'+ff;
  if(force||sig!==UM.last){const ae=document.activeElement,key=ae&&el.contains(ae)?[ae.dataset.um,ae.dataset.k,ae.dataset.o,ae.dataset.v].join('|'):null,sc=el.querySelector('.umb')?el.querySelector('.umb').scrollTop:0;UM.last=sig;el.children[0].innerHTML=hh;el.children[1].innerHTML=bb;el.children[2].innerHTML=ff;el.children[1].scrollTop=UM.top?0:sc;UM.top=0;if(key){const f=[...el.querySelectorAll('[data-um]')].find(x=>[x.dataset.um,x.dataset.k,x.dataset.o,x.dataset.v].join('|')===key);if(f)f.focus({preventScroll:true})}}

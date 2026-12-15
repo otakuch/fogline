@@ -71,7 +71,7 @@ const CN={closed:null,tab:'sit',post:null,sys:null,focus:null,last:null};
 function cnShown(u){return umOwns(u)&&CN.closed!==u&&(u.hp===undefined||u.hp>0)}
 /* raison de pause dérivée : aucune variable à libérer, donc ni oubli ni reprise d'un pas entre deux panneaux.
    Hors tutoriel et hors tour par tour (le temps y est déjà commandé par le joueur). */
-function cnHeld(){return !!S&&!HOME&&!S.over&&!S.tuto&&S.tmode!=='turn'&&!(typeof CW!=='undefined'&&CW.cur)&&cnShown(S.sel)}
+function cnHeld(){if(window.fogWatch)return false;return !!S&&!HOME&&!S.over&&!S.tuto&&S.tmode!=='turn'&&!(typeof CW!=='undefined'&&CW.cur)&&cnShown(S.sel)}
 function cnReset(){CN.closed=null;CN.tab='sit';CN.post=null;CN.sys=null;CN.focus=null;CN.last=null}
 
 /* ---------- silhouette : profil exact seulement (SILW), en SVG intégré recolorable (currentColor), contenus actifs retirés ---------- */
@@ -100,7 +100,7 @@ function cnGauges(u){const T=UT[u.type],G=[],g=(ic,l,v,m,txt,st)=>G.push({ic,l,v
  if(T.torp&&(u.torp!==undefined))g('send',t('cn.g.torp'),u.torp||0,T.torp,(u.torp||0)+'/'+T.torp,'');
  if(T.buoys&&u.buoys!==undefined)g('life-buoy',t('cn.g.buoy'),u.buoys||0,T.buoys,String(u.buoys||0),'');
  if(!T.off){const L=cnLink(u);g('radio',t('cn.g.link'),null,null,L.v,L.bad?'bad':L.warn?'warn':'')}
- return G.slice(0,6)}
+ return window.fogWatch?G:G.slice(0,6)}
 function cnGHtml(u){const G=cnGauges(u);if(!G.length)return '';return `<div class="cng">${G.map(x=>`<div class="cngi ${x.st}${x.m===null?' txt':''}"><div class="cngl">${lic(x.ic,16)}<span>${esc(x.l)}</span><b translate="no">${esc(x.txt)}</b></div>${x.m!==null?`<div class="cnbar" role="progressbar" aria-label="${esc(x.l)}" aria-valuemin="0" aria-valuemax="${Math.round(x.m)}" aria-valuenow="${Math.round(x.v)}"><i style="width:${clamp(x.v/(x.m||1))*100}%"></i></div>`:''}</div>`).join('')}</div>`}
 
 /* ---------- postes de bord : fonctions de commandement, sans personnage ni effectif ---------- */
@@ -164,7 +164,7 @@ function cnSys(u){const T=UT[u.type],L=[],s=(k,st,d)=>L.push({k,st,d});
  if(u.air&&u.air.length)s('AIR',u.air.every(a=>a.st==='lost')?'ko':'ok',t('cn.sd.AIR',{a:u.air.map(a=>a.id.replace(u.id+'-','')+' '+(typeof nvStL==='function'?nvStL(a):a.st)).join(' · ')}));
  if(u.teams&&u.teams.length){s('TEAM','ok',t('cn.sd.TEAM',{a:u.teams.map(x=>x.id.replace(u.id+'-','')+' '+(typeof nvTeamL==='function'?nvTeamL(x.kind):x.kind)+' · '+x.st).join(' · ')}));if(u.teams.some(x=>x.kind==='med'))s('MED','ok',t('cn.sd.TEAM',{a:u.teams.filter(x=>x.kind==='med').map(x=>x.id+' · '+x.st).join(' · ')}))}
  if(T.ssm||T.def||T.torp)s('ARM',T.ssm&&!(u.ssm>0)&&!(u.def>0)?'deg':'ok',t('cn.sd.ARM',{a:T.ssm?(u.ssm||0)+'/'+T.ssm:'—',b:T.def?(u.def||0)+'/'+T.def:'—',c:T.torp?(u.torp||0)+'/'+T.torp:'—'}));
- return L.slice(0,8)}
+ return window.fogWatch?L:L.slice(0,8)}
 const CNSY={ok:'●',deg:'◆',ko:'✕'};
 function cnSyHtml(u){const L=cnSys(u);if(!L.length)return '';const sel=L.find(x=>x.k===CN.sys);return `<div class="cnsy"><div class="cnsyh">${t('cn.sys.h')}</div><div class="cnsyg" role="group" aria-label="${esc(t('cn.sys.h'))}">${L.map(x=>`<button class="cnsyb ${x.st}" data-um="sys" data-v="${x.k}" aria-pressed="${CN.sys===x.k}" aria-label="${esc(t('cn.sysn.'+x.k)+' · '+t('cn.sy.'+x.st))}"><span aria-hidden="true">${CNSY[x.st]}</span>${esc(t('cn.sys.'+x.k))}</button>`).join('')}</div></div>${sel?`<p class="cnsyd ${sel.st}" aria-live="polite"><b>${esc(t('cn.sysn.'+sel.k))}</b> · ${esc(t('cn.sy.'+sel.st))} · ${esc(sel.d)}</p>`:''}`}
 

@@ -1,7 +1,7 @@
 {
   "name": "fogline",
   "productName": "FOGLINE",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "FOGLINE, jeu tactique : coque desktop (Electron) de l'alpha solo hors ligne",
   "main": "main.js",
   "private": true,

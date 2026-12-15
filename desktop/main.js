@@ -1,11 +1,11 @@
-// FOGLINE 0.1.0-alpha.1 : coque desktop Electron. Sert la page publiée et ses ressources depuis le paquet
+// FOGLINE 0.1.0-alpha.2 : coque desktop Electron. Sert la page publiée et ses ressources depuis le paquet
 // (protocole app://), sans aucun accès réseau : le solo fonctionne hors ligne. Le moteur du jeu ne change pas.
 const { app, BrowserWindow, protocol, net, session, shell, Menu } = require('electron');
 const path = require('path'), fs = require('fs'), { pathToFileURL } = require('url');
 const ROOT = path.join(__dirname, 'app');
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 app.commandLine.appendSwitch('disable-component-update');
-if (!app.requestSingleInstanceLock()) app.quit();
+if (process.platform === "win32" && !app.requestSingleInstanceLock()) app.quit();
 let win = null;
 function create() {
   win = new BrowserWindow({ width: 1600, height: 900, minWidth: 1280, minHeight: 720, backgroundColor: '#10191D', title: 'FOGLINE ' + app.getVersion(),

@@ -2,7 +2,7 @@
 // Ne copie ni sources, ni tests, ni archives. Échoue si une ressource référencée manque.
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), OUT = path.join(__dirname, 'app');
-const KEEP = ['index.html', 'assets/fonts', 'assets/icons-ui', 'assets/silhouettes', 'assets/symbols', 'assets/missions/web', 'assets/crises/web', 'assets/audio/web', 'LICENSE', 'NOTICE.md'];
+const KEEP = ['index.html', 'assets/fonts', 'assets/icons-ui', 'assets/silhouettes', 'assets/symbols', 'assets/missions/web', 'assets/crises/web', 'assets/audio/web', 'LICENSE', 'NOTICE.md', 'proto/vendor/maplibre.LICENSE', 'proto/vendor/three.LICENSE', 'proto/milsymbol.LICENSE'];
 fs.rmSync(OUT, { recursive: true, force: true });
 const cp = (rel) => { const s = path.join(ROOT, rel), d = path.join(OUT, rel); if (!fs.existsSync(s)) throw new Error('absent : ' + rel); fs.cpSync(s, d, { recursive: true }); };
 KEEP.forEach(cp);

@@ -112,7 +112,7 @@ function bfKey(e){const d=e.currentTarget;if(e.key==='Escape'&&BF.live){e.preven
  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&e.target.classList&&e.target.classList.contains('bf-row')){const L=[...d.querySelectorAll('.bf-row')],i=L.indexOf(e.target),j=i+(e.key==='ArrowDown'?1:-1);if(L[j]){e.preventDefault();L[j].focus()}}
  e.stopPropagation()}
 /* ---------- ouverture, fermeture, départ ---------- */
-function screenBrief(){const x=SC[pickSc];if(!x)return;if(BF.sc!==pickSc){BF.sc=pickSc;BF.seed=Math.floor(Math.random()*1e6)+1;BF.sel=null;BF.err=null;BF.stale=false;BF.sig=''}BF.live=false;BF.pending=true;try{useTheatre(thOf(x))}catch(_){}bfRender(false);briefOpen=false}
+function screenBrief(){globeStop();const x=SC[pickSc];if(!x)return;if(BF.sc!==pickSc){BF.sc=pickSc;BF.seed=Math.floor(Math.random()*1e6)+1;BF.sel=null;BF.err=null;BF.stale=false;BF.sig=''}BF.live=false;BF.pending=true;try{useTheatre(thOf(x))}catch(_){}bfRender(false);briefOpen=false}
 function bfLive(){if(!S||S.over||HOME)return;if(MENU)closeMenu();if(!$('over').hidden)return;BF.live=true;BF.opener=document.activeElement;BF.sel=null;pzHold('brief');bfRender(false)}
 function bfClose(){const was=BF.live;BF.live=false;pzFree('brief');const o=$('over');o.classList.remove('bfo');o.hidden=true;o.innerHTML='';if(was&&BF.opener&&BF.opener.focus&&document.contains(BF.opener))try{BF.opener.focus()}catch(_){}BF.opener=null;D()}
 function bfLaunch(){if(BF.busy)return;const R=bfPre(),sig=bfSig(R);if(BF.sig&&sig!==BF.sig){BF.stale=true;BF.sig=sig;bfRender(true);return}if(bfReady(R).b.length){bfRender(true);return}

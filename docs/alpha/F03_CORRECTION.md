@@ -1,0 +1,2 @@
+# F03 — profils locaux alpha
+C4 et HC : profils de jeu locaux, sans autorisation réelle de base terrestre ni de combat terrestre présumée. Les profils V3 importés restent intacts. Le directeur C4 utilise des pondérations de jeu 1,5 pour cyber, desinfo et jam ; le sac existant reste inchangé. Le test V63 étend le lancement FR/US aux deux missions. Les classes nationales sont encore des substitutions de présentation : les capacités physiques du moteur ne sont pas validées. Aucun résultat de test dynamique n'est déclaré avant CI. Les 120 parcours restent à exécuter.

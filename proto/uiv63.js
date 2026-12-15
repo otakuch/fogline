@@ -18,7 +18,7 @@ const FORBID = /Fiche d’unité|Fiche d'unité|Fiche unité|Illustration|Maquet
   const noHScroll = st => st(() => document.documentElement.scrollWidth <= innerWidth + 1 && [...document.querySelectorAll('.bf *')].every(e => { const r = e.getBoundingClientRect(); return r.width === 0 || r.right <= innerWidth + 1 }));
 
   /* 1. QHD, États-Unis puis France, identifiants annoncés = identifiants créés */
-  for (const nat of ['US', 'FR']) for (const m of ['c1', 'f2', 'asw', 'l12', 'g3', 'a4', 'e6', 'm6']) {
+  for (const nat of ['US', 'FR']) for (const m of ['c1', 'f2', 'asw', 'l12', 'g3', 'a4', 'e6', 'm6', 'c4', 'hc']) {
     const T = await open({ w: 2560, h: 1440, m, nat }), { st, p } = T;
     const R = await rows(st), seed = await st(() => BF.seed);
     const live = await st(([s]) => { let k = 0; const ng = window.newGame; window.newGame = function () { k++; return ng.apply(this, arguments) }; document.querySelector('.bf [data-a=begin]').click(); document.querySelector('.bf [data-a=begin]') && document.querySelector('.bf [data-a=begin]').click(); window.newGame = ng; const S = __S.s; return { k, seed: S.seed, nat: S.nat, ids: S.units.map(u => u.id).concat(S.units.flatMap(u => (u.air || []).map(a => a.id).concat((u.teams || []).map(q => q.id)))), off: Object.keys(S.cap || {}), air: S.units.filter(u => u.type === 'helo').length, tm: S.t } }, [seed]);
@@ -51,9 +51,9 @@ const FORBID = /Fiche d’unité|Fiche d'unité|Fiche unité|Illustration|Maquet
     need(await st(() => { const i = document.querySelector('.bf-det img'); return !!i && i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().width <= 104.5 && i.getBoundingClientRect().height <= 36.5 }), 'silhouette : P-8A exacte, 104 × 36 au plus, chargée');
     need(!T.errs.length, 'pays : aucune erreur'); await T.ctx.close() }
 
-  /* 3. Mission sans profil : France refusée avec motif ; SEAL sur navire de guerre */
+  /* 3. Profils alpha et refus conservé pour une mission sans profil */
   { const T = await open({ w: 1920, h: 1080, m: 'hc', nat: 'FR' }), { st } = T;
-    need(await st(() => !document.querySelector('[data-a=bfnat][data-v=FR]') && /France indisponible/.test(document.querySelector('.bf-nat').textContent) && BF.R.c === 'US'), 'hc : France indisponible, motif affiché, États-Unis retenus');
+    need(await st(() => !!document.querySelector('[data-a=bfnat][data-v=FR]') && BF.R.c === 'FR'), 'hc : France disponible et retenue');
     await T.ctx.close() }
   { const T = await open({ w: 2560, h: 1440, m: 'g3', nat: 'FR' }), { st } = T;
     const sof = await st(() => { const r = BF.R.rows.find(x => x.sof); return r && { par: r.par, host: BF.R.rows.find(x => x.id === r.par) } });

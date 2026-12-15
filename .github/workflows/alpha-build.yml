@@ -60,8 +60,8 @@ jobs:
           retention-days: 14
 
   synchronize-generated-index:
-    # One-time regeneration for this explicitly named CSS correction, after all tests.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/alpha/a1-foundation' && github.event.head_commit.message == 'Fix alpha console label overflow and retest'
+    # One-time regeneration for this explicitly named F03 correction, after all tests.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/alpha/a1-foundation' && github.event.head_commit.message == 'F03 add local mission profiles and regression coverage'
     needs: reference
     runs-on: ubuntu-24.04
     permissions:
@@ -84,7 +84,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- index.html
-          git commit -m 'Regenerate alpha index after verified CSS correction'
+          git commit -m 'Regenerate alpha index after verified F03 correction'
           python tools/alpha/build_reference.py --out alpha-parity
           test -z "$(git diff --name-only)"
           git push origin HEAD:refs/heads/alpha/a1-foundation

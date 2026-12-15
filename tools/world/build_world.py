@@ -49,6 +49,11 @@ def main():
         if not p:
             sys.exit(f'profil absent : {pid}')
         prof[game_id] = {'id': pid, 'fr': p['name_fr'], 'region': p['region_id'], 'env': json.loads(p['environment_json'])}
+    # Local alpha scenario profiles: game assumptions, not operational permissions.
+    for game_id, profile in m.get('local_missions', {}).items():
+        if game_id in prof:
+            sys.exit(f'duplicate mission profile: {game_id}')
+        prof[game_id] = profile
     for k, v in m['engine'].items():
         for c in ('US', 'FR'):
             for cid in v.get(c, []) if isinstance(v.get(c), list) else ([v[c]] if v.get(c) else []):

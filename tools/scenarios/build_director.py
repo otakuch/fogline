@@ -78,6 +78,7 @@ for m in C['mission_profiles']:
     th = sc[lid].get('th', 'natl')
     for r in m['region_ids']:
         couples.append((m['id'], r, lid if REG[r] == th else None, '' if REG[r] == th else 'la mission ' + lid + ' n’existe que sur le théâtre ' + th + ' : aucune scène validée ailleurs'))
+mis['c4'] = {'p': 'alpha_baltic_connected', 'a': {'cyber': 1.5, 'desinfo': 1.5, 'jam': 1.5}}  # local game tuning
 out = {'v': C['schema_version'], 'rev': C['revision'], 'fam': FAM, 'aff': aff, 'mis': mis, 'prof': C['director']['difficulty_profiles'], 'map': {k: v[0] for k, v in MAP.items()}}
 json.dump(out, open(os.path.join(root, 'proto/director-data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 L = ['# FOGLINE version 61 : registre de raccordement du catalogue « scénarios dynamiques »', '', 'Généré par `tools/scenarios/build_director.py` à partir de `data/scenarios/`. Le catalogue est une spécification ; ce registre dit ce qui est réellement branché.', '',

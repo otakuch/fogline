@@ -1,0 +1,30 @@
+{
+  "name": "fogline",
+  "productName": "FOGLINE",
+  "version": "0.1.0-alpha.1",
+  "description": "FOGLINE, jeu tactique : coque desktop (Electron) de l'alpha solo hors ligne",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "author": "Naully Nicolas",
+  "scripts": {
+    "stage": "node stage.js",
+    "start": "node stage.js && electron .",
+    "dist:win": "node stage.js && electron-builder --win zip --x64 --publish never",
+    "smoke": "node smoke.js"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "ch.naullynicolas.fogline",
+    "productName": "FOGLINE",
+    "artifactName": "FOGLINE-${version}-win-x64.${ext}",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "package.json", "app/**/*"],
+    "asar": true,
+    "win": { "target": ["zip"], "signAndEditExecutable": false },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "deleteAppDataOnUninstall": false, "shortcutName": "FOGLINE" }
+  }
+}

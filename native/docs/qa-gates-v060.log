@@ -1,0 +1,6 @@
+ENGINE LOADED object object function
+PASS real crisis instantiated
+PASS native weapon gate refuses 89.9% localization
+PASS 90% not sufficient for hostility
+PASS all exposed ASW weapon actions require explicit confirmation
+RESULT 4/4

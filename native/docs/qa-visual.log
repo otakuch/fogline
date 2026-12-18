@@ -1,0 +1,58 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS fremm imports 3 LOD
+PASS fremm exclusive LOD 0
+PASS fremm exclusive LOD 1
+PASS fremm exclusive LOD 2
+PASS fremm root authority and interpolation start
+PASS fremm wake only on measured motion
+PASS fremm interpolated within segment
+PASS fremm no extrapolation
+PASS fremm pause/connection loss clears wake
+PASS fremm reduced motion
+PASS floreal imports 3 LOD
+PASS floreal exclusive LOD 0
+PASS floreal exclusive LOD 1
+PASS floreal exclusive LOD 2
+PASS floreal root authority and interpolation start
+PASS floreal wake only on measured motion
+PASS floreal interpolated within segment
+PASS floreal no extrapolation
+PASS floreal pause/connection loss clears wake
+PASS floreal reduced motion
+PASS ddg imports 3 LOD
+PASS ddg exclusive LOD 0
+PASS ddg exclusive LOD 1
+PASS ddg exclusive LOD 2
+PASS ddg root authority and interpolation start
+PASS ddg wake only on measured motion
+PASS ddg interpolated within segment
+PASS ddg no extrapolation
+PASS ddg pause/connection loss clears wake
+PASS ddg reduced motion
+PASS lcs imports 3 LOD
+PASS lcs exclusive LOD 0
+PASS lcs exclusive LOD 1
+PASS lcs exclusive LOD 2
+PASS lcs root authority and interpolation start
+PASS lcs wake only on measured motion
+PASS lcs interpolated within segment
+PASS lcs no extrapolation
+PASS lcs pause/connection loss clears wake
+PASS lcs reduced motion
+PASS humanitarian imports 3 LOD
+PASS humanitarian exclusive LOD 0
+PASS humanitarian exclusive LOD 1
+PASS humanitarian exclusive LOD 2
+PASS humanitarian root authority and interpolation start
+PASS humanitarian wake only on measured motion
+PASS humanitarian interpolated within segment
+PASS humanitarian no extrapolation
+PASS humanitarian pause/connection loss clears wake
+PASS humanitarian reduced motion
+PASS US DDG lookup
+PASS FR FREMM lookup
+PASS unknown/non-owned not modeled
+PASS public convoy modeled
+PASS no inferred visual on unknown classification
+RESULT 55/55

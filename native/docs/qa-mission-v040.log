@@ -1,0 +1,58 @@
+ENGINE LOADED object object function
+PASS FR public alert present at start
+PASS FR independent pause reasons
+PASS FR rejects invalid acknowledgement
+PASS FR rejects unknown crisis
+PASS FR rejects nonexistent action
+PASS FR modal blocks map orders
+PASS FR alert holds despite user resume
+PASS FR player re-pauses independently
+PASS FR genuine engine option
+PASS FR real decision routed to FE.act
+PASS FR original engine marks repli already done
+PASS FR repeated decision rejected
+PASS FR acknowledgement preserves player pause
+PASS FR dossier can reopen
+PASS FR wrong dossier close rejected
+PASS FR closes only own pause
+PASS FR convoy hold through original hcCmd
+PASS FR duplicate convoy hold refused
+PASS FR convoy resume through original hcCmd
+PASS FR rejects unsupported convoy command
+PASS FR escort assigned by original hcCmd
+PASS FR resume after independent closes
+PASS FR natural end of original simulation
+PASS FR authoritative end score range
+PASS FR convoy manifest conservation
+PASS FR no orders after end
+PASS FR single threshold event iff at least half lost
+OUTCOME {"country":"FR","seed":101,"time":930.0166666661495,"observed":9,"decisions":6,"ack":9,"score":550,"verdict":"Défaite lucide","success":false,"convoy":{"state":"arrived","total":6,"arrived":2,"sheltered":0,"lost":4,"afloat":0,"thresholdTriggered":true,"escorts":0}}
+PASS US public alert present at start
+PASS US independent pause reasons
+PASS US rejects invalid acknowledgement
+PASS US rejects unknown crisis
+PASS US rejects nonexistent action
+PASS US modal blocks map orders
+PASS US alert holds despite user resume
+PASS US player re-pauses independently
+PASS US genuine engine option
+PASS US real decision routed to FE.act
+PASS US original engine marks repli already done
+PASS US repeated decision rejected
+PASS US acknowledgement preserves player pause
+PASS US dossier can reopen
+PASS US wrong dossier close rejected
+PASS US closes only own pause
+PASS US convoy hold through original hcCmd
+PASS US duplicate convoy hold refused
+PASS US convoy resume through original hcCmd
+PASS US rejects unsupported convoy command
+PASS US escort assigned by original hcCmd
+PASS US resume after independent closes
+PASS US natural end of original simulation
+PASS US authoritative end score range
+PASS US convoy manifest conservation
+PASS US no orders after end
+PASS US single threshold event iff at least half lost
+OUTCOME {"country":"US","seed":101,"time":930.0166666661495,"observed":9,"decisions":6,"ack":9,"score":550,"verdict":"Défaite lucide","success":false,"convoy":{"state":"arrived","total":6,"arrived":2,"sheltered":0,"lost":4,"afloat":0,"thresholdTriggered":true,"escorts":0}}
+RESULT 54/54

@@ -1,0 +1,232 @@
+"use strict";
+const vm=require("node:vm");
+const {run,context}=require("./headless-harness.cjs");
+require("./native-damage.cjs").install(run);
+function invoke(code,args={}) {
+  context.__native_args=JSON.parse(JSON.stringify(args));
+  try {return JSON.parse(run('JSON.stringify(('+code+')(__native_args))'));} finally {delete context.__native_args;}
+}
+// Equivalent native crisis notice pause, independent of the player's pause.
+// Never publish a silent or unrevealed contact. No original HTML modifications.
+run(`globalThis.__nativeCrisisSync=()=>{
+ if(!S||S.over){__nativePending=null;__nativeDossier=null;pzFree("native-crisis");pzFree("native-dossier");return}
+ const visible=c=>!c.closed&&!c.silent&&!hid(c);
+ const pending=S.crises.find(c=>visible(c)&&!__nativeSeen.includes(c.id));
+ __nativePending=pending?pending.id:null;
+ if(pending)pzHold("native-crisis");else pzFree("native-crisis");
+ if(__nativeDossier&&!S.crises.some(c=>c.id===__nativeDossier&&visible(c))){__nativeDossier=null;pzFree("native-dossier")}
+};`);
+run(`globalThis.__nativeOrderIds=["move","pat","buoy","rtb","z:above","z:below","cancel_nav"];
+globalThis.__nativeBusy=u=>!usable(u)||!!(u.board||u.da||u.rtb);
+globalThis.__nativeNavCancelable=u=>!!(UT[u.type].naval&&!UT[u.type].fixed&&!__nativeBusy(u)&&!u.assist&&!u.task&&!u.pressing&&!u.seek&&!u.follow&&!u.chase&&!u.grp&&!u.grpL&&!u.react&&(u.patrol||u.escort||u.path?.length||S.queue.some(q=>q.k==="mv"&&q.u===u.id)));
+globalThis.__nativeUnitOrders=u=>{
+ const list=FE.commands(u).filter(q=>__nativeOrderIds.includes(q.id)).map(q=>{
+   let why=q.why,ok=q.ok;
+   if(["move","pat","buoy"].includes(q.id)&&__nativeBusy(u)){ok=false;why="Unité occupée ou indisponible";}
+   // The aircraft's current position may be over land; validate the selected buoy point later.
+   if(q.id==="buoy"&&!__nativeBusy(u)){const P={pat:"one",mode:bStock(u,"a")>0?"a":"p",dep:ASWP.dep};why=buoyWhy(u,P)||null;ok=!why;}
+   return {...q,ok,why:ok?null:why,point:["move","pat","buoy"].includes(q.id)};
+ });
+ list.push(...__nativeDamageOrders(u));
+ if(pingR(u)>0||UT[u.type].sub){
+   const why=__nativeBusy(u)||u.recov||(u.type==='helo'&&(u.dep>S.t||u.recT||u.hold>S.t))?'Unité indisponible':pingR(u)<=0?'Sonar indisponible':(u.pingT||0)>S.t?'Sonar en recharge':null;
+   list.push({id:"sonar_ping",label:"Émettre un ping actif (perte de discrétion)",ok:!why,why,point:false});
+ }
+ if(UT[u.type].naval&&!UT[u.type].fixed)list.push({id:"cancel_nav",label:"Annuler la navigation / escorte",ok:__nativeNavCancelable(u),why:__nativeNavCancelable(u)?null:"Aucune navigation ordinaire annulable",point:false});
+ return list;
+};
+globalThis.__nativeRouteCheck=(u,pt,k)=>{
+ if(!Number.isFinite(pt.x)||!Number.isFinite(pt.y)||pt.x<0||pt.y<0||pt.x>=W||pt.y>=H)return "Destination hors carte";
+ if(k==="buoy")return seaPt(pt.x,pt.y)&&seaAt(pt.x,pt.y)?null:"Largage en mer requis";
+ const T=UT[u.type];if(T.air)return null;
+ if(!T.naval)return "Déplacement terrestre non pris en charge";
+ if(!seaAt(pt.x,pt.y))return "Destination en mer requise";
+ const q=k==="pat"?patrolPt(u,pt.x,pt.y):null;
+ if(k==="pat"&&!q)return "Patrouille inaccessible";
+ const dest=q||(()=>{const a=offCoast(pt.x,pt.y);return{x:a[0],y:a[1]}})();
+ const r=route(u.x,u.y,dest.x,dest.y),end=r?.[r.length-1];
+ if(!end||Math.hypot(end.x-dest.x,end.y-dest.y)>4)return "Destination maritime inaccessible";
+ let prev=u;for(const p of r){if(!seaAt(p.x,p.y)||!navLos(prev.x,prev.y,p.x,p.y,0,0))return "Trajet maritime non sûr";prev=p;}
+ return null;
+};
+globalThis.__nativeUnitOrder=(u,k,d)=>{
+ if(!__nativeOrderIds.includes(k)&&k!=="sonar_ping"&&!String(k).startsWith("dc:"))return {ok:false,reason:"unsupported"};
+ const offered=__nativeUnitOrders(u).find(o=>o.id===k);
+ if(!offered||!offered.ok)return {ok:false,reason:offered?.why||"order_unavailable"};
+ if(k==="sonar_ping"){aswPing(u);return {ok:true,reason:"transmitted_to_engine"};}
+ if(String(k).startsWith("dc:"))return {ok:__nativeDamageCommand(u,k),reason:"transmitted_to_engine"};
+ if(k==="cancel_nav"){
+   if(u.patrol)patrolStop(u);u.path=[];u.escort=false;S.queue=S.queue.filter(q=>!(q.k==="mv"&&q.u===u.id));
+   return {ok:true,reason:"transmitted_to_engine"};
+ }
+ const pt=offered.point?{x:d.x,y:d.y}:{x:u.x,y:u.y};
+ if(offered.point){const why=__nativeRouteCheck(u,pt,k);if(why)return {ok:false,reason:why};}
+ const c=FE.commands(u,pt).find(q=>q.id===k);if(!c||!c.ok)return {ok:false,reason:c?.why||"order_unavailable"};
+ const result=FE.order(u,k,pt);return {ok:!!result.ok,reason:result.ok?"transmitted_to_engine":result.why||"rejected"};
+};
+globalThis.__nativeCrisisActions=c=>crisisActions(c).filter(a=>a.run&&!/^focus(?:$|:)/.test(a.id)&&["collect","decide"].includes(a.kind)).map(a=>{
+ const weapon=c.type==="sub"&&(a.id==="kill"||a.id.startsWith("torpu:"));
+ const gate=weapon&&(!asmTgt(c)?"Localisation inférieure à 90 %":fzSub(c).affiliation!=="hostile"?"Hostilité non confirmée":null);
+ return {...a,ok:!!a.ok&&!gate,why:gate||a.why,confirmation:weapon||(["swarm","salvo"].includes(c.type)&&a.id==="auth")||!!(confOn()&&actHigh(c,a))};
+});
+globalThis.__nativeAirDefense=c=>["swarm","salvo"].includes(c.type);
+globalThis.__nativeDefenseEvents=[];
+globalThis.__nativeDefenseSeq=0;
+globalThis.__nativeAirTrackId=(c,k)=>(c.salvo?"M-":"D-")+String(k.n);
+for(const k of ["gun","icp"])FE.on(k,(kind,d)=>{
+ if(!S||!d||!d.c||!__nativeAirDefense(d.c)||d.c.silent||hid(d.c)||!d.m?.det||!S.units.includes(d.u)||![d.u.x,d.u.y,d.m.x,d.m.y].every(Number.isFinite))return;
+ __nativeDefenseEvents.push({id:++__nativeDefenseSeq,time:S.t,unit:d.u.id,track:__nativeAirTrackId(d.c,d.m),result:d.ok?"intercepted":"attempt_failed",origin:{x:d.u.x,y:d.u.y},point:{x:d.m.x,y:d.m.y}});
+ if(__nativeDefenseEvents.length>64)__nativeDefenseEvents.shift();
+},"native-defense-public");
+globalThis.__nativeWeaponEvents=[];
+globalThis.__nativeWeaponSeq=0;
+globalThis.__nativeOwnProjectiles=new Set();
+globalThis.__nativeRunId=0;
+globalThis.__nativePoint=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?{x:p.x,y:p.y}:null;
+globalThis.__nativeWeaponEvent=(family,stage,pid,unit,p,result)=>{
+ if(!S||!__nativePoint(p))return;
+ __nativeWeaponEvents.push({id:++__nativeWeaponSeq,time:S.t,family,stage,pid:String(pid),unit:unit||null,point:__nativePoint(p),result:result||null});
+ if(__nativeWeaponEvents.length>64)__nativeWeaponEvents.shift();
+};
+for(const k of ["fire","torp","trk","torpEnd","gun","icp"])FE.on(k,(kind,d)=>{
+ if(!S||!d)return;
+ const own=u=>u&&S.units.includes(u);
+ if(kind==="fire"&&own(d.u)&&d.m?.side==="b"){
+   const pid="M-"+d.m.n;__nativeOwnProjectiles.add(pid);__nativeWeaponEvent("antinavire","launch",pid,d.u.id,d.u,null);
+ }else if(kind==="torp"&&own(d.u)&&d.T){
+   const pid=d.T.pid;__nativeOwnProjectiles.add(pid);__nativeWeaponEvent("torpille","launch",pid,d.u.id,d.u,null);
+ }else if(kind==="trk"&&d.idn==="own"&&d.o){
+   const pid="M-"+d.o.n;if(!__nativeOwnProjectiles.has(pid))return;
+   __nativeWeaponEvent("antinavire","resolve",pid,d.o.by,d.o,d.st==="arr"?"hit":"no_confirmed_hit");__nativeOwnProjectiles.delete(pid);
+ }else if(kind==="torpEnd"&&d.T&&__nativeOwnProjectiles.has(d.T.pid)){
+   __nativeWeaponEvent("torpille","resolve",d.T.pid,d.T.by,d.T,d.out==="hit"?"hit":"no_confirmed_hit");__nativeOwnProjectiles.delete(d.T.pid);
+ }else if((kind==="gun"||kind==="icp")&&own(d.u)&&UT[d.u.type].naval&&d.c&&__nativeAirDefense(d.c)&&!d.c.silent&&!hid(d.c)&&d.m?.det){
+   const family=kind==="gun"?"canon":"mer_air";
+   const pid=__nativeAirTrackId(d.c,d.m);
+   __nativeWeaponEvent(family,"launch",pid,d.u.id,d.u,null);
+   __nativeWeaponEvent(family,"resolve",pid,d.u.id,d.m,d.ok?"intercepted":"attempt_failed");
+ }
+},"native-volumetric-public");
+globalThis.__nativeAsw=c=>{
+ const d=dtSnap(c);if(!d)return null;
+ return {confidence:d.localizationConfidence*100,targetable:asmTgt(c),targetability:d.targetability,region:d.targetingRegion,
+  grid:{n:d.n,g:d.g,x0:d.x0,y0:d.y0,region:Array.from(d.region||[]).map(k=>({index:k,mass:d.cells[k]+d.cells[k+d.n*d.n]})),partial:!!d.regionPartial},
+  lastObservationAt:Number.isFinite(d.lastObservationAt)?d.lastObservationAt:null,
+  affiliation:d.affiliation,review:dtReview(c).R.map(r=>({criterion:r.k,ok:r.ok,value:r.v}))};
+};`);
+function start(mission="hc",country="FR",seed=101){
+  return invoke(`({mission,country,seed})=>{
+    if(!["hc","asw","c4"].includes(mission)||!natOpts(mission).includes(country)||!Number.isInteger(seed))throw Error("mission/pays/graine invalide");
+    LANG="fr";const deck=SC[mission].rec.slice(),pf=nvProf(mission),ships=pf?nvFleet(mission).ships:[],plan=natPlan(mission,country,deck,ships);
+    newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:"rt",ideal:true,fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});
+    setHome(false);window.fogWatch=true;window.__noCW=true;globalThis.__nativeSeen=[];__nativeDefenseEvents=[];__nativeDefenseSeq=0;__nativeWeaponEvents=[];__nativeWeaponSeq=0;__nativeOwnProjectiles.clear();__nativeDamageEvents=[];__nativeDamageSeq=0;__nativeSupportEvents=[];__nativeSupportSeq=0;S.units.forEach(__nativeDamageState);__nativeRunId++;globalThis.__nativePending=null;globalThis.__nativeDossier=null;startJams();$("over").hidden=true;S.running=true;pzClear();pzHold("native-user");S.sel=S.units.find(u=>UT[u.type].naval&&u.x!==undefined)||S.units.find(u=>u.x!==undefined);__nativeCrisisSync();return {mission:S.sc.id,country:S.nat,seed:S.seed,theatre:thId};
+  }`,{mission,country,seed});
+}
+function snapshot(){
+  return invoke(`()=> {
+    if(!S||HOME)return {schema:1,active:false};
+    const out={schema:1,active:!S.over,over:!!S.over,mission:S.sc.id,title:L10(S.sc.title),country:S.nat,seed:S.seed,theatre:thId,time:S.t,tension:S.tension,paused:!S.running||pzHeld(),pauseCauses:Array.from(PZ.keys()),units:[],tracks:[],objectives:S.objs.map(o=>({name:objLabel(o),essential:!!o.ess,state:o.st,progress:Number.isFinite(o.p)?o.p:null})),crises:[],pendingCrisis:__nativePending,dossierCrisis:__nativeDossier,defenseEvents:__nativeDefenseEvents.slice(-12),defense:[],runId:__nativeRunId,weaponEvents:__nativeWeaponEvents.slice(-32),damageEvents:__nativeDamageEvents.slice(-24),supportEvents:__nativeSupportEvents.slice(-24),projectiles:[]};
+    if(S.hc){const H=S.hc;out.convoy={state:H.state,roughWeather:!!(H.wxU>S.t),weatherRemaining:H.wxU>S.t?Math.ceil(H.wxU-S.t):0,holdReason:H.why?t(H.why):null,total:H.manifest.length,arrived:H.ships.filter(s=>s.st==="arrived").length,sheltered:H.ships.filter(s=>s.st==="sheltered").length,lost:H.lostIds.length,afloat:hcAfloat().length,thresholdTriggered:!!H.thr,escorts:navals().filter(u=>u.escort).length,wait:!!H.wait,hold:!!H.hold,ships:H.ships.map(s=>({id:s.id,name:s.name,state:s.st,health:Math.round(s.hp),disabled:s.st==="underway"&&s.dis>S.t})),rescued:H.resc,peopleLost:H.paxLost};if(!S.over&&!H.done&&hcAfloat().length){const lead=hcAfloat()[0];out.convoy.route=[{x:lead.x,y:lead.y},...lead.path.map(p=>({x:p.x,y:p.y}))];out.convoy.commands=[{id:H.hold?"resume":"hold",label:t(H.hold?"hc.k.resume":"hc.k.hold"),ok:true},{id:H.dest==="B"?"divert":"toB",label:t(H.dest==="B"?"hc.k.divert":"hc.k.toB",{a:hcPl(H.B)}),ok:H.dest!=="B"||!!(S.sc.hc.alt||[]).length},{id:"wait",label:t(H.wait?"hc.k.wait1":"hc.k.wait0"),ok:true},{id:"esc",label:t("hc.k.esc"),ok:navals().some(u=>!u.escort)}];}}
+    if(S.over){const r=score();out.debrief={verdict:t(r.verdict),description:t(r.verdict+".d"),score:r.s,stars:r.stars,success:r.ok,objectivesDone:r.doneO,objectivesTotal:r.allO,axes:{classification:Math.round(r.C*100),decisions:Math.round(r.D*100),coordination:Math.round(r.T*100),mission:Math.round(r.MP*100)},losses:S.losses,unitsLost:S.unitsLost};return out;}
+    for(const c of S.crises){
+      if(c.closed||c.silent||hid(c))continue;
+      if(__nativeAirDefense(c)){
+        const valid=(c.tracks||[]).filter(k=>k.det&&Number.isFinite(k.x)&&Number.isFinite(k.y));
+        const auth=c.authAt?(c.authAt<=S.t?"authorized":"pending"):"not_requested";
+        out.defense.push({crisis:c.id,title:c.title,authorization:auth,remaining:auth==="pending"?Math.max(0,Math.ceil(c.authAt-S.t)):null,strict:!!c.strict,detected:valid.length});
+        for(const k of valid)out.tracks.push({id:__nativeAirTrackId(c,k),kind:"a",x:k.x,y:k.y,state:k.lab==="host"?"suspect":"unknown",classification:k.lab?"Estimation "+(k.lab==="host"?"hostile":"civile"):"Détecté",knownType:c.salvo?"missile":"drone",confidence:null,freshness:0,defenseCrisis:c.id});
+      }
+      out.crises.push({id:c.id,title:c.title,description:c.desc||"",remaining:Number.isFinite(c.deadline)?Math.max(0,Math.ceil(c.deadline-S.t)):null,pending:!__nativeSeen.includes(c.id),status:c.choice?"response_pending":"open",actions:__nativeCrisisActions(c).map(a=>({id:a.id,label:a.label,ok:!!a.ok,why:a.ok?null:a.why||null,kind:a.kind,confirmation:a.confirmation}))});
+    }
+    out.projectiles=projList().filter(p=>p.own&&__nativeOwnProjectiles.has(p.pid)&&__nativePoint(p)).slice(0,32).map(p=>({pid:p.pid,family:p.fam==="torpedo"?"torpille":"antinavire",x:p.x,y:p.y}));
+    const items=fzItems("detail");for(const i of items){
+      if(!Number.isFinite(i.x)||!Number.isFinite(i.y)||!i.c)continue;
+      if(i.kd==="s"&&(!i.o.visible||i.o.gone))continue;
+      if(i.kd==="c"&&(i.o.closed||i.o.silent||hid(i.o)))continue;
+      const id=String(i.c.id||i.o.id||"");if(!id)continue;
+      const o={id,kind:i.kd,x:i.x,y:i.y,state:i.c.affiliation==="friendly"?"friendly":i.c.affiliation==="neutral"?"neutral":i.c.affiliation==="hostile"?"hostile":i.c.affiliation==="unfriendly"?"suspect":"unknown",classification:String(i.c.classification||"detected"),knownType:i.c.knownType||null};
+      if(i.kd==="u"){
+        if(!S.units.includes(i.o))continue;
+        o.heading=Number.isFinite(i.o.hd)?i.o.hd:null;o.type=i.o.type;
+        o.sensorRadius=FE.ranges(i.o).find(r=>r.k==="sen")?.r??0;
+        o.sonar=FE.ranges(i.o).filter(r=>["son","act"].includes(r.k)).map(r=>({kind:r.k,radius:r.r}));
+        o.defense={stock:Number.isFinite(i.o.def)?Math.max(0,i.o.def):0,capable:!!UT[i.o.type].def||Number(i.o.def)>0,active:i.o.active!==false,escort:!!i.o.escort,range:FE.ranges(i.o).find(r=>r.k==="icp")?.r??0};
+        o.buoys={active:bStock(i.o,"a"),passive:bStock(i.o,"p")};
+        const U=i.o,T=UT[U.type];o.underwater=!!T.sub;
+        const ds=__nativeDamageState(U);if(ds)o.damage={hull:Math.max(0,Math.round(U.hp)),propulsion:ds.propulsion,sensors:ds.sensors,defense:ds.defense,fire:Math.round(ds.fire),flood:Math.round(ds.flood),team:ds.team?{...ds.team}:null,kits:ds.kits};
+        if(ds&&ds.defense===0)o.defense.active=false;
+        o.resources={fuelPercent:T.fuel>0?Math.max(0,Math.min(100,Math.round((U.fuel||0)/T.fuel*100))):null,missiles:T.ssm>0?Math.max(0,U.ssm||0):null,torpedoes:T.torp>0?Math.max(0,U.torp||0):null};
+        o.activity=U.board||U.da?"occupied":U.rtb?"returning":!usable(U)?"unavailable":U.escort?"escort":U.patrol?"patrol":U.task?"task":U.path?.length?"moving":"ready";
+        o.orders=__nativeUnitOrders(U);
+        out.units.push(o);
+      }else{
+        o.confidence=i.kd==="c"&&Number.isFinite(i.o.cov)?Math.min(100,Math.max(0,i.o.cov*100)):null;
+        o.freshness=i.kd==="c"&&Number.isFinite(i.o.seenT)?Math.max(0,S.t-i.o.seenT):i.kd==="s"?0:null;
+        if(i.kd==="c")o.asw=__nativeAsw(i.o);
+        if(i.kd==="h"){o.health=Math.round(i.o.hp);o.name=i.o.name;}
+        out.tracks.push(o);
+      }
+    }
+    out.selectedUnit=S.units.includes(S.sel)&&out.units.some(u=>u.id===S.sel.id)?S.sel.id:out.units[0]?.id||null;
+    const u=S.units.find(q=>q.id===out.selectedUnit);out.canMove=!!u&&__nativeUnitOrders(u).some(c=>c.id==="move"&&c.ok);
+    return out;
+  }`);
+}
+function terrain(){return invoke(`()=>({schema:1,theatre:thId,width:W,height:H,land:vecOf(thId)?.land||[]})`);}
+function advance(steps){
+  if(!Number.isInteger(steps)||steps<0||steps>600)throw Error("invalid steps");
+  return invoke(`({steps})=>{let done=0;for(let i=0;i<steps;i++){
+    if(S.over||!S.running||pzHeld())break;
+    step(STEP);if(!S.over)__nativeDamageTick(STEP);done++;__nativeCrisisSync();
+  }return {done,time:S.t,over:S.over}}`,{steps});
+}
+function intent(input){
+  if(!input||typeof input!=="object")return {ok:false,reason:"invalid"};
+  // Only selection, player pause and movement. All movement remains in the original engine.
+  return invoke(`d=>{
+    if(!S||S.over||HOME)return {ok:false,reason:"mission_inactive"};
+    if(d.action==="pause"&&typeof d.enabled==="boolean"){if(d.enabled)pzHold("native-user");else pzFree("native-user");return {ok:true};}
+    const visible=c=>c&&!c.closed&&!c.silent&&!hid(c);
+    if(d.action==="crisis_ack"){
+      if(typeof d.crisis!=="string"||d.crisis!==__nativePending)return {ok:false,reason:"alert_not_current"};
+      __nativeSeen.push(d.crisis);__nativeCrisisSync();return {ok:true};
+    }
+    if(d.action==="crisis_open"){
+      if(__nativePending)return {ok:false,reason:"alert_pending"};
+      const c=S.crises.find(c=>c.id===d.crisis);if(!visible(c))return {ok:false,reason:"crisis_unavailable"};
+      if(__nativeDossier&&__nativeDossier!==d.crisis)return {ok:false,reason:"dossier_already_open"};
+      __nativeDossier=c.id;pzHold("native-dossier");return {ok:true};
+    }
+    if(d.action==="crisis_close"){
+      if(!__nativeDossier||d.crisis!==__nativeDossier)return {ok:false,reason:"dossier_not_current"};
+      __nativeDossier=null;pzFree("native-dossier");return {ok:true};
+    }
+    if(d.action==="crisis_action"){
+      const c=S.crises.find(c=>c.id===d.crisis);
+      if(!visible(c)||d.crisis!==(__nativePending||__nativeDossier))return {ok:false,reason:"crisis_unavailable"};
+      const a=__nativeCrisisActions(c).find(a=>a.id===d.option);
+      if(!a||!a.ok)return {ok:false,reason:a?.why||"action_unavailable"};
+      if(a.confirmation&&d.confirm!==true)return {ok:false,reason:"confirmation_required"};
+      const r=FE.act(c,a.id);__nativeCrisisSync();return {ok:!!r.ok,reason:r.ok?"transmitted_to_engine":r.why||"rejected"};
+    }
+    if(__nativePending||__nativeDossier)return {ok:false,reason:"crisis_modal"};
+    if(d.action==="convoy_command"){
+      const H=S.hc;
+      if(!H||H.done||!hcAfloat().length)return {ok:false,reason:"convoy_unavailable"};
+      const k=d.option;
+      if(!["hold","resume","divert","toB","wait","esc"].includes(k))return {ok:false,reason:"unsupported"};
+      if((k==="hold"&&H.hold)||(k==="resume"&&!H.hold)||(k==="divert"&&(H.dest!=="B"||!(S.sc.hc.alt||[]).length))||(k==="toB"&&H.dest==="B")||(k==="esc"&&!navals().some(u=>!u.escort)))return {ok:false,reason:"convoy_command_unavailable"};
+      const ok=hcCmd(k);return {ok:!!ok,reason:ok?"transmitted_to_engine":"rejected"};
+    }
+    if(d.action==="select"&&typeof d.unit==="string"){
+      const u=S.units.find(q=>q.id===d.unit);if(!u||!fzItems("detail").some(i=>i.kd==="u"&&i.o===u))return {ok:false,reason:"unit_unavailable"};S.sel=u;return {ok:true};
+    }
+    if(d.action==="unit_order"||d.action==="move"){
+      const u=S.units.find(q=>q.id===d.unit),k=d.action==="move"?"move":d.option;
+      if(!u||S.sel!==u||!fzItems("detail").some(i=>i.kd==="u"&&i.o===u))return {ok:false,reason:"unit_unavailable"};
+      return __nativeUnitOrder(u,k,d);
+    }
+    return {ok:false,reason:"unsupported"};
+  }`,input);
+}
+module.exports={start,snapshot,terrain,advance,intent};

@@ -1,0 +1,108 @@
+{
+ "library": "Lucide",
+ "version": "1.17.0",
+ "package": "lucide-static@1.17.0 (npm)",
+ "source": "https://lucide.dev/",
+ "distribution": "https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js",
+ "license": "ISC ; notices MIT pour les icônes dérivées de Feather",
+ "license_url": "https://lucide.dev/license",
+ "license_file": "LICENSE-LUCIDE.txt",
+ "note": "Sous-ensemble de 19 icônes listé par le prompt « Panneau de commandement V2 » (2 décembre 2026). Le manifeste du kit n’a pas été reçu : ce fichier a été établi à partir du paquet npm lucide-static@1.17.0, tracés non modifiés.",
+ "icons": [
+  {
+   "name": "anchor",
+   "file": "anchor.svg",
+   "sha256": "74b44200ef4fd4a49fe0f176f34f70a0ca645c04e86e5caffc33b3fcf7e0afb8"
+  },
+  {
+   "name": "compass",
+   "file": "compass.svg",
+   "sha256": "b14ad89be0663acfb062f9071c44bab24cbd709c2aa3ddf274d5bd435f1e80c6"
+  },
+  {
+   "name": "fuel",
+   "file": "fuel.svg",
+   "sha256": "62dbdaeb69bff51bea5a82cfcd8560a9f4f9e760c1674416d8abb8f873314e1d"
+  },
+  {
+   "name": "life-buoy",
+   "file": "life-buoy.svg",
+   "sha256": "504e7d47ae6d249a36df1210c6fe0a1ff4a839bd446e60728d20944729732639"
+  },
+  {
+   "name": "minus",
+   "file": "minus.svg",
+   "sha256": "cb4ee2fc9e0ca0af45bd6cfa6fac8632414a7df17d139847c213272fe85d4b83"
+  },
+  {
+   "name": "navigation",
+   "file": "navigation.svg",
+   "sha256": "35e1b947867d07487d4d0bb289ae0e633f12c55b9cad110e720265e2b70893a2"
+  },
+  {
+   "name": "pause",
+   "file": "pause.svg",
+   "sha256": "604f30b0abfcfcea1bf7172c711f5c98f57078640dd208e5b0b060400cc3674e"
+  },
+  {
+   "name": "plus",
+   "file": "plus.svg",
+   "sha256": "862d39f698c22b747c152ea7cbf249c4db9e3cb53ca335042bf787dfe0d744e6"
+  },
+  {
+   "name": "radar",
+   "file": "radar.svg",
+   "sha256": "6092285ad2f49aecbd4521a31ac0ad3a17fa75a2406f5d98b8695df0205e0c13"
+  },
+  {
+   "name": "radio-tower",
+   "file": "radio-tower.svg",
+   "sha256": "eb0fc5adaa67afca8337599c53654ba3925b4db246b14a11ea363e2bfa3c6bb4"
+  },
+  {
+   "name": "radio",
+   "file": "radio.svg",
+   "sha256": "16bd5c466ed78cd59d5da28a14ee207f6870cb6e8497c755718b315416423abe"
+  },
+  {
+   "name": "send",
+   "file": "send.svg",
+   "sha256": "f932d4857f4ad47c66f4eb2e8e3bb24b53f2392384da72cee0a70b5a773264fa"
+  },
+  {
+   "name": "settings-2",
+   "file": "settings-2.svg",
+   "sha256": "cc69de90ce05577e5d041d18165c1a0c1a4cd3fd2b49c26e1410b6c86b46e779"
+  },
+  {
+   "name": "shield",
+   "file": "shield.svg",
+   "sha256": "b3eaa3faac262ba155136e67088e81ca16bf834de970d043e77b0fed573aaeaf"
+  },
+  {
+   "name": "ship",
+   "file": "ship.svg",
+   "sha256": "c0208e28d447934559b5d7256fd36e101632e7265639ca138a193fb8bfe0aa64"
+  },
+  {
+   "name": "user-round",
+   "file": "user-round.svg",
+   "sha256": "a8cc2488579f79b29f1069313ef872942503be80abd5991688b68cc1a7f7ee5e"
+  },
+  {
+   "name": "users",
+   "file": "users.svg",
+   "sha256": "ad03165132db6ccfc7780f034b33c40e46fb36b1727351e5c54b0ff5405c7390"
+  },
+  {
+   "name": "wrench",
+   "file": "wrench.svg",
+   "sha256": "118c21ce0a8e3ed27abfff25936485185b864c0050c6d435fed9748aaff79138"
+  },
+  {
+   "name": "x",
+   "file": "x.svg",
+   "sha256": "ffce86dfb4b38ff475f3b79e354d255eab7bc90a491f29e63444cff8e2c37223"
+  }
+ ]
+}

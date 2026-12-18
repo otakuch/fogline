@@ -1,0 +1,18 @@
+ENGINE LOADED object object function
+PASS own defense resources exposed
+PASS no hidden initial defense data
+PASS complete humanitarian manifest
+PASS authorization requires confirmation
+PASS unconfirmed authorization rejected
+PASS natural end
+PASS manifest conservation
+PASS loss threshold invariant
+PASS threshold exactly once
+PASS no tactical orders after mission
+PASS no command after end
+PASS confirmed defense authorization sent
+PASS authorization became active in simulation
+PASS real detected aerial contacts sampled
+PASS original attempts and stock consumption observed
+OUTCOME {"country":"FR","seed":103,"policy":"defense","auth":2,"strict":0,"decisions":8,"alerts":8,"peakTracks":3,"uniqueTracks":17,"engagements":11,"intercepted":11,"stockDrops":11,"pendingSeen":false,"authorizedSeen":true,"score":774,"success":true,"objectives":4,"totalObjectives":5,"arrived":6,"lost":0,"sheltered":0,"tension":0,"unitsLost":0,"threshold":false}
+RESULT 15/15

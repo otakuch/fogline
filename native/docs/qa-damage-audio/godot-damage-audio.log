@@ -1,0 +1,18 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS intact hull displayed
+PASS no historical sounds
+PASS actual damage DTO displayed
+PASS three real hit events dispatch three cues
+PASS damage markers at known unit position
+PASS duplicate snapshot silent
+PASS pause stops combat audio
+PASS resume does not replay damage
+PASS reduced motion hides markers
+PASS reconnect ignores past damage
+PASS public engine weapon events dispatch original SFX
+PASS no duplicate weapon audio
+PASS combat volume mutes all voices
+PASS new weapon cue after unmute
+PASS bounded audio voice pool
+RESULT 15/15

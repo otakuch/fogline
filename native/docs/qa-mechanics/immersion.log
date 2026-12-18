@@ -1,0 +1,12 @@
+ENGINE LOADED object object function
+PASS fresh session contains no past events
+PASS no upcoming weather disclosed
+PASS original mission natural victory
+PASS six ships arrived
+PASS public event positions verified against engine emission
+PASS actual public event and preceding snapshot captured for render tests
+SKIP seed contains no scheduled weather incident; see controlled fixture in test-mechanics-v090.cjs
+PASS bounded event list
+PASS same seed new session resets event history
+OUTCOME {"score":816,"arrived":6,"observed":12,"weather":false,"fixture":true}
+RESULT 8/8

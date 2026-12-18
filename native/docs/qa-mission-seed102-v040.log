@@ -1,0 +1,20 @@
+ENGINE LOADED object object function
+PASS FR independent seed
+PASS FR no score revealed at start
+PASS FR no hidden cause or zone DTO
+PASS FR actual incident(s) observed
+PASS FR natural end
+PASS FR manifest conserved
+PASS FR threshold exactly once if met
+PASS FR cannot command after end
+OUTCOME {"country":"FR","seed":102,"time":930.0166666661495,"observed":9,"decision":7,"ack":9,"riskChecks":0,"score":550,"verdict":"Défaite lucide","success":false,"convoy":{"state":"arrived","total":6,"arrived":4,"sheltered":0,"lost":2,"afloat":0,"thresholdTriggered":false,"escorts":0}}
+PASS US independent seed
+PASS US no score revealed at start
+PASS US no hidden cause or zone DTO
+PASS US actual incident(s) observed
+PASS US natural end
+PASS US manifest conserved
+PASS US threshold exactly once if met
+PASS US cannot command after end
+OUTCOME {"country":"US","seed":102,"time":930.0166666661495,"observed":9,"decision":7,"ack":9,"riskChecks":0,"score":550,"verdict":"Défaite lucide","success":false,"convoy":{"state":"arrived","total":6,"arrived":4,"sheltered":0,"lost":2,"afloat":0,"thresholdTriggered":false,"escorts":0}}
+RESULT 16/16

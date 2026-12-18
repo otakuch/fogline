@@ -1,0 +1,34 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS HTTP live snapshot + terrain
+PASS initial actual crisis modal
+PASS independent pause causes visible
+PASS crisis action UI round trip
+PASS crisis acknowledgement UI round trip
+PASS player pause preserved after modal
+PASS real national escort selected
+PASS correct national 3D profile
+PASS convoy 3D profile
+PASS public aircraft 3D profile
+PASS real convoy controls and route
+PASS convoy escort command round trip
+PASS real owned unit roster
+PASS real convoy tracks
+PASS scene entities from public engine data
+PASS engine coastline mesh
+PASS actual sensor geometry
+PASS missing confidence not fabricated
+PASS real objective shown
+PASS F1 preserves actual unit
+PASS F2 preserves actual unit
+PASS F3 preserves actual unit
+PASS F4 preserves actual unit
+PASS F4 high detail selected vessel
+PASS native selection round trip
+PASS correct patrol model
+PASS selection restored
+PASS native resume advances original engine
+PASS original engine moves native unit
+PASS native pause round trip
+PASS paused real scene clears wake
+RESULT 31/31

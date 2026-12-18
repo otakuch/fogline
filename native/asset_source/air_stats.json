@@ -1,0 +1,92 @@
+[
+  {
+    "profile": "atl2",
+    "detail": 0,
+    "triangles": 568,
+    "bytes": 31660
+  },
+  {
+    "profile": "atl2",
+    "detail": 1,
+    "triangles": 2324,
+    "bytes": 84684
+  },
+  {
+    "profile": "atl2",
+    "detail": 2,
+    "triangles": 4148,
+    "bytes": 128704
+  },
+  {
+    "profile": "p8",
+    "detail": 0,
+    "triangles": 248,
+    "bytes": 13740
+  },
+  {
+    "profile": "p8",
+    "detail": 1,
+    "triangles": 2100,
+    "bytes": 70124
+  },
+  {
+    "profile": "p8",
+    "detail": 2,
+    "triangles": 3924,
+    "bytes": 114132
+  },
+  {
+    "profile": "guet",
+    "detail": 0,
+    "triangles": 436,
+    "bytes": 25840
+  },
+  {
+    "profile": "guet",
+    "detail": 1,
+    "triangles": 2016,
+    "bytes": 73400
+  },
+  {
+    "profile": "guet",
+    "detail": 2,
+    "triangles": 3536,
+    "bytes": 110088
+  },
+  {
+    "profile": "e2d",
+    "detail": 0,
+    "triangles": 436,
+    "bytes": 25808
+  },
+  {
+    "profile": "e2d",
+    "detail": 1,
+    "triangles": 2016,
+    "bytes": 73368
+  },
+  {
+    "profile": "e2d",
+    "detail": 2,
+    "triangles": 3536,
+    "bytes": 110052
+  },
+  {
+    "profile": "helo",
+    "detail": 0,
+    "triangles": 228,
+    "bytes": 16828
+  },
+  {
+    "profile": "helo",
+    "detail": 1,
+    "triangles": 636,
+    "bytes": 29292
+  },
+  {
+    "profile": "helo",
+    "detail": 2,
+    "triangles": 1244,
+    "bytes": 43952
+  }
+]

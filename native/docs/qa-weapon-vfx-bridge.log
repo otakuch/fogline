@@ -1,0 +1,9 @@
+ENGINE LOADED object object function
+PASS new session empty
+PASS only owned launch/result fixture events accepted
+PASS two real adapter families
+PASS no false or hidden impact outcome
+PASS public DTO allowlist
+PASS fixture event cannot create a simulated projectile
+PASS same seed new session resets stream
+RESULT 7/7

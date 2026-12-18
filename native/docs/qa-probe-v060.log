@@ -1,0 +1,51 @@
+ENGINE LOADED object object function
+ALERT 0 Service dégradé : Satellite [
+  [ 'repli', true, false ],
+  [ 'tech', true, false ],
+  [ 'locate', true, false ]
+]
+ACTION repli { ok: true, reason: 'transmitted_to_engine' }
+ALERT 60 Vidéo virale [
+  [ 'osint', true, false ],
+  [ 'partner', true, false ],
+  [ 'refute', true, false ],
+  [ 'facts', true, false ]
+]
+ACTION facts { ok: true, reason: 'transmitted_to_engine' }
+ALERT 150 Contact signalé par un pêcheur [
+  [ 'osint', true, false ],
+  [ 'visual', true, false ],
+  [ 'partner', true, false ],
+  [ 'stand', true, false ],
+  [ 'respond', true, false ]
+]
+ACTION stand { ok: true, reason: 'transmitted_to_engine' }
+ALERT 240 Essaim de drones [ [ 'auth', true, false ], [ 'strict', true, false ] ]
+ACTION auth { ok: true, reason: 'transmitted_to_engine' }
+ALERT 360 Alerte radar à confirmer [
+  [ 'osint', true, false ],
+  [ 'visual', true, false ],
+  [ 'partner', true, false ],
+  [ 'stand', true, false ],
+  [ 'respond', true, false ]
+]
+ACTION stand { ok: true, reason: 'transmitted_to_engine' }
+ALERT 540 Accès au port refusé [
+  [ 'osint', true, false ],
+  [ 'partner', true, false ],
+  [ 'wait', true, false ],
+  [ 'nego', true, false ],
+  [ 'divert', true, false ]
+]
+ACTION wait { ok: true, reason: 'transmitted_to_engine' }
+ALERT 630 Essaim de drones [ [ 'auth', true, false ], [ 'strict', true, false ] ]
+ACTION auth { ok: true, reason: 'transmitted_to_engine' }
+ALERT 750 Alarme automatique de sécurité [
+  [ 'osint', true, false ],
+  [ 'visual', true, false ],
+  [ 'partner', true, false ],
+  [ 'stand', true, false ],
+  [ 'respond', true, false ]
+]
+ACTION stand { ok: true, reason: 'transmitted_to_engine' }
+OUTCOME {"debrief":{"verdict":"Victoire cohérente","description":"Mission réussie et confiance préservée.","score":816,"stars":4,"success":true,"objectivesDone":6,"objectivesTotal":6,"axes":{"classification":85,"decisions":84,"coordination":0,"mission":100},"losses":0,"unitsLost":0},"convoy":{"state":"arrived","total":6,"arrived":6,"sheltered":0,"lost":0,"afloat":0,"thresholdTriggered":false,"escorts":0},"objectives":[{"name":"Essentiel · Amener le convoi humanitaire à bon port","essential":true,"state":1,"progress":0},{"name":"Tenir une vague d’essaim","essential":false,"state":1,"progress":0},{"name":"Garder le seuil à 3 ou plus","essential":false,"state":1,"progress":0},{"name":"Régler l’accès au port","essential":false,"state":1,"progress":0},{"name":"Infrastructures à 60 % à la fin","essential":false,"state":1,"progress":0},{"name":"Identifier 3 contacts sans transpondeur","essential":false,"state":1,"progress":0}]}

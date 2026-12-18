@@ -1,0 +1,20 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS real local HTTP connection
+PASS selected own defense stock displayed
+PASS first click asks confirmation
+PASS before confirmation authority not granted
+PASS confirmed order enters original authority delay
+PASS first click asks confirmation
+PASS before confirmation authority not granted
+PASS confirmed order enters original authority delay
+PASS original engine reaches natural end through HTTP
+PASS confirmed authorization actions in real UI
+PASS genuine interception event displayed
+PASS actual detected aerial track displayed
+PASS real debrief shown automatically
+PASS original engine declares victory
+PASS all six convoy ships arrived
+PASS orders disabled after end
+OUTCOME {"convoy":{"afloat":0.0,"arrived":6.0,"escorts":0.0,"hold":false,"lost":0.0,"peopleLost":0.0,"rescued":0.0,"sheltered":0.0,"ships":[{"health":100.0,"id":"HV-1","name":"Navire d’aide 1","state":"arrived"},{"health":100.0,"id":"HV-2","name":"Navire d’aide 2","state":"arrived"},{"health":100.0,"id":"HV-3","name":"Navire d’aide 3","state":"arrived"},{"health":100.0,"id":"HV-4","name":"Navire d’aide 4","state":"arrived"},{"health":60.0,"id":"HV-5","name":"Navire d’aide 5","state":"arrived"},{"health":60.0,"id":"HV-6","name":"Navire d’aide 6","state":"arrived"}],"state":"arrived","thresholdTriggered":false,"total":6.0,"wait":true},"country":"FR","debrief":{"axes":{"classification":75.0,"coordination":0.0,"decisions":64.0,"mission":88.0},"description":"Mission réussie et confiance préservée.","losses":0.0,"objectivesDone":5.0,"objectivesTotal":6.0,"score":736.0,"stars":3.0,"success":true,"unitsLost":0.0,"verdict":"Victoire cohérente"},"encountered":8,"seed":101.0,"time":930.01666666615}
+RESULT 16/16

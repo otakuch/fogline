@@ -1,0 +1,985 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "real.sm2_vls_01.near",
+      "label": "SM-2 · lancement vertical A · proximité",
+      "file": "audio/armes/sm2_vls_01_near.wav",
+      "representations": [
+        {
+          "file": "audio/armes/sm2_vls_01_near.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "0c9905884c8d83ceffd5abaf0d0fb45f0ec590d898ce56ef61f9e7d272ce665e"
+        },
+        {
+          "file": "audio/armes/sm2_vls_01_near.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "a2750ec5953af71e70be60efe23f55d8b9d775160dae8ac498fcb1643613978d"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 3.8,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "edited_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "sm2_vls",
+      "perspective": "near",
+      "sourceId": "836213",
+      "sourceInSeconds": 2.79,
+      "sourceOutSeconds": 6.59,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "882a2ef7ee0cb8503425c77971c3aaa81160c70715eeb33e7afd2198bb87f19b",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": -0.0605,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": null,
+        "distanceGainDb": 0,
+        "distanceBoundaryFadeInMs": 0,
+        "distanceBoundaryFadeOutMs": 0
+      }
+    },
+    {
+      "id": "real.sm2_vls_01.far",
+      "label": "SM-2 · lancement vertical A · éloigné traité",
+      "file": "audio/armes/sm2_vls_01_far.wav",
+      "representations": [
+        {
+          "file": "audio/armes/sm2_vls_01_far.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "84280e6e59ac6f0e8c3fb0c38de660ef609330e76fd6a5d55d7a365118f9b67f"
+        },
+        {
+          "file": "audio/armes/sm2_vls_01_far.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "34622326c9522376c6731e6d09b1b4bb3955a51cd615dc742a5a1add157ae40c"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 3.8,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "distance_processed_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "sm2_vls",
+      "perspective": "far",
+      "sourceId": "836213",
+      "sourceInSeconds": 2.79,
+      "sourceOutSeconds": 6.59,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "07a03ef8ba5fa17e1186a935a201027edf1db6ce4edcfea844fcc5d1088223ef",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": -0.0605,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": 1800,
+        "distanceGainDb": -12,
+        "distanceBoundaryFadeInMs": 3,
+        "distanceBoundaryFadeOutMs": 10
+      }
+    },
+    {
+      "id": "real.sm2_vls_02.near",
+      "label": "SM-2 · lancement vertical B · proximité",
+      "file": "audio/armes/sm2_vls_02_near.wav",
+      "representations": [
+        {
+          "file": "audio/armes/sm2_vls_02_near.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "efe2fdb0979ff561181577103b365289931893dab7cce816efbd91bf3e3797df"
+        },
+        {
+          "file": "audio/armes/sm2_vls_02_near.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "2aa5ed1637478cc640dfea5e016a12f011467ea69f6a2b67770ca0322828c145"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 3.8,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "edited_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "sm2_vls",
+      "perspective": "near",
+      "sourceId": "836213",
+      "sourceInSeconds": 14.695,
+      "sourceOutSeconds": 18.495,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "7f31e68b0b04916a86936f323dd9b73a333f95032f9c1a1ecbb94f030eb7967a",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 0.8941,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": null,
+        "distanceGainDb": 0,
+        "distanceBoundaryFadeInMs": 0,
+        "distanceBoundaryFadeOutMs": 0
+      }
+    },
+    {
+      "id": "real.sm2_vls_02.far",
+      "label": "SM-2 · lancement vertical B · éloigné traité",
+      "file": "audio/armes/sm2_vls_02_far.wav",
+      "representations": [
+        {
+          "file": "audio/armes/sm2_vls_02_far.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "d5909c06d633e46b0ae53a0f6d2bd00d064938b54554883e4ce22c940c62c4d2"
+        },
+        {
+          "file": "audio/armes/sm2_vls_02_far.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "0ffdaece13ab354c378339f7efa8ab13da486f58644f2fe6950cb0d052754068"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 3.8,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "distance_processed_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "sm2_vls",
+      "perspective": "far",
+      "sourceId": "836213",
+      "sourceInSeconds": 14.695,
+      "sourceOutSeconds": 18.495,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "e1a38a8f10ac86159b72af11a01af1a87849ce7533019021bcaf7c073c931beb",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 0.8941,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": 1800,
+        "distanceGainDb": -12,
+        "distanceBoundaryFadeInMs": 3,
+        "distanceBoundaryFadeOutMs": 10
+      }
+    },
+    {
+      "id": "real.patriot_01.near",
+      "label": "Patriot · lancement A · proximité",
+      "file": "audio/armes/patriot_01_near.wav",
+      "representations": [
+        {
+          "file": "audio/armes/patriot_01_near.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "7445438b8529327f9c357083adcd6ae4fd5df8c235272e6ee4d83c7284e6968c"
+        },
+        {
+          "file": "audio/armes/patriot_01_near.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "a894257a94c40eef453319b91120d6c4450e1a5367f501e76dd992a4fbba9159"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 5.5,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "edited_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "patriot",
+      "perspective": "near",
+      "sourceId": "902897",
+      "sourceInSeconds": 2.81,
+      "sourceOutSeconds": 8.31,
+      "audibleOnsetOffsetSecondsApprox": 0.035,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "635e37024c8ad80e4b9d12633dc8aea80f3778cb181d2f8145818f4fe1ab0f1a",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": -3.6635,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": null,
+        "distanceGainDb": 0,
+        "distanceBoundaryFadeInMs": 0,
+        "distanceBoundaryFadeOutMs": 0
+      }
+    },
+    {
+      "id": "real.patriot_01.far",
+      "label": "Patriot · lancement A · éloigné traité",
+      "file": "audio/armes/patriot_01_far.wav",
+      "representations": [
+        {
+          "file": "audio/armes/patriot_01_far.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "3e180ec892843cccc75b7519f7badb7cc2ef00ca8df7567f74d28d62eda6319f"
+        },
+        {
+          "file": "audio/armes/patriot_01_far.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "e284b070bea1b08cb794d7c1d4eea673d3f0aa25c5e41b8b8263b6d79c6e0668"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 5.5,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "distance_processed_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "patriot",
+      "perspective": "far",
+      "sourceId": "902897",
+      "sourceInSeconds": 2.81,
+      "sourceOutSeconds": 8.31,
+      "audibleOnsetOffsetSecondsApprox": 0.035,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "aeca2817b329aabaed6518a80336b22b2420c0e8fd343eab519e3522eb1e1dcc",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": -3.6635,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": 1800,
+        "distanceGainDb": -12,
+        "distanceBoundaryFadeInMs": 3,
+        "distanceBoundaryFadeOutMs": 10
+      }
+    },
+    {
+      "id": "real.patriot_02.near",
+      "label": "Patriot · lancement B · proximité",
+      "file": "audio/armes/patriot_02_near.wav",
+      "representations": [
+        {
+          "file": "audio/armes/patriot_02_near.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "9da1854e6006f73266375fde40e51dbbafe821af23e573e5460baf3cbf7e9602"
+        },
+        {
+          "file": "audio/armes/patriot_02_near.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "adbc07b64491a9a6ab4054f979f835d6b83919da4973b0d1bf873436c34bac42"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 5.5,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "edited_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "patriot",
+      "perspective": "near",
+      "sourceId": "902897",
+      "sourceInSeconds": 22.61,
+      "sourceOutSeconds": 28.11,
+      "audibleOnsetOffsetSecondsApprox": 0.035,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "243f5b54022c1df3a1d6d6fd300534e1003dd51438766c4503a76cab0973c2c3",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": -5.3894,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": null,
+        "distanceGainDb": 0,
+        "distanceBoundaryFadeInMs": 0,
+        "distanceBoundaryFadeOutMs": 0
+      }
+    },
+    {
+      "id": "real.patriot_02.far",
+      "label": "Patriot · lancement B · éloigné traité",
+      "file": "audio/armes/patriot_02_far.wav",
+      "representations": [
+        {
+          "file": "audio/armes/patriot_02_far.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "a32cb066663126785ef097a15a3a8b383cb45539eb53268a70e490a86dfb801a"
+        },
+        {
+          "file": "audio/armes/patriot_02_far.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "edf0ece82b4e9d4a6bc40a3c73aec06b53529e061bae802a02589a797396992a"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 5.5,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "distance_processed_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "patriot",
+      "perspective": "far",
+      "sourceId": "902897",
+      "sourceInSeconds": 22.61,
+      "sourceOutSeconds": 28.11,
+      "audibleOnsetOffsetSecondsApprox": 0.035,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "0400bcdf9245662efecdf9208f5792c53d20bd894096d7a22d3667ce2fab2787",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": -5.3894,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": 1800,
+        "distanceGainDb": -12,
+        "distanceBoundaryFadeInMs": 3,
+        "distanceBoundaryFadeOutMs": 10
+      }
+    },
+    {
+      "id": "real.mk45_127mm_01.near",
+      "label": "Mk 45 · tir de 127 mm A · proximité",
+      "file": "audio/armes/mk45_127mm_01_near.wav",
+      "representations": [
+        {
+          "file": "audio/armes/mk45_127mm_01_near.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "392357b832b19c020d0577b8159770ed4b6f8f3a8688213fbed4276d7ebb74c5"
+        },
+        {
+          "file": "audio/armes/mk45_127mm_01_near.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "a05fa6015fc159c576783f0add9c1b0402e9446f3fb72d35d0f3432b1e272d3f"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 2.0,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "edited_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "mk45_127mm",
+      "perspective": "near",
+      "sourceId": "937504",
+      "sourceInSeconds": 7.595,
+      "sourceOutSeconds": 9.595,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "7b60390c1384d8cbfed43c5be9e9f4d1cd0d2b9596924182118e5ba1761af4e5",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 3.0509,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": null,
+        "distanceGainDb": 0,
+        "distanceBoundaryFadeInMs": 0,
+        "distanceBoundaryFadeOutMs": 0
+      }
+    },
+    {
+      "id": "real.mk45_127mm_01.far",
+      "label": "Mk 45 · tir de 127 mm A · éloigné traité",
+      "file": "audio/armes/mk45_127mm_01_far.wav",
+      "representations": [
+        {
+          "file": "audio/armes/mk45_127mm_01_far.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "896e3c7b6f56ea6b0ed66db77b4686733ac54d653cadb65511c4f3586960f100"
+        },
+        {
+          "file": "audio/armes/mk45_127mm_01_far.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "26f91553fd1ad0d08f7dc78da8c25d4efcf71cd45b817891682080acd43611e5"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 2.0,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "distance_processed_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "mk45_127mm",
+      "perspective": "far",
+      "sourceId": "937504",
+      "sourceInSeconds": 7.595,
+      "sourceOutSeconds": 9.595,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "49b6973f31e732f01a6cfde4c79504339a2cc374b8146ea62b60d0c5f2f0eb0b",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 3.0509,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": 1800,
+        "distanceGainDb": -12,
+        "distanceBoundaryFadeInMs": 3,
+        "distanceBoundaryFadeOutMs": 10
+      }
+    },
+    {
+      "id": "real.mk45_127mm_02.near",
+      "label": "Mk 45 · tir de 127 mm B · proximité",
+      "file": "audio/armes/mk45_127mm_02_near.wav",
+      "representations": [
+        {
+          "file": "audio/armes/mk45_127mm_02_near.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "2d1426a394860a3db7a3a8a666fb2a9d0ab07a2bcb117c8c28168c38e2f0e9fe"
+        },
+        {
+          "file": "audio/armes/mk45_127mm_02_near.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "a7b11cc2fc0a7052a906ed154147d14e34c9db27b7db407132f3cc906ee8b2cd"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 2.0,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "edited_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "mk45_127mm",
+      "perspective": "near",
+      "sourceId": "937504",
+      "sourceInSeconds": 11.02,
+      "sourceOutSeconds": 13.02,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "87aa58ab1e4907f50bb7a67682b9aebeaa1b6bf15a00453091b4bbd9a8966668",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 2.6437,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": null,
+        "distanceGainDb": 0,
+        "distanceBoundaryFadeInMs": 0,
+        "distanceBoundaryFadeOutMs": 0
+      }
+    },
+    {
+      "id": "real.mk45_127mm_02.far",
+      "label": "Mk 45 · tir de 127 mm B · éloigné traité",
+      "file": "audio/armes/mk45_127mm_02_far.wav",
+      "representations": [
+        {
+          "file": "audio/armes/mk45_127mm_02_far.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "35ead632b0d693f3571c69fb3d09d28886552344d2f92b132ef931e6d972d5bc"
+        },
+        {
+          "file": "audio/armes/mk45_127mm_02_far.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "704d53f1ed78093933f89e444641c4c895a0af1eaccb86a46fb0ea8e4b6c8865"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 2.0,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "distance_processed_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "mk45_127mm",
+      "perspective": "far",
+      "sourceId": "937504",
+      "sourceInSeconds": 11.02,
+      "sourceOutSeconds": 13.02,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "e7ddb3311f18d008ded0813a8585b62331a824e8e62f755ec42e62f7234e5041",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 2.6437,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": 1800,
+        "distanceGainDb": -12,
+        "distanceBoundaryFadeInMs": 3,
+        "distanceBoundaryFadeOutMs": 10
+      }
+    },
+    {
+      "id": "real.mk38_25mm_01.near",
+      "label": "Mk 38 · tir de 25 mm A · proximité",
+      "file": "audio/armes/mk38_25mm_01_near.wav",
+      "representations": [
+        {
+          "file": "audio/armes/mk38_25mm_01_near.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "f193157ce924fbaeff185b036862f2245070d8c3b97b6d37220aa9195a00a220"
+        },
+        {
+          "file": "audio/armes/mk38_25mm_01_near.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "99806b41504ad0f3f2036e0de8efa2f6e4576f53e92533a16ab148ff6d2768d3"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 1.1,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "edited_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "mk38_25mm",
+      "perspective": "near",
+      "sourceId": "395322",
+      "sourceInSeconds": 8.175,
+      "sourceOutSeconds": 9.275,
+      "audibleOnsetOffsetSecondsApprox": 0.025,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "6caf1815cbca70dd4facc45ced4f98484fa69838ff9f1bbb1b33ad08c4c57afc",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 2.3697,
+        "fadeInMs": 3,
+        "fadeOutMs": 198,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": null,
+        "distanceGainDb": 0,
+        "distanceBoundaryFadeInMs": 0,
+        "distanceBoundaryFadeOutMs": 0
+      }
+    },
+    {
+      "id": "real.mk38_25mm_01.far",
+      "label": "Mk 38 · tir de 25 mm A · éloigné traité",
+      "file": "audio/armes/mk38_25mm_01_far.wav",
+      "representations": [
+        {
+          "file": "audio/armes/mk38_25mm_01_far.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "76e1aafa38a3f57f15d2c5c4e841b0a0ff34595ad1302a50954723d543673069"
+        },
+        {
+          "file": "audio/armes/mk38_25mm_01_far.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "490f7ca06e7d41cc230be216064b432ae76f708a25cab425511079264ae9cd0b"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 1.1,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "distance_processed_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "mk38_25mm",
+      "perspective": "far",
+      "sourceId": "395322",
+      "sourceInSeconds": 8.175,
+      "sourceOutSeconds": 9.275,
+      "audibleOnsetOffsetSecondsApprox": 0.025,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "b432a0bd0df2b694d83227559ee93120a75e4e6d97cc57abe3611001202e3603",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 2.3697,
+        "fadeInMs": 3,
+        "fadeOutMs": 198,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": 1800,
+        "distanceGainDb": -12,
+        "distanceBoundaryFadeInMs": 3,
+        "distanceBoundaryFadeOutMs": 10
+      }
+    },
+    {
+      "id": "real.mk38_25mm_02.near",
+      "label": "Mk 38 · tir de 25 mm B · proximité",
+      "file": "audio/armes/mk38_25mm_02_near.wav",
+      "representations": [
+        {
+          "file": "audio/armes/mk38_25mm_02_near.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "52ccd06799a220cccf9ff9cd70e5794bd8b5a8d2550b06065f9a329b3c3b182d"
+        },
+        {
+          "file": "audio/armes/mk38_25mm_02_near.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "b91017698edcade7db88aa265917bf9ce9388cf975ec8d50271f171ffa1c4cb7"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 1.1,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "edited_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "mk38_25mm",
+      "perspective": "near",
+      "sourceId": "395322",
+      "sourceInSeconds": 10.94,
+      "sourceOutSeconds": 12.04,
+      "audibleOnsetOffsetSecondsApprox": 0.025,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "0024ae66f8a3abc0f76a55087a1145b0129cde3d69f07243a6115e671384dfdb",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 2.4181,
+        "fadeInMs": 3,
+        "fadeOutMs": 198,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": null,
+        "distanceGainDb": 0,
+        "distanceBoundaryFadeInMs": 0,
+        "distanceBoundaryFadeOutMs": 0
+      }
+    },
+    {
+      "id": "real.mk38_25mm_02.far",
+      "label": "Mk 38 · tir de 25 mm B · éloigné traité",
+      "file": "audio/armes/mk38_25mm_02_far.wav",
+      "representations": [
+        {
+          "file": "audio/armes/mk38_25mm_02_far.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "62f5216aaa184ccd572f4dc36faeadba7e8b78b7f6675edd1031f29929c2242d"
+        },
+        {
+          "file": "audio/armes/mk38_25mm_02_far.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "8f71dd72e379586370dd972eb056b5420416e1eda33bb5166832d375d351e4cb"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 1.1,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "distance_processed_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "mk38_25mm",
+      "perspective": "far",
+      "sourceId": "395322",
+      "sourceInSeconds": 10.94,
+      "sourceOutSeconds": 12.04,
+      "audibleOnsetOffsetSecondsApprox": 0.025,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "0e1e40f4cbf0e959a2cb59d2ea7594cc84afd4c5316a0d8cda14849dd9d7ba6b",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 2.4181,
+        "fadeInMs": 3,
+        "fadeOutMs": 198,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": 1800,
+        "distanceGainDb": -12,
+        "distanceBoundaryFadeInMs": 3,
+        "distanceBoundaryFadeOutMs": 10
+      }
+    },
+    {
+      "id": "real.phalanx_ciws_01.near",
+      "label": "Phalanx CIWS · rafale A · proximité",
+      "file": "audio/armes/phalanx_ciws_01_near.wav",
+      "representations": [
+        {
+          "file": "audio/armes/phalanx_ciws_01_near.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "209c80d3221c3f223d438c648e8529875349cb557bda6e987263b6a4257857e2"
+        },
+        {
+          "file": "audio/armes/phalanx_ciws_01_near.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "5fa65576912f2ea1331e19b3012b3889c5db36a9451536a93777dd9d815390e4"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 1.8,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "edited_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "phalanx_ciws",
+      "perspective": "near",
+      "sourceId": "462336",
+      "sourceInSeconds": 8.125,
+      "sourceOutSeconds": 9.925,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "e54438e3f8a6c6ec7231805deef5545a0e15290579ecbf6344e047a7d5410173",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 16.1868,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": null,
+        "distanceGainDb": 0,
+        "distanceBoundaryFadeInMs": 0,
+        "distanceBoundaryFadeOutMs": 0
+      }
+    },
+    {
+      "id": "real.phalanx_ciws_01.far",
+      "label": "Phalanx CIWS · rafale A · éloigné traité",
+      "file": "audio/armes/phalanx_ciws_01_far.wav",
+      "representations": [
+        {
+          "file": "audio/armes/phalanx_ciws_01_far.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "838d6c16afe60cebe66a10890e109bc3b129d71e5921cb876619ce374765ada1"
+        },
+        {
+          "file": "audio/armes/phalanx_ciws_01_far.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "db9100776a06918bc2538c42386b2c629f68018691f69534559e51dae35de353"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 1.8,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "distance_processed_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "phalanx_ciws",
+      "perspective": "far",
+      "sourceId": "462336",
+      "sourceInSeconds": 8.125,
+      "sourceOutSeconds": 9.925,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "b39c7dc1c46bc73ca6c0e915099418b0c7dcb696b9359eb5bb53d91b4caee9b9",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": 16.1868,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": 1800,
+        "distanceGainDb": -12,
+        "distanceBoundaryFadeInMs": 3,
+        "distanceBoundaryFadeOutMs": 10
+      }
+    },
+    {
+      "id": "real.phalanx_ciws_02.near",
+      "label": "Phalanx CIWS · rafale B · proximité",
+      "file": "audio/armes/phalanx_ciws_02_near.wav",
+      "representations": [
+        {
+          "file": "audio/armes/phalanx_ciws_02_near.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "e036f9d7c807c7ccdc1f084a77dfc3d533635039c737c98e43021a36ed2a4b10"
+        },
+        {
+          "file": "audio/armes/phalanx_ciws_02_near.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "addb0ff868214c492ca5ab5d20b63412f9b4f074cc07296d33d2d3932d710dd8"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 3.1,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "edited_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "phalanx_ciws",
+      "perspective": "near",
+      "sourceId": "462336",
+      "sourceInSeconds": 14.55,
+      "sourceOutSeconds": 17.65,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "247b22a49ce724b91633d67fc3479bd1f5284d0d563ba0210d603b1dd54a99d8",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": -0.2184,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": null,
+        "distanceGainDb": 0,
+        "distanceBoundaryFadeInMs": 0,
+        "distanceBoundaryFadeOutMs": 0
+      }
+    },
+    {
+      "id": "real.phalanx_ciws_02.far",
+      "label": "Phalanx CIWS · rafale B · éloigné traité",
+      "file": "audio/armes/phalanx_ciws_02_far.wav",
+      "representations": [
+        {
+          "file": "audio/armes/phalanx_ciws_02_far.ogg",
+          "mime": "audio/ogg; codecs=vorbis",
+          "sha256": "ca81a1b3ccffee3796d88261ac1b89f41a8c372e10ad4a389567b4b129b25074"
+        },
+        {
+          "file": "audio/armes/phalanx_ciws_02_far.mp3",
+          "mime": "audio/mpeg",
+          "sha256": "c39e2f4d5b6d3102cf312ed5ae57b140eecdf1a80c25e2197234a6a90b59de8c"
+        }
+      ],
+      "bus": "weapons",
+      "durationSeconds": 3.1,
+      "sampleRate": 48000,
+      "channels": 1,
+      "format": "PCM16_WAV",
+      "loop": false,
+      "trigger": null,
+      "origin": "distance_processed_real_field_recording",
+      "sourcePack": "armes_reelles_v1",
+      "kind": "weapon_effect",
+      "recordedWeaponProfile": "phalanx_ciws",
+      "perspective": "far",
+      "sourceId": "462336",
+      "sourceInSeconds": 14.55,
+      "sourceOutSeconds": 17.65,
+      "audibleOnsetOffsetSecondsApprox": 0.03,
+      "isCalibratedAcousticSignature": false,
+      "description": "Extrait de prise de son de terrain, recadré, filtré et ajusté en niveau pour le jeu.",
+      "sha256": "fda261df46ef62218650b9a12ec37ee17db96e7f5b13a30f04b7811262ef9c79",
+      "processing": {
+        "highPassHz": 90,
+        "lowPassHz": 14000,
+        "gainDb": -0.2184,
+        "fadeInMs": 3,
+        "fadeOutMs": 250,
+        "pitchShiftSemitones": 0,
+        "timeStretch": 1,
+        "distanceLowPassHz": 1800,
+        "distanceGainDb": -12,
+        "distanceBoundaryFadeInMs": 3,
+        "distanceBoundaryFadeOutMs": 10
+      }
+    }
+  ]
+}

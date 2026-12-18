@@ -14,6 +14,13 @@ def three_quiet(src):
     return src.replace(THREE_WARN, 'void 0,')  # la suite est une expression : « void 0, » garde la syntaxe valide
 b64 = lambda p: 'data:image/jpeg;base64,' + base64.b64encode(rd(p, 'rb')).decode()
 s = rd('src.html')
+# The PHARE browser adapter reuses the tested Native damage rules. Node is build-time only.
+import subprocess
+patcher = os.path.join(d, '../native/bridge/native-damage.cjs')
+code = "const m=require(process.argv[1]),fs=require('fs');let s=m.patch(fs.readFileSync(0,'utf8'));m.install(x=>{s=s.replace('/*__PHARE_WEB__*/',()=>x+'\\n/*__PHARE_WEB__*/')});process.stdout.write(s)"
+s = subprocess.run(['node','-e',code,patcher], input=s, text=True, capture_output=True, check=True).stdout
+assert s.count('/*__PHARE_WEB__*/') == 1
+s = s.replace('/*__PHARE_WEB__*/', rd('phare.js'))
 th = rd('th/theatres.json')
 for k in json.loads(th):
     if os.path.exists(os.path.join(d, f'th/{k}.jpg')): th = th.replace(f'__THIMG_{k}__', b64(f'th/{k}.jpg'))

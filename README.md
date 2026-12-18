@@ -8,6 +8,10 @@ A real-time strategy serious game for learning to decide under uncertainty, in h
 
 [Lire en français](#en-français)
 
+### v0.12.0 — Operation PHARE
+
+The browser home now offers **Operation PHARE**, a Gulf of Guinea rescue and convoy escort mission (France or United States, reference seed 101). Damage control, limited temporary repairs, naval assistance, escort and defensive combat use the simulation rules. The web edition reuses the Native damage logic but retains Alpha 2's browser interface and renderer. The experimental Godot desktop project is in [native/](native/README.md); it is not a browser export. [Web QA and limits](docs/phare-web-v012.md).
+
 ![FOGLINE home screen](docs/screenshots/en/01-home.png)
 
 ## The game
@@ -119,6 +123,10 @@ The project's own code is released under the MIT licence (see `LICENSE`). Third-
 ---
 
 ## En français
+
+### v0.12.0 — Opération PHARE
+
+Depuis l'accueil, choisir **Opération PHARE**, puis France ou États-Unis. Escorte humanitaire, incendie, voie d'eau, équipe de contrôle des avaries, réparations temporaires, secours naval et interceptions. La version web partage les règles d'avaries avec Native ; elle conserve son interface Alpha 2 et son moteur graphique web. Le projet Godot desktop reste dans [native/](native/README.md). [QA et limites web](docs/phare-web-v012.md).
 
 FOGLINE est un serious game de stratégie en temps réel pour apprendre à décider sous incertitude, dans la guerre hybride et la guerre cognitive. Vous commandez une petite force face à des crises fictives, sur des cartes réelles : vérifier d'abord, puis décider avant la fin du compte à rebours. La vérité n'arrive qu'au bilan.
 

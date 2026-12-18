@@ -1,0 +1,23 @@
+PASS original embedded Three.js r159 loaded
+PASS shared QHD
+PASS 4 shared camera settings
+PASS 3 shared density settings
+PASS equal warmup/measurement
+PASS finite XYZ surface
+PASS valid triangle indices
+PASS finite XYZ surface
+PASS valid triangle indices
+PASS finite XYZ surface
+PASS valid triangle indices
+PASS finite XYZ surface
+PASS valid triangle indices
+PASS finite XYZ surface
+PASS valid triangle indices
+PASS finite XYZ surface
+PASS valid triangle indices
+PASS finite XYZ surface
+PASS valid triangle indices
+PASS finite XYZ surface
+PASS valid triangle indices
+PASS fixture triangle count matches real exported GLB: 3312
+RESULT 22/22

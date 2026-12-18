@@ -1,0 +1,45 @@
+ENGINE LOADED object object function
+PASS FR impacts create both evolving incidents
+PASS FR one event per newly active incident
+PASS FR pause freezes all damage
+PASS FR no repair until hazards stabilize
+PASS FR unattended hazards grow and damage hull in actual advance
+PASS FR team assigned
+PASS FR one team cannot do two jobs
+PASS FR actual tick extinguishes flame
+PASS FR crew reassigned to flooding
+PASS FR flooding stabilized
+PASS FR repair initiated
+PASS FR material consumed once
+PASS FR duplicate repair refused
+PASS FR temporary repair capped; no hull healing
+PASS FR no repeated free repair
+PASS FR equipped sonar selectable
+PASS FR real active sonar emitted
+PASS FR cooldown enforced
+PASS FR no hidden echo information in sound event
+PASS FR session resets resource and events
+PASS US impacts create both evolving incidents
+PASS US one event per newly active incident
+PASS US pause freezes all damage
+PASS US no repair until hazards stabilize
+PASS US unattended hazards grow and damage hull in actual advance
+PASS US team assigned
+PASS US one team cannot do two jobs
+PASS US actual tick extinguishes flame
+PASS US crew reassigned to flooding
+PASS US flooding stabilized
+PASS US repair initiated
+PASS US material consumed once
+PASS US duplicate repair refused
+PASS US temporary repair capped; no hull healing
+PASS US no repeated free repair
+PASS US equipped sonar selectable
+PASS US real active sonar emitted
+PASS US cooldown enforced
+PASS US no hidden echo information in sound event
+PASS US session resets resource and events
+PASS untreated severe hazard can cause real original unit loss
+PASS hazard loss event emitted once
+PASS actual submarine selected
+RESULT 43/43

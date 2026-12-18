@@ -1,0 +1,35 @@
+ENGINE LOADED object object function
+{"id":1,"time":257.3500000000946,"family":"mer_air","stage":"launch","pid":"D-0401","unit":"FREMM-DA-1","point":{"x":630.911744907513,"y":469.2582144095326},"result":null}
+{"id":2,"time":257.3500000000946,"family":"mer_air","stage":"resolve","pid":"D-0401","unit":"FREMM-DA-1","point":{"x":625.3352174770935,"y":325.8185158118601},"result":"intercepted"}
+{"id":3,"time":259.50000000009265,"family":"mer_air","stage":"launch","pid":"D-0403","unit":"FREMM-DA-1","point":{"x":633.3216120801864,"y":470.10894179726154},"result":null}
+{"id":4,"time":259.50000000009265,"family":"mer_air","stage":"resolve","pid":"D-0403","unit":"FREMM-DA-1","point":{"x":572.7575669949133,"y":331.78702695015767},"result":"intercepted"}
+{"id":5,"time":260.6500000000916,"family":"canon","stage":"launch","pid":"D-0402","unit":"FREMM-DA-1","point":{"x":633.9345409456893,"y":470.3253169479443},"result":null}
+{"id":6,"time":260.6500000000916,"family":"canon","stage":"resolve","pid":"D-0402","unit":"FREMM-DA-1","point":{"x":696.289593477987,"y":520.0969774935526},"result":"intercepted"}
+{"id":7,"time":284.76666666673634,"family":"mer_air","stage":"launch","pid":"D-0405","unit":"FREMM-DA-1","point":{"x":663.0894746953543,"y":480.6175442165319},"result":null}
+{"id":8,"time":284.76666666673634,"family":"mer_air","stage":"resolve","pid":"D-0405","unit":"FREMM-DA-1","point":{"x":768.422361179805,"y":406.5065275373827},"result":"intercepted"}
+{"id":9,"time":285.3666666667358,"family":"mer_air","stage":"launch","pid":"D-0406","unit":"FREMM-DA-1","point":{"x":664.6498853249396,"y":481.16839783773753},"result":null}
+{"id":10,"time":285.3666666667358,"family":"mer_air","stage":"resolve","pid":"D-0406","unit":"FREMM-DA-1","point":{"x":652.4197032660735,"y":337.918596029578},"result":"intercepted"}
+{"id":11,"time":286.00000000006855,"family":"canon","stage":"launch","pid":"D-0404","unit":"FREMM-DA-1","point":{"x":664.6498853249396,"y":481.16839783773753},"result":null}
+{"id":12,"time":286.00000000006855,"family":"canon","stage":"resolve","pid":"D-0404","unit":"FREMM-DA-1","point":{"x":727.5896124165419,"y":528.6490161732883},"result":"intercepted"}
+segments [
+  [
+    258.000000000094,
+    [
+      'mer_air:launch',
+      'mer_air:resolve',
+      'canon:launch',
+      'canon:resolve'
+    ]
+  ],
+  [
+    282.0000000000722,
+    [
+      'mer_air:launch',
+      'mer_air:resolve',
+      'mer_air:launch',
+      'mer_air:resolve',
+      'canon:launch',
+      'canon:resolve'
+    ]
+  ]
+]

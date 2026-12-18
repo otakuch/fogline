@@ -1,0 +1,32 @@
+ENGINE LOADED object object function
+PASS FR ASW original mission
+PASS FR no initial submarine data
+PASS FR equipment from actual units
+PASS FR no hidden actions
+PASS FR crisis blocks order
+PASS FR aircraft selection
+PASS FR arbitrary action rejected
+PASS FR out-of-bounds rejected
+PASS FR active buoy order accepted
+PASS FR active buoy task in original engine
+PASS FR actual buoy inventory consumed
+PASS FR real simulation progressed
+OUTCOME {"country":"FR","steps":34201,"echo":true,"observations":8,"over":true,"time":570.0166666664769}
+PASS US ASW original mission
+PASS US no initial submarine data
+PASS US equipment from actual units
+PASS US no hidden actions
+PASS US crisis blocks order
+PASS US aircraft selection
+PASS US arbitrary action rejected
+PASS US out-of-bounds rejected
+PASS US active buoy order accepted
+PASS US active buoy task in original engine
+PASS US actual buoy inventory consumed
+PASS US real simulation progressed
+OUTCOME {"country":"US","steps":34201,"echo":true,"observations":8,"over":true,"time":570.0166666664769}
+PASS fixture threshold 0.899
+PASS fixture threshold 0.9
+PASS fixture threshold 0.901
+PASS fixture hidden contact cannot be targeted
+RESULT 28/28

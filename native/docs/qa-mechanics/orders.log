@@ -1,0 +1,9 @@
+ENGINE LOADED object object function
+PASS select own frigate
+PASS patrol order received
+PASS original patrol route installed
+PASS select submarine
+PASS engine offers depth change
+PASS depth order transmitted
+PASS arbitrary attack not allowed
+RESULT 7/7

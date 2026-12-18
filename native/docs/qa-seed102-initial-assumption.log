@@ -1,0 +1,24 @@
+ENGINE LOADED object object function
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: FR public alert present at start
+    at check (/workspace/scratch/7fcdcedbe2e0/FOGLINE-Native-Mission/bridge/test-mission.cjs:3:40)
+    at Object.<anonymous> (/workspace/scratch/7fcdcedbe2e0/FOGLINE-Native-Mission/bridge/test-mission.cjs:7:2)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

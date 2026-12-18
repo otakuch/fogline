@@ -1,0 +1,32 @@
+ENGINE LOADED object object function
+PASS FR starts intact
+PASS FR first hit damages hull and propulsion
+PASS FR actual engine movement factor reduced
+PASS FR unrelated systems unaffected
+PASS FR second hit damages sensors
+PASS FR actual engine sensor range reduced
+PASS FR actual passive sonar range reduced
+PASS FR ship survives with defence disabled
+PASS FR stock preserved, defence range unavailable
+PASS FR combat predicate disabled
+PASS FR own public events only
+PASS FR original pause preserved
+PASS FR real automatic resolver preserves disabled stock, consumes intact stock
+PASS FR original destruction preserved
+PASS FR new session independent
+PASS US starts intact
+PASS US first hit damages hull and propulsion
+PASS US actual engine movement factor reduced
+PASS US unrelated systems unaffected
+PASS US second hit damages sensors
+PASS US actual engine sensor range reduced
+PASS US actual passive sonar range reduced
+PASS US ship survives with defence disabled
+PASS US stock preserved, defence range unavailable
+PASS US combat predicate disabled
+PASS US own public events only
+PASS US original pause preserved
+PASS US real automatic resolver preserves disabled stock, consumes intact stock
+PASS US original destruction preserved
+PASS US new session independent
+RESULT 30/30

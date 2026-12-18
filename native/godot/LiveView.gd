@@ -1,0 +1,707 @@
+extends "res://CameraUI.gd"
+## Read-only public snapshots; movement/pause/select are sent back to Alpha 2.
+const CrisisConsole = preload("res://CrisisConsole.gd")
+const NavalVisual = preload("res://NavalVisual.gd")
+const PublicFeedback = preload("res://PublicFeedback.gd")
+var feedback: Node3D
+var weapon_fx: Node3D
+var combat_feedback: Node3D
+var ship_damage_fx: Node3D
+var radio_status: Label
+var weather_value := 0.0
+const BASE_URL = "http://127.0.0.1:8765"
+var snapshot_request: HTTPRequest
+var terrain_request: HTTPRequest
+var command_request: HTTPRequest
+var poll_timer: Timer
+var models: Dictionary = {}
+var unit_markers: Dictionary = {}
+var selector: OptionButton
+var move_button: Button
+var connection_label: Label
+var objective_label: Label
+var last_snapshot: Dictionary = {}
+var terrain_root: Node3D
+var terrain_loaded := false
+var move_pending := false
+var pending_order := "move"
+var order_selector: OptionButton
+var order_button: Button
+var stock_label: Label
+var defense_label: Label
+var defense_ring: MeshInstance3D
+var defense_range := 0.0
+var orders_key := ""
+var datum_mesh: MeshInstance3D
+var datum_key := ""
+var sonar_ring: MeshInstance3D
+var sensor_radius := 0.0
+var last_track_key := ""
+var sea_material: ShaderMaterial
+var last_units_key := ""
+var offline_test := false
+var crisis_console: Control
+var crisis_selector: OptionButton
+var crisis_open_button: Button
+var convoy_label: Label
+var crisis_list_key := ""
+var debrief_seen := false
+var convoy_actions: VBoxContainer
+var convoy_key := ""
+var convoy_route: MeshInstance3D
+var route_key := ""
+var ocean_clock := 0.0
+var connected_live := false
+
+func _ready() -> void:
+    live_mode = true
+    camera_sizes = [1000.0,350.0,45.0,13.0]
+    camera_offsets = [Vector3(0,1000,130),Vector3(0,350,120),Vector3(-44,40,58),Vector3(-4.2,2.4,6.6)]
+    super._ready()
+    for child in get_children():
+        if child is WorldEnvironment:
+            var sky_material:=ProceduralSkyMaterial.new()
+            sky_material.sky_top_color=Color("#283c4c")
+            sky_material.sky_horizon_color=Color("#a3b6b9")
+            sky_material.ground_bottom_color=Color("#1c3038")
+            sky_material.ground_horizon_color=Color("#526872")
+            var sky:=Sky.new()
+            sky.sky_material=sky_material
+            child.environment.sky=sky
+            child.environment.background_mode=Environment.BG_SKY
+            child.environment.ambient_light_color=Color("#a7c0ca")
+            child.environment.ambient_light_energy=.62
+    feedback=PublicFeedback.new()
+    add_child(feedback)
+    feedback.set_view(level,reduced_motion)
+    weapon_fx=load("res://LiveWeaponFX.gd").new()
+    add_child(weapon_fx)
+    weapon_fx.set_view(level,reduced_motion)
+    combat_feedback=load("res://CombatFeedback.gd").new()
+    add_child(combat_feedback)
+    combat_feedback.set_view(level,reduced_motion)
+    combat_feedback.listener_camera=camera
+    ship_damage_fx=load("res://ShipDamageFX.gd").new();add_child(ship_damage_fx)
+    ship_damage_fx.set_view(level,reduced_motion)
+    sea_material = ShaderMaterial.new()
+    sea_material.shader = preload("res://shaders/ocean_live.gdshader")
+    for water in get_tree().get_nodes_in_group("ocean_surface"):
+        water.material_override = sea_material
+    for n in get_tree().get_nodes_in_group("fixture_island"):
+        n.hide()
+        n.queue_free()
+    for n in get_tree().get_nodes_in_group("ship_visual"):
+        n.hide()
+        if n != unit_model: n.queue_free()
+    public_tracks.clear()
+    selected_unit = ""
+    selected_track = ""
+    update_tracks()
+    mission_label.text = "EN ATTENTE DU MOTEUR"
+    clock_label.text = "—"
+    clock_label.add_theme_font_override("font",preload("res://fonts/IBMPlexMono.ttf"))
+    mandate_label.hide()
+    tension_label.text = "—"
+    unit_card_title.text = "AUCUNE UNITÉ"
+    unit_kind_label.text = ""
+    unit_label.hide()
+    sensor_disc.hide()
+    ring.hide()
+    for n in objectives.get_children():
+        n.queue_free()
+    objectives_panel.anchor_bottom=1.0
+    objectives_panel.offset_bottom=-185
+    var controls_scroll:=ScrollContainer.new()
+    controls_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+    controls_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
+    objectives.add_child(controls_scroll)
+    var tools := vertical(controls_scroll)
+    tools.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+    objective_label = label("",CYAN,18)
+    objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    tools.add_child(objective_label)
+    tools.add_child(label("SESSION ALPHA 2",MINT,22))
+    connection_label = label("Connexion locale…",GREY,18)
+    connection_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    tools.add_child(connection_label)
+    selector = OptionButton.new()
+    selector.custom_minimum_size.x = 280
+    selector.item_selected.connect(func(i: int): send_intent({"action":"select","unit":selector.get_item_metadata(i)}))
+    tools.add_child(selector)
+    move_button = button("DÉPLACER",func(): begin_point_order("move"))
+    move_button.disabled = true
+    tools.add_child(move_button)
+    order_selector = OptionButton.new()
+    order_selector.custom_minimum_size.x = 280
+    order_selector.fit_to_longest_item=false
+    order_selector.item_selected.connect(func(_i: int): refresh_order_button())
+    tools.add_child(order_selector)
+    order_button = button("ORDRE TACTIQUE",execute_selected_order)
+    order_button.disabled = true
+    tools.add_child(order_button)
+    stock_label = label("",CYAN,18)
+    stock_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    tools.add_child(stock_label)
+    var mix:=HBoxContainer.new()
+    mix.add_child(label("MER",GREY,16))
+    var amb:=HSlider.new()
+    amb.min_value=0;amb.max_value=1;amb.step=.05;amb.value=feedback.ambience_volume
+    amb.custom_minimum_size.x=65
+    amb.value_changed.connect(feedback.set_ambience)
+    mix.add_child(amb)
+    mix.add_child(label("ALERTES",GREY,16))
+    var cue:=HSlider.new()
+    cue.min_value=0;cue.max_value=1;cue.step=.05;cue.value=feedback.alert_volume
+    cue.custom_minimum_size.x=65
+    cue.value_changed.connect(feedback.set_alerts)
+    mix.add_child(cue)
+    tools.add_child(mix)
+    var sfx_mix:=HBoxContainer.new()
+    sfx_mix.add_child(label("COMBAT",GREY,16))
+    var sfx:=HSlider.new()
+    sfx.min_value=0;sfx.max_value=1;sfx.step=.05;sfx.value=combat_feedback.volume
+    sfx.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+    sfx.value_changed.connect(combat_feedback.set_volume)
+    sfx_mix.add_child(sfx);tools.add_child(sfx_mix)
+    var radio_mix:=HBoxContainer.new()
+    radio_mix.add_child(label("RADIO",GREY,16))
+    var radio_slider:=HSlider.new()
+    radio_slider.min_value=0;radio_slider.max_value=1;radio_slider.step=.05;radio_slider.value=combat_feedback.radio_volume
+    radio_slider.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+    radio_slider.value_changed.connect(combat_feedback.set_radio_volume)
+    radio_mix.add_child(radio_slider);tools.add_child(radio_mix)
+    radio_status=label("",MINT,16);radio_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;tools.add_child(radio_status)
+    defense_label=label("",MINT,18)
+    defense_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+    var stack: Control=right_panel.get_child(0)
+    stack.add_child(defense_label)
+    stack.move_child(defense_label,1)
+    defense_label.hide()
+    defense_ring=circle_mesh(105,false)
+    defense_ring.material_override=mat(Color(0.94,.69,.24,.75),true)
+    defense_ring.hide()
+    datum_mesh = MeshInstance3D.new()
+    add_child(datum_mesh)
+    sonar_ring = circle_mesh(105,false)
+    sonar_ring.material_override = mat(Color("#75c46b"),true)
+    sonar_ring.hide()
+    convoy_label=label("",MINT,20)
+    convoy_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+    tools.add_child(convoy_label)
+    convoy_actions=vertical(tools)
+    crisis_selector=OptionButton.new()
+    crisis_selector.custom_minimum_size.x=270
+    tools.add_child(crisis_selector)
+    crisis_open_button=button("OUVRIR LE DOSSIER",open_crisis)
+    crisis_open_button.disabled=true
+    tools.add_child(crisis_open_button)
+    crisis_console=CrisisConsole.new()
+    hud.add_child(crisis_console)
+    crisis_console.intent_requested.connect(send_intent)
+    for c in pause_button.pressed.get_connections():
+        pause_button.pressed.disconnect(c.callable)
+    pause_button.pressed.connect(toggle_engine_pause)
+    pause_button.disabled = true
+    convoy_route=MeshInstance3D.new()
+    add_child(convoy_route)
+    terrain_root = Node3D.new()
+    add_child(terrain_root)
+    snapshot_request = make_request(on_snapshot)
+    terrain_request = make_request(on_terrain)
+    command_request = make_request(on_command)
+    if not offline_test:
+        poll_timer = Timer.new()
+        poll_timer.wait_time = .5
+        poll_timer.timeout.connect(poll)
+        add_child(poll_timer)
+        poll_timer.start()
+        poll()
+
+func make_request(cb: Callable) -> HTTPRequest:
+    var r := HTTPRequest.new()
+    r.timeout = 2.0
+    add_child(r)
+    r.request_completed.connect(cb)
+    return r
+
+func poll() -> void:
+    if snapshot_request.get_http_client_status() == HTTPClient.STATUS_DISCONNECTED:
+        snapshot_request.request(BASE_URL+"/snapshot")
+    if not terrain_loaded and terrain_request.get_http_client_status() == HTTPClient.STATUS_DISCONNECTED:
+        terrain_request.request(BASE_URL+"/terrain")
+
+func decoded(result: int, code: int, body: PackedByteArray) -> Dictionary:
+    if result != HTTPRequest.RESULT_SUCCESS or code != 200: return {}
+    var data = JSON.parse_string(body.get_string_from_utf8())
+    return data if data is Dictionary else {}
+
+func on_snapshot(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+    var data := decoded(result,code,body)
+    if data.is_empty():
+        connection_label.text = "Moteur indisponible • état figé"
+        connected_live=false
+        feedback.reset_connection()
+        if is_instance_valid(combat_feedback):combat_feedback.reset_connection()
+        if is_instance_valid(ship_damage_fx):ship_damage_fx.ingest({})
+        if is_instance_valid(radio_status):radio_status.text=""
+        if is_instance_valid(weapon_fx):weapon_fx.clear()
+        crisis_console.set_connection(false)
+        crisis_open_button.disabled=true
+        for b in convoy_actions.get_children():b.disabled=true
+        move_button.disabled = true
+        order_button.disabled = true
+        order_selector.disabled = true
+        move_pending = false
+        pause_button.disabled = true
+        selector.disabled = true
+        move_pending = false
+        for model in models.values(): model.freeze()
+        return
+    connected_live=true
+    crisis_console.set_connection(true)
+    ingest(data)
+
+func on_terrain(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+    var data := decoded(result,code,body)
+    if not data.is_empty(): ingest_terrain(data)
+
+func on_command(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+    var data := decoded(result,code,body)
+    connection_label.text = "Ordre transmis" if data.get("ok",false) else "Ordre refusé : "+str(data.get("reason","connexion"))
+    crisis_console.command_result(connection_label.text)
+    poll()
+
+func send_intent(data: Dictionary) -> void:
+    if command_request.get_http_client_status() != HTTPClient.STATUS_DISCONNECTED:
+        connection_label.text = "Ordre non transmis : requête en cours"
+        crisis_console.command_result(connection_label.text)
+        return
+    var err := command_request.request(BASE_URL+"/intent",["Content-Type: application/json"],HTTPClient.METHOD_POST,JSON.stringify(data))
+    if err != OK: connection_label.text = "Transmission impossible"
+
+func toggle_engine_pause() -> void:
+    send_intent({"action":"pause","enabled":not last_snapshot.get("pauseCauses",[]).has("native-user")})
+
+func ingest_terrain(data: Dictionary) -> void:
+    if int(data.get("schema",0)) != 1: return
+    for polygon in data.get("land",[]):
+        if polygon.is_empty(): continue
+        var outline := PackedVector2Array()
+        for point in polygon[0]:
+            outline.append(Vector2(float(point[0]),float(point[1])))
+        if outline.size()<3: continue
+        # Do not fill polygons with holes; preserve all outlines instead.
+        if polygon.size()==1 and not Geometry2D.triangulate_polygon(outline).is_empty():
+            var land_mat := mat(Color("#354c4d"))
+            land_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+            prism(terrain_root,outline,.35,0.12,land_mat)
+        var lines := ImmediateMesh.new()
+        lines.surface_begin(Mesh.PRIMITIVE_LINES,mat(Color("#7a9a91"),true))
+        for loop in polygon:
+            for i in loop.size():
+                var a = loop[i]
+                var b = loop[(i+1)%loop.size()]
+                lines.surface_add_vertex(Vector3(a[0],.65,a[1]))
+                lines.surface_add_vertex(Vector3(b[0],.65,b[1]))
+        lines.surface_end()
+        var node := MeshInstance3D.new()
+        node.mesh = lines
+        terrain_root.add_child(node)
+    terrain_loaded = true
+
+func map_position(item: Dictionary) -> Vector3:
+    return Vector3(float(item.x),0,float(item.y))
+
+func ingest(data: Dictionary) -> void:
+    if int(data.get("schema",0)) != 1: return
+    last_snapshot = data
+    feedback.ingest(data)
+    if is_instance_valid(combat_feedback):
+        combat_feedback.ingest(data)
+        radio_status.text=combat_feedback.radio_caption
+    if is_instance_valid(ship_damage_fx):ship_damage_fx.ingest(data)
+    if is_instance_valid(weapon_fx):weapon_fx.ingest(data)
+    weather_value=1.0 if data.get("convoy",{}).get("roughWeather",false) else 0.0
+    update_crises(data)
+    var active: bool = data.get("active",false)
+    mission_label.text = str(data.get("title","FOGLINE"))+" / "+str(data.get("country",""))
+    var elapsed := int(data.get("time",0))
+    clock_label.text = "T+ %02d:%02d"%[elapsed/60,elapsed%60]
+    tension_label.text = "TENSION : "+str(data.get("tension","—"))
+    if connection_label.text.begins_with("Connexion") or connection_label.text.begins_with("Moteur"):
+        connection_label.text = "Simulation Alpha 2 connectée"
+    if not active: connection_label.text = "Session terminée ou inactive"
+    elif data.get("paused",false) and not data.get("pauseCauses",[]).has("native-user"):
+        connection_label.text = "Pause moteur • "+str(data.get("pauseCauses",[]))
+    pause_reasons.clear()
+    for reason in data.get("pauseCauses",[]): pause_reasons[str(reason)] = true
+    pause_button.text = "PAUSE • "+str(pause_reasons.size()) if data.get("paused",true) else "EN COURS | PAUSE"
+    pause_button.disabled = not active
+    identify_button.disabled = true
+    watch_button.disabled = true
+    selector.disabled = not active
+    move_button.disabled = not active or not terrain_loaded or not data.get("canMove",false) or crisis_console.visible
+    if crisis_console.visible or not active: move_pending=false
+    var owned: Array = data.get("units",[])
+    var tracks: Array = data.get("tracks",[])
+    var ids: Array = []
+    for u in owned: ids.append(u.id)
+    var key := str(ids)
+    if key != last_units_key:
+        selector.clear()
+        for u in owned:
+            selector.add_item(str(u.id))
+            selector.set_item_metadata(selector.item_count-1,u.id)
+        last_units_key = key
+    var visible_ids: Array = []
+    var focus: Dictionary = {}
+    for u in owned:
+        visible_ids.append(u.id)
+        sync_entity(u,true)
+        if u.id == data.get("selectedUnit"): focus = u
+    var track_data: Array = []
+    for t in tracks:
+        track_data.append({"id":t.id,"state":t.state,"classification":str(t.get("classification",""))+" / "+str(t.get("knownType","") if t.get("knownType")!=null else "—"),"confidence":t.get("confidence"),"freshness":t.get("freshness"),"position":map_position(t)})
+        if t.get("kind") == "h":
+            visible_ids.append(t.id)
+            sync_entity(t,false)
+    for id in models.keys():
+        if not visible_ids.has(id):
+            models[id].queue_free()
+            models.erase(id)
+    for id in unit_markers.keys():
+        if not ids.has(id):
+            unit_markers[id].queue_free()
+            unit_markers.erase(id)
+    var track_key := str(track_data)
+    if track_key != last_track_key:
+        set_public_tracks(track_data)
+        last_track_key = track_key
+    if not focus.is_empty():
+        var pos := map_position(focus)
+        var changed := selected_unit != str(focus.id)
+        var shift := pos-unit_model.position
+        selected_unit = str(focus.id)
+        unit_model.position = pos
+        camera.position += shift
+        target_pos += shift
+        sensor_radius = float(focus.get("sensorRadius",0))
+        sensor_disc.position = pos+Vector3(0,.42,0)
+        ring.position = sensor_disc.position
+        sensor_disc.scale = Vector3(sensor_radius/105,1,sensor_radius/105)
+        ring.scale = sensor_disc.scale
+        sensor_disc.visible = sensor_radius>0 and level!=3
+        ring.visible = sensor_disc.visible
+        unit_label.text = "◇  "+selected_unit
+        unit_card_title.text = selected_unit+" / "+str(data.country)
+        unit_kind_label.text = str(focus.type)+(" • altitude non fournie" if models[selected_unit].is_air else "")
+        for i in selector.item_count:
+            if selector.get_item_metadata(i)==selected_unit: selector.select(i)
+        if changed:
+            move_pending = false
+            apply_camera(level,true)
+        update_unit_orders(focus,active)
+        if move_pending and not focus.get("orders",[]).any(func(o): return o.id==pending_order and o.ok):
+            move_pending = false
+            connection_label.text = "Ordre annulé : unité indisponible"
+        var sonar: Array = focus.get("sonar",[])
+        var passive := 0.0
+        for r in sonar:
+            if r.kind == "son": passive = float(r.radius)
+        sonar_ring.position = pos+Vector3(0,.52,0)
+        sonar_ring.scale = Vector3(passive/105,1,passive/105)
+        sonar_ring.visible = passive>0 and level!=3
+        var defense: Dictionary=focus.get("defense",{})
+        defense_range=float(defense.get("range",0))
+        defense_ring.position=pos+Vector3(0,.60,0)
+        defense_ring.scale=Vector3(defense_range/105,1,defense_range/105)
+        defense_ring.visible=defense_range>0 and level!=3
+        if defense.get("capable",false) or int(defense.get("stock",0))>0:
+            stock_label.text += ("\n" if not stock_label.text.is_empty() else "")+"Défense : %d • %s"%[int(defense.get("stock",0)),"escorte" if defense.get("escort",false) else "hors escorte"]
+            stock_label.show()
+    else:
+        selected_unit = ""
+        sensor_disc.hide()
+        ring.hide()
+        unit_label.hide()
+        unit_card_title.text = "AUCUNE UNITÉ"
+        sonar_ring.hide()
+        defense_range=0
+        defense_ring.hide()
+        update_unit_orders({},false)
+    update_defense(data)
+    update_detail()
+    # Objective text from engine; no synthetic score.
+    var obj_text := []
+    for o in data.get("objectives",[]): obj_text.append(("✓ " if int(o.state)==1 else ("✕ " if int(o.state)==2 else "□ "))+str(o.name))
+    objective_label.text = "\n".join(obj_text)
+    connection_label.tooltip_text = "Pauses : "+str(data.get("pauseCauses",[]))
+
+func open_crisis() -> void:
+    if last_snapshot.get("over",false):
+        crisis_console.show_debrief(last_snapshot)
+        return
+    if crisis_selector.selected>=0 and crisis_selector.item_count>0:
+        send_intent({"action":"crisis_open","crisis":crisis_selector.get_item_metadata(crisis_selector.selected)})
+
+func update_crises(data: Dictionary) -> void:
+    var cv:Dictionary=data.get("convoy",{})
+    convoy_label.text="" if cv.is_empty() else "CONVOI  %s/%s en route\nArrivés %s • Abrités %s • Perdus %s"%[cv.afloat,cv.total,cv.arrived,cv.sheltered,cv.lost]
+    if not cv.is_empty():
+        if cv.get("roughWeather",false): convoy_label.text += "\nMer dégradée • %d s" % int(cv.get("weatherRemaining",0))
+        var disabled_ships: int = cv.get("ships",[]).filter(func(ship): return ship.get("disabled",false)).size()
+        if disabled_ships>0: convoy_label.text += "\nNavires immobilisés : %d" % disabled_ships
+        var reason = cv.get("holdReason")
+        if reason != null and not str(reason).is_empty(): convoy_label.text += "\n"+str(reason)
+        if cv.get("thresholdTriggered",false): convoy_label.text += "\nSeuil de pertes atteint"
+    var commands:Array=cv.get("commands",[])
+    if str(commands)!=convoy_key:
+        convoy_key=str(commands)
+        for child in convoy_actions.get_children():
+            convoy_actions.remove_child(child);child.queue_free()
+        for c in commands:
+            var b:=button(str(c.label),func():send_intent({"action":"convoy_command","option":c.id}))
+            b.disabled=not c.ok
+            convoy_actions.add_child(b)
+    var route:Array=cv.get("route",[])
+    if route_key!=str(route):
+        route_key=str(route)
+        if route.size()>1:
+            var line:=ImmediateMesh.new()
+            line.surface_begin(Mesh.PRIMITIVE_LINE_STRIP,mat(Color("#7fcba4"),true))
+            for p in route:line.surface_add_vertex(Vector3(p.x,.4,p.y))
+            line.surface_end()
+            convoy_route.mesh=line
+        else:convoy_route.mesh=null
+    convoy_route.visible=level<2
+    var items:Array=data.get("crises",[])
+    var rows:Array=[]
+    for c in items:rows.append([c.id,c.title])
+    if str(rows)!=crisis_list_key:
+        crisis_list_key=str(rows);crisis_selector.clear()
+        for row in rows:
+            crisis_selector.add_item(str(row[0])+" · "+str(row[1]).left(26))
+            crisis_selector.set_item_metadata(crisis_selector.item_count-1,row[0])
+    var ended:bool=data.get("over",false)
+    if ended:
+        if not debrief_seen:crisis_console.display_snapshot(data);debrief_seen=true
+        crisis_open_button.text="DÉBRIEFING";crisis_open_button.disabled=false
+    else:
+        crisis_console.display_snapshot(data)
+        crisis_open_button.text="OUVRIR LE DOSSIER"
+        crisis_open_button.disabled=rows.is_empty() or crisis_console.visible
+    crisis_selector.disabled=ended or crisis_console.visible or rows.is_empty()
+    for i in convoy_actions.get_child_count():
+        convoy_actions.get_child(i).disabled=crisis_console.visible or ended or not commands[i].ok
+
+func sync_entity(u: Dictionary, owned: bool) -> void:
+    var id := str(u.id)
+    if not models.has(id):
+        var model := NavalVisual.new()
+        add_child(model)
+        model.setup(NavalVisual.profile_for(u,owned),map_position(u))
+        models[id] = model
+    var running: bool = last_snapshot.get("active",false) and not last_snapshot.get("paused",true)
+    models[id].set_sample(map_position(u),running,reduced_motion)
+    if owned and not unit_markers.has(id):
+        var m := label("◇ "+id,MINT,20)
+        hud.add_child(m)
+        unit_markers[id] = m
+
+func apply_camera(next: int, immediate: bool = false) -> void:
+    super.apply_camera(next,immediate)
+    camera.projection = Camera3D.PROJECTION_PERSPECTIVE if level==3 else Camera3D.PROJECTION_ORTHOGONAL
+    camera.fov = 38.0
+    sensor_disc.visible = sensor_radius>0 and level!=3
+    ring.visible = sensor_disc.visible
+    unit_label.hide()
+    if is_instance_valid(convoy_route):convoy_route.visible=level<2
+    if is_instance_valid(sonar_ring):sonar_ring.visible=level!=3 and sonar_ring.scale.x>0 and not selected_unit.is_empty()
+    if is_instance_valid(defense_ring):defense_ring.visible=level!=3 and defense_range>0 and not selected_unit.is_empty()
+    if is_instance_valid(datum_mesh):datum_mesh.visible=level<3
+    if is_instance_valid(feedback):feedback.set_view(level,reduced_motion)
+    if is_instance_valid(combat_feedback):combat_feedback.set_view(level,reduced_motion)
+    if is_instance_valid(ship_damage_fx):ship_damage_fx.set_view(level,reduced_motion)
+    if is_instance_valid(weapon_fx):
+        weapon_fx.set_view(level,reduced_motion)
+        weapon_fx.draw_at(weapon_fx.last_time)
+    if is_instance_valid(sea_material):sea_material.set_shader_parameter("detail_level",[.18,.40,.8,1.0][level])
+    update_model_lods()
+
+func update_model_lods() -> void:
+    for id in models:
+        var model = models[id]
+        var detail := 0
+        if level==2: detail = 1
+        elif level==3: detail = 2 if id==selected_unit else (1 if camera.position.distance_to(model.position)<20.0 else 0)
+        model.set_lod(detail)
+
+func _process(delta: float) -> void:
+    super._process(delta)
+    if connected_live and not reduced_motion and not last_snapshot.get("paused",true):ocean_clock+=delta
+    if is_instance_valid(sea_material):
+        sea_material.set_shader_parameter("ocean_time",ocean_clock)
+        sea_material.set_shader_parameter("weather",weather_value)
+    if is_instance_valid(feedback) and feedback.motion_reduced!=reduced_motion:feedback.set_view(level,reduced_motion)
+    if is_instance_valid(combat_feedback) and combat_feedback.reduced!=reduced_motion:combat_feedback.set_view(level,reduced_motion)
+    if is_instance_valid(ship_damage_fx) and ship_damage_fx.reduced!=reduced_motion:ship_damage_fx.set_view(level,reduced_motion)
+    if is_instance_valid(weapon_fx) and weapon_fx.reduced!=reduced_motion:
+        weapon_fx.set_view(level,reduced_motion)
+        weapon_fx.draw_at(weapon_fx.last_time)
+    update_model_lods()
+    for model in models.values(): model.advance_visual(delta,reduced_motion)
+    for id in unit_markers:
+        var marker: Label = unit_markers[id]
+        var p: Vector2 = camera.unproject_position(models[id].position)
+        marker.visible = level!=3 and Rect2(Vector2(400,95),get_viewport().get_visible_rect().size-Vector2(880,280)).has_point(p)
+        marker.position = p+Vector2(8,-20)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+    if is_instance_valid(crisis_console) and crisis_console.visible:
+        if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:crisis_console.close_current()
+        get_viewport().set_input_as_handled()
+        return
+    if event is InputEventKey and event.pressed and not event.echo:
+        if event.keycode == KEY_SPACE:
+            if not pause_button.disabled: toggle_engine_pause()
+            get_viewport().set_input_as_handled()
+            return
+        if event.keycode == KEY_ESCAPE and move_pending:
+            move_pending = false
+            connection_label.text = "Ordre annulé"
+            get_viewport().set_input_as_handled()
+            return
+    super._unhandled_key_input(event)
+
+func _unhandled_input(event: InputEvent) -> void:
+    if is_instance_valid(crisis_console) and crisis_console.visible:
+        get_viewport().set_input_as_handled()
+        return
+    if move_pending and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+        move_pending = false
+        var point = Plane(Vector3.UP,0).intersects_ray(camera.project_ray_origin(event.position),camera.project_ray_normal(event.position))
+        if point != null and not selected_unit.is_empty():
+            send_intent({"action":"unit_order","option":pending_order,"unit":selected_unit,"x":point.x,"y":point.z})
+        get_viewport().set_input_as_handled()
+
+func begin_point_order(k: String) -> void:
+    pending_order = k
+    move_pending = true
+    connection_label.text = "Choisissez un point sur la carte • Échap annule"
+
+func update_unit_orders(focus: Dictionary, active: bool) -> void:
+    var orders: Array = focus.get("orders",[]).filter(func(o): return o.id!="move")
+    var key := str(orders)
+    if orders_key != key:
+        orders_key = key
+        order_selector.clear()
+        for o in orders:
+            order_selector.add_item(str(o.label))
+            order_selector.set_item_metadata(order_selector.item_count-1,o)
+    order_selector.visible = not orders.is_empty()
+    order_button.visible = not orders.is_empty()
+    order_selector.disabled = not active or crisis_console.visible
+    var stocks: Dictionary = focus.get("buoys",{})
+    var a := int(stocks.get("active",0))
+    var p := int(stocks.get("passive",0))
+    stock_label.text = "Bouées actives : %d • passives : %d"%[a,p] if a+p>0 else ""
+    var r: Dictionary = focus.get("resources",{})
+    var lines: Array[String] = []
+    if not stock_label.text.is_empty(): lines.append(stock_label.text)
+    if r.get("fuelPercent") != null: lines.append("Carburant : %d %%" % int(r.fuelPercent))
+    if r.get("missiles") != null: lines.append("Missiles : %d" % int(r.missiles))
+    if r.get("torpedoes") != null: lines.append("Torpilles : %d" % int(r.torpedoes))
+    var damage: Dictionary=focus.get("damage",{})
+    if not damage.is_empty():
+        lines.append("Coque %d %% • Propulsion %d %%"%[int(damage.hull),int(damage.propulsion)])
+        var systems: String="Capteurs %d %%"%int(damage.sensors)
+        if damage.get("defense")!=null:systems+=" • Défense %d %%"%int(damage.defense)
+        lines.append(systems)
+        if damage.has("fire"):
+            lines.append("Feu %d %% • Voie d’eau %d %%"%[int(damage.fire),int(damage.flood)])
+            var team:Variant=damage.get("team")
+            lines.append("Équipe : "+("libre" if team==null else str({"fire":"incendie","flood":"voie d’eau","repair":"réparation"}.get(team.kind,team.kind)))+" • Kits : "+str(damage.kits))
+    if focus.has("activity"):
+        var activity := str(focus.activity)
+        lines.append("État : "+str({"occupied":"occupé","returning":"retour","unavailable":"indisponible","escort":"escorte","patrol":"patrouille","task":"en mission","moving":"en route","ready":"disponible"}.get(activity,activity)))
+    stock_label.text = "\n".join(lines)
+    stock_label.visible = not lines.is_empty()
+    refresh_order_button()
+
+func refresh_order_button() -> void:
+    order_button.disabled = true
+    if order_selector.selected<0 or order_selector.disabled: return
+    var o: Dictionary = order_selector.get_item_metadata(order_selector.selected)
+    order_button.disabled = not o.get("ok",false)
+    order_button.tooltip_text = str(o.get("why","") if o.get("why")!=null else "")
+
+func execute_selected_order() -> void:
+    if order_selector.selected<0 or order_button.disabled: return
+    var o: Dictionary = order_selector.get_item_metadata(order_selector.selected)
+    if o.get("point",false): begin_point_order(o.id)
+    else: send_intent({"action":"unit_order","option":o.id,"unit":selected_unit})
+
+func update_detail() -> void:
+    super.update_detail()
+    if not is_instance_valid(datum_mesh): return
+    var raw: Dictionary={}
+    for t in last_snapshot.get("tracks",[]):
+        if t.id==selected_track:raw=t;break
+    if raw.get("kind")=="a":
+        detail_info.text="Piste aérienne • "+str(raw.get("knownType",""))+"\n"+str(raw.get("classification",""))
+        warning_label.text="Estimation du moteur. Autorisation et défense via le dossier de crise."
+    elif raw.get("kind")=="h" and raw.has("health"):
+        detail_info.text += "\n"+str(raw.get("name",""))+" • État : "+str(raw.health)+" %"
+    var track: Dictionary = {}
+    for t in last_snapshot.get("tracks",[]):
+        if t.id == selected_track and t.get("asw") is Dictionary:
+            track = t.asw
+            break
+    if track.is_empty():
+        datum_mesh.hide()
+        datum_mesh.mesh = null
+        datum_key = ""
+        return
+    detail_info.text += "\nLocalisation : %.1f %% — %s"%[float(track.confidence),"CIBLABLE" if track.targetable else "NON CIBLABLE"]
+    detail_info.text += "\nHostilité : "+("confirmée" if track.affiliation=="hostile" else "non confirmée")
+    warning_label.text = "Localisation ≠ autorisation. Ouvrir le dossier pour les ordres validés."
+    var grid: Dictionary = track.grid
+    if grid.get("partial",false): detail_info.text += "\nRégion partielle (masse hors fenêtre)."
+    var key := str(grid)
+    if key != datum_key:
+        datum_key = key
+        var st := SurfaceTool.new()
+        st.begin(Mesh.PRIMITIVE_TRIANGLES)
+        var g := float(grid.g)
+        var n := int(grid.n)
+        var cells: Array = grid.region
+        var peak := 0.0
+        for c in cells: peak=maxf(peak,float(c.mass))
+        for c in cells:
+            var i := int(c.index)
+            var x := float(grid.x0)+float(i%n)*g
+            var z := float(grid.y0)+floorf(float(i)/n)*g
+            var alpha := .08+.42*sqrt(float(c.mass)/maxf(peak,.0000001))
+            for v in [Vector3(x,.66,z),Vector3(x+g,.66,z),Vector3(x+g,.66,z+g),Vector3(x,.66,z),Vector3(x+g,.66,z+g),Vector3(x,.66,z+g)]:
+                st.set_color(Color(0.94,.69,.24,alpha))
+                st.add_vertex(v)
+        datum_mesh.mesh = st.commit() if not cells.is_empty() else null
+        var m := mat(Color.WHITE,true)
+        m.vertex_color_use_as_albedo = true
+        m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+        m.cull_mode = BaseMaterial3D.CULL_DISABLED
+        datum_mesh.material_override = m
+    datum_mesh.visible = level<3 and datum_mesh.mesh!=null
+
+func update_defense(data: Dictionary) -> void:
+    var lines: Array[String]=[]
+    for d in data.get("defense",[]):
+        var auth: String={"not_requested":"À AUTORISER","pending":"EN ATTENTE","authorized":"AUTORISÉE"}.get(d.authorization,"—")
+        if d.authorization=="pending":auth+=" (%s s)"%d.remaining
+        lines.append("DÉFENSE • "+auth+"\n%d pistes • %s"%[d.detected,"tri strict" if d.strict else "tri standard"])
+    var events: Array=data.get("defenseEvents",[])
+    if not events.is_empty():
+        var e: Dictionary=events.back()
+        lines.append("%s • %s"%[e.unit,"Interception" if e.result=="intercepted" else "Tentative non concluante"])
+    defense_label.text="\n".join(lines)
+    defense_label.visible=not lines.is_empty() and data.get("active",false)

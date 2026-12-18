@@ -1,0 +1,42 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FRAME 0 Convoi sous escorte 220.000000000067
+FRAME 1 Convoi sous escorte 230.000000000075
+FRAME 2 Alerte / dossier 240.000000000083
+FRAME 3 Autorisation en attente 240.000000000083
+FRAME 4 Veille / autorisation 242.000000000085
+FRAME 5 Veille / autorisation 244.000000000086
+FRAME 6 Veille / autorisation 246.000000000088
+FRAME 7 Veille / autorisation 248.000000000089
+FRAME 8 Veille / autorisation 250.000000000091
+FRAME 9 Veille / autorisation 252.000000000093
+FRAME 10 Pistes détectées 254.000000000094
+FRAME 11 Pistes détectées 256.000000000096
+FRAME 12 Interception / résultat 258.000000000094
+FRAME 13 Interception / résultat 260.000000000092
+FRAME 14 Interception / résultat 262.00000000009
+FRAME 15 Interception / résultat 264.000000000089
+FRAME 16 Interception / résultat 266.000000000087
+FRAME 17 Interception / résultat 268.000000000085
+FRAME 18 Interception / résultat 270.000000000083
+FRAME 19 Interception / résultat 272.000000000081
+FRAME 20 Interception / résultat 274.000000000079
+FRAME 21 Interception / résultat 276.000000000078
+FRAME 22 Interception / résultat 278.000000000076
+FRAME 23 Interception / résultat 280.000000000074
+FRAME 24 Interception / résultat 282.000000000072
+FRAME 25 Interception / résultat 284.00000000007
+FRAME 26 Interception / résultat 286.000000000069
+FRAME 27 Interception / résultat 288.000000000067
+FRAME 28 Interception / résultat 290.000000000065
+FRAME 29 Interception / résultat 292.000000000063
+FRAME 30 Interception / résultat 294.000000000061
+FRAME 31 Interception / résultat 296.000000000059
+FRAME 32 Interception / résultat 298.000000000058
+FRAME 33 Interception / résultat 300.000000000056
+FRAME 34 Interception / résultat 302.000000000054
+FRAME 35 Interception / résultat 304.000000000052
+FRAME 36 Escorte / bilan local 306.00000000005

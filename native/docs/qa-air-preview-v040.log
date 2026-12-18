@@ -1,0 +1,67 @@
+16:23:51 | INFO: Data are loaded, start creating Blender stuff
+16:23:51 | INFO: Blender create Mesh node Sphere.026
+16:23:51 | INFO: glTF import finished in 0.02s
+16:23:51 | INFO: Data are loaded, start creating Blender stuff
+16:23:51 | INFO: Blender create Mesh node Sphere.070
+16:23:51 | INFO: glTF import finished in 0.01s
+16:23:51 | INFO: Data are loaded, start creating Blender stuff
+16:23:51 | INFO: Blender create Mesh node Sphere.114
+16:23:51 | INFO: glTF import finished in 0.01s
+16:23:51 | INFO: Data are loaded, start creating Blender stuff
+16:23:51 | INFO: Blender create Mesh node Sphere.157
+16:23:51 | INFO: glTF import finished in 0.01s
+16:23:51 | INFO: Data are loaded, start creating Blender stuff
+16:23:51 | INFO: Blender create Mesh node Sphere.180
+16:23:51 | INFO: glTF import finished in 0.01s
+Blender 4.3.2
+Fra:1 Mem:15.58M (Peak 15.58M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane
+Fra:1 Mem:15.58M (Peak 15.58M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | atl2_LOD2
+Fra:1 Mem:15.59M (Peak 15.59M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | helo_LOD2
+Fra:1 Mem:16.60M (Peak 16.60M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | p8_LOD2
+Fra:1 Mem:19.12M (Peak 19.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | e2d_LOD2
+Fra:1 Mem:18.68M (Peak 19.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | guet_LOD2
+Fra:1 Mem:18.89M (Peak 19.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:17.52M (Peak 19.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:17.52M (Peak 19.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:17.52M (Peak 19.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:17.52M (Peak 19.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:17.62M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:17.62M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:17.62M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:17.62M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:17.62M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:17.62M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:17.62M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:17.62M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:17.62M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:17.62M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:17.87M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:18.03M (Peak 19.12M) | Time:00:00.03 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:18.03M (Peak 19.12M) | Time:00:00.03 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:18.03M (Peak 19.12M) | Time:00:00.03 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:18.03M (Peak 19.12M) | Time:00:00.03 | Mem:0.67M, Peak:0.67M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:18.03M (Peak 19.12M) | Time:00:00.05 | Mem:1.22M, Peak:1.72M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:18.03M (Peak 19.12M) | Time:00:00.05 | Mem:1.22M, Peak:1.72M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:18.74M (Peak 19.12M) | Time:00:00.05 | Mem:1.22M, Peak:1.72M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:18.74M (Peak 19.12M) | Time:00:00.05 | Mem:1.94M, Peak:1.94M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:18.74M (Peak 19.12M) | Time:00:00.05 | Mem:1.94M, Peak:1.94M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:18.74M (Peak 19.12M) | Time:00:00.05 | Mem:1.94M, Peak:1.94M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:18.74M (Peak 19.12M) | Time:00:00.05 | Mem:1.94M, Peak:1.94M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:18.74M (Peak 19.12M) | Time:00:00.05 | Mem:1.94M, Peak:1.94M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:18.74M (Peak 19.12M) | Time:00:00.05 | Mem:2.02M, Peak:2.02M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:18.74M (Peak 19.12M) | Time:00:00.05 | Mem:2.02M, Peak:2.02M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:18.74M (Peak 19.12M) | Time:00:00.05 | Mem:2.02M, Peak:2.02M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:18.74M (Peak 19.12M) | Time:00:00.05 | Mem:2.02M, Peak:2.02M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:18.75M (Peak 19.12M) | Time:00:00.05 | Mem:1.94M, Peak:2.02M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:18.75M (Peak 19.12M) | Time:00:00.05 | Mem:2.02M, Peak:2.02M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:18.75M (Peak 19.12M) | Time:00:00.05 | Mem:2.02M, Peak:2.02M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:18.75M (Peak 19.12M) | Time:00:00.05 | Mem:2.02M, Peak:2.02M | Scene, ViewLayer | Sample 0/20
+Fra:1 Mem:58.31M (Peak 58.31M) | Time:00:01.40 | Remaining:00:25.65 | Mem:41.57M, Peak:41.57M | Scene, ViewLayer | Sample 1/20
+Fra:1 Mem:58.31M (Peak 58.31M) | Time:00:22.06 | Remaining:00:03.88 | Mem:41.57M, Peak:41.57M | Scene, ViewLayer | Sample 17/20
+Fra:1 Mem:75.89M (Peak 111.05M) | Time:00:26.16 | Mem:41.57M, Peak:41.57M | Scene, ViewLayer | Sample 20/20
+Fra:1 Mem:75.89M (Peak 111.05M) | Time:00:26.16 | Mem:41.57M, Peak:41.57M | Scene, ViewLayer | Finished
+Saved: '/workspace/scratch/7fcdcedbe2e0/FOGLINE-Native-Mission/previews/FOGLINE-Air-Assets-Preview.png'
+Time: 00:26.80 (Saving: 00:00.63)
+
+
+Blender quit

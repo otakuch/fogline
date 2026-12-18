@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS real selected frigate stocks displayed
+PASS activity displayed
+PASS cancel navigation present
+PASS cancel unavailable without route
+PASS disabled command cannot arm map
+PASS unavailable movement disabled (UI fixture)
+PASS armed order cancelled when unavailable (UI fixture)
+PASS convoy disabled count displayed (UI fixture)
+RESULT 8/8

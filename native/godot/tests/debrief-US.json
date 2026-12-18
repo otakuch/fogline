@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "active": false,
+  "over": true,
+  "mission": "hc",
+  "title": "Convoi humanitaire",
+  "country": "US",
+  "seed": 101,
+  "theatre": "gn",
+  "time": 930.0166666661495,
+  "tension": 0.2,
+  "paused": true,
+  "pauseCauses": [],
+  "units": [],
+  "tracks": [],
+  "objectives": [
+    {
+      "name": "Essentiel · Amener le convoi humanitaire à bon port",
+      "essential": true,
+      "state": 2,
+      "progress": 0
+    },
+    {
+      "name": "Tenir une vague d’essaim",
+      "essential": false,
+      "state": 2,
+      "progress": 0
+    },
+    {
+      "name": "Garder le seuil à 3 ou plus",
+      "essential": false,
+      "state": 1,
+      "progress": 0
+    },
+    {
+      "name": "Régler l’accès au port",
+      "essential": false,
+      "state": 1,
+      "progress": 0
+    },
+    {
+      "name": "Infrastructures à 60 % à la fin",
+      "essential": false,
+      "state": 1,
+      "progress": 0
+    },
+    {
+      "name": "Identifier 3 contacts sans transpondeur",
+      "essential": false,
+      "state": 1,
+      "progress": 0
+    }
+  ],
+  "crises": [],
+  "pendingCrisis": null,
+  "dossierCrisis": null,
+  "convoy": {
+    "state": "arrived",
+    "total": 6,
+    "arrived": 2,
+    "sheltered": 0,
+    "lost": 4,
+    "afloat": 0,
+    "thresholdTriggered": true,
+    "escorts": 0
+  },
+  "debrief": {
+    "verdict": "Défaite lucide",
+    "description": "Mission manquée, mais la confiance a tenu.",
+    "score": 550,
+    "stars": 2,
+    "success": false,
+    "objectivesDone": 4,
+    "objectivesTotal": 6,
+    "axes": {
+      "classification": 77,
+      "decisions": 45,
+      "coordination": 0,
+      "mission": 77
+    },
+    "losses": 0,
+    "unitsLost": 0
+  }
+}

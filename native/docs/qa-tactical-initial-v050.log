@@ -1,0 +1,53 @@
+ENGINE LOADED object object function
+PASS FR ASW original mission
+PASS FR no initial submarine data
+PASS FR equipment from actual units
+PASS FR no hidden actions
+PASS FR crisis blocks order
+PASS FR aircraft selection
+PASS FR arbitrary action rejected
+PASS FR out-of-bounds rejected
+PASS FR active buoy order accepted
+PASS FR active buoy task in original engine
+PASS FR actual buoy inventory consumed
+PASS FR real simulation progressed
+OUTCOME {"country":"FR","steps":34201,"echo":true,"observations":8,"over":true,"time":570.0166666664769}
+PASS US ASW original mission
+PASS US no initial submarine data
+PASS US equipment from actual units
+PASS US no hidden actions
+PASS US crisis blocks order
+PASS US aircraft selection
+PASS US arbitrary action rejected
+PASS US out-of-bounds rejected
+PASS US active buoy order accepted
+PASS US active buoy task in original engine
+PASS US actual buoy inventory consumed
+PASS US real simulation progressed
+OUTCOME {"country":"US","steps":34201,"echo":true,"observations":8,"over":true,"time":570.0166666664769}
+PASS fixture threshold 0.899
+PASS fixture threshold 0.9
+PASS fixture threshold 0.901
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: fixture hidden contact cannot be targeted
+    at check (/workspace/scratch/7fcdcedbe2e0/FOGLINE-Native-Tactical/bridge/test-tactical.cjs:3:36)
+    at Object.<anonymous> (/workspace/scratch/7fcdcedbe2e0/FOGLINE-Native-Tactical/bridge/test-tactical.cjs:42:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

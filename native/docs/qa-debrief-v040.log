@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS FR real ended engine snapshot
+PASS FR end view opens
+PASS FR engine verdict shown unchanged
+PASS FR authoritative score shown
+PASS FR mission controls disabled
+PASS FR close summary
+PASS FR repeated snapshot does not reopen
+PASS FR summary can reopen
+PASS US real ended engine snapshot
+PASS US end view opens
+PASS US engine verdict shown unchanged
+PASS US authoritative score shown
+PASS US mission controls disabled
+PASS US close summary
+PASS US repeated snapshot does not reopen
+PASS US summary can reopen
+RESULT 16/16

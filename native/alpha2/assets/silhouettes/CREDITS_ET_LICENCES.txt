@@ -1,0 +1,68 @@
+FOGLINE — CRÉDITS ET LICENCES DES SILHOUETTES WEB
+
+Flugzeugträger Silhouette.svg
+Auteur : Rama ; modifications : Kopiersperre
+Source : https://commons.wikimedia.org/wiki/File:Flugzeugtr%C3%A4ger_Silhouette.svg
+Licence choisie : CC-BY-SA-3.0
+https://creativecommons.org/licenses/by-sa/3.0/
+Fichiers adaptés : fr-charles-de-gaulle-profile
+Modifications : extraction de formes existantes, recadrage, monochrome, suppression des marquages ; orientation vers le haut pour les vues de carte.
+
+
+French landmark ships.svg
+Auteur : Rama
+Source : https://commons.wikimedia.org/wiki/File:French_landmark_ships.svg
+Licence choisie : CC-BY-SA-2.0-FR
+https://creativecommons.org/licenses/by-sa/2.0/fr/
+Fichiers adaptés : fr-mistral-profile, fr-triomphant-profile
+Modifications : extraction de formes existantes, recadrage, monochrome, suppression des marquages ; orientation vers le haut pour les vues de carte.
+
+
+Dassault Rafale silhouette-top.svg
+Auteur : Sting
+Source : https://commons.wikimedia.org/wiki/File:Dassault_Rafale_silhouette-top.svg
+Licence choisie : PD-self
+https://commons.wikimedia.org/wiki/File:Dassault_Rafale_silhouette-top.svg#Licensing
+Fichiers adaptés : fr-rafale-top
+Modifications : extraction de formes existantes, recadrage, monochrome, suppression des marquages ; orientation vers le haut pour les vues de carte.
+
+
+MBT silhouettes.svg
+Auteur : U.S. Department of the Army ; vectorisation : Marnanel
+Source : https://commons.wikimedia.org/wiki/File:MBT_silhouettes.svg
+Licence choisie : PD-USGov-Army
+https://commons.wikimedia.org/wiki/File:MBT_silhouettes.svg#Licensing
+Fichiers adaptés : allied-leopard-2a5-profile, allied-leopard-2a6-profile, allied-ariete-profile, us-m1a2-sep-profile
+Modifications : extraction de formes existantes, recadrage, monochrome, suppression des marquages ; orientation vers le haut pour les vues de carte.
+La page décrit des silhouettes issues de l’U.S. Army et indique le domaine public aux États-Unis. Les variantes sont celles du dessin, sans attribution à une modernisation ultérieure.
+
+Aircraft carrier comparison.svg
+Auteur : Albion
+Source : https://commons.wikimedia.org/wiki/File:Aircraft_carrier_comparison.svg
+Licence choisie : CC0-1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+Fichiers adaptés : us-nimitz-top, allied-queen-elizabeth-top, fr-charles-de-gaulle-top
+Modifications : extraction de formes existantes, recadrage, monochrome, suppression des marquages ; orientation vers le haut pour les vues de carte.
+Contours du pont uniquement : la superstructure et les équipements ne sont pas représentés.
+
+P-8A
+Auteur : trygstad ; origine U.S. Navy déclarée par le déposant
+Source : https://openclipart.org/detail/325468/p-8a
+Licence choisie : CC0-1.0
+https://openclipart.org/share
+Fichiers adaptés : us-p8a-profile
+Modifications : extraction de formes existantes, recadrage, monochrome, suppression des marquages ; orientation vers le haut pour les vues de carte.
+Openclipart applique CC0. L’origine Navy est déclarée par le déposant ; la publication Navy précise n’est pas identifiée sur sa page.
+
+Sikorsky SH-60B Seahawk orthographical image.svg
+Auteur : FOX 52
+Source : https://commons.wikimedia.org/wiki/File:Sikorsky_SH-60B_Seahawk_orthographical_image.svg
+Licence choisie : CC-BY-SA-4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Fichiers adaptés : us-sh60b-profile
+Modifications : extraction de formes existantes, recadrage, monochrome, suppression des marquages ; orientation vers le haut pour les vues de carte.
+Variante SH-60B uniquement. Ne pas la présenter comme un MH-60R exact.
+
+Le Triomphant : un petit élément détaché derrière la coque a été retiré du tracé lors de l’adaptation.
+
+Référence Arleigh Burke Flight I : USN, 1995 ; https://commons.wikimedia.org/wiki/File:Arleigh_Burke_class_destroyer_Flight_1_line_drawing.png ; domaine public US Navy indiqué sur Commons. Aucun soutien officiel à FOGLINE n’est revendiqué.

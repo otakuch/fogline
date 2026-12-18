@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS real local HTTP connection
+PASS original engine reaches natural end through HTTP
+PASS actual crisis modal(s) acknowledged by test agent
+PASS real debrief shown automatically by Godot
+PASS actual score rendered in UI data
+PASS orders disabled after end
+OUTCOME {"convoy":{"afloat":0.0,"arrived":2.0,"escorts":0.0,"lost":4.0,"sheltered":0.0,"state":"arrived","thresholdTriggered":true,"total":6.0},"country":"FR","debrief":{"axes":{"classification":77.0,"coordination":0.0,"decisions":45.0,"mission":77.0},"description":"Mission manquée, mais la confiance a tenu.","losses":0.0,"objectivesDone":4.0,"objectivesTotal":6.0,"score":550.0,"stars":2.0,"success":false,"unitsLost":0.0,"verdict":"Défaite lucide"},"encountered":9,"seed":101.0,"time":930.01666666615}
+RESULT 6/6

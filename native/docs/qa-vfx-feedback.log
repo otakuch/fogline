@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS no historical cue on first connection
+PASS ambience stream dispatched on active session
+PASS real FE event displayed
+PASS event creates a spatial mesh
+PASS one synchronized original audio cue dispatched
+PASS schematic line starts at authoritative observed origin
+PASS endpoint copied without prediction
+PASS duplicate snapshot not replayed
+PASS cinematic view hides schematic event overlay
+PASS tactical view retains known event
+PASS reduced-motion view keeps outcome marker, removes line
+PASS pause silences audio
+PASS paused event remains visible
+PASS independent channel volumes
+PASS mute and resume do not replay
+PASS expiry uses simulated time
+PASS reconnection does not reveal or replay old events
+PASS same seed rewind resets timeline
+RESULT 18/18

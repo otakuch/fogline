@@ -1,0 +1,30 @@
+ENGINE LOADED object object function
+PASS fresh session contains no past events
+PASS no upcoming weather disclosed
+PASS original mission natural victory
+PASS six ships arrived
+PASS public event positions verified against engine emission
+PASS actual public event and preceding snapshot captured for render tests
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: current rough-weather state observed
+    at check (/workspace/scratch/7fcdcedbe2e0/FOGLINE-Native-Immersion/bridge/test-immersion.cjs:3:28)
+    at Object.<anonymous> (/workspace/scratch/7fcdcedbe2e0/FOGLINE-Native-Immersion/bridge/test-immersion.cjs:44:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

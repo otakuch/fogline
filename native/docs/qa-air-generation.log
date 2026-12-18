@@ -1,0 +1,79 @@
+ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so
+16:17:48 | INFO: Starting glTF 2.0 export
+16:17:48 | INFO: Extracting primitive: Sphere
+16:17:48 | INFO: Primitives created: 4
+16:17:48 | INFO: Finished glTF 2.0 export in 0.01969289779663086 s
+
+16:17:48 | INFO: Starting glTF 2.0 export
+16:17:48 | INFO: Extracting primitive: Sphere.006
+16:17:48 | INFO: Primitives created: 5
+16:17:48 | INFO: Finished glTF 2.0 export in 0.027330398559570312 s
+
+16:17:48 | INFO: Starting glTF 2.0 export
+16:17:48 | INFO: Extracting primitive: Sphere.026
+16:17:48 | INFO: Primitives created: 5
+16:17:48 | INFO: Finished glTF 2.0 export in 0.024555444717407227 s
+
+16:17:48 | INFO: Starting glTF 2.0 export
+16:17:48 | INFO: Extracting primitive: Sphere.046
+16:17:48 | INFO: Primitives created: 3
+16:17:48 | INFO: Finished glTF 2.0 export in 0.011133670806884766 s
+
+16:17:48 | INFO: Starting glTF 2.0 export
+16:17:48 | INFO: Extracting primitive: Sphere.050
+16:17:48 | INFO: Primitives created: 4
+16:17:48 | INFO: Finished glTF 2.0 export in 0.019002676010131836 s
+
+16:17:48 | INFO: Starting glTF 2.0 export
+16:17:48 | INFO: Extracting primitive: Sphere.070
+16:17:48 | INFO: Primitives created: 4
+16:17:48 | INFO: Finished glTF 2.0 export in 0.02126169204711914 s
+
+16:17:48 | INFO: Starting glTF 2.0 export
+16:17:48 | INFO: Extracting primitive: Sphere.090
+16:17:48 | INFO: Primitives created: 5
+16:17:48 | INFO: Finished glTF 2.0 export in 0.019639968872070312 s
+
+16:17:49 | INFO: Starting glTF 2.0 export
+16:17:49 | INFO: Extracting primitive: Sphere.095
+16:17:49 | INFO: Primitives created: 5
+16:17:49 | INFO: Finished glTF 2.0 export in 0.019430160522460938 s
+
+16:17:49 | INFO: Starting glTF 2.0 export
+16:17:49 | INFO: Extracting primitive: Sphere.114
+16:17:49 | INFO: Primitives created: 5
+16:17:49 | INFO: Finished glTF 2.0 export in 0.025382041931152344 s
+
+16:17:49 | INFO: Starting glTF 2.0 export
+16:17:49 | INFO: Extracting primitive: Sphere.133
+16:17:49 | INFO: Primitives created: 5
+16:17:49 | INFO: Finished glTF 2.0 export in 0.0167691707611084 s
+
+16:17:49 | INFO: Starting glTF 2.0 export
+16:17:49 | INFO: Extracting primitive: Sphere.138
+16:17:49 | INFO: Primitives created: 5
+16:17:49 | INFO: Finished glTF 2.0 export in 0.025876283645629883 s
+
+16:17:49 | INFO: Starting glTF 2.0 export
+16:17:49 | INFO: Extracting primitive: Sphere.157
+16:17:49 | INFO: Primitives created: 5
+16:17:49 | INFO: Finished glTF 2.0 export in 0.02611255645751953 s
+
+16:17:49 | INFO: Starting glTF 2.0 export
+16:17:49 | INFO: Extracting primitive: Sphere.176
+16:17:49 | INFO: Primitives created: 5
+16:17:49 | INFO: Finished glTF 2.0 export in 0.021528005599975586 s
+
+16:17:49 | INFO: Starting glTF 2.0 export
+16:17:49 | INFO: Extracting primitive: Sphere.178
+16:17:49 | INFO: Primitives created: 5
+16:17:49 | INFO: Finished glTF 2.0 export in 0.0209810733795166 s
+
+16:17:49 | INFO: Starting glTF 2.0 export
+16:17:49 | INFO: Extracting primitive: Sphere.180
+16:17:49 | INFO: Primitives created: 5
+16:17:49 | INFO: Finished glTF 2.0 export in 0.020110130310058594 s
+
+Blender 4.3.2
+
+Blender quit

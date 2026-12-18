@@ -1,0 +1,30 @@
+ENGINE LOADED object object function
+PASS FR mission and country
+PASS FR real units and convoy
+PASS FR initial pause
+PASS FR public fields
+PASS FR real theatre coastline
+PASS FR resume
+PASS FR actual engine steps
+PASS FR pause freezes simulation
+PASS FR real selection
+PASS FR rejects bounds
+PASS FR refuses unsupported engagement
+PASS FR movement forwarded to engine
+PASS FR resume after order
+PASS FR actual unit position changed
+PASS US mission and country
+PASS US real units and convoy
+PASS US initial pause
+PASS US public fields
+PASS US real theatre coastline
+PASS US resume
+PASS US actual engine steps
+PASS US pause freezes simulation
+PASS US real selection
+PASS US rejects bounds
+PASS US refuses unsupported engagement
+PASS US movement forwarded to engine
+PASS US resume after order
+PASS US actual unit position changed
+RESULT 28/28

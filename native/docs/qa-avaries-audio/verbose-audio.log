@@ -1,0 +1,182 @@
+WorkerThreadPool: 9 threads, 2 max low-priority.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+TextServer: Added interface "Dummy" (dummy)
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)" (advanced)
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)" (advanced).
+TextureStreaming settings: enabled=0, budget_mb=512, min_lod=0, max_lod=3
+CORE API HASH: 1042805133
+EDITOR API HASH: 4070343878
+Loading resource: res://tests/test_avaries_audio.gd remapped: res://tests/test_avaries_audio.gd
+Completed load for: 'res://tests/test_avaries_audio.gd' remapped 'res://tests/test_avaries_audio.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://Main.tscn remapped: res://Main.tscn
+Loading resource: res://LiveView.gd remapped: res://LiveView.gd
+Loading resource: res://shaders/ocean.gdshader remapped: res://shaders/ocean.gdshader
+Completed load for: 'res://shaders/ocean.gdshader' remapped 'res://shaders/ocean.gdshader' at thread -1
+Loading resource: res://fonts/Inter.ttf remapped: res://fonts/Inter.ttf
+Loading resource: res://.godot/imported/Inter.ttf-71b212663852a96aaf75183f12ecf9e4.fontdata remapped: res://.godot/imported/Inter.ttf-71b212663852a96aaf75183f12ecf9e4.fontdata
+Completed load for: 'res://fonts/Inter.ttf' remapped 'res://fonts/Inter.ttf' at thread -1
+Loading resource: res://shaders/ocean_live.gdshader remapped: res://shaders/ocean_live.gdshader
+Completed load for: 'res://shaders/ocean_live.gdshader' remapped 'res://shaders/ocean_live.gdshader' at thread -1
+Loading resource: res://fonts/IBMPlexMono.ttf remapped: res://fonts/IBMPlexMono.ttf
+Loading resource: res://.godot/imported/IBMPlexMono.ttf-a3beb49af875cd169d91ccf74e235c06.fontdata remapped: res://.godot/imported/IBMPlexMono.ttf-a3beb49af875cd169d91ccf74e235c06.fontdata
+Completed load for: 'res://fonts/IBMPlexMono.ttf' remapped 'res://fonts/IBMPlexMono.ttf' at thread -1
+Loading resource: res://shaders/wake.gdshader remapped: res://shaders/wake.gdshader
+Completed load for: 'res://shaders/wake.gdshader' remapped 'res://shaders/wake.gdshader' at thread -1
+Loading resource: res://assets/audio/sea_ambience.wav remapped: res://assets/audio/sea_ambience.wav
+Loading resource: res://.godot/imported/sea_ambience.wav-527cfa2570f2bfc375bfb84e3e0673f7.sample remapped: res://.godot/imported/sea_ambience.wav-527cfa2570f2bfc375bfb84e3e0673f7.sample
+Completed load for: 'res://assets/audio/sea_ambience.wav' remapped 'res://assets/audio/sea_ambience.wav' at thread -1
+Loading resource: res://assets/audio/intercept_confirm.wav remapped: res://assets/audio/intercept_confirm.wav
+Loading resource: res://.godot/imported/intercept_confirm.wav-a176d570b19144749721512327de262e.sample remapped: res://.godot/imported/intercept_confirm.wav-a176d570b19144749721512327de262e.sample
+Completed load for: 'res://assets/audio/intercept_confirm.wav' remapped 'res://assets/audio/intercept_confirm.wav' at thread -1
+Loading resource: res://assets/audio/intercept_attempt.wav remapped: res://assets/audio/intercept_attempt.wav
+Loading resource: res://.godot/imported/intercept_attempt.wav-e7976614310dcee1aa3f044195185807.sample remapped: res://.godot/imported/intercept_attempt.wav-e7976614310dcee1aa3f044195185807.sample
+Completed load for: 'res://assets/audio/intercept_attempt.wav' remapped 'res://assets/audio/intercept_attempt.wav' at thread -1
+Completed load for: 'res://LiveView.gd' remapped 'res://LiveView.gd' at thread -1
+Completed load for: 'res://Main.tscn' remapped 'res://Main.tscn' at thread -1
+Loading resource: res://LiveWeaponFX.gd remapped: res://LiveWeaponFX.gd
+Loading resource: res://shaders/projectile_volume.gdshader remapped: res://shaders/projectile_volume.gdshader
+Completed load for: 'res://shaders/projectile_volume.gdshader' remapped 'res://shaders/projectile_volume.gdshader' at thread -1
+Completed load for: 'res://LiveWeaponFX.gd' remapped 'res://LiveWeaponFX.gd' at thread -1
+Loading resource: res://CombatFeedback.gd remapped: res://CombatFeedback.gd
+Loading resource: res://assets/audio/sfx_antiship.wav remapped: res://assets/audio/sfx_antiship.wav
+Loading resource: res://.godot/imported/sfx_antiship.wav-b654b27e20456b9559b95bccaf777702.sample remapped: res://.godot/imported/sfx_antiship.wav-b654b27e20456b9559b95bccaf777702.sample
+Completed load for: 'res://assets/audio/sfx_antiship.wav' remapped 'res://assets/audio/sfx_antiship.wav' at thread -1
+Loading resource: res://assets/audio/sfx_sam.wav remapped: res://assets/audio/sfx_sam.wav
+Loading resource: res://.godot/imported/sfx_sam.wav-8e78f22dcb7caf127e4c59bf0d347ae8.sample remapped: res://.godot/imported/sfx_sam.wav-8e78f22dcb7caf127e4c59bf0d347ae8.sample
+Completed load for: 'res://assets/audio/sfx_sam.wav' remapped 'res://assets/audio/sfx_sam.wav' at thread -1
+Loading resource: res://assets/audio/sfx_cannon.wav remapped: res://assets/audio/sfx_cannon.wav
+Loading resource: res://.godot/imported/sfx_cannon.wav-e1b0425bca1e8b1296d11ddcbdb7ee39.sample remapped: res://.godot/imported/sfx_cannon.wav-e1b0425bca1e8b1296d11ddcbdb7ee39.sample
+Completed load for: 'res://assets/audio/sfx_cannon.wav' remapped 'res://assets/audio/sfx_cannon.wav' at thread -1
+Loading resource: res://assets/audio/sfx_torpedo.wav remapped: res://assets/audio/sfx_torpedo.wav
+Loading resource: res://.godot/imported/sfx_torpedo.wav-0d4dc72df62ff5e2b8606b709845c6f3.sample remapped: res://.godot/imported/sfx_torpedo.wav-0d4dc72df62ff5e2b8606b709845c6f3.sample
+Completed load for: 'res://assets/audio/sfx_torpedo.wav' remapped 'res://assets/audio/sfx_torpedo.wav' at thread -1
+Loading resource: res://assets/audio/sfx_impact.wav remapped: res://assets/audio/sfx_impact.wav
+Loading resource: res://.godot/imported/sfx_impact.wav-40a79849531e019baa840386a7ebe599.sample remapped: res://.godot/imported/sfx_impact.wav-40a79849531e019baa840386a7ebe599.sample
+Completed load for: 'res://assets/audio/sfx_impact.wav' remapped 'res://assets/audio/sfx_impact.wav' at thread -1
+Loading resource: res://assets/audio/sfx_intercept.wav remapped: res://assets/audio/sfx_intercept.wav
+Loading resource: res://.godot/imported/sfx_intercept.wav-e228ad262b3c8d945867e30c3739e66f.sample remapped: res://.godot/imported/sfx_intercept.wav-e228ad262b3c8d945867e30c3739e66f.sample
+Completed load for: 'res://assets/audio/sfx_intercept.wav' remapped 'res://assets/audio/sfx_intercept.wav' at thread -1
+Loading resource: res://assets/audio/sfx_damage.wav remapped: res://assets/audio/sfx_damage.wav
+Loading resource: res://.godot/imported/sfx_damage.wav-4374c391c451005708591203816b4b32.sample remapped: res://.godot/imported/sfx_damage.wav-4374c391c451005708591203816b4b32.sample
+Completed load for: 'res://assets/audio/sfx_damage.wav' remapped 'res://assets/audio/sfx_damage.wav' at thread -1
+Loading resource: res://assets/audio/sfx_failure.wav remapped: res://assets/audio/sfx_failure.wav
+Loading resource: res://.godot/imported/sfx_failure.wav-70a4102bda2d3a14d9086e3c8cb6e5ba.sample remapped: res://.godot/imported/sfx_failure.wav-70a4102bda2d3a14d9086e3c8cb6e5ba.sample
+Completed load for: 'res://assets/audio/sfx_failure.wav' remapped 'res://assets/audio/sfx_failure.wav' at thread -1
+Loading resource: res://assets/audio/sfx_ping.wav remapped: res://assets/audio/sfx_ping.wav
+Loading resource: res://.godot/imported/sfx_ping.wav-f757c2ccff2fac7e08a6298b1499f1e9.sample remapped: res://.godot/imported/sfx_ping.wav-f757c2ccff2fac7e08a6298b1499f1e9.sample
+Completed load for: 'res://assets/audio/sfx_ping.wav' remapped 'res://assets/audio/sfx_ping.wav' at thread -1
+Loading resource: res://assets/audio/radio_fire.wav remapped: res://assets/audio/radio_fire.wav
+Loading resource: res://.godot/imported/radio_fire.wav-b70e333d6966ca61140a8ebde4a7e54c.sample remapped: res://.godot/imported/radio_fire.wav-b70e333d6966ca61140a8ebde4a7e54c.sample
+Completed load for: 'res://assets/audio/radio_fire.wav' remapped 'res://assets/audio/radio_fire.wav' at thread -1
+Loading resource: res://assets/audio/radio_flood.wav remapped: res://assets/audio/radio_flood.wav
+Loading resource: res://.godot/imported/radio_flood.wav-22b67b054749dbd252aad2da846a4a01.sample remapped: res://.godot/imported/radio_flood.wav-22b67b054749dbd252aad2da846a4a01.sample
+Completed load for: 'res://assets/audio/radio_flood.wav' remapped 'res://assets/audio/radio_flood.wav' at thread -1
+Loading resource: res://assets/audio/radio_team_start.wav remapped: res://assets/audio/radio_team_start.wav
+Loading resource: res://.godot/imported/radio_team_start.wav-72d84620074883253aafe694cec0ce2a.sample remapped: res://.godot/imported/radio_team_start.wav-72d84620074883253aafe694cec0ce2a.sample
+Completed load for: 'res://assets/audio/radio_team_start.wav' remapped 'res://assets/audio/radio_team_start.wav' at thread -1
+Loading resource: res://assets/audio/radio_team_cancel.wav remapped: res://assets/audio/radio_team_cancel.wav
+Loading resource: res://.godot/imported/radio_team_cancel.wav-e997909bf9a4b3b1325cd96ff36b240c.sample remapped: res://.godot/imported/radio_team_cancel.wav-e997909bf9a4b3b1325cd96ff36b240c.sample
+Completed load for: 'res://assets/audio/radio_team_cancel.wav' remapped 'res://assets/audio/radio_team_cancel.wav' at thread -1
+Loading resource: res://assets/audio/radio_hazard_clear.wav remapped: res://assets/audio/radio_hazard_clear.wav
+Loading resource: res://.godot/imported/radio_hazard_clear.wav-a2b3fb24408b838b051c252f997a03f6.sample remapped: res://.godot/imported/radio_hazard_clear.wav-a2b3fb24408b838b051c252f997a03f6.sample
+Completed load for: 'res://assets/audio/radio_hazard_clear.wav' remapped 'res://assets/audio/radio_hazard_clear.wav' at thread -1
+Loading resource: res://assets/audio/radio_repair_done.wav remapped: res://assets/audio/radio_repair_done.wav
+Loading resource: res://.godot/imported/radio_repair_done.wav-0c7689bd0df28787ada7bffe5eee7cfd.sample remapped: res://.godot/imported/radio_repair_done.wav-0c7689bd0df28787ada7bffe5eee7cfd.sample
+Completed load for: 'res://assets/audio/radio_repair_done.wav' remapped 'res://assets/audio/radio_repair_done.wav' at thread -1
+Loading resource: res://assets/audio/radio_lost.wav remapped: res://assets/audio/radio_lost.wav
+Loading resource: res://.godot/imported/radio_lost.wav-9fa72e012c42bd1c8f4e981f020a5119.sample remapped: res://.godot/imported/radio_lost.wav-9fa72e012c42bd1c8f4e981f020a5119.sample
+Completed load for: 'res://assets/audio/radio_lost.wav' remapped 'res://assets/audio/radio_lost.wav' at thread -1
+Completed load for: 'res://CombatFeedback.gd' remapped 'res://CombatFeedback.gd' at thread -1
+Loading resource: res://ShipDamageFX.gd remapped: res://ShipDamageFX.gd
+Completed load for: 'res://ShipDamageFX.gd' remapped 'res://ShipDamageFX.gd' at thread -1
+Loading resource: res://assets/ships/fremm_0.glb remapped: res://assets/ships/fremm_0.glb
+Loading resource: res://.godot/imported/fremm_0.glb-ad949cb9295b03862a432b955e55596b.scn remapped: res://.godot/imported/fremm_0.glb-ad949cb9295b03862a432b955e55596b.scn
+Completed load for: 'res://assets/ships/fremm_0.glb' remapped 'res://assets/ships/fremm_0.glb' at thread -1
+Loading resource: res://assets/ships/fremm_1.glb remapped: res://assets/ships/fremm_1.glb
+Loading resource: res://.godot/imported/fremm_1.glb-eb654bcf7def286703f4c16ad4e993e3.scn remapped: res://.godot/imported/fremm_1.glb-eb654bcf7def286703f4c16ad4e993e3.scn
+Completed load for: 'res://assets/ships/fremm_1.glb' remapped 'res://assets/ships/fremm_1.glb' at thread -1
+Loading resource: res://assets/materials/paint_albedo.png remapped: res://assets/materials/paint_albedo.png
+Loading resource: res://.godot/imported/paint_albedo.png-4be1357516288bf55d16147f1750b996.ctex remapped: res://.godot/imported/paint_albedo.png-4be1357516288bf55d16147f1750b996.ctex
+Completed load for: 'res://assets/materials/paint_albedo.png' remapped 'res://assets/materials/paint_albedo.png' at thread -1
+Loading resource: res://assets/materials/paint_roughness.png remapped: res://assets/materials/paint_roughness.png
+Loading resource: res://.godot/imported/paint_roughness.png-24479388356b265a318a447a5740470d.ctex remapped: res://.godot/imported/paint_roughness.png-24479388356b265a318a447a5740470d.ctex
+Completed load for: 'res://assets/materials/paint_roughness.png' remapped 'res://assets/materials/paint_roughness.png' at thread -1
+Loading resource: res://assets/materials/paint_normal.png remapped: res://assets/materials/paint_normal.png
+Loading resource: res://.godot/imported/paint_normal.png-37b4b8d4a7bb21c535f3aab69b7e9c1a.ctex remapped: res://.godot/imported/paint_normal.png-37b4b8d4a7bb21c535f3aab69b7e9c1a.ctex
+Completed load for: 'res://assets/materials/paint_normal.png' remapped 'res://assets/materials/paint_normal.png' at thread -1
+Loading resource: res://assets/ships/fremm_2.glb remapped: res://assets/ships/fremm_2.glb
+Loading resource: res://.godot/imported/fremm_2.glb-19247330a46344cadd1c694d1dea9e2c.scn remapped: res://.godot/imported/fremm_2.glb-19247330a46344cadd1c694d1dea9e2c.scn
+Completed load for: 'res://assets/ships/fremm_2.glb' remapped 'res://assets/ships/fremm_2.glb' at thread -1
+Loading resource: res://assets/ships/floreal_0.glb remapped: res://assets/ships/floreal_0.glb
+Loading resource: res://.godot/imported/floreal_0.glb-4bca1ffb48213f36af0d4b4bb026238b.scn remapped: res://.godot/imported/floreal_0.glb-4bca1ffb48213f36af0d4b4bb026238b.scn
+Completed load for: 'res://assets/ships/floreal_0.glb' remapped 'res://assets/ships/floreal_0.glb' at thread -1
+Loading resource: res://assets/ships/floreal_1.glb remapped: res://assets/ships/floreal_1.glb
+Loading resource: res://.godot/imported/floreal_1.glb-b301982dcf76c4a1f9525b19aca0d7be.scn remapped: res://.godot/imported/floreal_1.glb-b301982dcf76c4a1f9525b19aca0d7be.scn
+Completed load for: 'res://assets/ships/floreal_1.glb' remapped 'res://assets/ships/floreal_1.glb' at thread -1
+Loading resource: res://assets/ships/floreal_2.glb remapped: res://assets/ships/floreal_2.glb
+Loading resource: res://.godot/imported/floreal_2.glb-805004a86d6fec0d64b14120e59558f8.scn remapped: res://.godot/imported/floreal_2.glb-805004a86d6fec0d64b14120e59558f8.scn
+Completed load for: 'res://assets/ships/floreal_2.glb' remapped 'res://assets/ships/floreal_2.glb' at thread -1
+Loading resource: res://assets/ships/atl2_0.glb remapped: res://assets/ships/atl2_0.glb
+Loading resource: res://.godot/imported/atl2_0.glb-c353f349d53a7dbbb902e2415970b5b2.scn remapped: res://.godot/imported/atl2_0.glb-c353f349d53a7dbbb902e2415970b5b2.scn
+Completed load for: 'res://assets/ships/atl2_0.glb' remapped 'res://assets/ships/atl2_0.glb' at thread -1
+Loading resource: res://assets/ships/atl2_1.glb remapped: res://assets/ships/atl2_1.glb
+Loading resource: res://.godot/imported/atl2_1.glb-97a12a34c57e9706c3a8afa09dfbadc1.scn remapped: res://.godot/imported/atl2_1.glb-97a12a34c57e9706c3a8afa09dfbadc1.scn
+Completed load for: 'res://assets/ships/atl2_1.glb' remapped 'res://assets/ships/atl2_1.glb' at thread -1
+Loading resource: res://assets/ships/atl2_2.glb remapped: res://assets/ships/atl2_2.glb
+Loading resource: res://.godot/imported/atl2_2.glb-c868d567a5498d8f9e3ad7443d8dbe1a.scn remapped: res://.godot/imported/atl2_2.glb-c868d567a5498d8f9e3ad7443d8dbe1a.scn
+Completed load for: 'res://assets/ships/atl2_2.glb' remapped 'res://assets/ships/atl2_2.glb' at thread -1
+Loading resource: res://assets/ships/guet_0.glb remapped: res://assets/ships/guet_0.glb
+Loading resource: res://.godot/imported/guet_0.glb-0fd2e284656a34ff715e37f93b19c17f.scn remapped: res://.godot/imported/guet_0.glb-0fd2e284656a34ff715e37f93b19c17f.scn
+Completed load for: 'res://assets/ships/guet_0.glb' remapped 'res://assets/ships/guet_0.glb' at thread -1
+Loading resource: res://assets/ships/guet_1.glb remapped: res://assets/ships/guet_1.glb
+Loading resource: res://.godot/imported/guet_1.glb-c90bb6b7152ae327bbe12fe765d444a0.scn remapped: res://.godot/imported/guet_1.glb-c90bb6b7152ae327bbe12fe765d444a0.scn
+Completed load for: 'res://assets/ships/guet_1.glb' remapped 'res://assets/ships/guet_1.glb' at thread -1
+Loading resource: res://assets/ships/guet_2.glb remapped: res://assets/ships/guet_2.glb
+Loading resource: res://.godot/imported/guet_2.glb-5c7ab117c49c095f6c98a25e8bc6204f.scn remapped: res://.godot/imported/guet_2.glb-5c7ab117c49c095f6c98a25e8bc6204f.scn
+Completed load for: 'res://assets/ships/guet_2.glb' remapped 'res://assets/ships/guet_2.glb' at thread -1
+Loading resource: res://assets/ships/humanitarian_0.glb remapped: res://assets/ships/humanitarian_0.glb
+Loading resource: res://.godot/imported/humanitarian_0.glb-6691c9c051c729482b9d10ba8b580c32.scn remapped: res://.godot/imported/humanitarian_0.glb-6691c9c051c729482b9d10ba8b580c32.scn
+Completed load for: 'res://assets/ships/humanitarian_0.glb' remapped 'res://assets/ships/humanitarian_0.glb' at thread -1
+Loading resource: res://assets/ships/humanitarian_1.glb remapped: res://assets/ships/humanitarian_1.glb
+Loading resource: res://.godot/imported/humanitarian_1.glb-2a97682dfb15d0a9238e1cae6695cdf2.scn remapped: res://.godot/imported/humanitarian_1.glb-2a97682dfb15d0a9238e1cae6695cdf2.scn
+Completed load for: 'res://assets/ships/humanitarian_1.glb' remapped 'res://assets/ships/humanitarian_1.glb' at thread -1
+Loading resource: res://assets/ships/humanitarian_2.glb remapped: res://assets/ships/humanitarian_2.glb
+Loading resource: res://.godot/imported/humanitarian_2.glb-331cbb3ae42cfec055f33950c2e74fd0.scn remapped: res://.godot/imported/humanitarian_2.glb-331cbb3ae42cfec055f33950c2e74fd0.scn
+Completed load for: 'res://assets/ships/humanitarian_2.glb' remapped 'res://assets/ships/humanitarian_2.glb' at thread -1
+PASS no historical smoke or voice
+PASS fire produces bounded persistent smoke
+PASS incident state and finite resource visible
+PASS radio reports own public incidents with French text
+PASS no duplicate sounds
+PASS 3D sound anchored at known point
+PASS camera distance attenuates audio
+PASS pause freezes smoke state
+PASS pause stops both audio buses
+PASS strategic camera hides costly smoke
+PASS reduced animation hides smoke
+PASS fire remains after camera change
+PASS completed intervention clears persistent smoke
+PASS actual own active sonar dispatch
+PASS sonar visual status
+PASS independent radio mute
+RESULT 16/16
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 1 resources still in use at exit.
+   at: clear (core/io/resource.cpp:817)
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Leaked instance: AudioStreamWAV:9223372072892237571 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372077472417564 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372095608588808 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372095625366025 - Reference count: 1
+Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).
+Resource still in use: res://assets/audio/radio_repair_done.wav (AudioStreamWAV)
+Orphan StringName: Master (static: 0, total: 4)
+StringName: 1 unclaimed string names at exit.

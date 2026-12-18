@@ -1,0 +1,12 @@
+ENGINE LOADED object object function
+PASS own defense resources exposed
+PASS no hidden initial defense data
+PASS complete humanitarian manifest
+PASS natural end
+PASS manifest conservation
+PASS loss threshold invariant
+PASS threshold exactly once
+PASS no tactical orders after mission
+PASS no command after end
+OUTCOME {"country":"US","seed":101,"policy":"inaction","auth":0,"strict":0,"decisions":0,"alerts":9,"peakTracks":3,"uniqueTracks":8,"engagements":0,"intercepted":0,"stockDrops":0,"pendingSeen":false,"authorizedSeen":false,"score":312,"success":false,"objectives":3,"totalObjectives":6,"arrived":3,"lost":3,"sheltered":0,"tension":0.25,"unitsLost":0,"threshold":true}
+RESULT 9/9

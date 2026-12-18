@@ -1,0 +1,23 @@
+ENGINE LOADED object object function
+{
+  start: 260.0000000000922,
+  n: 96,
+  events: [
+    {
+      kind: 'gun',
+      time: 262.08333333342364,
+      unit: 'FREMM-DA-1',
+      result: 'intercepted',
+      origin: [Object],
+      point: [Object]
+    },
+    {
+      kind: 'gun',
+      time: 264.96666666675435,
+      unit: 'FREMM-DA-1',
+      result: 'intercepted',
+      origin: [Object],
+      point: [Object]
+    }
+  ]
+}

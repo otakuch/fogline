@@ -34,6 +34,8 @@ func run()->void:
     scene.apply_camera(3,true)
     fx.draw_at(float(last.time))
     check(fx.used>0,"cinematic camera displays combat effects")
+    check(fx.used_lights>0 and fx.used_lights<=fx.LIGHT_LIMIT,"real public launch creates bounded cinematic lights")
+    check(fx.used_sparks>0 and fx.used_sparks<=fx.SPARK_LIMIT,"real public event creates bounded sparks")
     var ship=scene.models.get("FREMM-DA-1")
     if ship!=null:
         scene.camera.position=ship.position+Vector3(-3.2,2.1,4.8)
@@ -56,12 +58,12 @@ func run()->void:
     scene.ingest(dt)
     check(fx.cue_count==cue,"duplicate event never creates second cue")
     fx.set_view(3,true);fx.draw_at(float(dt.time))
-    check(fx.used==0 and fx.used_rings==0,"reduced animation hides smoke and rings")
+    check(fx.used==0 and fx.used_rings==0 and fx.used_lights==0 and fx.used_sparks==0,"reduced animation hides smoke, rings, light and sparks")
     fx.set_view(1,false);fx.draw_at(float(dt.time))
     check(fx.used==0 and fx.used_rings==0,"strategic/tactical remain uncluttered")
     fx.set_view(3,false)
     dt.time=float(dt.time)+5.;dt.weaponEvents=[];dt.projectiles=[]
     scene.ingest(dt);fx.draw_at(float(dt.time))
-    check(fx.history.is_empty() and fx.used_rings==0 and fx.used==0,"all transient effects expire in simulation time")
+    check(fx.history.is_empty() and fx.used_rings==0 and fx.used==0 and fx.used_lights==0 and fx.used_sparks==0,"all transient effects expire in simulation time")
     scene.queue_free();await process_frame
     print("RESULT %d/%d"%[n-bad,n]);quit(1 if bad else 0)

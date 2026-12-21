@@ -16,7 +16,7 @@ func make_mesh(mesh:Mesh,m:Material)->MeshInstance3D:
     var n:=MeshInstance3D.new();n.mesh=mesh;n.material_override=m;n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(n);return n
 func volume(color:Color)->MeshInstance3D:
     var s:=SphereMesh.new();s.radius=1;s.height=2;s.radial_segments=24;s.rings=12
-    var m:=ShaderMaterial.new();m.shader=VOL;m.set_shader_parameter("tint",color)
+    var m:=ShaderMaterial.new();m.shader=VOL;m.set_shader_parameter("noise_tex",preload("res://assets/materials/sea_noise.png"));m.set_shader_parameter("tint",color)
     return make_mesh(s,m)
 func _ready()->void:
     for i in range(57):puffs.append(volume(Color(.68,.75,.77,.84)))

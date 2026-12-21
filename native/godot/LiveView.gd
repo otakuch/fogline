@@ -42,6 +42,12 @@ var sonar_ring: MeshInstance3D
 var sensor_radius := 0.0
 var last_track_key := ""
 var sea_material: ShaderMaterial
+var cinematic_sea:MeshInstance3D
+var scene_sky:ProceduralSkyMaterial
+var scene_sun:DirectionalLight3D
+var scene_environment:Environment
+var render_weather:=0.0
+var applied_weather:=-1.0
 var last_units_key := ""
 var offline_test := false
 var crisis_console: Control
@@ -158,6 +164,8 @@ func _ready() -> void:
     for child in get_children():
         if child is WorldEnvironment:
             var sky_material:=ProceduralSkyMaterial.new()
+            scene_sky=sky_material
+            scene_environment=child.environment
             sky_material.sky_top_color=Color("#233848")
             sky_material.sky_horizon_color=Color("#829da8")
             sky_material.ground_bottom_color=Color("#1c3038")
@@ -169,6 +177,7 @@ func _ready() -> void:
             child.environment.ambient_light_color=Color("#a3bbc9")
             child.environment.ambient_light_energy=.43
         if child is DirectionalLight3D:
+            scene_sun=child
             child.rotation_degrees=Vector3(-38,-48,0)
             child.light_color=Color("#ffe5ca")
             child.light_energy=1.18
@@ -187,6 +196,7 @@ func _ready() -> void:
     ship_damage_fx.set_view(level,reduced_motion)
     sea_material = ShaderMaterial.new()
     sea_material.shader = preload("res://shaders/ocean_live.gdshader")
+    sea_material.set_shader_parameter("sea_noise",preload("res://assets/materials/sea_noise.png"))
     for water in get_tree().get_nodes_in_group("ocean_surface"):
         # The live shader changes surface normals, not geometry; one plane is sufficient.
         var flat:=PlaneMesh.new()
@@ -194,6 +204,9 @@ func _ready() -> void:
         water.mesh=flat
         water.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         water.material_override = sea_material
+        cinematic_sea=preload("res://CinematicSea.gd").new()
+        add_child(cinematic_sea)
+        cinematic_sea.setup(water,sea_material)
     for n in get_tree().get_nodes_in_group("fixture_island"):
         n.hide()
         n.queue_free()
@@ -643,6 +656,7 @@ func sync_entity(u: Dictionary, owned: bool) -> void:
         models[id] = model
     var running: bool = last_snapshot.get("active",false) and not last_snapshot.get("paused",true)
     models[id].set_sample(map_position(u),running,reduced_motion)
+    models[id].sync_public(u,owned)
     if owned and not unit_markers.has(id):
         var m := label("◇ "+id,MINT,20)
         hud.add_child(m)
@@ -686,6 +700,10 @@ func set_zoom(z:float, immediate:=false) -> void:
         weapon_fx.set_view(level,reduced_motion)
         weapon_fx.draw_at(weapon_fx.last_time)
     if is_instance_valid(sea_material):sea_material.set_shader_parameter("detail_level",lerpf(.18,1.,zoom_value/3.))
+    if is_instance_valid(cinematic_sea) and (zoom_value<2.999 or reduced_motion):
+        cinematic_sea.update_view(false,camera_pivot())
+    if level<2 and is_instance_valid(scene_sun):
+        apply_weather_lighting(0.)
     update_model_lods()
 
 func finish_projection() -> void:
@@ -711,10 +729,19 @@ func _process(delta: float) -> void:
     super._process(delta)
     if was_transition and not transition_active:finish_projection()
     refresh_fleet()
-    if connected_live and not reduced_motion and not last_snapshot.get("paused",true):ocean_clock+=delta
+    var running:bool=last_snapshot.get("active",false) and not last_snapshot.get("paused",true)
+    if connected_live and not reduced_motion and running:ocean_clock+=delta
+    var close_view:bool=zoom_value>=2.999 and not transition_active and camera.projection==Camera3D.PROJECTION_PERSPECTIVE
+    if is_instance_valid(cinematic_sea):
+        cinematic_sea.update_view(close_view and not reduced_motion,camera_pivot())
+    # Public weather selects a purely visual light mix. No extra weather simulation.
+    render_weather=weather_value if reduced_motion or not running else move_toward(render_weather,weather_value,delta*.48)
+    apply_weather_lighting(render_weather if level>=2 else 0.)
+    var hint: String="MER DÉGRADÉE • VUE CINÉMATIQUE — F1 / F2 / F3" if weather_value>.5 else "VUE CINÉMATIQUE  —  F1 / F2 / F3 POUR REVENIR"
+    if cinematic_hint.text!=hint:cinematic_hint.text=hint
     if is_instance_valid(sea_material):
         sea_material.set_shader_parameter("ocean_time",ocean_clock)
-        sea_material.set_shader_parameter("weather",weather_value)
+        sea_material.set_shader_parameter("weather",render_weather)
         sea_material.set_shader_parameter("detail_level",smoothstep(1.65,3.,zoom_value))
     if is_instance_valid(feedback) and feedback.motion_reduced!=reduced_motion:feedback.set_view(level,reduced_motion)
     if is_instance_valid(combat_feedback) and combat_feedback.reduced!=reduced_motion:combat_feedback.set_view(level,reduced_motion)
@@ -723,7 +750,16 @@ func _process(delta: float) -> void:
         weapon_fx.set_view(level,reduced_motion)
         weapon_fx.draw_at(weapon_fx.last_time)
     update_model_lods()
-    for model in models.values(): model.advance_visual(delta,reduced_motion)
+    var cues:Dictionary={}
+    if close_view and not reduced_motion and is_instance_valid(weapon_fx):
+        for e in weapon_fx.history:
+            if e.get("stage")=="launch" and e.get("family")=="canon":
+                var a:float=float(last_snapshot.get("time",0.))-float(e.get("time",0.))
+                if a>=0. and a<.55:cues[str(e.get("unit",""))]=a
+    var center:Vector2=cinematic_sea.center if is_instance_valid(cinematic_sea) else Vector2.ZERO
+    for id in models:
+        models[id].advance_visual(delta,reduced_motion,ocean_clock,render_weather,close_view,center,float(cues.get(id,-1.)))
+    if is_instance_valid(ship_damage_fx):ship_damage_fx.align_to_models(models)
     for id in unit_markers:
         var marker: Label = unit_markers[id]
         var p: Vector2 = camera.unproject_position(models[id].position)
@@ -734,6 +770,20 @@ func _process(delta: float) -> void:
         marker.text = ((symbol+" "+id) if zoom_value<1.6 else id)
         if id==selected_unit or id in chart.group_ids:marker.text="[ "+marker.text+" ]"
     declutter_markers()
+
+func apply_weather_lighting(w:float)->void:
+    if absf(w-applied_weather)<.035 and (w!=0. or applied_weather==0.):return
+    applied_weather=w
+    if is_instance_valid(scene_sun):
+        scene_sun.light_color=Color("#ffe5ca").lerp(Color("#b8cbd8"),w)
+        scene_sun.light_energy=lerpf(1.18,.60,w)
+        scene_sun.shadow_blur=lerpf(.7,1.3,w)
+    if is_instance_valid(scene_environment):
+        scene_environment.ambient_light_color=Color("#a3bbc9").lerp(Color("#aebdc9"),w)
+        scene_environment.ambient_light_energy=lerpf(.43,.64,w)
+    if is_instance_valid(scene_sky):
+        scene_sky.sky_top_color=Color("#233848").lerp(Color("#4b5964"),w)
+        scene_sky.sky_horizon_color=Color("#829da8").lerp(Color("#89939c"),w)
 
 func _unhandled_key_input(event: InputEvent) -> void:
     if is_instance_valid(inspect_panel) and inspect_panel.visible:

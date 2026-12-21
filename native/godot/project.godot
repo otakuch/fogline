@@ -1,6 +1,6 @@
 config_version=5
 [application]
-config/name="FOGLINE Native | Fleet Command 0.15.1"
+config/name="FOGLINE Native | Cinematic Warfare 0.16.0"
 run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.8","GL Compatibility")
 [display]

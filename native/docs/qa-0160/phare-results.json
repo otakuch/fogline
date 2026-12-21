@@ -1,0 +1,2372 @@
+[
+  {
+    "country": "FR",
+    "seed": 101,
+    "mode": "column",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 700,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 715,
+    "formationTime": 735,
+    "sampledStation": 254,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 7,
+    "samples": 150,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "column",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        60,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        150,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        240,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        360,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Vidéo virale",
+        "facts"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 101,
+    "mode": "custom",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 731,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 678,
+    "formationTime": 700,
+    "sampledStation": 237,
+    "shipSamplesOutsideEscortRadius": 17,
+    "minSampledSeparation": 19.44,
+    "samples": 142,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "custom",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        150,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        210,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        270,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        390,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        600,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Balise déclenchée en mer",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 101,
+    "mode": "echelon",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 751,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "success": false,
+    "arrived": 5,
+    "lost": 1,
+    "escorted": 678,
+    "formationTime": 700,
+    "sampledStation": 231,
+    "shipSamplesOutsideEscortRadius": 17,
+    "minSampledSeparation": 7.33,
+    "samples": 142,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "echelon",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        150,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        210,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        270,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        390,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        570,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        660,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        780,
+        "Balise déclenchée en mer",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 101,
+    "mode": "inaction",
+    "assigned": false,
+    "switched": false,
+    "group": [],
+    "time": 930.0166666661495,
+    "score": 550,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "success": false,
+    "arrived": 3,
+    "lost": 3,
+    "escorted": 0,
+    "formationTime": 0,
+    "sampledStation": 0,
+    "shipSamplesOutsideEscortRadius": 0,
+    "minSampledSeparation": 1000000000,
+    "samples": 0,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        150,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        210,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        390,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        570,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        644,
+        "Convoi humanitaire en péril",
+        "fact"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 101,
+    "mode": "line",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 776,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 718,
+    "formationTime": 740,
+    "sampledStation": 257,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 20.5,
+    "samples": 149,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "line",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        150,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        210,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        270,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        390,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        600,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Balise déclenchée en mer",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 101,
+    "mode": "ring",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 790,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 678,
+    "formationTime": 700,
+    "sampledStation": 236,
+    "shipSamplesOutsideEscortRadius": 17,
+    "minSampledSeparation": 30.62,
+    "samples": 141,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "ring",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        150,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        210,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        270,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        390,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        600,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Balise déclenchée en mer",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 101,
+    "mode": "screen",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 769,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "success": false,
+    "arrived": 4,
+    "lost": 2,
+    "escorted": 668,
+    "formationTime": 690,
+    "sampledStation": 230,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 14.75,
+    "samples": 140,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "screen",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        60,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        150,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        240,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        360,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        900,
+        "Vidéo virale",
+        "facts"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 101,
+    "mode": "switch",
+    "assigned": true,
+    "switched": true,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 809,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 678,
+    "formationTime": 700,
+    "sampledStation": 234,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 15.55,
+    "samples": 142,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "switch",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        60,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        150,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        180,
+        "switch:ring"
+      ],
+      [
+        240,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        360,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        900,
+        "Vidéo virale",
+        "facts"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 102,
+    "mode": "column",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 745,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "success": false,
+    "arrived": 5,
+    "lost": 1,
+    "escorted": 706,
+    "formationTime": 725,
+    "sampledStation": 247,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 6.87,
+    "samples": 148,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "column",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        60,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        420,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        780,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 102,
+    "mode": "custom",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 766,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 718,
+    "formationTime": 740,
+    "sampledStation": 259,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 19.44,
+    "samples": 150,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "custom",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        60,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        420,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        540,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        630,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        780,
+        "Alarme automatique de sécurité",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 102,
+    "mode": "echelon",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 729,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "success": false,
+    "arrived": 4,
+    "lost": 2,
+    "escorted": 678,
+    "formationTime": 700,
+    "sampledStation": 229,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 7.3,
+    "samples": 143,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "echelon",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        60,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        420,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        750,
+        "Vidéo virale",
+        "facts"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 102,
+    "mode": "line",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 722,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 709,
+    "formationTime": 730,
+    "sampledStation": 256,
+    "shipSamplesOutsideEscortRadius": 19,
+    "minSampledSeparation": 22,
+    "samples": 148,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "line",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        60,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        420,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        780,
+        "Alerte radar à confirmer",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 102,
+    "mode": "ring",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 719,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 702,
+    "formationTime": 725,
+    "sampledStation": 249,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 30.62,
+    "samples": 147,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "ring",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        60,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        420,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        780,
+        "Balise déclenchée en mer",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "FR",
+    "seed": 102,
+    "mode": "screen",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "FREMM-DA-1",
+      "FS-1",
+      "FS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 550,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "success": false,
+    "arrived": 3,
+    "lost": 3,
+    "escorted": 683,
+    "formationTime": 707,
+    "sampledStation": 234,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 13.41,
+    "samples": 145,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "screen",
+        [
+          "FREMM-DA-1",
+          "FS-1",
+          "FS-2"
+        ]
+      ],
+      [
+        60,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        420,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        647,
+        "Convoi humanitaire en péril",
+        "fact"
+      ],
+      [
+        780,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 101,
+    "mode": "column",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 700,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 715,
+    "formationTime": 735,
+    "sampledStation": 254,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 7,
+    "samples": 150,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "column",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        60,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        150,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        240,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        360,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Vidéo virale",
+        "facts"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 101,
+    "mode": "custom",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 731,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 678,
+    "formationTime": 700,
+    "sampledStation": 237,
+    "shipSamplesOutsideEscortRadius": 17,
+    "minSampledSeparation": 19.44,
+    "samples": 142,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "custom",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        150,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        210,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        270,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        390,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        600,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Balise déclenchée en mer",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 101,
+    "mode": "echelon",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 751,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "success": false,
+    "arrived": 5,
+    "lost": 1,
+    "escorted": 678,
+    "formationTime": 700,
+    "sampledStation": 231,
+    "shipSamplesOutsideEscortRadius": 17,
+    "minSampledSeparation": 7.33,
+    "samples": 142,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "echelon",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        150,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        210,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        270,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        390,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        570,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        660,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        780,
+        "Balise déclenchée en mer",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 101,
+    "mode": "inaction",
+    "assigned": false,
+    "switched": false,
+    "group": [],
+    "time": 930.0166666661495,
+    "score": 550,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "success": false,
+    "arrived": 3,
+    "lost": 3,
+    "escorted": 0,
+    "formationTime": 0,
+    "sampledStation": 0,
+    "shipSamplesOutsideEscortRadius": 0,
+    "minSampledSeparation": 1000000000,
+    "samples": 0,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        150,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        210,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        390,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        570,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        644,
+        "Convoi humanitaire en péril",
+        "fact"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 101,
+    "mode": "line",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 776,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 718,
+    "formationTime": 740,
+    "sampledStation": 257,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 20.5,
+    "samples": 149,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "line",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        150,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        210,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        270,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        390,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        600,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Balise déclenchée en mer",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 101,
+    "mode": "ring",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 807,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 678,
+    "formationTime": 700,
+    "sampledStation": 237,
+    "shipSamplesOutsideEscortRadius": 17,
+    "minSampledSeparation": 30.62,
+    "samples": 141,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "ring",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        150,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        210,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        270,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        390,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        600,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Alarme automatique de sécurité",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 101,
+    "mode": "screen",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 769,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "success": false,
+    "arrived": 4,
+    "lost": 2,
+    "escorted": 668,
+    "formationTime": 690,
+    "sampledStation": 230,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 14.75,
+    "samples": 140,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "screen",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        60,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        150,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        240,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        360,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        900,
+        "Vidéo virale",
+        "facts"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 101,
+    "mode": "switch",
+    "assigned": true,
+    "switched": true,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 809,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 678,
+    "formationTime": 700,
+    "sampledStation": 234,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 15.55,
+    "samples": 142,
+    "log": [
+      [
+        0,
+        "Service dégradé : Satellite",
+        "repli"
+      ],
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "switch",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        60,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        150,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        180,
+        "switch:ring"
+      ],
+      [
+        240,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        360,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        690,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        810,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        900,
+        "Vidéo virale",
+        "facts"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 102,
+    "mode": "column",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 745,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "success": false,
+    "arrived": 5,
+    "lost": 1,
+    "escorted": 706,
+    "formationTime": 725,
+    "sampledStation": 247,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 6.87,
+    "samples": 148,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "column",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        60,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        420,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        780,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 102,
+    "mode": "custom",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 766,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 718,
+    "formationTime": 740,
+    "sampledStation": 259,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 19.44,
+    "samples": 150,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "custom",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        60,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        420,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        540,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        630,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        780,
+        "Alarme automatique de sécurité",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 102,
+    "mode": "echelon",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 729,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "success": false,
+    "arrived": 4,
+    "lost": 2,
+    "escorted": 678,
+    "formationTime": 700,
+    "sampledStation": 229,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 7.3,
+    "samples": 143,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "echelon",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        60,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        420,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        750,
+        "Vidéo virale",
+        "facts"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 102,
+    "mode": "line",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 722,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 709,
+    "formationTime": 730,
+    "sampledStation": 256,
+    "shipSamplesOutsideEscortRadius": 19,
+    "minSampledSeparation": 22,
+    "samples": 148,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "line",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        60,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        420,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        780,
+        "Alerte radar à confirmer",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 102,
+    "mode": "ring",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 719,
+    "goals": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success": true,
+    "arrived": 6,
+    "lost": 0,
+    "escorted": 702,
+    "formationTime": 725,
+    "sampledStation": 249,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 30.62,
+    "samples": 147,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "ring",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        60,
+        "Balise déclenchée en mer",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        420,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        780,
+        "Balise déclenchée en mer",
+        "stand"
+      ]
+    ]
+  },
+  {
+    "country": "US",
+    "seed": 102,
+    "mode": "screen",
+    "assigned": true,
+    "switched": false,
+    "group": [
+      "DDG-1",
+      "LCS-1",
+      "LCS-2"
+    ],
+    "time": 930.0166666661495,
+    "score": 550,
+    "goals": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "success": false,
+    "arrived": 3,
+    "lost": 3,
+    "escorted": 683,
+    "formationTime": 707,
+    "sampledStation": 234,
+    "shipSamplesOutsideEscortRadius": 18,
+    "minSampledSeparation": 13.41,
+    "samples": 145,
+    "log": [
+      [
+        0,
+        "MAYDAY • navire civil en détresse",
+        "assist"
+      ],
+      [
+        25,
+        "screen",
+        [
+          "DDG-1",
+          "LCS-1",
+          "LCS-2"
+        ]
+      ],
+      [
+        60,
+        "Alarme automatique de sécurité",
+        "stand"
+      ],
+      [
+        210,
+        "Essaim de drones",
+        "auth"
+      ],
+      [
+        270,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ],
+      [
+        420,
+        "Alerte radar à confirmer",
+        "stand"
+      ],
+      [
+        510,
+        "Accès au port refusé",
+        "wait"
+      ],
+      [
+        600,
+        "Vidéo virale",
+        "facts"
+      ],
+      [
+        647,
+        "Convoi humanitaire en péril",
+        "fact"
+      ],
+      [
+        780,
+        "Contact signalé par un pêcheur",
+        "stand"
+      ]
+    ]
+  }
+]

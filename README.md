@@ -8,6 +8,10 @@ A real-time strategy serious game for learning to decide under uncertainty, in h
 
 [Lire en français](#en-français)
 
+### Native desktop v0.16.0 — Cinematic Warfare
+
+Adaptive 3D ocean in the cinematic view, cosmetic ship motion, five enriched original surface ship models, animated fittings, damage and public-weather visual state, and bounded public-event combat lighting. [Native installation and controls](native/README.md) · [QHD QA and reproducible benchmark](native/docs/QA-0160.md). Desktop source only; 60 FPS on physical GPU, Windows export and Steam release are not certified. The browser remains v0.12.0.
+
 ### Native desktop v0.15.1 — Fleet Command / Visual Pass
 
 Five original ship models with three detail levels, updated ocean, wakes, closer cinematic camera and public-event combat effects. [Native installation and controls](native/README.md) · [Visual pass QHD QA report](native/docs/QA-0151.md). This is a Godot desktop source release, not a browser or Steam build. Hardware GPU performance has not yet been validated.

@@ -1,0 +1,46 @@
+  dimensions:    1920x1440 pixels (508x381 millimeters)
+PASS ddg tactical view has no hull contact wash
+PASS lcs separate animated radar
+PASS lcs appropriate cosmetic turret
+PASS lcs local ship finish
+PASS lcs own public condition
+PASS lcs per-ship material isolation
+PASS lcs no condition inference from non-owned DTO
+PASS lcs no change to authoritative world position
+PASS lcs local hull contact wash in F4
+PASS lcs bounded wave motion
+PASS lcs visible radar motion
+PASS lcs frozen visual time does not advance rotor
+PASS lcs public launch recoil, no aiming
+PASS lcs reduced motion returns neutral pose
+PASS lcs tactical view has no hull contact wash
+PASS humanitarian separate animated radar
+PASS humanitarian appropriate cosmetic turret
+PASS humanitarian local ship finish
+PASS humanitarian own public condition
+PASS humanitarian per-ship material isolation
+PASS humanitarian no condition inference from non-owned DTO
+PASS humanitarian no change to authoritative world position
+PASS humanitarian local hull contact wash in F4
+PASS humanitarian bounded wave motion
+PASS humanitarian visible radar motion
+PASS humanitarian frozen visual time does not advance rotor
+PASS humanitarian reduced motion returns neutral pose
+PASS humanitarian tactical view has no hull contact wash
+PASS patch displacement fades before boundary
+PASS weather wave elevation bounded
+PASS bounded 8,200 triangle patch and rim
+PASS flat water F1
+PASS flat water F2
+PASS flat water F3
+PASS local wave geometry only in cinematic perspective
+PASS grid follows public camera pivot
+PASS reduced animation keeps flat sea
+PASS weather replay contains actual public transition
+PASS public weather softens sun and changes ocean
+PASS public weather status visible in cinematic view
+PASS presentation leaves snapshot untouched
+PASS actual QHD weather-replay
+PASS wrote weather-replay
+FAIL tactical lighting restored
+RESULT 84/85

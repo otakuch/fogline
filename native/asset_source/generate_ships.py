@@ -126,7 +126,7 @@ def build(profile,detail):
             b('Deck center',0,-.375,deck+.004,.002,.07,.0015,'mark')
             b('Windows port',-beam*.32,bridge_y+.025,deck+.089,.002,.078,.012,'glass')
             b('Windows starboard',beam*.32,bridge_y+.025,deck+.089,.002,.078,.012,'glass')
-            t('Deck service housing',0,.345,deck+.015,beam*.40,.065,.03,'super',(.53,.60))
+            t('Deck service housing',0,.345,deck+.008 if detail==2 else deck+.015,beam*.40,.065,.016 if detail==2 else .03,'super',(.70,.80))
             b('Hangar door',0,-.243,deck+.028,beam*.53,.003,.048,'hull')
             for i in range(5):
                 b('Hangar seams',0,-.245,deck+.011+i*.008,beam*.52,.001,.001,'metal')
@@ -138,7 +138,7 @@ def build(profile,detail):
         z=deck+(.141 if kind=='lcs_freedom' else .15);y=0 if kind!='cargo' else -.34
         rod('Main mast',(0,y,z),(0,y,z+.065),.004,'metal')
         rod('Cross arm',(-beam*.24,y,z+.041),(beam*.24,y,z+.041),.0025,'metal')
-        b('Navigation panel',0,y,z+.049,beam*.33,.018,.012,'glass')
+        if detail<2:b('Navigation panel',0,y,z+.049,beam*.33,.018,.012,'glass')
         if detail==2:
             for x in [-beam*.17,beam*.17]:
                 rod('Mast support',(x,y-.014,z-.022),(0,y,z+.041),.0015,'metal')
@@ -182,7 +182,7 @@ def build(profile,detail):
                 b('Bridge aft trim',side*beam*.36,-.35,deck+.105,.006,.12,.012,'edge')
         if kind!='cargo':
             # Raised service platforms, stack caps, ring marking and fine roof trim.
-            t('Foredeck angular fairing',0,.336,deck+.029,beam*.37,.060,.044,'super',(.59,.62))
+            if detail<2:t('Foredeck angular fairing',0,.336,deck+.029,beam*.37,.060,.044,'super',(.59,.62))
             b('Fairing base',0,.336,deck+.008,beam*.43,.070,.009,'panel')
             for y in (.22,.265):
                 b('Access cover',0,y,deck+.005,beam*.38,.026,.004,'panel')
@@ -213,10 +213,63 @@ def build(profile,detail):
                 for y in (-.22,.34):
                     rod('Cargo service tower',(0,y,deck),(0,y,deck+.11),.005,'edge')
                     rod('Cargo boom',(0,y,deck+.10),(beam*.28,y+.06,deck+.066),.003,'metal')
-    # Join to one object with material surfaces (avoid hundreds of submissions).
+    if detail==2:
+        # Fine fittings are representational, not technical schematics.
+        for side in (-1,1):
+            # Bow guard follows the flared hull and sheer rather than a straight floating rail.
+            rail=[]
+            for yy,w in [(0.245,.93),(.27,.88),(.30,.83),(.33,.79),(.36,.70),(.40,.58),(.43,.43),(.46,.29)]:
+                x=side*beam*.48*w
+                zz=deck+max(0,yy-.30)*.075
+                rod('Bow guard post',(x,yy,zz),(x,yy,zz+.010),.00065,'metal',6)
+                rail.append((x,yy,zz+.010))
+            for a,c in zip(rail,rail[1:]):
+                rod('Bow guard upper rail',a,c,.00058,'metal',6)
+                rod('Bow guard lower rail',(a[0],a[1],a[2]-.0045),(c[0],c[1],c[2]-.0045),.00048,'metal',5)
+            if kind!='cargo':
+                # Finer side access lines / ladder and representative deck equipment.
+                xx=side*beam*.373
+                for yy in (-.185,-.11,.025,.102,.15):
+                    b('Raised edge panel',xx,yy,deck+.037,.002,.023,.023,'panel')
+                    b('Access handle',xx*1.013,yy+.005,deck+.036,.0025,.0014,.006,'edge')
+                for k in range(6):
+                    rod('Ladder rung',(xx,-.18,deck+.011+k*.005),(xx,-.163,deck+.011+k*.005),.0008,'metal',6)
+                for yy in (-.18,-.160):
+                    rod('Ladder side',(xx,yy,deck+.010),(xx,yy,deck+.043),.0008,'metal',6)
+                for j in range(5):
+                    b('Walkway box',side*beam*.30,.255+j*.009,deck+.005,.008,.006,.003,'edge')
+            else:
+                for yy in (-.15,-.02,.11,.24):
+                    b('Cargo deck service cover',side*beam*.418,yy,deck+.012,.007,.021,.022,'panel')
+    # Join to one object per static body. Animated details are exported separately below.
+
     bpy.ops.object.select_all(action='SELECT');bpy.context.view_layer.objects.active=bpy.context.selected_objects[0];bpy.ops.object.join()
     o=bpy.context.object;o.name=profile+'_LOD'+str(detail)
     bpy.ops.object.origin_set(type='ORIGIN_CURSOR',center='MEDIAN')
+    if detail==2:
+        # Cosmetic rotor and deck housing; animation never follows a target.
+        def join_part(name,pivot,objects):
+            bpy.ops.object.select_all(action='DESELECT')
+            for item in objects:item.select_set(True)
+            bpy.context.view_layer.objects.active=objects[0]
+            if len(objects)>1:bpy.ops.object.join()
+            part=bpy.context.object;part.name=name
+            old_cursor=bpy.context.scene.cursor.location.copy()
+            bpy.context.scene.cursor.location=pivot
+            bpy.ops.object.origin_set(type='ORIGIN_CURSOR',center='MEDIAN')
+            bpy.context.scene.cursor.location=old_cursor
+            return part
+        z=deck+(.141 if kind=='lcs_freedom' else .15);y=0 if kind!='cargo' else -.34
+        radar=[cube('Radar support',(0,y,z+.053),(.018,.014,.010),'metal',.001),
+               cube('Rotor blade',(0,y,z+.060),(beam*.49,.014,.010),'panel',.001),
+               cube('Array face',(0,y+.008,z+.060),(beam*.43,.003,.008),'edge',.0006)]
+        join_part('VisualRadar',(0,y,z+.053),radar)
+        if kind!='cargo':
+            piv=(0,.336,deck+.014)
+            turret=[trapezoid('Deck housing',(0,.336,deck+.034),(beam*.35,.055,.038),'super',(.59,.70),2),
+                    rod('Decorative tube',(0,.355,deck+.036),(0,.400,deck+.038),.0032,'metal',10),
+                    cube('Housing dark panel',(0,.355,deck+.032),(.015,.005,.009),'panel',.001)]
+            join_part('VisualTurret',piv,turret)
     return o
 def main():
   import json, os
@@ -227,7 +280,11 @@ def main():
   stats=[x for x in json.loads(statsfile.read_text()) if x['profile'] not in selected or x['detail'] not in lods] if statsfile.exists() else []
   for profile in selected:
     for detail in lods:
-      o=build(profile,detail);o.data.calc_loop_triangles();tris=len(o.data.loop_triangles)
+      o=build(profile,detail)
+      tris=0
+      for mesh_obj in bpy.context.scene.objects:
+        if mesh_obj.type=='MESH':
+          mesh_obj.data.calc_loop_triangles();tris+=len(mesh_obj.data.loop_triangles)
       file=OUT/f'{profile}_{detail}.glb'
       bpy.ops.export_scene.gltf(filepath=str(file),export_format='GLB',export_apply=True,export_yup=True)
       stats.append({'profile':profile,'detail':detail,'triangles':tris,'bytes':file.stat().st_size})

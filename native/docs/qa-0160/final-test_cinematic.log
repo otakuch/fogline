@@ -1,0 +1,86 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS fremm separate animated radar
+PASS fremm appropriate cosmetic turret
+PASS fremm local ship finish
+PASS fremm own public condition
+PASS fremm per-ship material isolation
+PASS fremm no condition inference from non-owned DTO
+PASS fremm no change to authoritative world position
+PASS fremm local hull contact wash in F4
+PASS fremm bounded wave motion
+PASS fremm visible radar motion
+PASS fremm frozen visual time does not advance rotor
+PASS fremm public launch recoil, no aiming
+PASS fremm reduced motion returns neutral pose
+PASS fremm tactical view has no hull contact wash
+PASS floreal separate animated radar
+PASS floreal appropriate cosmetic turret
+PASS floreal local ship finish
+PASS floreal own public condition
+PASS floreal per-ship material isolation
+PASS floreal no condition inference from non-owned DTO
+PASS floreal no change to authoritative world position
+PASS floreal local hull contact wash in F4
+PASS floreal bounded wave motion
+PASS floreal visible radar motion
+PASS floreal frozen visual time does not advance rotor
+PASS floreal public launch recoil, no aiming
+PASS floreal reduced motion returns neutral pose
+PASS floreal tactical view has no hull contact wash
+PASS ddg separate animated radar
+PASS ddg appropriate cosmetic turret
+PASS ddg local ship finish
+PASS ddg own public condition
+PASS ddg per-ship material isolation
+PASS ddg no condition inference from non-owned DTO
+PASS ddg no change to authoritative world position
+PASS ddg local hull contact wash in F4
+PASS ddg bounded wave motion
+PASS ddg visible radar motion
+PASS ddg frozen visual time does not advance rotor
+PASS ddg public launch recoil, no aiming
+PASS ddg reduced motion returns neutral pose
+PASS ddg tactical view has no hull contact wash
+PASS lcs separate animated radar
+PASS lcs appropriate cosmetic turret
+PASS lcs local ship finish
+PASS lcs own public condition
+PASS lcs per-ship material isolation
+PASS lcs no condition inference from non-owned DTO
+PASS lcs no change to authoritative world position
+PASS lcs local hull contact wash in F4
+PASS lcs bounded wave motion
+PASS lcs visible radar motion
+PASS lcs frozen visual time does not advance rotor
+PASS lcs public launch recoil, no aiming
+PASS lcs reduced motion returns neutral pose
+PASS lcs tactical view has no hull contact wash
+PASS humanitarian separate animated radar
+PASS humanitarian appropriate cosmetic turret
+PASS humanitarian local ship finish
+PASS humanitarian own public condition
+PASS humanitarian per-ship material isolation
+PASS humanitarian no condition inference from non-owned DTO
+PASS humanitarian no change to authoritative world position
+PASS humanitarian local hull contact wash in F4
+PASS humanitarian bounded wave motion
+PASS humanitarian visible radar motion
+PASS humanitarian frozen visual time does not advance rotor
+PASS humanitarian reduced motion returns neutral pose
+PASS humanitarian tactical view has no hull contact wash
+PASS patch displacement fades before boundary
+PASS weather wave elevation bounded
+PASS bounded 8,200 triangle patch and rim
+PASS flat water F1
+PASS flat water F2
+PASS flat water F3
+PASS local wave geometry only in cinematic perspective
+PASS grid follows public camera pivot
+PASS reduced animation keeps flat sea
+PASS weather replay contains actual public transition
+PASS public weather softens sun and changes ocean
+PASS public weather status visible in cinematic view
+PASS presentation leaves snapshot untouched
+PASS tactical lighting restored
+RESULT 83/83

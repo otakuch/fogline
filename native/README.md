@@ -1,6 +1,6 @@
-# FOGLINE Native v0.15.1 · Fleet Command — Visual Pass
+# FOGLINE Native v0.16.0 · Cinematic Warfare
 
-Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.15.0, interface originale « Veille satellitaire ». Sources natives sur GitHub ; le navigateur reste sur son édition web distincte.
+Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.15.1, interface originale « Veille satellitaire ». Sources natives sur GitHub ; le navigateur reste sur son édition web distincte.
 
 ## Installation et lancement
 
@@ -29,10 +29,24 @@ Le modèle de séparation demeure souple ; les formations ne sont pas un modèle
 
 ## QA et limites
 
-Lisez docs/QA-0151.md pour le lot visuel et docs/QA-015.md pour le lot Fleet Command. Les rapports des versions antérieures sont historiques. Le dépôt contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
+Lisez docs/QA-0160.md pour Cinematic Warfare, docs/QA-0151.md pour le lot visuel précédent et docs/QA-015.md pour Fleet Command. Les rapports des versions antérieures sont historiques. Le dépôt contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
 
-## Visual Pass v0.15.1
+## Visual Pass v0.15.1 (historique)
 
 Cinq profils de surface originaux : FREMM, Floréal, DDG, LCS et navire humanitaire. Les trois LOD conservent les positions et distances de simulation ; les détails de pont, mât, vitrages, lignes de coque et matériaux sont artistiques. La mer utilise des normales multi-échelles filtrées (aucune déformation du datum), des reflets, des sillages liés au mouvement observé. La caméra F4 rapproche le modèle ; la vue F1–F3 reste tactique. F3 et F4 affichent les effets de combat fondés sur les événements publics : fumées, éclats, lueurs, traînes et anneaux d'impact. L'option animations réduites désactive les effets animés. Aucun emprunt de ressources de Falling Frontier.
 
 Les données de rejeu PHARE sont générées : depuis native/, exécutez `node bridge/test-rescue-v012.cjs` avant `godot --headless --path godot --script res://tests/test_rescue_ui.gd`. Le jeu lui-même ne charge pas ces données de test.
+
+## Cinematic Warfare v0.16.0
+
+- Mer adaptative : plan simple en F1–F3, maillage local de 8 200 triangles en F4, vagues filtrées, texture de bruit originale, mousse et sillage alignés au champ visuel. Le datum de navigation reste indépendant et inchangé.
+- Cinq modèles rapprochés enrichis : rails, équipements, accès, finition de coque, radars décoratifs rotatifs et recul de la tourelle à partir d'un tir public. Ces maquettes artistiques ne modélisent ni panoplie technique ni visée réelle.
+- Roulis et tangage visuels bornés, pas de dérive ni modification de route ; le mouvement réduit supprime les animations de houle, de radar, la rotation et le recul cosmétiques.
+- Dégradation visuelle indicative de la coque et incendie selon les états propres connus, sans déduire une zone d'impact. Éclairage et état de mer dégradés seulement à partir de la météo publique.
+- Combat F4 : lueurs locales limitées, étincelles, fumées filtrées, effets de surface ; coordonnées et durée issues des événements publics, pas de trajectoires ou cibles inventées. En F1/F2 les marqueurs tactiques restent prioritaires.
+
+Le rejeu météo dans `godot/tests/cinematic-weather-replay.json` provient du moteur, scénario convoi humanitaire FR, graine 103. Il peut être régénéré : `node bridge/test-cinematic-weather.cjs`. Aucun GPU matériel n'a été testé et la distribution Steam n'est pas validée.
+
+### Benchmark QHD sur votre machine
+
+Depuis `native/`, fermez toute session FOGLINE et exécutez `node benchmark-qhd.cjs ALL` (ou `FR` / `US`). Le lanceur entraîne les trois contextes inspection, F3 et F4, dans une vraie fenêtre QHD, sans accélérer la simulation. Les captures, journaux et mesures médiane/p95 sont écrits localement dans `qa-output/`. Le chemin `GODOT_BIN` peut pointer vers le binaire console Godot. Le rapport note CPU, OS, adaptateur Godot et présence d'un rendu logiciel reconnu ; la cible est de 16,67 ms par trame. Ce benchmark court ne certifie pas Steam ni un GPU physique.

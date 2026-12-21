@@ -1,5 +1,14 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;
+#include "res://shaders/sea_wave.gdshaderinc"
+uniform float sea_geometry=0.;
+uniform vec2 sea_center=vec2(0.);
+uniform float ocean_time=0.;
+uniform float weather=0.;
+void vertex(){
+    vec2 p=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;
+    VERTEX.y+=wave_height(p,ocean_time,weather)*sea_geometry*patch_weight(p,sea_center);
+}
 uniform float strength : hint_range(0.0,1.0) = 0.0;
 uniform float visual_time = 0.0;
 float hash(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
@@ -18,9 +27,10 @@ void fragment() {
     float inner=1.0-smoothstep(.007,.028,abs(x-arm*.66));
     float churn=(1.0-smoothstep(.022,.058+t*.093,x))*exp(-t*2.65);
     float bubbles=smoothstep(.18,.75,n*.67+fine*.33);
-    float feather=.55+.45*sin(t*53.0-visual_time*3.1+x*37.0);
+    float feather=.62+.38*noise(vec2(UV.x*41.0+t*.3,t*72.0-visual_time*1.7));
     float fade=smoothstep(0.0,.019,t)*(1.0-smoothstep(.38,1.0,t));
-    float foam=(band*.42+inner*.20+churn*.86)*fade*bubbles*feather;
+    float bow=exp(-pow((t-.045)*21.,2.))*(1.-smoothstep(.06,.16,x));
+    float foam=(band*.48+inner*.20+churn*.83+bow*.38)*fade*bubbles*feather;
     ALBEDO=mix(vec3(.35,.56,.58),vec3(.79,.88,.86),clamp(churn+.35*fine,0.,1.));
     ALPHA=clamp(foam*strength,0.,.78);
 }

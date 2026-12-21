@@ -1,0 +1,101 @@
+{
+  "version": "0.16.0",
+  "platform": "linux",
+  "osRelease": "6.18.64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logicalCores": 9,
+  "memoryBytes": 10451398656,
+  "node": "v24.24.0",
+  "utc": "2026-12-21T20:09:29.187Z",
+  "target": "60 FPS QHD; median and p95 <= 16.67 ms, 20 frames/context",
+  "runs": [
+    {
+      "country": "FR",
+      "code": 0,
+      "timedOut": false,
+      "viewport": "2560x1440",
+      "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "softwareRendererDetected": true,
+      "uiOk": true,
+      "assertions": "19/19",
+      "samples": [
+        {
+          "context": "inspection-final",
+          "medianMs": 449.327,
+          "p95Ms": 511.085,
+          "frames": 20,
+          "drawCalls": 198,
+          "staticMemoryBytes": 74149245,
+          "medianFps": 2.225550656871276,
+          "targetMet": false
+        },
+        {
+          "context": "underway-F3",
+          "medianMs": 353.337,
+          "p95Ms": 416.681,
+          "frames": 20,
+          "drawCalls": 161,
+          "staticMemoryBytes": 74409802,
+          "medianFps": 2.8301593096675415,
+          "targetMet": false
+        },
+        {
+          "context": "cinematic-F4",
+          "medianMs": 455.218,
+          "p95Ms": 508.791,
+          "frames": 20,
+          "drawCalls": 155,
+          "staticMemoryBytes": 74461006,
+          "medianFps": 2.196749689159919,
+          "targetMet": false
+        }
+      ],
+      "target60Fps": false,
+      "log": "FR-QHD.log"
+    },
+    {
+      "country": "US",
+      "code": 0,
+      "timedOut": false,
+      "viewport": "2560x1440",
+      "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "softwareRendererDetected": true,
+      "uiOk": true,
+      "assertions": "19/19",
+      "samples": [
+        {
+          "context": "inspection-final",
+          "medianMs": 460.598,
+          "p95Ms": 519.981,
+          "frames": 20,
+          "drawCalls": 198,
+          "staticMemoryBytes": 74117233,
+          "medianFps": 2.1710906256648963,
+          "targetMet": false
+        },
+        {
+          "context": "underway-F3",
+          "medianMs": 357.488,
+          "p95Ms": 450.222,
+          "frames": 20,
+          "drawCalls": 161,
+          "staticMemoryBytes": 74380278,
+          "medianFps": 2.7972966924763907,
+          "targetMet": false
+        },
+        {
+          "context": "cinematic-F4",
+          "medianMs": 449.156,
+          "p95Ms": 517.516,
+          "frames": 20,
+          "drawCalls": 155,
+          "staticMemoryBytes": 74431186,
+          "medianFps": 2.2263979552761177,
+          "targetMet": false
+        }
+      ],
+      "target60Fps": false,
+      "log": "US-QHD.log"
+    }
+  ]
+}

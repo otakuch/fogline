@@ -35,7 +35,7 @@ globalThis.__nativeUnitOrders=u=>{
  if(UT[u.type].naval&&!UT[u.type].fixed)list.push({id:"cancel_nav",label:"Annuler la navigation / escorte",ok:__nativeNavCancelable(u),why:__nativeNavCancelable(u)?null:"Aucune navigation ordinaire annulable",point:false});
  return list;
 };
-globalThis.__nativeRouteCheck=(u,pt,k)=>{
+globalThis.__nativeRouteCheck=(u,pt,k,preview=null)=>{
  if(!Number.isFinite(pt.x)||!Number.isFinite(pt.y)||pt.x<0||pt.y<0||pt.x>=W||pt.y>=H)return "Destination hors carte";
  if(k==="buoy")return seaPt(pt.x,pt.y)&&seaAt(pt.x,pt.y)?null:"Largage en mer requis";
  const T=UT[u.type];if(T.air)return null;
@@ -47,6 +47,12 @@ globalThis.__nativeRouteCheck=(u,pt,k)=>{
  const r=route(u.x,u.y,dest.x,dest.y),end=r?.[r.length-1];
  if(!end||Math.hypot(end.x-dest.x,end.y-dest.y)>4)return "Destination maritime inaccessible";
  let prev=u;for(const p of r){if(!seaAt(p.x,p.y)||!navLos(prev.x,prev.y,p.x,p.y,0,0))return "Trajet maritime non sûr";prev=p;}
+ if(preview){
+   const speed=uSpd(u)*SLOW*MORS[morT()]*dmgF(u);
+   let dist=0,a=u;
+   preview.path=r.map(b=>{dist+=Math.hypot(b.x-a.x,b.y-a.y);a=b;return {x:b.x,y:b.y}});
+   preview.seconds=speed>0?Math.ceil(dist/speed):null;
+ }
  return null;
 };
 globalThis.__nativeUnitOrder=(u,k,d)=>{
@@ -56,13 +62,16 @@ globalThis.__nativeUnitOrder=(u,k,d)=>{
  if(k==="sonar_ping"){aswPing(u);return {ok:true,reason:"transmitted_to_engine"};}
  if(String(k).startsWith("dc:"))return {ok:__nativeDamageCommand(u,k),reason:"transmitted_to_engine"};
  if(k==="cancel_nav"){
-   if(u.patrol)patrolStop(u);u.path=[];u.escort=false;S.queue=S.queue.filter(q=>!(q.k==="mv"&&q.u===u.id));
+   __navClear(u);if(u.patrol)patrolStop(u);u.path=[];u.escort=false;S.queue=S.queue.filter(q=>!(q.k==="mv"&&q.u===u.id));
    return {ok:true,reason:"transmitted_to_engine"};
  }
  const pt=offered.point?{x:d.x,y:d.y}:{x:u.x,y:u.y};
  if(offered.point){const why=__nativeRouteCheck(u,pt,k);if(why)return {ok:false,reason:why};}
  const c=FE.commands(u,pt).find(q=>q.id===k);if(!c||!c.ok)return {ok:false,reason:c?.why||"order_unavailable"};
- const result=FE.order(u,k,pt);return {ok:!!result.ok,reason:result.ok?"transmitted_to_engine":result.why||"rejected"};
+ if(["move","pat"].includes(k)&&(u.nativeRoutePlan||u.nativeEscort)){
+   S.queue=S.queue.filter(q=>!(q.k==="mv"&&q.u===u.id));
+ }
+ const result=FE.order(u,k,pt);if(result.ok&&["move","pat"].includes(k))__navClear(u);return {ok:!!result.ok,reason:result.ok?"transmitted_to_engine":result.why||"rejected"};
 };
 globalThis.__nativeCrisisActions=c=>crisisActions(c).filter(a=>a.run&&!/^focus(?:$|:)/.test(a.id)&&["collect","decide"].includes(a.kind)).map(a=>{
  const weapon=c.type==="sub"&&(a.id==="kill"||a.id.startsWith("torpu:"));
@@ -114,6 +123,7 @@ globalThis.__nativeAsw=c=>{
   lastObservationAt:Number.isFinite(d.lastObservationAt)?d.lastObservationAt:null,
   affiliation:d.affiliation,review:dtReview(c).R.map(r=>({criterion:r.k,ok:r.ok,value:r.v}))};
 };`);
+require("./native-navigation.cjs").install(run);
 function start(mission="hc",country="FR",seed=101){
   return invoke(`({mission,country,seed})=>{
     const variant=mission==="rescue";if(variant)mission="hc";
@@ -177,6 +187,14 @@ function snapshot(){
         o.defense={stock:Number.isFinite(i.o.def)?Math.max(0,i.o.def):0,capable:!!UT[i.o.type].def||Number(i.o.def)>0,active:i.o.active!==false,escort:!!i.o.escort,range:FE.ranges(i.o).find(r=>r.k==="icp")?.r??0};
         o.buoys={active:bStock(i.o,"a"),passive:bStock(i.o,"p")};
         const U=i.o,T=UT[U.type];o.underwater=!!T.sub;
+        o.surface=!!(T.naval&&!T.fixed&&!T.sub&&!T.air);
+        o.groupEligible=__navEligible(U);
+        if(U.nativeRoutePlan){const p=U.nativeRoutePlan;o.navigation={points:p.points,index:p.index,remaining:p.paths.slice(p.index+1)};}
+        if(U.nativeEscort&&U.escort)o.formation={...U.nativeEscort};
+        if(U.nativeNavNotice)o.navNotice=U.nativeNavNotice;
+        if(o.surface&&U.path?.length&&!U.chase&&!U.seek&&!U.follow&&!U.task&&!U.assist&&!U.react&&!U.escort){
+          o.route=U.path.map(p=>({x:p.x,y:p.y}));
+        }
         const ds=__nativeDamageState(U);if(ds)o.damage={hull:Math.max(0,Math.round(U.hp)),propulsion:ds.propulsion,sensors:ds.sensors,defense:ds.defense,fire:Math.round(ds.fire),flood:Math.round(ds.flood),team:ds.team?{...ds.team}:null,kits:ds.kits};
         if(ds&&ds.defense===0)o.defense.active=false;
         o.resources={fuelPercent:T.fuel>0?Math.max(0,Math.min(100,Math.round((U.fuel||0)/T.fuel*100))):null,missiles:T.ssm>0?Math.max(0,U.ssm||0):null,torpedoes:T.torp>0?Math.max(0,U.torp||0):null};
@@ -205,17 +223,31 @@ function advance(steps){
   if(!Number.isInteger(steps)||steps<0||steps>600)throw Error("invalid steps");
   return invoke(`({steps})=>{let done=0;for(let i=0;i<steps;i++){
     if(S.over||!S.running||pzHeld())break;
-    step(STEP);if(!S.over)__nativeDamageTick(STEP);
+    step(STEP);if(!S.over){__nativeDamageTick(STEP);__navTick();}
     if(S.nativeRescue){const m=S.nativeRescue;if(hcAfloat().length&&navals().some(u=>u.escort&&!u.assist&&dist(u,S.convoy)<90))m.escortSeconds+=STEP;m.intercepted||=__nativeWeaponEvents.some(e=>e.stage==="resolve"&&e.result==="intercepted");}
     done++;__nativeCrisisSync();
   }return {done,time:S.t,over:S.over}}`,{steps});
 }
 function intent(input){
   if(!input||typeof input!=="object")return {ok:false,reason:"invalid"};
-  // Only selection, player pause and movement. All movement remains in the original engine.
+  // Native commands are validated in the simulation. Movement remains in the original engine.
   return invoke(`d=>{
     if(!S||S.over||HOME)return {ok:false,reason:"mission_inactive"};
     if(d.action==="pause"&&typeof d.enabled==="boolean"){if(d.enabled)pzHold("native-user");else pzFree("native-user");return {ok:true};}
+    if(d.action==="chart_menu"){
+      if(d.run!==__nativeRunId)return {ok:false,reason:"Session modifiée"};
+      if(d.enabled===true){
+        if(__nativePending||__nativeDossier)return {ok:false,reason:"Dossier ouvert"};
+        pzHold("native-menu");return {ok:true};
+      }
+      if(d.enabled!==false)return {ok:false,reason:"invalid"};
+      const held=PZ.has("native-menu");
+      pzFree("native-menu");
+      if(!d.choice)return {ok:true};
+      if(!held||!["chart_move","chart_pat","chart_cancel","select","nav_route","nav_formation","nav_cancel"].includes(d.choice.action))
+        return {ok:false,reason:"Menu expiré"};
+      d={...d.choice,run:d.run};
+    }
     const visible=c=>c&&!c.closed&&!c.silent&&!hid(c);
     if(d.action==="crisis_ack"){
       if(typeof d.crisis!=="string"||d.crisis!==__nativePending)return {ok:false,reason:"alert_not_current"};
@@ -240,6 +272,25 @@ function intent(input){
       const r=FE.act(c,a.id);__nativeCrisisSync();return {ok:!!r.ok,reason:r.ok?"transmitted_to_engine":r.why||"rejected"};
     }
     if(__nativePending||__nativeDossier)return {ok:false,reason:"crisis_modal"};
+    if(PZ.has("native-menu")&&!["nav_formation_preview","nav_preview","chart_preview"].includes(d.action))return {ok:false,reason:"Menu ouvert"};
+    if(["nav_preview","nav_route","nav_formation_preview","nav_formation","nav_cancel"].includes(d.action))return __navIntent(d);
+    if(["chart_preview","chart_move","chart_pat","chart_cancel"].includes(d.action)){
+      if(d.run!==__nativeRunId)return {ok:false,reason:"Session modifiée"};
+      const u=S.units.find(q=>q.id===d.unit),t=u&&UT[u.type];
+      if(!t?.naval||t.fixed||t.sub||t.air||!fzItems("detail").some(i=>i.kd==="u"&&i.o===u))
+        return {ok:false,reason:"Navire indisponible"};
+      if(d.action==="chart_preview"){
+        const offer=__nativeUnitOrders(u).find(o=>o.id==="move");
+        if(!offer?.ok)return {ok:false,reason:offer?.why||"Déplacement indisponible"};
+        const result={ok:true},why=__nativeRouteCheck(u,{x:d.x,y:d.y},"move",result);
+        return why?{ok:false,reason:why}:result;
+      }
+      const prev=S.sel;
+      S.sel=u;
+      const result=__nativeUnitOrder(u,({chart_move:"move",chart_pat:"pat",chart_cancel:"cancel_nav"})[d.action],d);
+      if(!result.ok)S.sel=prev;
+      return result;
+    }
     if(d.action==="convoy_command"){
       const H=S.hc;
       if(!H||H.done||!hcAfloat().length)return {ok:false,reason:"convoy_unavailable"};

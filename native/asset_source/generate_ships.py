@@ -73,7 +73,7 @@ def hull(beam,deck,detail,cat=False):
 
 PROFILES={
 'fremm':(.143,.04,'frigate'), 'floreal':(.135,.045,'patrol'), 'ddg':(.136,.05,'destroyer'),
-'lcs':(.21,.045,'catamaran'), 'humanitarian':(.18,.052,'cargo')
+'lcs':(.158,.045,'lcs_freedom'), 'humanitarian':(.18,.052,'cargo')
 }
 def build(profile,detail):
     reset();beam,deck,kind=PROFILES[profile];bev=.0025 if detail>=1 else 0
@@ -149,13 +149,16 @@ def build(profile,detail):
     bpy.ops.object.origin_set(type='ORIGIN_CURSOR',center='MEDIAN')
     return o
 def main():
-  stats=[]
-  for profile in PROFILES:
+  import json
+  selected=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else list(PROFILES)
+  if not selected or any(p not in PROFILES for p in selected):raise ValueError('Unknown profile')
+  statsfile=ROOT/'asset_source/mesh_stats.json'
+  stats=[x for x in json.loads(statsfile.read_text()) if x['profile'] not in selected] if statsfile.exists() else []
+  for profile in selected:
     for detail in range(3):
       o=build(profile,detail);o.data.calc_loop_triangles();tris=len(o.data.loop_triangles)
       file=OUT/f'{profile}_{detail}.glb'
       bpy.ops.export_scene.gltf(filepath=str(file),export_format='GLB',export_apply=True,export_yup=True)
       stats.append({'profile':profile,'detail':detail,'triangles':tris,'bytes':file.stat().st_size})
-  import json
-  (ROOT/'asset_source/mesh_stats.json').write_text(json.dumps(stats,indent=2))
+  statsfile.write_text(json.dumps(stats,indent=2))
 if __name__=='__main__':main()

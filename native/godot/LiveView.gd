@@ -14,6 +14,10 @@ var snapshot_request: HTTPRequest
 var terrain_request: HTTPRequest
 var command_request: HTTPRequest
 var poll_timer: Timer
+var snapshot_inflight:=false
+var terrain_inflight:=false
+var command_inflight:=false
+var shutting_down:=false
 var models: Dictionary = {}
 var unit_markers: Dictionary = {}
 var selector: OptionButton
@@ -52,11 +56,104 @@ var convoy_route: MeshInstance3D
 var route_key := ""
 var ocean_clock := 0.0
 var connected_live := false
+var chart
+var following := true
+var chart_center := Vector3.ZERO
+var chart_size := Vector2.ZERO
+var home_offsets: Array
+var yaw_delta := 0.0
+var elevation_delta := 0.0
+var zoom_value := 2.0
+var following_group := false
+var fleet_panel: PanelContainer
+var fleet_stack: VBoxContainer
+var fleet_summary: Label
+var fleet_rows: VBoxContainer
+var fleet_signature := ""
+var inspect_panel: Control
+var inspect_viewport: SubViewport
+var inspect_pivot: Node3D
+var inspect_camera: Camera3D
+var inspect_grid: MeshInstance3D
+var inspect_heading: Label
+var inspect_title: Label
+var inspect_stats: Label
+var inspect_id := ""
+var inspect_run := -1
+var inspect_yaw := 0.65
+var inspect_elevation := 0.38
+var inspect_zoom := 1.0
+
+func camera_pivot() -> Vector3:
+    if following and following_group and is_instance_valid(chart):
+        var sum:=Vector3.ZERO
+        var n:=0
+        for id in chart.group_ids:
+            if models.has(id):
+                sum+=models[id].position
+                n+=1
+        if n>0:return sum/n
+    return unit_model.position if following else chart_center
+
+func change_pivot(follow: bool, point := Vector3.ZERO, group := false) -> void:
+    var old := camera_pivot()
+    following = follow
+    following_group = follow and group
+    chart_center = Vector3(clampf(point.x,0,chart_size.x),0,clampf(point.z,0,chart_size.y))
+    var shift := camera_pivot()-old
+    camera.position += shift
+    target_pos += shift
+
+func zoom_offset(z:float) -> Vector3:
+    var lo:=clampi(floori(z),0,3)
+    var hi:=mini(lo+1,3)
+    var t:=z-lo
+    var a:Vector3=home_offsets[lo]
+    var b:Vector3=home_offsets[hi]
+    var r:=exp(lerpf(log(a.length()),log(b.length()),t))
+    var el:=clampf(lerpf(asin(a.normalized().y),asin(b.normalized().y),t)+elevation_delta,deg_to_rad(10),deg_to_rad(86))
+    return Vector3(sin(yaw_delta)*cos(el),sin(el),cos(yaw_delta)*cos(el))*r
+
+func zoom_span(z:float) -> float:
+    var lo:=clampi(floori(z),0,3)
+    var hi:=mini(lo+1,3)
+    return exp(lerpf(log(float(camera_sizes[lo])),log(float(camera_sizes[hi])),z-lo))
+
+func orbit(delta: Vector2, north := false) -> void:
+    yaw_delta = 0.0 if north else wrapf(yaw_delta-delta.x*.006,-PI,PI)
+    if not north:
+        var base:=asin(zoom_offset(zoom_value).normalized().y)-elevation_delta
+        elevation_delta=clampf(base+elevation_delta+delta.y*.004,deg_to_rad(10),deg_to_rad(86))-base
+    transition_active=false
+    target_pos=camera_pivot()+zoom_offset(zoom_value)
+    camera.position=target_pos
+    camera.size=zoom_span(zoom_value)
+    camera.look_at(camera_pivot(),Vector3.UP)
+
+func wheel_zoom(step:float, pixel:Vector2) -> void:
+    var next:=clampf(zoom_value+step*.16,0,3)
+    if is_equal_approx(next,zoom_value):return
+    var before=chart.sea(pixel)
+    var was_following:=following
+    var was_group:=following_group
+    set_zoom(next,true)
+    var after=chart.sea(pixel)
+    if before!=null and after!=null and before.distance_to(after)>.001:
+        change_pivot(false,camera_pivot()+before-after)
+    elif was_following:
+        following=true
+        following_group=was_group
+
+func orient(idx: int) -> void:
+    camera_offsets[idx] = zoom_offset(float(idx))
+
 
 func _ready() -> void:
     live_mode = true
-    camera_sizes = [1000.0,350.0,45.0,13.0]
+    camera_sizes = [1000.0,350.0,45.0,5.64]
     camera_offsets = [Vector3(0,1000,130),Vector3(0,350,120),Vector3(-44,40,58),Vector3(-4.2,2.4,6.6)]
+    home_offsets=camera_offsets.duplicate()
+    yaw_delta=atan2(-44.0,58.0)
     super._ready()
     for child in get_children():
         if child is WorldEnvironment:
@@ -117,22 +214,24 @@ func _ready() -> void:
     objectives.add_child(controls_scroll)
     var tools := vertical(controls_scroll)
     tools.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+    tools.add_theme_constant_override("separation",8)
     objective_label = label("",CYAN,18)
     objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     tools.add_child(objective_label)
-    tools.add_child(label("SESSION ALPHA 2",MINT,22))
+    tools.add_child(label("COMMANDEMENT DE FLOTTE",MINT,20))
     connection_label = label("Connexion locale…",GREY,18)
     connection_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     tools.add_child(connection_label)
     selector = OptionButton.new()
-    selector.custom_minimum_size.x = 280
-    selector.item_selected.connect(func(i: int): send_intent({"action":"select","unit":selector.get_item_metadata(i)}))
+    selector.custom_minimum_size.x = 240
+    selector.fit_to_longest_item=false
+    selector.item_selected.connect(func(i: int): chart.on_primary_selected();send_intent({"action":"select","unit":selector.get_item_metadata(i)}))
     tools.add_child(selector)
     move_button = button("DÉPLACER",func(): begin_point_order("move"))
     move_button.disabled = true
     tools.add_child(move_button)
     order_selector = OptionButton.new()
-    order_selector.custom_minimum_size.x = 280
+    order_selector.custom_minimum_size.x = 240
     order_selector.fit_to_longest_item=false
     order_selector.item_selected.connect(func(_i: int): refresh_order_button())
     tools.add_child(order_selector)
@@ -143,16 +242,17 @@ func _ready() -> void:
     stock_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     tools.add_child(stock_label)
     var mix:=HBoxContainer.new()
+    mix.add_theme_constant_override("separation",6)
     mix.add_child(label("MER",GREY,16))
     var amb:=HSlider.new()
     amb.min_value=0;amb.max_value=1;amb.step=.05;amb.value=feedback.ambience_volume
-    amb.custom_minimum_size.x=65
+    amb.custom_minimum_size.x=50
     amb.value_changed.connect(feedback.set_ambience)
     mix.add_child(amb)
     mix.add_child(label("ALERTES",GREY,16))
     var cue:=HSlider.new()
     cue.min_value=0;cue.max_value=1;cue.step=.05;cue.value=feedback.alert_volume
-    cue.custom_minimum_size.x=65
+    cue.custom_minimum_size.x=50
     cue.value_changed.connect(feedback.set_alerts)
     mix.add_child(cue)
     tools.add_child(mix)
@@ -190,7 +290,8 @@ func _ready() -> void:
     tools.add_child(convoy_label)
     convoy_actions=vertical(tools)
     crisis_selector=OptionButton.new()
-    crisis_selector.custom_minimum_size.x=270
+    crisis_selector.custom_minimum_size.x=240
+    crisis_selector.fit_to_longest_item=false
     tools.add_child(crisis_selector)
     crisis_open_button=button("OUVRIR LE DOSSIER",open_crisis)
     crisis_open_button.disabled=true
@@ -209,6 +310,11 @@ func _ready() -> void:
     snapshot_request = make_request(on_snapshot)
     terrain_request = make_request(on_terrain)
     command_request = make_request(on_command)
+    chart = preload("res://ChartControl.gd").new()
+    hud.add_child(chart)
+    chart.setup(self)
+    build_fleet_console(tools)
+    build_inspector()
     if not offline_test:
         poll_timer = Timer.new()
         poll_timer.wait_time = .5
@@ -219,16 +325,18 @@ func _ready() -> void:
 
 func make_request(cb: Callable) -> HTTPRequest:
     var r := HTTPRequest.new()
-    r.timeout = 2.0
+    r.timeout = 8.0
+    r.use_threads = true
     add_child(r)
     r.request_completed.connect(cb)
     return r
 
 func poll() -> void:
-    if snapshot_request.get_http_client_status() == HTTPClient.STATUS_DISCONNECTED:
-        snapshot_request.request(BASE_URL+"/snapshot")
-    if not terrain_loaded and terrain_request.get_http_client_status() == HTTPClient.STATUS_DISCONNECTED:
-        terrain_request.request(BASE_URL+"/terrain")
+    if shutting_down:return
+    if not snapshot_inflight:
+        snapshot_inflight=snapshot_request.request(BASE_URL+"/snapshot")==OK
+    if not terrain_loaded and not terrain_inflight:
+        terrain_inflight=terrain_request.request(BASE_URL+"/terrain")==OK
 
 func decoded(result: int, code: int, body: PackedByteArray) -> Dictionary:
     if result != HTTPRequest.RESULT_SUCCESS or code != 200: return {}
@@ -236,10 +344,13 @@ func decoded(result: int, code: int, body: PackedByteArray) -> Dictionary:
     return data if data is Dictionary else {}
 
 func on_snapshot(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+    snapshot_inflight=false
+    if shutting_down:return
     var data := decoded(result,code,body)
     if data.is_empty():
         connection_label.text = "Moteur indisponible • état figé"
         connected_live=false
+        chart.interrupt()
         feedback.reset_connection()
         if is_instance_valid(combat_feedback):combat_feedback.reset_connection()
         if is_instance_valid(ship_damage_fx):ship_damage_fx.ingest({})
@@ -262,21 +373,28 @@ func on_snapshot(result: int, code: int, _headers: PackedStringArray, body: Pack
     ingest(data)
 
 func on_terrain(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+    terrain_inflight=false
+    if shutting_down:return
     var data := decoded(result,code,body)
     if not data.is_empty(): ingest_terrain(data)
 
 func on_command(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+    command_inflight=false
+    if shutting_down:return
     var data := decoded(result,code,body)
     connection_label.text = "Ordre transmis" if data.get("ok",false) else "Ordre refusé : "+str(data.get("reason","connexion"))
     crisis_console.command_result(connection_label.text)
+    if not data.get("ok",false):chart.tell(connection_label.text)
     poll()
 
 func send_intent(data: Dictionary) -> void:
-    if command_request.get_http_client_status() != HTTPClient.STATUS_DISCONNECTED:
+    if shutting_down:return
+    if command_inflight:
         connection_label.text = "Ordre non transmis : requête en cours"
         crisis_console.command_result(connection_label.text)
         return
     var err := command_request.request(BASE_URL+"/intent",["Content-Type: application/json"],HTTPClient.METHOD_POST,JSON.stringify(data))
+    command_inflight=err==OK
     if err != OK: connection_label.text = "Transmission impossible"
 
 func toggle_engine_pause() -> void:
@@ -284,6 +402,7 @@ func toggle_engine_pause() -> void:
 
 func ingest_terrain(data: Dictionary) -> void:
     if int(data.get("schema",0)) != 1: return
+    chart_size=Vector2(data.get("width",1440),data.get("height",900))
     for polygon in data.get("land",[]):
         if polygon.is_empty(): continue
         var outline := PackedVector2Array()
@@ -314,6 +433,14 @@ func map_position(item: Dictionary) -> Vector3:
 
 func ingest(data: Dictionary) -> void:
     if int(data.get("schema",0)) != 1: return
+    var old_pivot:=camera_pivot()
+    if last_snapshot.get("runId")!=data.get("runId"):
+        chart.interrupt()
+        chart.group_ids.clear()
+        chart.saved_groups.clear()
+        close_inspector()
+        following=true
+        following_group=false
     last_snapshot = data
     feedback.ingest(data)
     if is_instance_valid(combat_feedback):
@@ -341,7 +468,7 @@ func ingest(data: Dictionary) -> void:
     watch_button.disabled = true
     selector.disabled = not active
     move_button.disabled = not active or not terrain_loaded or not data.get("canMove",false) or crisis_console.visible
-    if crisis_console.visible or not active: move_pending=false
+    if crisis_console.visible or not active: chart.interrupt()
     var owned: Array = data.get("units",[])
     var tracks: Array = data.get("tracks",[])
     var ids: Array = []
@@ -380,11 +507,12 @@ func ingest(data: Dictionary) -> void:
     if not focus.is_empty():
         var pos := map_position(focus)
         var changed := selected_unit != str(focus.id)
-        var shift := pos-unit_model.position
         selected_unit = str(focus.id)
         unit_model.position = pos
-        camera.position += shift
-        target_pos += shift
+        if following:
+            var shift:=camera_pivot()-old_pivot
+            camera.position += shift
+            target_pos += shift
         sensor_radius = float(focus.get("sensorRadius",0))
         sensor_disc.position = pos+Vector3(0,.42,0)
         ring.position = sensor_disc.position
@@ -394,12 +522,12 @@ func ingest(data: Dictionary) -> void:
         ring.visible = sensor_disc.visible
         unit_label.text = "◇  "+selected_unit
         unit_card_title.text = selected_unit+" / "+str(data.country)
-        unit_kind_label.text = str(focus.type)+(" • altitude non fournie" if models[selected_unit].is_air else "")
+        unit_kind_label.text = unit_class(focus)+(" • alt. non fournie" if models[selected_unit].is_air else "")
         for i in selector.item_count:
             if selector.get_item_metadata(i)==selected_unit: selector.select(i)
         if changed:
             move_pending = false
-            apply_camera(level,true)
+            set_zoom(zoom_value,true)
         update_unit_orders(focus,active)
         if move_pending and not focus.get("orders",[]).any(func(o): return o.id==pending_order and o.ok):
             move_pending = false
@@ -431,6 +559,8 @@ func ingest(data: Dictionary) -> void:
         update_unit_orders({},false)
     update_defense(data)
     update_detail()
+    refresh_fleet()
+    refresh_inspector()
     # Objective text from engine; no synthetic score.
     var obj_text := []
     for o in data.get("objectives",[]): obj_text.append(("✓ " if int(o.state)==1 else ("✕ " if int(o.state)==2 else "□ "))+str(o.name))
@@ -509,9 +639,29 @@ func sync_entity(u: Dictionary, owned: bool) -> void:
         unit_markers[id] = m
 
 func apply_camera(next: int, immediate: bool = false) -> void:
-    super.apply_camera(next,immediate)
-    camera.projection = Camera3D.PROJECTION_PERSPECTIVE if level==3 else Camera3D.PROJECTION_ORTHOGONAL
-    camera.fov = 38.0
+    if next<0 or next>=home_offsets.size(): return
+    if next==3 and not selected_unit.is_empty() and models.has(selected_unit):change_pivot(true)
+    set_zoom(float(next),immediate)
+
+func set_zoom(z:float, immediate:=false) -> void:
+    zoom_value=clampf(z,0,3)
+    var next:=clampi(roundi(zoom_value),0,3)
+    orient(next)
+    # F4 enters perspective only at its endpoint, with matching vertical world span.
+    if camera.projection==Camera3D.PROJECTION_PERSPECTIVE:
+        camera.size=2.0*camera.position.distance_to(camera_pivot())*tan(deg_to_rad(camera.fov*.5))
+        camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+    var prev_size:float=camera.size
+    var prev_pos:Vector3=camera.position
+    super.apply_camera(next,true)
+    target_pos=camera_pivot()+zoom_offset(zoom_value)
+    target_size=zoom_span(zoom_value)
+    var smooth:=not immediate and not reduced_motion
+    camera.position=prev_pos if smooth else target_pos
+    camera.size=prev_size if smooth else target_size
+    camera.look_at(camera_pivot(),Vector3.UP)
+    transition_active=smooth
+    if not smooth: finish_projection()
     sensor_disc.visible = sensor_radius>0 and level!=3
     ring.visible = sensor_disc.visible
     unit_label.hide()
@@ -525,19 +675,32 @@ func apply_camera(next: int, immediate: bool = false) -> void:
     if is_instance_valid(weapon_fx):
         weapon_fx.set_view(level,reduced_motion)
         weapon_fx.draw_at(weapon_fx.last_time)
-    if is_instance_valid(sea_material):sea_material.set_shader_parameter("detail_level",[.18,.40,.8,1.0][level])
+    if is_instance_valid(sea_material):sea_material.set_shader_parameter("detail_level",lerpf(.18,1.,zoom_value/3.))
     update_model_lods()
+
+func finish_projection() -> void:
+    if zoom_value>=2.999:
+        camera.fov=rad_to_deg(2.0*atan(zoom_span(3.)/(2.*zoom_offset(3.).length())))
+        camera.projection=Camera3D.PROJECTION_PERSPECTIVE
+    else:
+        camera.projection=Camera3D.PROJECTION_ORTHOGONAL
 
 func update_model_lods() -> void:
     for id in models:
         var model = models[id]
         var detail := 0
-        if level==2: detail = 1
-        elif level==3: detail = 2 if id==selected_unit else (1 if camera.position.distance_to(model.position)<20.0 else 0)
+        if model.initialized:
+            var pixels:float=model.length_on_map*get_viewport().get_visible_rect().size.y/maxf(camera.size,.01)
+            if camera.projection==Camera3D.PROJECTION_PERSPECTIVE:
+                pixels=model.length_on_map*get_viewport().get_visible_rect().size.y/maxf(2.*camera.position.distance_to(model.position)*tan(deg_to_rad(camera.fov*.5)),.01)
+            detail=2 if pixels>180 else (1 if pixels>34 else 0)
         model.set_lod(detail)
 
 func _process(delta: float) -> void:
+    var was_transition:=transition_active
     super._process(delta)
+    if was_transition and not transition_active:finish_projection()
+    refresh_fleet()
     if connected_live and not reduced_motion and not last_snapshot.get("paused",true):ocean_clock+=delta
     if is_instance_valid(sea_material):
         sea_material.set_shader_parameter("ocean_time",ocean_clock)
@@ -553,15 +716,27 @@ func _process(delta: float) -> void:
     for id in unit_markers:
         var marker: Label = unit_markers[id]
         var p: Vector2 = camera.unproject_position(models[id].position)
-        marker.visible = level!=3 and Rect2(Vector2(400,95),get_viewport().get_visible_rect().size-Vector2(880,280)).has_point(p)
+        marker.visible = not camera.is_position_behind(models[id].position) and level!=3 and chart.inside(p)
         marker.position = p+Vector2(8,-20)
+        var u:Dictionary=chart.unit(id)
+        var symbol:="▱" if u.get("surface",false) else ("△" if models[id].is_air else "◇")
+        marker.text = ((symbol+" "+id) if zoom_value<1.6 else id)
+        if id==selected_unit or id in chart.group_ids:marker.text="[ "+marker.text+" ]"
+    declutter_markers()
 
 func _unhandled_key_input(event: InputEvent) -> void:
+    if is_instance_valid(inspect_panel) and inspect_panel.visible:
+        if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:close_inspector()
+        get_viewport().set_input_as_handled()
+        return
     if is_instance_valid(crisis_console) and crisis_console.visible:
         if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:crisis_console.close_current()
         get_viewport().set_input_as_handled()
         return
     if event is InputEventKey and event.pressed and not event.echo:
+        if chart.key(event.keycode,event.ctrl_pressed):
+            get_viewport().set_input_as_handled()
+            return
         if event.keycode == KEY_SPACE:
             if not pause_button.disabled: toggle_engine_pause()
             get_viewport().set_input_as_handled()
@@ -574,15 +749,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
     super._unhandled_key_input(event)
 
 func _unhandled_input(event: InputEvent) -> void:
+    if is_instance_valid(inspect_panel) and inspect_panel.visible:
+        get_viewport().set_input_as_handled()
+        return
     if is_instance_valid(crisis_console) and crisis_console.visible:
         get_viewport().set_input_as_handled()
         return
-    if move_pending and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-        move_pending = false
-        var point = Plane(Vector3.UP,0).intersects_ray(camera.project_ray_origin(event.position),camera.project_ray_normal(event.position))
-        if point != null and not selected_unit.is_empty():
-            send_intent({"action":"unit_order","option":pending_order,"unit":selected_unit,"x":point.x,"y":point.z})
-        get_viewport().set_input_as_handled()
+    if chart.handle(event): get_viewport().set_input_as_handled()
 
 func begin_point_order(k: String) -> void:
     pending_order = k
@@ -624,6 +797,12 @@ func update_unit_orders(focus: Dictionary, active: bool) -> void:
     if focus.has("activity"):
         var activity := str(focus.activity)
         lines.append("État : "+str({"occupied":"occupé","returning":"retour","unavailable":"indisponible","escort":"escorte","patrol":"patrouille","task":"en mission","moving":"en route","ready":"disponible"}.get(activity,activity)))
+    var f:Dictionary=focus.get("formation",{})
+    if not f.is_empty():
+        lines.append("Escorte • "+str({"ring":"périmètre","screen":"écran","column":"colonne","line":"ligne","echelon":"échelon","custom":"personnalisée"}.get(f.mode,f.mode))+" • "+str({"joining":"ralliement","on_station":"en poste","blocked":"poste inaccessible"}.get(f.state,f.state)))
+    var n:Dictionary=focus.get("navigation",{})
+    if not n.is_empty():lines.append("Passage %d/%d"%[int(n.index)+1,n.points.size()])
+    if focus.has("navNotice"):lines.append(str(focus.navNotice))
     stock_label.text = "\n".join(lines)
     stock_label.visible = not lines.is_empty()
     refresh_order_button()
@@ -644,6 +823,10 @@ func execute_selected_order() -> void:
 func update_detail() -> void:
     super.update_detail()
     if not is_instance_valid(datum_mesh): return
+    warning_label.text="Les décisions disponibles figurent dans les dossiers de crise."
+    identify_button.hide()
+    watch_button.hide()
+    engage_button.hide()
     var raw: Dictionary={}
     for t in last_snapshot.get("tracks",[]):
         if t.id==selected_track:raw=t;break
@@ -705,3 +888,229 @@ func update_defense(data: Dictionary) -> void:
         lines.append("%s • %s"%[e.unit,"Interception" if e.result=="intercepted" else "Tentative non concluante"])
     defense_label.text="\n".join(lines)
     defense_label.visible=not lines.is_empty() and data.get("active",false)
+
+func build_fleet_console(parent:VBoxContainer) -> void:
+    fleet_panel=PanelContainer.new()
+    var style:StyleBoxFlat=hud.theme.get_stylebox("panel","PanelContainer").duplicate()
+    for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:style.set_content_margin(side,8)
+    fleet_panel.add_theme_stylebox_override("panel",style)
+    parent.add_child(fleet_panel)
+    parent.move_child(fleet_panel,4)
+    fleet_stack=vertical(fleet_panel)
+    fleet_stack.add_theme_constant_override("separation",6)
+    fleet_stack.add_child(label("FLOTTE",MINT,19))
+    fleet_summary=label("",GREY,16)
+    fleet_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+    fleet_stack.add_child(fleet_summary)
+    var bar:=horizontal(fleet_stack)
+    var follow_button:=button("Centrer",func():change_pivot(true,Vector3.ZERO,chart.group_ids.size()>1))
+    follow_button.add_theme_font_size_override("font_size",16)
+    bar.add_child(follow_button)
+    var inspect_button:=button("Inspection 3D",open_inspector)
+    inspect_button.add_theme_font_size_override("font_size",16)
+    bar.add_child(inspect_button)
+    var rows_scroll:=ScrollContainer.new()
+    rows_scroll.custom_minimum_size.y=206
+    rows_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+    fleet_stack.add_child(rows_scroll)
+    fleet_rows=vertical(rows_scroll)
+    fleet_rows.add_theme_constant_override("separation",3)
+    fleet_rows.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+
+func refresh_fleet() -> void:
+    if not is_instance_valid(fleet_summary):return
+    var ids:Array=chart.active_ids()
+    var slots:Array[String]=[]
+    for k in chart.saved_groups.keys():
+        slots.append(str(k)+":"+str(chart.saved_groups[k].size()))
+    fleet_summary.text="%d sélectionné(s) • %d mémorisé(s)"%[ids.size(),slots.size()]+("\n"+ "  ".join(slots) if not slots.is_empty() else "")+"\nCtrl + 1–9 : enregistrer • 1–9 : rappeler"
+    var rows:Array=[]
+    for id in ids:
+        var u:Dictionary=chart.unit(id)
+        if u.is_empty():continue
+        rows.append([id,u.get("activity",""),u.get("damage",{}).get("hull",null),u.get("resources",{}).get("fuelPercent",null),u.get("groupEligible",false)])
+    var sig:=str(rows)
+    if sig==fleet_signature:return
+    fleet_signature=sig
+    for child in fleet_rows.get_children():
+        fleet_rows.remove_child(child)
+        child.queue_free()
+    for r in rows:
+        var state:String={"ready":"prêt","moving":"en route","escort":"escorte","patrol":"patrouille","occupied":"occupé","returning":"retour","task":"mission","unavailable":"indisponible"}.get(r[1],r[1])
+        var b:=button(str(r[0])+" • "+state,func():chart.select_ship(str(r[0]),true))
+        b.add_theme_font_size_override("font_size",16)
+        b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+        fleet_rows.add_child(b)
+        var details:=label("Coque %s • Carburant %s"%[("—" if r[2]==null else str(r[2])+"%"),("—" if r[3]==null else str(r[3])+"%")],CYAN if r[4] else AMBER,16)
+        fleet_rows.add_child(details)
+
+func build_inspector() -> void:
+    inspect_panel=Control.new()
+    hud.add_child(inspect_panel)
+    inspect_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    inspect_panel.mouse_filter=Control.MOUSE_FILTER_STOP
+    var shade:=ColorRect.new()
+    shade.color=Color(0.01,.035,.05,.80)
+    shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    shade.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    inspect_panel.add_child(shade)
+    var body:=attach_panel(inspect_panel,Vector4(.5,.5,.5,.5),Vector4(-500,-375,500,375))
+    var stack:=vertical(body)
+    var heading:=horizontal(stack)
+    inspect_title=label("INSPECTION",MINT,24)
+    heading.add_child(inspect_title)
+    spacer(heading)
+    heading.add_child(button("Fermer    Échap",close_inspector))
+    inspect_viewport=SubViewport.new()
+    inspect_viewport.size=Vector2i(956,480)
+    inspect_viewport.own_world_3d=true
+    inspect_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
+    inspect_panel.add_child(inspect_viewport)
+    var tex:=TextureRect.new()
+    tex.texture=inspect_viewport.get_texture()
+    tex.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+    tex.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    tex.custom_minimum_size=Vector2(956,480)
+    tex.size_flags_vertical=Control.SIZE_EXPAND_FILL
+    stack.add_child(tex)
+    tex.gui_input.connect(inspect_input)
+    var env:=WorldEnvironment.new()
+    env.environment=Environment.new()
+    env.environment.background_mode=Environment.BG_COLOR
+    env.environment.background_color=Color("#0c202a")
+    env.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+    env.environment.ambient_light_color=Color("#bacbda")
+    env.environment.ambient_light_energy=.75
+    inspect_viewport.add_child(env)
+    var light:=DirectionalLight3D.new()
+    light.rotation_degrees=Vector3(-50,-32,0)
+    light.light_energy=1.1
+    inspect_viewport.add_child(light)
+    inspect_pivot=Node3D.new()
+    inspect_viewport.add_child(inspect_pivot)
+    inspect_grid=MeshInstance3D.new()
+    inspect_viewport.add_child(inspect_grid)
+    inspect_camera=Camera3D.new()
+    inspect_camera.fov=34
+    inspect_viewport.add_child(inspect_camera)
+    inspect_camera.current=true
+    inspect_stats=label("",CYAN,18)
+    inspect_stats.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+    stack.add_child(inspect_stats)
+    inspect_heading=label("",GREY,16)
+    stack.add_child(inspect_heading)
+    inspect_panel.hide()
+
+func open_inspector() -> void:
+    if not is_instance_valid(inspect_panel) or crisis_console.visible or not models.has(selected_unit):return
+    var u:Dictionary=chart.unit(selected_unit)
+    var model=models[selected_unit]
+    if u.is_empty() or not model.initialized:
+        chart.tell("Modèle 3D indisponible")
+        return
+    chart.interrupt()
+    inspect_id=selected_unit
+    inspect_run=int(last_snapshot.get("runId",-1))
+    for c in inspect_pivot.get_children():
+        inspect_pivot.remove_child(c)
+        c.queue_free()
+    var source:Node3D=model.levels[2]
+    var copy:Node3D=source.duplicate()
+    copy.show()
+    inspect_pivot.add_child(copy)
+    build_inspection_grid(float(model.length_on_map))
+    inspect_zoom=1.0
+    inspect_yaw=.95
+    inspect_elevation=.38
+    inspect_viewport.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
+    inspect_panel.show()
+    inspect_pose()
+    refresh_inspector()
+
+func close_inspector() -> void:
+    if not is_instance_valid(inspect_panel):return
+    inspect_panel.hide()
+    inspect_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
+    inspect_id=""
+
+func inspect_pose() -> void:
+    if not models.has(inspect_id):return
+    var radius:float=maxf(1.,models[inspect_id].length_on_map)*1.48*inspect_zoom
+    inspect_camera.position=Vector3(sin(inspect_yaw)*cos(inspect_elevation),sin(inspect_elevation),cos(inspect_yaw)*cos(inspect_elevation))*radius
+    inspect_camera.look_at(Vector3(0,.08,0),Vector3.UP)
+    inspect_heading.text="Azimut %03d° • Zoom %.1f× • Glisser : orbite • Molette : zoom"%[posmod(roundi(rad_to_deg(inspect_yaw)),360),1./inspect_zoom]
+
+func inspect_input(e:InputEvent) -> void:
+    if e is InputEventMouseMotion and (e.button_mask&MOUSE_BUTTON_MASK_LEFT or e.button_mask&MOUSE_BUTTON_MASK_RIGHT):
+        inspect_yaw=wrapf(inspect_yaw-e.relative.x*.008,-PI,PI)
+        inspect_elevation=clampf(inspect_elevation+e.relative.y*.006,.14,1.42)
+        inspect_pose()
+    elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+        inspect_zoom=clampf(inspect_zoom*(.9 if e.button_index==MOUSE_BUTTON_WHEEL_UP else 1.11),.76,2.)
+        inspect_pose()
+
+func refresh_inspector() -> void:
+    if not is_instance_valid(inspect_panel) or not inspect_panel.visible:return
+    var u:Dictionary=chart.unit(inspect_id)
+    if u.is_empty() or crisis_console.visible or inspect_run!=int(last_snapshot.get("runId",-1)):
+        close_inspector()
+        return
+    inspect_title.text=inspect_id+" / "+str(last_snapshot.get("country",""))
+    var d:Dictionary=u.get("damage",{})
+    var r:Dictionary=u.get("resources",{})
+    var lines:Array[String]=["Classe : "+unit_class(u),"État : "+str({"ready":"prêt","escort":"escorte","moving":"en route","patrol":"patrouille","occupied":"occupé","returning":"retour","task":"mission","unavailable":"indisponible"}.get(u.get("activity",""),u.get("activity","—")))]
+    for pair in [["hull","Coque"],["propulsion","Propulsion"],["sensors","Capteurs"],["defense","Défense"]]:
+        if d.get(pair[0])!=null:lines.append(pair[1]+" "+str(d[pair[0]])+" %")
+    if r.get("fuelPercent")!=null:lines.append("Carburant "+str(r.fuelPercent)+" %")
+    inspect_stats.text="  •  ".join(lines)
+
+func declutter_markers() -> void:
+    if not is_instance_valid(chart):return
+    var candidates:Array=[]
+    if unit_markers.has(selected_unit):candidates.append(unit_markers[selected_unit])
+    if overlays.has(selected_track):candidates.append(overlays[selected_track])
+    for id in chart.group_ids:
+        if unit_markers.has(id) and unit_markers[id] not in candidates:candidates.append(unit_markers[id])
+    for m in unit_markers.values()+overlays.values():
+        if m not in candidates:candidates.append(m)
+    var occupied:Array[Rect2]=[]
+    for m in candidates:
+        if not is_instance_valid(m) or not m.visible:continue
+        var rect:Rect2=m.get_global_rect().grow(4)
+        if not chart.inside(rect.position) or not chart.inside(rect.end) or occupied.any(func(r):return r.intersects(rect)):
+            m.hide()
+        else:occupied.append(rect)
+
+func unit_class(u:Dictionary) -> String:
+    var profile:=NavalVisual.profile_for(u,true)
+    return str({"fremm":"FREMM","floreal":"Floréal","ddg":"Arleigh Burke","lcs":"LCS Freedom","atl2":"Atlantique 2","p8":"P-8A","guet":"E-2C","e2d":"E-2D","helo":"Hélicoptère"}.get(profile,u.get("knownType",u.get("type","—"))))
+
+func build_inspection_grid(length:float) -> void:
+    var mesh:=ImmediateMesh.new()
+    var material:=mat(Color(0.39,.72,.69,.65),true)
+    material.no_depth_test=false
+    mesh.surface_begin(Mesh.PRIMITIVE_LINES,material)
+    var radius:=length*.62
+    for i in 96:
+        var a:=TAU*i/96.
+        var b:=TAU*(i+1)/96.
+        mesh.surface_add_vertex(Vector3(sin(a)*radius,-.08,cos(a)*radius))
+        mesh.surface_add_vertex(Vector3(sin(b)*radius,-.08,cos(b)*radius))
+    for i in 24:
+        var a:=TAU*i/24.
+        var inner:=radius-(length*.035 if i%6==0 else length*.015)
+        mesh.surface_add_vertex(Vector3(sin(a)*inner,-.08,cos(a)*inner))
+        mesh.surface_add_vertex(Vector3(sin(a)*radius,-.08,cos(a)*radius))
+    mesh.surface_end()
+    inspect_grid.mesh=mesh
+
+func prepare_shutdown() -> void:
+    if shutting_down:return
+    shutting_down=true
+    if is_instance_valid(poll_timer):poll_timer.stop()
+    for c in get_children():
+        if c is HTTPRequest:c.cancel_request()
+    if is_instance_valid(inspect_viewport):inspect_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
+
+func _exit_tree() -> void:
+    prepare_shutdown()

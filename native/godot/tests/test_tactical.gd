@@ -74,4 +74,7 @@ func run()->void:
     check(dropped,"real active buoy stock decreases")
     check(detected,"real public datum received")
     print("RESULT %d/%d"%[count-failures,count])
+    scene.queue_free()
+    await process_frame
+    await create_timer(.4).timeout
     quit(1 if failures else 0)

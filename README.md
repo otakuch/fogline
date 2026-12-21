@@ -8,6 +8,10 @@ A real-time strategy serious game for learning to decide under uncertainty, in h
 
 [Lire en français](#en-français)
 
+### Native desktop v0.15.0 — Fleet Command
+
+The Godot desktop source now includes multi-waypoint orders, fleet selection, escort formations, orbit camera and an inspection view. [Installation and controls](native/README.md) · [QA report](native/docs/QA-015.md). The web edition below remains v0.12.0.
+
 ### v0.12.0 — Operation PHARE
 
 The browser home now offers **Operation PHARE**, a Gulf of Guinea rescue and convoy escort mission (France or United States, reference seed 101). Damage control, limited temporary repairs, naval assistance, escort and defensive combat use the simulation rules. The web edition reuses the Native damage logic but retains Alpha 2's browser interface and renderer. The experimental Godot desktop project is in [native/](native/README.md); it is not a browser export. [Web QA and limits](docs/phare-web-v012.md).

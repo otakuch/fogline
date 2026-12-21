@@ -2,6 +2,7 @@ extends Control
 ## Modal public-crisis UI. All action availability and outcomes come from the engine.
 signal intent_requested(data: Dictionary)
 var current_id := ""
+var cursor_hint :=""
 var current_mode := ""
 var action_key := ""
 var confirmation_option := ""
@@ -90,6 +91,7 @@ func clear_actions() -> void:
 func rebuild_actions() -> void:
     if not is_instance_valid(actions):return
     clear_actions()
+    cursor_hint=""
     if current_mode=="debrief":return
     for a in current.get("actions",[]):
         var b:=Button.new()
@@ -99,6 +101,9 @@ func rebuild_actions() -> void:
         b.disabled=not connected or not a.ok
         b.tooltip_text=str(a.get("why",""))
         b.pressed.connect(choose.bind(a))
+        var cursor: String="blocked" if b.disabled else ("target" if a.id=="kill" or str(a.id).begins_with("torpu:") else ("rescue" if a.id in ["resc","assist"] else ("inspect" if a.kind=="collect" else "")))
+        b.mouse_entered.connect(func():cursor_hint=cursor)
+        b.mouse_exited.connect(func():cursor_hint="")
         actions.add_child(b)
         if not a.ok and a.get("why")!=null:actions.add_child(label_text(str(a.why),Color("#8dabb6"),18))
     if current.get("actions",[]).is_empty():actions.add_child(label_text("Aucune nouvelle action disponible.",INK,22))

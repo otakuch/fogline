@@ -9,6 +9,16 @@ const testAccelerated=process.env.FOGLINE_TEST_ACCEL==="1";
 const testSteps=testAccelerated?Number(process.env.FOGLINE_TEST_ACCEL_STEPS||600):(mission==="rescue"?6:3);
 if(!Number.isInteger(testSteps)||testSteps<1||testSteps>600)throw Error("invalid QA step count");
 if(testAccelerated)console.log("QA ONLY: accelerated "+testSteps+" fixed simulation steps, not gameplay timing");
+// A lost UI connection cannot leave an invisible menu pause permanently held.
+let menuLease;
+function dispatch(d){
+ const result=engine.intent(d);
+ if(d?.action==="chart_menu"&&result.ok){
+   clearTimeout(menuLease);
+   if(d.enabled)menuLease=setTimeout(()=>engine.intent({action:"chart_menu",run:d.run,enabled:false}),6000);
+ }
+ return result;
+}
 let timer=setInterval(()=>{try{engine.advance(testSteps)}catch(e){console.error("ENGINE STOPPED",e.message);clearInterval(timer);timer=null}},100);
 const server=http.createServer((req,res)=>{
  const send=(status,value)=>{res.writeHead(status,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(value));};
@@ -19,7 +29,7 @@ const server=http.createServer((req,res)=>{
    if(req.method==="POST"&&req.url==="/intent"){
       if(!(req.headers["content-type"]||"").startsWith("application/json"))return send(415,{error:"JSON required"});
       let data="",size=0;req.on("data",c=>{size+=c.length;if(size>4096){res.destroy();return}data+=c});
-      req.on("end",()=>{try{send(200,engine.intent(JSON.parse(data)))}catch(e){send(400,{ok:false,reason:"invalid_request"})}});return;
+      req.on("end",()=>{try{send(200,dispatch(JSON.parse(data)))}catch(e){send(400,{ok:false,reason:"invalid_request"})}});return;
    }
    send(404,{error:"not found"});
  }catch(e){console.error(e.message);send(500,{error:"engine_error"});}

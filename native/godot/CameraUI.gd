@@ -389,7 +389,7 @@ func build_hud() -> void:
         camera_buttons.append(b)
         modes.add_child(b)
     var note := horizontal(dock_v)
-    note.add_child(label("1–4 CAMÉRAS   •   F1–F4   •   ÉCHAP : RETOUR",GREY,20))
+    note.add_child(label("Maj + clic : passage   •   Ctrl + 1–9 : mémoriser   •   Droit : menu / orbite" if live_mode else "F1–F4   •   Échap  Retour",GREY,18))
     spacer(note)
     var reduce := CheckButton.new()
     reduce.text = "Animations réduites"
@@ -507,16 +507,19 @@ func set_pause(reason: String, enabled: bool) -> void:
         pause_button.text="PAUSE  •  "+str(pause_reasons.size()) if not pause_reasons.is_empty() else "EN COURS  |  PAUSE"
     pause_changed.emit(pause_reasons.keys())
 
+func camera_pivot() -> Vector3:
+    return unit_model.position
+
 func apply_camera(next: int, immediate: bool = false) -> void:
     if next<0 or next>=NAMES.size(): return
     level=next
-    target_pos=unit_model.position+camera_offsets[level]
+    target_pos=camera_pivot()+camera_offsets[level]
     target_size=camera_sizes[level]
     transition_active=not immediate and not reduced_motion
     if not transition_active:
         camera.position=target_pos
         camera.size=target_size
-        camera.look_at(unit_model.position,Vector3.UP)
+        camera.look_at(camera_pivot(),Vector3.UP)
     sensor_disc.visible=level!=3
     ring.visible=level!=3
     objectives_panel.visible=level!=3
@@ -537,7 +540,7 @@ func _process(delta: float) -> void:
         var p := 1.0-exp(-delta*6.0)
         camera.position=camera.position.lerp(target_pos,p)
         camera.size=lerpf(camera.size,target_size,p)
-        camera.look_at(unit_model.position,Vector3.UP)
+        camera.look_at(camera_pivot(),Vector3.UP)
         if camera.position.distance_to(target_pos)<0.2 and absf(camera.size-target_size)<0.2:
             camera.position=target_pos
             camera.size=target_size
@@ -547,7 +550,7 @@ func _process(delta: float) -> void:
     for t in public_tracks:
         var m: Label = overlays.get(t.id)
         if not is_instance_valid(m): continue
-        var p: Vector2 = camera.unproject_position(t.position+Vector3(0,3,0))
+        var p: Vector2 = camera.unproject_position(t.position+Vector3(0,.1 if live_mode else 3,0))
         m.visible = level!=3 and not camera.is_position_behind(t.position) and Rect2(Vector2(400,95),viewport_size-Vector2(880,280)).has_point(p)
         m.position=p+Vector2(8,-20)
 

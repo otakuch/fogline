@@ -1,0 +1,89 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS fremm imports 3 LOD
+PASS fremm painted material overrides applied
+PASS fremm exclusive LOD 0
+PASS fremm exclusive LOD 1
+PASS fremm exclusive LOD 2
+PASS fremm root authority and interpolation start
+PASS fremm wake only on measured motion
+PASS fremm interpolated within segment
+PASS fremm no extrapolation
+PASS fremm pause/connection loss clears wake
+PASS fremm reduced motion
+PASS floreal imports 3 LOD
+PASS floreal painted material overrides applied
+PASS floreal exclusive LOD 0
+PASS floreal exclusive LOD 1
+PASS floreal exclusive LOD 2
+PASS floreal root authority and interpolation start
+PASS floreal wake only on measured motion
+PASS floreal interpolated within segment
+PASS floreal no extrapolation
+PASS floreal pause/connection loss clears wake
+PASS floreal reduced motion
+PASS ddg imports 3 LOD
+PASS ddg painted material overrides applied
+PASS ddg exclusive LOD 0
+PASS ddg exclusive LOD 1
+PASS ddg exclusive LOD 2
+PASS ddg root authority and interpolation start
+PASS ddg wake only on measured motion
+PASS ddg interpolated within segment
+PASS ddg no extrapolation
+PASS ddg pause/connection loss clears wake
+PASS ddg reduced motion
+PASS lcs imports 3 LOD
+PASS lcs painted material overrides applied
+PASS lcs exclusive LOD 0
+PASS lcs exclusive LOD 1
+PASS lcs exclusive LOD 2
+PASS lcs root authority and interpolation start
+PASS lcs wake only on measured motion
+PASS lcs interpolated within segment
+PASS lcs no extrapolation
+PASS lcs pause/connection loss clears wake
+PASS lcs reduced motion
+PASS humanitarian imports 3 LOD
+PASS humanitarian painted material overrides applied
+PASS humanitarian exclusive LOD 0
+PASS humanitarian exclusive LOD 1
+PASS humanitarian exclusive LOD 2
+PASS humanitarian root authority and interpolation start
+PASS humanitarian wake only on measured motion
+PASS humanitarian interpolated within segment
+PASS humanitarian no extrapolation
+PASS humanitarian pause/connection loss clears wake
+PASS humanitarian reduced motion
+PASS US DDG lookup
+PASS FR FREMM lookup
+PASS unknown/non-owned not modeled
+PASS public convoy modeled
+PASS no inferred visual on unknown classification
+PASS atl2 three air LOD
+PASS atl2 painted air material overrides applied
+PASS atl2 no maritime wake
+PASS atl2 public planimetric position retained
+PASS p8 three air LOD
+PASS p8 painted air material overrides applied
+PASS p8 no maritime wake
+PASS p8 public planimetric position retained
+PASS guet three air LOD
+PASS guet painted air material overrides applied
+PASS guet no maritime wake
+PASS guet public planimetric position retained
+PASS e2d three air LOD
+PASS e2d painted air material overrides applied
+PASS e2d no maritime wake
+PASS e2d public planimetric position retained
+PASS helo three air LOD
+PASS helo painted air material overrides applied
+PASS helo no maritime wake
+PASS helo public planimetric position retained
+PASS FR air profile
+PASS US air profile
+PASS ground battery never modeled as air
+PASS paint_albedo 2K map loaded
+PASS paint_roughness 2K map loaded
+PASS paint_normal 2K map loaded
+RESULT 86/86

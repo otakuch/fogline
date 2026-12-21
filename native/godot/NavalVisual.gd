@@ -57,6 +57,7 @@ func setup(kind: String, p: Vector3) -> void:
         instance.scale = Vector3.ONE*length_on_map
         if is_air:instance.position.y=.35 # schematic separation, NOT actual altitude
         if i>0:textured_surfaces+=PaintedMetal.apply(instance)
+        if i<2: disable_shadow(instance)
         display.add_child(instance)
         instance.hide()
         levels.append(instance)
@@ -73,6 +74,10 @@ func setup(kind: String, p: Vector3) -> void:
     wake.hide()
     initialized = true
     set_lod(0)
+
+func disable_shadow(node:Node)->void:
+    if node is GeometryInstance3D:node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    for child in node.get_children():disable_shadow(child)
 
 func set_lod(next: int) -> void:
     if not initialized: return

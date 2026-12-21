@@ -20,9 +20,9 @@ static func apply(root: Node) -> int:
                 m.roughness=1.0
                 m.normal_enabled=true
                 m.normal_texture=load(MAP_ROOT+"paint_normal.png")
-                m.normal_scale=.28
+                m.normal_scale=.065
                 m.uv1_triplanar=true
-                m.uv1_scale=Vector3(8,8,8)
+                m.uv1_scale=Vector3(2.5,2.5,2.5)
                 cache[key]=m
             root.set_surface_override_material(i,cache[key])
             count+=1

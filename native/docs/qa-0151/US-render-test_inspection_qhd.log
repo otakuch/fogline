@@ -1,0 +1,29 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+DISPLAY X11 root=(2560, 1440) GPU=llvmpipe (LLVM 19.1.7, 256 bits)
+PASS actual rendering driver
+PASS real live data
+PASS main QHD panels fit
+PASS fleet console fits left column
+PASS inspection orbit grid and actual model
+PASS inspection orbit changes pose
+PASS inspection wheel zoom
+PASS actual QHD image inspection-final
+PASS capture inspection-final
+RENDER SAMPLE inspection-final med_ms=1066.029 p95_ms=1633.66 samples=20 draw_calls=186.0 static_memory_bytes=73595837.0
+PASS live path
+PASS real-time resume
+PASS real-time movement
+PASS actual QHD image underway
+PASS capture underway
+RENDER SAMPLE underway-F3 med_ms=736.4 p95_ms=869.139 samples=20 draw_calls=163.0 static_memory_bytes=73902758.0
+PASS cinematic perspective
+PASS hero ship LOD2 in cinematic
+PASS cinematic view not obstructed by crisis
+PASS actual QHD image cinematic
+PASS capture cinematic
+RENDER SAMPLE cinematic-F4 med_ms=569.034 p95_ms=1023.935 samples=20 draw_calls=132.0 static_memory_bytes=73941842.0
+RESULT 19/19

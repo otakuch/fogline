@@ -4,6 +4,11 @@ extends Node3D
 const VOL=preload("res://shaders/projectile_volume.gdshader")
 const FAMILIES=["antinavire","mer_air","canon","torpille"]
 const LIMIT=144
+const RING_LIMIT=18
+const RING_SHADER=preload("res://shaders/impact_spray.gdshader")
+var rings:Array[MeshInstance3D]=[]
+var used_rings:=0
+var ring_mesh:PlaneMesh
 var pool:Array[MeshInstance3D]=[]
 var history:Array[Dictionary]=[]
 var trails:Dictionary={}
@@ -18,16 +23,21 @@ var _mesh:SphereMesh
 var cue_count:=0
 func _ready()->void:
     _mesh=SphereMesh.new();_mesh.radius=1.;_mesh.height=2.;_mesh.radial_segments=16;_mesh.rings=8
+    ring_mesh=PlaneMesh.new();ring_mesh.size=Vector2(2,2)
 func clear()->void:
     history.clear();trails.clear();launches.clear();seen_id=0;last_time=-1.;session=""
     for n in pool:n.hide()
+    for n in rings:n.hide()
+    used_rings=0
 func valid_point(p:Variant)->bool:
     return p is Dictionary and p.has("x") and p.has("y") and (p.x is float or p.x is int) and (p.y is float or p.y is int) and is_finite(float(p.x)) and is_finite(float(p.y))
 func pos(p:Dictionary,y:float)->Vector3:return Vector3(float(p.x),y,float(p.y))
 func set_view(v:int,r:bool)->void:
     level=v;reduced=r
-    if r or v!=2:
+    if r or v<2:
         for n in pool:n.hide()
+        for n in rings:n.hide()
+        used_rings=0
 func puff(p:Vector3,s:float,color:Color,density:float,phase:float,glow:float)->void:
     if used>=LIMIT:return
     if used==pool.size():
@@ -37,6 +47,19 @@ func puff(p:Vector3,s:float,color:Color,density:float,phase:float,glow:float)->v
     var m:ShaderMaterial=n.material_override
     m.set_shader_parameter("tint",color);m.set_shader_parameter("density",density)
     m.set_shader_parameter("phase",phase);m.set_shader_parameter("glow",glow)
+func spray(p:Vector3,age:float,radius:float)->void:
+    if used_rings>=RING_LIMIT or age>2.1:return
+    if used_rings==rings.size():
+        var node:=MeshInstance3D.new()
+        node.mesh=ring_mesh
+        node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        var mat:=ShaderMaterial.new();mat.shader=RING_SHADER;node.material_override=mat
+        add_child(node);rings.append(node)
+    var node:=rings[used_rings];used_rings+=1
+    node.position=p;node.scale=Vector3(radius,1.,radius)
+    node.material_override.set_shader_parameter("age",age)
+    node.show()
+
 func ingest(s:Dictionary)->void:
     var now:=float(s.get("time",0))
     var key:=str(s.get("runId","legacy"))+"/"+str(s.get("mission",""))+"/"+str(s.get("country",""))+"/"+str(s.get("seed",""))
@@ -83,31 +106,42 @@ func ingest(s:Dictionary)->void:
         if trails[k].is_empty():trails.erase(k)
     draw_at(now)
 func draw_at(now:float)->void:
-    used=0
-    if level==2 and not reduced:
+    used=0;used_rings=0
+    if level>=2 and not reduced:
         # Past samples remain only as fading smoke; disappearance never triggers an explosion.
         for samples in trails.values():
             for sample in samples:
                 var a:=maxf(0,now-float(sample.time))
                 var torp:bool=sample.point.family=="torpille"
                 var col:=Color(.56,.81,.82,.64) if torp else Color(.77,.82,.83,.84)
-                puff(pos(sample.point,.15 if torp else 2.0)+Vector3.UP*(a*.2 if not torp else 0.),.65+a*.52,col,maxf(.04,1.5-a*.48),a*3.,0. if torp else clampf(1.-a*5.,0,1))
+                puff(pos(sample.point,.15 if torp else 2.0)+Vector3.UP*(a*.2 if not torp else 0.),.28+a*.24,col,maxf(.04,1.1-a*.36),a*3.,0. if torp else clampf(1.-a*5.,0,1))
         for e in history:
             var age:=now-float(e.time)
             if age<0:continue
             var family:String=e.family
             if e.stage=="launch" and age<1.6:
                 var color:=Color(.74,.82,.83,.85) if family!="torpille" else Color(.56,.79,.80,.65)
-                var scale:=.85 if family=="canon" else 1.45
+                var scale:=.33 if family=="canon" else .62
                 for i in range(4):
                     var a:=i*2.399
-                    puff(pos(e.point,.36)+Vector3(cos(a)*age*.55,age*.6,sin(a)*age*.55),scale*(.55+age*.9),color,maxf(.04,1.6-age*.95),float(i)+age,clampf(1.-age*5.,0,1) if family!="torpille" else 0.)
+                    puff(pos(e.point,.36)+Vector3(cos(a)*age*.33,age*.46,sin(a)*age*.33),scale*(.65+age*.85),color,maxf(.04,1.7-age*.98),float(i)+age,clampf(1.-age*4.,0,1) if family!="torpille" else 0.)
+                if family!="torpille" and age<.45:
+                    puff(pos(e.point,.45),scale*(.85+age*.15),Color(1.,.72,.34,.95),2.6,age*3.,1.-age*2.)
             elif e.stage=="resolve" and e.result in ["hit","intercepted"] and age<2.8:
-                var scale:=1.4 if family=="canon" else 2.7
-                var color:=Color(.75,.78,.79,.9) if family!="torpille" else Color(.65,.84,.83,.73)
+                var scale:=.52 if family=="canon" else 1.05
+                var color:=Color(.69,.85,.89,.83) if family=="torpille" else Color(.34,.39,.42,.78)
+                if e.result=="hit" and family!="mer_air":
+                    spray(pos(e.point,.025),age,1.7 if family=="canon" else 2.9)
                 for i in range(7):
                     var a:=i*2.399
-                    puff(pos(e.point,.7)+Vector3(cos(a),sin(a*.8),sin(a))*(.5+age*1.3),scale*(.5+minf(age,.95)),color,maxf(.04,1.65-age*.57),float(i)*1.3+age,clampf(1.-age*2.4,0,1) if family!="torpille" else 0.)
+                    var rise:=age*(.48 if family=="canon" else .78)
+                    puff(pos(e.point,.38)+Vector3(cos(a)*(.12+age*.43),rise+abs(sin(a*.8))*.28,sin(a)*(.12+age*.43)),scale*(.45+minf(age,.95)),color,maxf(.04,1.8-age*.62),float(i)*1.3+age,clampf(1.-age*2.9,0,1) if family!="torpille" else 0.)
+                if family!="torpille" and age<.6:
+                    puff(pos(e.point,.43+age*.25),scale*(.75+age),Color(1.,.65,.24,.92),2.9,age*2.,1.-age*1.65)
+                if e.result=="hit" and family!="mer_air" and age<1.6:
+                    for i in range(4):
+                        var a:=i*1.57+age*.4
+                        puff(pos(e.point,.10)+Vector3(cos(a)*age*.70,age*(1.6-age)*1.2,sin(a)*age*.70),scale*.38,Color(.70,.88,.90,.72),maxf(.05,1.4-age*.82),float(i)+age,0.)
             # Instant defensive resolutions have no in-flight state in Alpha 2.
             # Brief, explicitly illustrative after-event trace, only between recorded points.
             if e.has("origin") and age<1.2:
@@ -120,5 +154,6 @@ func draw_at(now:float)->void:
                     var fade:=age-f*.55
                     if fade<0 or fade>.95:continue
                     var q:=a.lerp(b,f)+Vector3.UP*(sin(f*PI)*2.4 if wide else .1)
-                    puff(q,(1.95 if wide else .55)+fade*.65,Color(.81,.85,.85,.82) if wide else Color(1.,.72,.35,.82),maxf(.04,1.6-fade*1.4),float(i)+fade,clampf(1.-fade*5.,0,1))
+                    puff(q,(.75 if wide else .19)+fade*.30,Color(.81,.85,.85,.82) if wide else Color(1.,.72,.35,.82),maxf(.04,1.6-fade*1.4),float(i)+fade,clampf(1.-fade*5.,0,1))
     for i in range(used,pool.size()):pool[i].hide()
+    for i in range(used_rings,rings.size()):rings[i].hide()

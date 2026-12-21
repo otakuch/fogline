@@ -2,7 +2,7 @@ extends Node3D
 ## Persistent smoke based on own public incident state. Not a physical impact location.
 const VOL=preload("res://shaders/projectile_volume.gdshader")
 const MAX_SHIPS=6
-const PUFFS=5
+const PUFFS=7
 var pool:Array[MeshInstance3D]=[]
 var ships:Array=[]
 var fx_time:=0.0
@@ -14,7 +14,7 @@ func _ready()->void:
     for i in range(MAX_SHIPS*PUFFS):
         var n:=MeshInstance3D.new();n.mesh=mesh
         var mat:=ShaderMaterial.new();mat.shader=VOL
-        mat.set_shader_parameter("tint",Color(.33,.36,.38,.72))
+        mat.set_shader_parameter("tint",Color(.18,.22,.24,.81))
         mat.set_shader_parameter("density",1.5)
         n.material_override=mat;n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         add_child(n);n.hide();pool.append(n)
@@ -37,8 +37,9 @@ func redraw()->void:
         for k in range(PUFFS):
             var phase:=fmod(fx_time*.6+float(k)/PUFFS,1.)
             var n:=pool[active_count];active_count+=1
-            n.position=Vector3(float(u.x)+phase*1.8,1.0+phase*2.7,float(u.y)+phase*.9)
-            n.scale=Vector3.ONE*(.45+phase*1.15)*(.65+severity*.7)
+            n.position=Vector3(float(u.x)+phase*1.1,.42+phase*2.2,float(u.y)+phase*.65)
+            n.scale=Vector3.ONE*(.23+phase*.85)*(.60+severity*.74)
             n.material_override.set_shader_parameter("phase",fx_time*.4+float(k))
-            n.material_override.set_shader_parameter("density",severity*(2.2-phase))
+            n.material_override.set_shader_parameter("density",severity*(2.9-phase*1.6))
+            n.material_override.set_shader_parameter("glow",maxf(0.,(.15-phase)*5.)*severity)
             n.show()

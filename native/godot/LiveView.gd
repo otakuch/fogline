@@ -150,24 +150,29 @@ func orient(idx: int) -> void:
 
 func _ready() -> void:
     live_mode = true
-    camera_sizes = [1000.0,350.0,45.0,5.64]
-    camera_offsets = [Vector3(0,1000,130),Vector3(0,350,120),Vector3(-44,40,58),Vector3(-4.2,2.4,6.6)]
+    camera_sizes = [1000.0,350.0,45.0,3.8]
+    camera_offsets = [Vector3(0,1000,130),Vector3(0,350,120),Vector3(-44,40,58),Vector3(-3.1,2.1,4.8)]
     home_offsets=camera_offsets.duplicate()
     yaw_delta=atan2(-44.0,58.0)
     super._ready()
     for child in get_children():
         if child is WorldEnvironment:
             var sky_material:=ProceduralSkyMaterial.new()
-            sky_material.sky_top_color=Color("#283c4c")
-            sky_material.sky_horizon_color=Color("#a3b6b9")
+            sky_material.sky_top_color=Color("#233848")
+            sky_material.sky_horizon_color=Color("#829da8")
             sky_material.ground_bottom_color=Color("#1c3038")
             sky_material.ground_horizon_color=Color("#526872")
             var sky:=Sky.new()
             sky.sky_material=sky_material
             child.environment.sky=sky
             child.environment.background_mode=Environment.BG_SKY
-            child.environment.ambient_light_color=Color("#a7c0ca")
-            child.environment.ambient_light_energy=.62
+            child.environment.ambient_light_color=Color("#a3bbc9")
+            child.environment.ambient_light_energy=.43
+        if child is DirectionalLight3D:
+            child.rotation_degrees=Vector3(-38,-48,0)
+            child.light_color=Color("#ffe5ca")
+            child.light_energy=1.18
+            child.directional_shadow_max_distance=36.0
     feedback=PublicFeedback.new()
     add_child(feedback)
     feedback.set_view(level,reduced_motion)
@@ -183,6 +188,11 @@ func _ready() -> void:
     sea_material = ShaderMaterial.new()
     sea_material.shader = preload("res://shaders/ocean_live.gdshader")
     for water in get_tree().get_nodes_in_group("ocean_surface"):
+        # The live shader changes surface normals, not geometry; one plane is sufficient.
+        var flat:=PlaneMesh.new()
+        flat.size=water.mesh.size
+        water.mesh=flat
+        water.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         water.material_override = sea_material
     for n in get_tree().get_nodes_in_group("fixture_island"):
         n.hide()
@@ -705,6 +715,7 @@ func _process(delta: float) -> void:
     if is_instance_valid(sea_material):
         sea_material.set_shader_parameter("ocean_time",ocean_clock)
         sea_material.set_shader_parameter("weather",weather_value)
+        sea_material.set_shader_parameter("detail_level",smoothstep(1.65,3.,zoom_value))
     if is_instance_valid(feedback) and feedback.motion_reduced!=reduced_motion:feedback.set_view(level,reduced_motion)
     if is_instance_valid(combat_feedback) and combat_feedback.reduced!=reduced_motion:combat_feedback.set_view(level,reduced_motion)
     if is_instance_valid(ship_damage_fx) and ship_damage_fx.reduced!=reduced_motion:ship_damage_fx.set_view(level,reduced_motion)
@@ -964,6 +975,7 @@ func build_inspector() -> void:
     inspect_viewport=SubViewport.new()
     inspect_viewport.size=Vector2i(956,480)
     inspect_viewport.own_world_3d=true
+    inspect_viewport.msaa_3d=Viewport.MSAA_4X
     inspect_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
     inspect_panel.add_child(inspect_viewport)
     var tex:=TextureRect.new()
@@ -980,11 +992,18 @@ func build_inspector() -> void:
     env.environment.background_color=Color("#0c202a")
     env.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
     env.environment.ambient_light_color=Color("#bacbda")
-    env.environment.ambient_light_energy=.75
+    env.environment.ambient_light_energy=.46
     inspect_viewport.add_child(env)
     var light:=DirectionalLight3D.new()
     light.rotation_degrees=Vector3(-50,-32,0)
-    light.light_energy=1.1
+    light.light_energy=1.35
+    light.light_color=Color("#ffe9cf")
+    light.shadow_enabled=true
+    var rim:=DirectionalLight3D.new()
+    rim.rotation_degrees=Vector3(-23,145,0)
+    rim.light_color=Color("#87c8ef")
+    rim.light_energy=.45
+    inspect_viewport.add_child(rim)
     inspect_viewport.add_child(light)
     inspect_pivot=Node3D.new()
     inspect_viewport.add_child(inspect_pivot)
@@ -1020,7 +1039,7 @@ func open_inspector() -> void:
     inspect_pivot.add_child(copy)
     build_inspection_grid(float(model.length_on_map))
     inspect_zoom=1.0
-    inspect_yaw=.95
+    inspect_yaw=2.20
     inspect_elevation=.38
     inspect_viewport.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
     inspect_panel.show()
@@ -1035,7 +1054,7 @@ func close_inspector() -> void:
 
 func inspect_pose() -> void:
     if not models.has(inspect_id):return
-    var radius:float=maxf(1.,models[inspect_id].length_on_map)*1.48*inspect_zoom
+    var radius:float=maxf(1.,models[inspect_id].length_on_map)*1.25*inspect_zoom
     inspect_camera.position=Vector3(sin(inspect_yaw)*cos(inspect_elevation),sin(inspect_elevation),cos(inspect_yaw)*cos(inspect_elevation))*radius
     inspect_camera.look_at(Vector3(0,.08,0),Vector3.UP)
     inspect_heading.text="Azimut %03d° • Zoom %.1f× • Glisser : orbite • Molette : zoom"%[posmod(roundi(rad_to_deg(inspect_yaw)),360),1./inspect_zoom]

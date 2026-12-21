@@ -8,6 +8,10 @@ A real-time strategy serious game for learning to decide under uncertainty, in h
 
 [Lire en français](#en-français)
 
+### Native desktop v0.15.1 — Fleet Command / Visual Pass
+
+Five original ship models with three detail levels, updated ocean, wakes, closer cinematic camera and public-event combat effects. [Native installation and controls](native/README.md) · [Visual pass QHD QA report](native/docs/QA-0151.md). This is a Godot desktop source release, not a browser or Steam build. Hardware GPU performance has not yet been validated.
+
 ### Native desktop v0.15.0 — Fleet Command
 
 The Godot desktop source now includes multi-waypoint orders, fleet selection, escort formations, orbit camera and an inspection view. [Installation and controls](native/README.md) · [QA report](native/docs/QA-015.md). The web edition below remains v0.12.0.

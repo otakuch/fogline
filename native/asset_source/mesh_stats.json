@@ -3,90 +3,90 @@
     "profile": "fremm",
     "detail": 0,
     "triangles": 148,
-    "bytes": 14660
-  },
-  {
-    "profile": "fremm",
-    "detail": 1,
-    "triangles": 3312,
-    "bytes": 199032
-  },
-  {
-    "profile": "fremm",
-    "detail": 2,
-    "triangles": 4380,
-    "bytes": 256644
+    "bytes": 14808
   },
   {
     "profile": "floreal",
     "detail": 0,
     "triangles": 148,
-    "bytes": 14672
-  },
-  {
-    "profile": "floreal",
-    "detail": 1,
-    "triangles": 3312,
-    "bytes": 198992
-  },
-  {
-    "profile": "floreal",
-    "detail": 2,
-    "triangles": 4380,
-    "bytes": 256608
+    "bytes": 14808
   },
   {
     "profile": "ddg",
     "detail": 0,
     "triangles": 160,
-    "bytes": 15508
+    "bytes": 15648
   },
   {
-    "profile": "ddg",
-    "detail": 1,
-    "triangles": 3420,
-    "bytes": 202820
-  },
-  {
-    "profile": "ddg",
-    "detail": 2,
-    "triangles": 4488,
-    "bytes": 260272
+    "profile": "lcs",
+    "detail": 0,
+    "triangles": 160,
+    "bytes": 15652
   },
   {
     "profile": "humanitarian",
     "detail": 0,
     "triangles": 148,
-    "bytes": 16712
+    "bytes": 16848
+  },
+  {
+    "profile": "fremm",
+    "detail": 1,
+    "triangles": 1472,
+    "bytes": 113044
+  },
+  {
+    "profile": "fremm",
+    "detail": 2,
+    "triangles": 13020,
+    "bytes": 746080
+  },
+  {
+    "profile": "floreal",
+    "detail": 1,
+    "triangles": 1484,
+    "bytes": 113876
+  },
+  {
+    "profile": "floreal",
+    "detail": 2,
+    "triangles": 13128,
+    "bytes": 751192
+  },
+  {
+    "profile": "ddg",
+    "detail": 1,
+    "triangles": 1496,
+    "bytes": 114732
+  },
+  {
+    "profile": "ddg",
+    "detail": 2,
+    "triangles": 13236,
+    "bytes": 751972
+  },
+  {
+    "profile": "lcs",
+    "detail": 1,
+    "triangles": 1496,
+    "bytes": 114724
+  },
+  {
+    "profile": "lcs",
+    "detail": 2,
+    "triangles": 13236,
+    "bytes": 754924
   },
   {
     "profile": "humanitarian",
     "detail": 1,
-    "triangles": 4500,
-    "bytes": 228808
+    "triangles": 1056,
+    "bytes": 81708
   },
   {
     "profile": "humanitarian",
     "detail": 2,
-    "triangles": 21120,
-    "bytes": 1063608
-  },
-  {
-    "profile": "lcs",
-    "detail": 0,
-    "triangles": 148,
-    "bytes": 14660
-  },
-  {
-    "profile": "lcs",
-    "detail": 1,
-    "triangles": 3312,
-    "bytes": 200072
-  },
-  {
-    "profile": "lcs",
-    "detail": 2,
-    "triangles": 4380,
-    "bytes": 257688
+    "triangles": 24868,
+    "bytes": 1252868
   }
 ]

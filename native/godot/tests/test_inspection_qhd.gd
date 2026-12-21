@@ -63,7 +63,7 @@ func run()->void:
     scene.inspect_input(wheel)
     check(scene.inspect_camera.position.length()<radius,"inspection wheel zoom")
     await capture("inspection-final")
-    await sample("inspection-final",30)
+    await sample("inspection-final",20)
     scene.close_inspector()
     var unit:Dictionary=scene.chart.unit(scene.selected_unit)
     var before:Vector3=scene.unit_model.position
@@ -73,7 +73,20 @@ func run()->void:
     check(await until(func():return not scene.last_snapshot.paused),"real-time resume")
     check(await until(func():return scene.unit_model.position.distance_to(before)>.02,30000),"real-time movement")
     await capture("underway")
-    await sample("underway-F3",60)
+    await sample("underway-F3",20)
+    # Close any newly arriving crisis before capturing the ship; do not bypass pause.
+    for i in 8:
+        if not scene.crisis_console.visible:break
+        var prev:String=scene.crisis_console.current_id
+        scene.crisis_console.close_current()
+        await until(func():return not scene.crisis_console.visible or scene.crisis_console.current_id!=prev)
+    scene.apply_camera(3,true)
+    await process_frame
+    check(scene.camera.projection==Camera3D.PROJECTION_PERSPECTIVE,"cinematic perspective")
+    check(scene.models[scene.selected_unit].lod==2,"hero ship LOD2 in cinematic")
+    check(not scene.crisis_console.visible,"cinematic view not obstructed by crisis")
+    await capture("cinematic")
+    await sample("cinematic-F4",20)
     print("RESULT %d/%d"%[checks-failures,checks])
     scene.prepare_shutdown()
     await process_frame

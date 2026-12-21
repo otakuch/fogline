@@ -1,10 +1,10 @@
-# FOGLINE Native v0.15.0 · Fleet Command
+# FOGLINE Native v0.15.1 · Fleet Command — Visual Pass
 
-Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.14.0, interface originale « Veille satellitaire ». Sources publiées sur GitHub ; le client Godot ne constitue pas un export GitHub Pages ou Steam.
+Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.15.0, interface originale « Veille satellitaire ». Sources natives sur GitHub ; le navigateur reste sur son édition web distincte.
 
 ## Installation et lancement
 
-Installez Node.js 24 et Godot 4.8 standard, extrayez le ZIP complet, puis ouvrez un terminal à côté de jouer.cjs :
+Installez Node.js 24 et Godot 4.8 standard, clonez le dépôt GitHub et ouvrez un terminal dans le dossier native/ (ou extrayez un ZIP source complet à côté de jouer.cjs) :
 
     node jouer.cjs FR 101
 
@@ -29,4 +29,10 @@ Le modèle de séparation demeure souple ; les formations ne sont pas un modèle
 
 ## QA et limites
 
-Lisez docs/QA-015.md, les journaux et captures du ZIP de livraison. Les rapports des versions antérieures sont historiques. Le ZIP contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
+Lisez docs/QA-0151.md pour le lot visuel et docs/QA-015.md pour le lot Fleet Command. Les rapports des versions antérieures sont historiques. Le dépôt contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
+
+## Visual Pass v0.15.1
+
+Cinq profils de surface originaux : FREMM, Floréal, DDG, LCS et navire humanitaire. Les trois LOD conservent les positions et distances de simulation ; les détails de pont, mât, vitrages, lignes de coque et matériaux sont artistiques. La mer utilise des normales multi-échelles filtrées (aucune déformation du datum), des reflets, des sillages liés au mouvement observé. La caméra F4 rapproche le modèle ; la vue F1–F3 reste tactique. F3 et F4 affichent les effets de combat fondés sur les événements publics : fumées, éclats, lueurs, traînes et anneaux d'impact. L'option animations réduites désactive les effets animés. Aucun emprunt de ressources de Falling Frontier.
+
+Les données de rejeu PHARE sont générées : depuis native/, exécutez `node bridge/test-rescue-v012.cjs` avant `godot --headless --path godot --script res://tests/test_rescue_ui.gd`. Le jeu lui-même ne charge pas ces données de test.

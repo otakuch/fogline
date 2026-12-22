@@ -1,0 +1,804 @@
+
+=== test-orders EXIT=0 ===
+ENGINE LOADED object object function
+PASS select own frigate
+PASS patrol order received
+PASS original patrol route installed
+PASS select submarine
+PASS engine offers depth change
+PASS depth order transmitted
+PASS arbitrary attack not allowed
+RESULT 7/7
+
+=== test-chart EXIT=0 ===
+ENGINE LOADED object object function
+PASS crisis blocks drag
+PASS land preview refused
+PASS land release refused
+FR { ok: true, path: [ { x: 634.5, y: 549.5 } ], seconds: 2 }
+PASS engine route and ETA
+PASS no observable change on hover
+PASS map limits
+PASS non-ship rejected
+PASS track rejected
+PASS stale session rejected
+PASS rejections preserve selection
+PASS idempotent pause
+PASS one menu cause
+PASS modal blocks map order
+PASS user pause remains
+PASS menu independent of player pause
+PASS atomic menu choice
+PASS no replay on close
+PASS no teleport
+PASS preview matches installed route
+PASS movement over time
+PASS cancel route
+PASS direct drag
+PASS crisis blocks drag
+PASS land preview refused
+PASS land release refused
+US { ok: true, path: [ { x: 634.5, y: 549.5 } ], seconds: 2 }
+PASS engine route and ETA
+PASS no observable change on hover
+PASS map limits
+PASS non-ship rejected
+PASS track rejected
+PASS stale session rejected
+PASS rejections preserve selection
+PASS idempotent pause
+PASS one menu cause
+PASS modal blocks map order
+PASS user pause remains
+PASS menu independent of player pause
+PASS atomic menu choice
+PASS no replay on close
+PASS no teleport
+PASS preview matches installed route
+PASS movement over time
+PASS cancel route
+PASS direct drag
+RESULT 44/44
+
+=== test-engine EXIT=0 ===
+ENGINE LOADED object object function
+PASS FR mission and country
+PASS FR real units and convoy
+PASS FR initial pause
+PASS FR public fields
+PASS FR real theatre coastline
+PASS FR resume
+PASS FR actual engine steps
+PASS FR pause freezes simulation
+PASS FR real selection
+PASS FR rejects bounds
+PASS FR refuses unsupported engagement
+PASS FR movement forwarded to engine
+PASS FR resume after order
+PASS FR actual unit position changed
+PASS US mission and country
+PASS US real units and convoy
+PASS US initial pause
+PASS US public fields
+PASS US real theatre coastline
+PASS US resume
+PASS US actual engine steps
+PASS US pause freezes simulation
+PASS US real selection
+PASS US rejects bounds
+PASS US refuses unsupported engagement
+PASS US movement forwarded to engine
+PASS US resume after order
+PASS US actual unit position changed
+RESULT 28/28
+
+=== test-navigation-v014 EXIT=0 ===
+ENGINE LOADED object object function
+PASS initial modal blocks
+PASS all paths previewed
+PASS preview no visible side effect
+PASS duplicate refused
+PASS neutral refused
+PASS air unit refused
+PASS stale session refused
+PASS invalid later waypoint rejected
+PASS land in later segment rejected
+PASS limit eight
+PASS zero-length refused
+PASS failed group orders atomic
+PASS group route accepted
+PASS starts paused
+PASS no teleport
+PASS pause freezes routes
+FR visited [["FREMM-DA-1",[0,1,2]],["FS-1",[0,1,2]],["FS-2",[0,1,2]]] min sampled separation 20.8625633086014
+PASS all three legs in order
+PASS all final destinations reached
+PASS sampled separation and sea validity
+PASS screen assigned
+PASS screen slots and escort flags
+PASS screen distinct slots
+PASS column assigned
+PASS column slots and escort flags
+PASS column distinct slots
+PASS ring assigned
+PASS ring slots and escort flags
+PASS ring distinct slots
+PASS invalid shape rejected
+PASS single vessel no group formation
+PASS group cancel
+PASS reassign
+PASS individual override
+PASS override only one
+PASS new session reset
+PASS initial modal blocks
+PASS all paths previewed
+PASS preview no visible side effect
+PASS duplicate refused
+PASS neutral refused
+PASS air unit refused
+PASS stale session refused
+PASS invalid later waypoint rejected
+PASS land in later segment rejected
+PASS limit eight
+PASS zero-length refused
+PASS failed group orders atomic
+PASS group route accepted
+PASS starts paused
+PASS no teleport
+PASS pause freezes routes
+US visited [["DDG-1",[0,1,2]],["LCS-1",[0,1,2]],["LCS-2",[0,1,2]]] min sampled separation 20.8625633086014
+PASS all three legs in order
+PASS all final destinations reached
+PASS sampled separation and sea validity
+PASS screen assigned
+PASS screen slots and escort flags
+PASS screen distinct slots
+PASS column assigned
+PASS column slots and escort flags
+PASS column distinct slots
+PASS ring assigned
+PASS ring slots and escort flags
+PASS ring distinct slots
+PASS invalid shape rejected
+PASS single vessel no group formation
+PASS group cancel
+PASS reassign
+PASS individual override
+PASS override only one
+PASS new session reset
+RESULT 70/70
+
+=== test-fleet-v015 EXIT=0 ===
+ENGINE LOADED object object function
+PASS prepare coastal move
+PASS waypoints completed
+PASS menu pause
+PASS screen preview
+PASS screen preview nonmutation
+PASS screen paths and stations
+PASS screen direct order blocked by menu
+PASS screen confirm
+PASS screen ordered all
+PASS screen player pause retained
+PASS screen no teleport
+PASS reopen menu
+PASS column preview
+PASS column preview nonmutation
+PASS column paths and stations
+PASS column direct order blocked by menu
+PASS column confirm
+PASS column ordered all
+PASS column player pause retained
+PASS column no teleport
+PASS reopen menu
+PASS ring preview
+PASS ring preview nonmutation
+PASS ring paths and stations
+PASS ring direct order blocked by menu
+PASS ring confirm
+PASS ring ordered all
+PASS ring player pause retained
+PASS ring no teleport
+PASS reopen menu
+PASS line preview
+PASS line preview nonmutation
+PASS line paths and stations
+PASS line direct order blocked by menu
+PASS line confirm
+PASS line ordered all
+PASS line player pause retained
+PASS line no teleport
+PASS reopen menu
+PASS echelon preview
+PASS echelon preview nonmutation
+PASS echelon paths and stations
+PASS echelon direct order blocked by menu
+PASS echelon confirm
+PASS echelon ordered all
+PASS echelon player pause retained
+PASS echelon no teleport
+PASS reopen menu
+PASS custom preview
+PASS custom preview nonmutation
+PASS custom paths and stations
+PASS custom direct order blocked by menu
+PASS custom confirm
+PASS custom ordered all
+PASS custom player pause retained
+PASS custom no teleport
+PASS reopen menu
+PASS invalid custom refused
+PASS invalid custom refused
+PASS invalid custom refused
+PASS invalid custom refused
+PASS stale session refused
+PASS invalid preview unchanged
+PASS close menu
+PASS cancel
+PASS all formations canceled
+PASS prepare coastal move
+PASS waypoints completed
+PASS menu pause
+PASS screen preview
+PASS screen preview nonmutation
+PASS screen paths and stations
+PASS screen direct order blocked by menu
+PASS screen confirm
+PASS screen ordered all
+PASS screen player pause retained
+PASS screen no teleport
+PASS reopen menu
+PASS column preview
+PASS column preview nonmutation
+PASS column paths and stations
+PASS column direct order blocked by menu
+PASS column confirm
+PASS column ordered all
+PASS column player pause retained
+PASS column no teleport
+PASS reopen menu
+PASS ring preview
+PASS ring preview nonmutation
+PASS ring paths and stations
+PASS ring direct order blocked by menu
+PASS ring confirm
+PASS ring ordered all
+PASS ring player pause retained
+PASS ring no teleport
+PASS reopen menu
+PASS line preview
+PASS line preview nonmutation
+PASS line paths and stations
+PASS line direct order blocked by menu
+PASS line confirm
+PASS line ordered all
+PASS line player pause retained
+PASS line no teleport
+PASS reopen menu
+PASS echelon preview
+PASS echelon preview nonmutation
+PASS echelon paths and stations
+PASS echelon direct order blocked by menu
+PASS echelon confirm
+PASS echelon ordered all
+PASS echelon player pause retained
+PASS echelon no teleport
+PASS reopen menu
+PASS custom preview
+PASS custom preview nonmutation
+PASS custom paths and stations
+PASS custom direct order blocked by menu
+PASS custom confirm
+PASS custom ordered all
+PASS custom player pause retained
+PASS custom no teleport
+PASS reopen menu
+PASS invalid custom refused
+PASS invalid custom refused
+PASS invalid custom refused
+PASS invalid custom refused
+PASS stale session refused
+PASS invalid preview unchanged
+PASS close menu
+PASS cancel
+PASS all formations canceled
+RESULT 132/132
+
+=== test-nav-coast EXIT=0 ===
+ENGINE LOADED object object function
+PASS FR coastal route fixture from actual map
+PASS real routed segments
+PASS all preview segments safe
+PASS multi-leg coastal route committed
+PASS first waypoint actually visited
+PASS first coastal waypoint not skipped
+PASS every fixed step sampled: sea and continuous movement
+PASS cancel between passages
+PASS remaining leg removed
+PASS US coastal route fixture from actual map
+PASS real routed segments
+PASS all preview segments safe
+PASS multi-leg coastal route committed
+PASS first waypoint actually visited
+PASS first coastal waypoint not skipped
+PASS every fixed step sampled: sea and continuous movement
+PASS cancel between passages
+PASS remaining leg removed
+RESULT 18/18
+
+=== test-damage-v010 EXIT=0 ===
+ENGINE LOADED object object function
+PASS FR starts intact
+PASS FR first hit damages hull and propulsion
+PASS FR actual engine movement factor reduced
+PASS FR unrelated systems unaffected
+PASS FR second hit damages sensors
+PASS FR actual engine sensor range reduced
+PASS FR actual passive sonar range reduced
+PASS FR ship survives with defence disabled
+PASS FR stock preserved, defence range unavailable
+PASS FR combat predicate disabled
+PASS FR own public events only
+PASS FR original pause preserved
+PASS FR real automatic resolver preserves disabled stock, consumes intact stock
+PASS FR original destruction preserved
+PASS FR new session independent
+PASS US starts intact
+PASS US first hit damages hull and propulsion
+PASS US actual engine movement factor reduced
+PASS US unrelated systems unaffected
+PASS US second hit damages sensors
+PASS US actual engine sensor range reduced
+PASS US actual passive sonar range reduced
+PASS US ship survives with defence disabled
+PASS US stock preserved, defence range unavailable
+PASS US combat predicate disabled
+PASS US own public events only
+PASS US original pause preserved
+PASS US real automatic resolver preserves disabled stock, consumes intact stock
+PASS US original destruction preserved
+PASS US new session independent
+RESULT 30/30
+
+=== test-mechanics-v090 EXIT=0 ===
+ENGINE LOADED object object function
+PASS FR valid maritime destination
+PASS FR rejects land via move
+PASS FR rejects exact boundary via move
+PASS FR rejects land via unit_order
+PASS FR rejects exact boundary via unit_order
+PASS FR normal movement accepted
+PASS FR cancellation advertised
+PASS FR cancellation accepted
+PASS FR repeated cancellation refused
+PASS FR actual path cleared
+PASS FR returning unit move disabled (fixture)
+PASS FR returning unit move refused (fixture)
+PASS FR orders preserve user pause
+PASS FR patrol accepted
+PASS FR patrol cancelled
+PASS FR actual patrol cleared
+PASS FR assign escort
+PASS FR select actual escort
+PASS FR escort cancelled
+PASS FR convoy escort count updated
+PASS FR resource DTO finite or null
+PASS US valid maritime destination
+PASS US rejects land via move
+PASS US rejects exact boundary via move
+PASS US rejects land via unit_order
+PASS US rejects exact boundary via unit_order
+PASS US normal movement accepted
+PASS US cancellation advertised
+PASS US cancellation accepted
+PASS US repeated cancellation refused
+PASS US actual path cleared
+PASS US returning unit move disabled (fixture)
+PASS US returning unit move refused (fixture)
+PASS US orders preserve user pause
+PASS US patrol accepted
+PASS US patrol cancelled
+PASS US actual patrol cleared
+PASS US assign escort
+PASS US select actual escort
+PASS US escort cancelled
+PASS US convoy escort count updated
+PASS US resource DTO finite or null
+PASS future weather not disclosed
+PASS active weather and breakdown displayed (fixture)
+PASS expired states cleared (fixture)
+PASS damage is not loss (fixture)
+PASS two of six losses below threshold (fixture)
+PASS three of six losses trigger threshold (fixture)
+PASS one threshold event after repeated check (fixture)
+RESULT 49/49
+
+=== test-avaries-v011 EXIT=0 ===
+ENGINE LOADED object object function
+PASS FR impacts create both evolving incidents
+PASS FR one event per newly active incident
+PASS FR pause freezes all damage
+PASS FR no repair until hazards stabilize
+PASS FR unattended hazards grow and damage hull in actual advance
+PASS FR team assigned
+PASS FR one team cannot do two jobs
+PASS FR actual tick extinguishes flame
+PASS FR crew reassigned to flooding
+PASS FR flooding stabilized
+PASS FR repair initiated
+PASS FR material consumed once
+PASS FR duplicate repair refused
+PASS FR temporary repair capped; no hull healing
+PASS FR no repeated free repair
+PASS FR equipped sonar selectable
+PASS FR real active sonar emitted
+PASS FR cooldown enforced
+PASS FR no hidden echo information in sound event
+PASS FR session resets resource and events
+PASS US impacts create both evolving incidents
+PASS US one event per newly active incident
+PASS US pause freezes all damage
+PASS US no repair until hazards stabilize
+PASS US unattended hazards grow and damage hull in actual advance
+PASS US team assigned
+PASS US one team cannot do two jobs
+PASS US actual tick extinguishes flame
+PASS US crew reassigned to flooding
+PASS US flooding stabilized
+PASS US repair initiated
+PASS US material consumed once
+PASS US duplicate repair refused
+PASS US temporary repair capped; no hull healing
+PASS US no repeated free repair
+PASS US equipped sonar selectable
+PASS US real active sonar emitted
+PASS US cooldown enforced
+PASS US no hidden echo information in sound event
+PASS US session resets resource and events
+PASS untreated severe hazard can cause real original unit loss
+PASS hazard loss event emitted once
+PASS actual submarine selected
+RESULT 43/43
+
+=== test-rescue-inaction-v012 EXIT=0 ===
+ENGINE LOADED object object function
+PASS inaction: rescue failed, hull deteriorated/lost, no mission success
+
+=== test-weapon-vfx EXIT=0 ===
+ENGINE LOADED object object function
+PASS new session empty
+PASS only owned launch/result fixture events accepted
+PASS two real adapter families
+PASS no false or hidden impact outcome
+PASS public DTO allowlist
+PASS fixture event cannot create a simulated projectile
+PASS same seed new session resets stream
+RESULT 7/7
+
+=== test-cinematic-weather EXIT=0 ===
+ENGINE LOADED object object function
+PASS actual weather observed at t=324.000000000034; public remaining=60
+PASS earlier snapshot has no weather flag
+RESULT 2/2
+
+=== test-defense-policy EXIT=0 ===
+ENGINE LOADED object object function
+PASS own defense resources exposed
+PASS no hidden initial defense data
+PASS complete humanitarian manifest
+PASS authorization requires confirmation
+PASS unconfirmed authorization rejected
+PASS natural end
+PASS manifest conservation
+PASS loss threshold invariant
+PASS threshold exactly once
+PASS no tactical orders after mission
+PASS no command after end
+PASS confirmed defense authorization sent
+PASS authorization became active in simulation
+PASS real detected aerial contacts sampled
+PASS original attempts and stock consumption observed
+OUTCOME {"country":"FR","seed":101,"policy":"defense","auth":2,"strict":0,"decisions":8,"alerts":8,"peakTracks":3,"uniqueTracks":16,"engagements":12,"intercepted":12,"stockDrops":12,"pendingSeen":false,"authorizedSeen":true,"score":816,"success":true,"objectives":6,"totalObjectives":6,"arrived":6,"lost":0,"sheltered":0,"tension":0.15,"unitsLost":0,"threshold":false}
+RESULT 15/15
+
+=== test-rescue-v012 EXIT=0 ===
+ENGINE LOADED object object function
+FR {"time":930.0166666661495,"goals":[{"essential":true,"progress":null,"name":"Maîtriser incendie et voie d’eau","state":1},{"essential":true,"progress":null,"name":"Réparation temporaire propulsion","state":1},{"essential":true,"progress":null,"name":"Secours naval : rejoindre le MAYDAY","state":1},{"essential":true,"progress":null,"name":"Escorte active (30 s min.) + convoi à bon port","state":1},{"essential":false,"progress":null,"name":"Intercepter au moins une menace","state":1}],"score":765,"success":true,"convoy":{"state":"arrived","roughWeather":false,"weatherRemaining":0,"holdReason":null,"total":6,"arrived":6,"sheltered":0,"lost":0,"afloat":0,"thresholdTriggered":false,"escorts":0,"wait":true,"hold":false,"ships":[{"id":"HV-1","name":"Navire d’aide 1","state":"arrived","health":100,"disabled":false},{"id":"HV-2","name":"Navire d’aide 2","state":"arrived","health":100,"disabled":false},{"id":"HV-3","name":"Navire d’aide 3","state":"arrived","health":60,"disabled":false},{"id":"HV-4","name":"Navire d’aide 4","state":"arrived","health":60,"disabled":false},{"id":"HV-5","name":"Navire d’aide 5","state":"arrived","health":100,"disabled":false},{"id":"HV-6","name":"Navire d’aide 6","state":"arrived","health":100,"disabled":false}],"rescued":0,"peopleLost":0},"log":[[0,"Service dégradé : Satellite","repli"],[0,"MAYDAY • navire civil en détresse","assist"],[0,"dc:fire"],[2.799999999999995,"dc:flood"],[6.199999999999983,"esc"],[6.199999999999983,"esc"],[6.199999999999983,"esc"],[6.399999999999983,"dc:repair:propulsion"],[150.0000000000115,"Vidéo virale","facts"],[210.00000000005926,"Alarme automatique de sécurité","stand"],[270.0000000000831,"Essaim de drones","auth"],[390.0166666666406,"Balise déclenchée en mer","stand"],[570.0166666664769,"Accès au port refusé","wait"],[660.016666666395,"Essaim de drones","auth"],[780.0166666662859,"Alarme automatique de sécurité","stand"]]}
+US {"time":930.0166666661495,"goals":[{"essential":true,"progress":null,"name":"Maîtriser incendie et voie d’eau","state":1},{"essential":true,"progress":null,"name":"Réparation temporaire propulsion","state":1},{"essential":true,"progress":null,"name":"Secours naval : rejoindre le MAYDAY","state":1},{"essential":true,"progress":null,"name":"Escorte active (30 s min.) + convoi à bon port","state":1},{"essential":false,"progress":null,"name":"Intercepter au moins une menace","state":1}],"score":765,"success":true,"convoy":{"state":"arrived","roughWeather":false,"weatherRemaining":0,"holdReason":null,"total":6,"arrived":6,"sheltered":0,"lost":0,"afloat":0,"thresholdTriggered":false,"escorts":0,"wait":true,"hold":false,"ships":[{"id":"HV-1","name":"Navire d’aide 1","state":"arrived","health":100,"disabled":false},{"id":"HV-2","name":"Navire d’aide 2","state":"arrived","health":100,"disabled":false},{"id":"HV-3","name":"Navire d’aide 3","state":"arrived","health":60,"disabled":false},{"id":"HV-4","name":"Navire d’aide 4","state":"arrived","health":60,"disabled":false},{"id":"HV-5","name":"Navire d’aide 5","state":"arrived","health":100,"disabled":false},{"id":"HV-6","name":"Navire d’aide 6","state":"arrived","health":100,"disabled":false}],"rescued":0,"peopleLost":0},"log":[[0,"Service dégradé : Satellite","repli"],[0,"MAYDAY • navire civil en détresse","assist"],[0,"dc:fire"],[2.799999999999995,"dc:flood"],[6.199999999999983,"esc"],[6.199999999999983,"esc"],[6.199999999999983,"esc"],[6.399999999999983,"dc:repair:propulsion"],[150.0000000000115,"Vidéo virale","facts"],[210.00000000005926,"Alarme automatique de sécurité","stand"],[270.0000000000831,"Essaim de drones","auth"],[390.0166666666406,"Balise déclenchée en mer","stand"],[570.0166666664769,"Accès au port refusé","wait"],[660.016666666395,"Essaim de drones","auth"],[780.0166666662859,"Alarme automatique de sécurité","stand"]]}
+PASS FR and US end-to-end goals
+
+=== test_camera_ui EXIT=0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS scene initialized
+PASS F3 initial camera
+PASS track initialized
+PASS single active camera
+PASS camera F1 selected
+PASS camera F1 zoom
+PASS selection preserved F1
+PASS sensor disc F1
+PASS active tab F1
+PASS camera F2 selected
+PASS camera F2 zoom
+PASS selection preserved F2
+PASS sensor disc F2
+PASS active tab F2
+PASS camera F3 selected
+PASS camera F3 zoom
+PASS selection preserved F3
+PASS sensor disc F3
+PASS active tab F3
+PASS camera F4 selected
+PASS camera F4 zoom
+PASS selection preserved F4
+PASS sensor disc F4
+PASS active tab F4
+PASS invalid camera ignored
+PASS high invalid camera ignored
+PASS independent pause causes
+PASS camera does not alter pause
+PASS pause release
+PASS selected track context
+PASS unknown ID ignored
+PASS no order without attached authority
+PASS engagement remains unavailable
+PASS watch intent forwarded once
+PASS engagement not forwarded
+PASS neutral identification unavailable
+PASS selection reconciled on refresh
+PASS public data bounded
+PASS non-public fields discarded
+PASS empty contact list safe
+PASS unit focus updated
+PASS sensor disc follows selected unit
+PASS new focus preserved
+PASS reduced animation immediate
+PASS smooth transition scheduled
+PASS smooth transition reaches target
+RESULT 46/46 checks passed; failures=0
+
+=== test_mechanics_ui EXIT=0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS real selected frigate stocks displayed
+PASS activity displayed
+PASS cancel navigation present
+PASS cancel unavailable without route
+PASS disabled command cannot arm map
+PASS unavailable movement disabled (UI fixture)
+PASS armed order cancelled when unavailable (UI fixture)
+PASS convoy disabled count displayed (UI fixture)
+RESULT 8/8
+
+=== test_rescue_ui EXIT=0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS mission title
+PASS rescue objective rendered
+PASS initial public hazards
+PASS smoke present
+PASS distress is publicly reported, not hostile
+PASS intervention clears smoke
+PASS temporary repair displayed
+PASS separate PHARE result
+PASS real score retained
+PASS no order after end
+RESULT 10/10
+
+=== test_debrief EXIT=0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS FR real ended engine snapshot
+PASS FR end view opens
+PASS FR engine verdict shown unchanged
+PASS FR authoritative score shown
+PASS FR mission controls disabled
+PASS FR close summary
+PASS FR repeated snapshot does not reopen
+PASS FR summary can reopen
+PASS US real ended engine snapshot
+PASS US end view opens
+PASS US engine verdict shown unchanged
+PASS US authoritative score shown
+PASS US mission controls disabled
+PASS US close summary
+PASS US repeated snapshot does not reopen
+PASS US summary can reopen
+RESULT 16/16
+
+=== test_feedback EXIT=0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS no historical cue on first connection
+PASS ambience stream dispatched on active session
+PASS real FE event displayed
+PASS event creates a spatial mesh
+PASS one synchronized original audio cue dispatched
+PASS schematic line starts at authoritative observed origin
+PASS endpoint copied without prediction
+PASS duplicate snapshot not replayed
+PASS cinematic view hides schematic event overlay
+PASS tactical view retains known event
+PASS reduced-motion view keeps outcome marker, removes line
+PASS pause silences audio
+PASS paused event remains visible
+PASS independent channel volumes
+PASS mute and resume do not replay
+PASS expiry uses simulated time
+PASS reconnection does not reveal or replay old events
+PASS same seed rewind resets timeline
+RESULT 18/18
+
+=== test_avaries_audio EXIT=0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS no historical smoke or voice
+PASS fire produces bounded persistent smoke
+PASS incident state and finite resource visible
+PASS radio reports own public incidents with French text
+PASS no duplicate sounds
+PASS 3D sound anchored at known point
+PASS camera distance attenuates audio
+PASS pause freezes smoke state
+PASS pause stops both audio buses
+PASS strategic camera hides costly smoke
+PASS reduced animation hides smoke
+PASS fire remains after camera change
+PASS cinematic progressive flame cue
+PASS reduced animation hides flame cue
+PASS completed intervention clears persistent smoke
+PASS actual own active sonar dispatch
+PASS sonar visual status
+PASS independent radio mute
+PASS ambient underwater bed follows own submarine
+PASS strategic camera stops underwater bed
+PASS close camera restores underwater bed
+PASS combat mute stops underwater bed
+RESULT 22/22
+
+=== test_visual EXIT=0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS fremm imports 3 LOD
+PASS fremm painted material overrides applied
+PASS fremm exclusive LOD 0
+PASS fremm exclusive LOD 1
+PASS fremm exclusive LOD 2
+PASS fremm root authority and interpolation start
+PASS fremm wake only on measured motion
+PASS fremm interpolated within segment
+PASS fremm no extrapolation
+PASS fremm pause/connection loss clears wake
+PASS fremm reduced motion
+PASS floreal imports 3 LOD
+PASS floreal painted material overrides applied
+PASS floreal exclusive LOD 0
+PASS floreal exclusive LOD 1
+PASS floreal exclusive LOD 2
+PASS floreal root authority and interpolation start
+PASS floreal wake only on measured motion
+PASS floreal interpolated within segment
+PASS floreal no extrapolation
+PASS floreal pause/connection loss clears wake
+PASS floreal reduced motion
+PASS ddg imports 3 LOD
+PASS ddg painted material overrides applied
+PASS ddg exclusive LOD 0
+PASS ddg exclusive LOD 1
+PASS ddg exclusive LOD 2
+PASS ddg root authority and interpolation start
+PASS ddg wake only on measured motion
+PASS ddg interpolated within segment
+PASS ddg no extrapolation
+PASS ddg pause/connection loss clears wake
+PASS ddg reduced motion
+PASS lcs imports 3 LOD
+PASS lcs painted material overrides applied
+PASS lcs exclusive LOD 0
+PASS lcs exclusive LOD 1
+PASS lcs exclusive LOD 2
+PASS lcs root authority and interpolation start
+PASS lcs wake only on measured motion
+PASS lcs interpolated within segment
+PASS lcs no extrapolation
+PASS lcs pause/connection loss clears wake
+PASS lcs reduced motion
+PASS humanitarian imports 3 LOD
+PASS humanitarian painted material overrides applied
+PASS humanitarian exclusive LOD 0
+PASS humanitarian exclusive LOD 1
+PASS humanitarian exclusive LOD 2
+PASS humanitarian root authority and interpolation start
+PASS humanitarian wake only on measured motion
+PASS humanitarian interpolated within segment
+PASS humanitarian no extrapolation
+PASS humanitarian pause/connection loss clears wake
+PASS humanitarian reduced motion
+PASS US DDG lookup
+PASS FR FREMM lookup
+PASS unknown/non-owned not modeled
+PASS public convoy modeled
+PASS no inferred visual on unknown classification
+PASS atl2 three air LOD
+PASS atl2 painted air material overrides applied
+PASS atl2 no maritime wake
+PASS atl2 public planimetric position retained
+PASS p8 three air LOD
+PASS p8 painted air material overrides applied
+PASS p8 no maritime wake
+PASS p8 public planimetric position retained
+PASS guet three air LOD
+PASS guet painted air material overrides applied
+PASS guet no maritime wake
+PASS guet public planimetric position retained
+PASS e2d three air LOD
+PASS e2d painted air material overrides applied
+PASS e2d no maritime wake
+PASS e2d public planimetric position retained
+PASS helo three air LOD
+PASS helo painted air material overrides applied
+PASS helo no maritime wake
+PASS helo public planimetric position retained
+PASS FR air profile
+PASS US air profile
+PASS ground battery never modeled as air
+PASS paint_albedo 2K map loaded
+PASS paint_roughness 2K map loaded
+PASS paint_normal 2K map loaded
+RESULT 86/86
+
+=== test_damage_audio EXIT=0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS intact hull displayed
+PASS no historical sounds
+PASS actual damage DTO displayed
+PASS three real hit events dispatch three cues
+PASS damage markers at known unit position
+PASS duplicate snapshot silent
+PASS pause stops combat audio
+PASS resume does not replay damage
+PASS reduced motion hides markers
+PASS reconnect ignores past damage
+PASS public engine weapon events dispatch original SFX
+PASS no duplicate weapon audio
+PASS combat volume mutes all voices
+PASS new weapon cue after unmute
+PASS bounded audio voice pool
+RESULT 15/15
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== test_replay_contract EXIT=0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS record does not mutate public DTO
+PASS journal allowlists fields
+PASS same time coalesced
+PASS distinct sampled time
+PASS bounded history evicts oldest
+PASS bounded seek
+PASS play advances one recorded frame
+PASS close stops playback
+PASS rewind resets history
+PASS new session isolated
+RESULT 10/10
+
+=== test_live_weapon_fx EXIT=0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS no historical event on connection
+PASS actual engine cannon and remote naval interception events
+PASS bounded actual volume pool
+PASS duplicate snapshot not replayed
+PASS own missile and torpedo display profiles via test DTO
+PASS pause does not advance effect age
+PASS F2 keeps tactical markers and disables volumes
+PASS reduced motion hides volumes
+PASS disappearance does not invent an impact
+PASS simulation-time expiry
+PASS reconnect does not replay old effects
+RESULT 11/11

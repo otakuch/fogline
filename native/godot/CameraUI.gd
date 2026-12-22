@@ -550,6 +550,8 @@ func _process(delta: float) -> void:
     for t in public_tracks:
         var m: Label = overlays.get(t.id)
         if not is_instance_valid(m): continue
+        if level==3:
+            m.hide();continue
         var p: Vector2 = camera.unproject_position(t.position+Vector3(0,.1 if live_mode else 3,0))
         m.visible = level!=3 and not camera.is_position_behind(t.position) and Rect2(Vector2(400,95),viewport_size-Vector2(880,280)).has_point(p)
         m.position=p+Vector2(8,-20)

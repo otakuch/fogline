@@ -142,7 +142,7 @@ func set_render_quality(next:int)->void:
     if is_instance_valid(inspect_viewport):inspect_viewport.msaa_3d=get_viewport().msaa_3d
     if is_instance_valid(scene_sun):scene_sun.shadow_enabled=quality_mode>0
     if is_instance_valid(sea_material):sea_material.set_shader_parameter("quality",float(quality_mode))
-    if is_instance_valid(weapon_fx):weapon_fx.close_lighting=quality_mode>0
+    if is_instance_valid(weapon_fx):weapon_fx.set_quality(quality_mode)
     for m in models.values():m.set_material_quality(0. if quality_mode==0 else 1.)
     if is_instance_valid(quality_picker):quality_picker.select(quality_mode)
 
@@ -322,6 +322,7 @@ func _ready() -> void:
     weapon_fx=load("res://LiveWeaponFX.gd").new()
     add_child(weapon_fx)
     weapon_fx.set_view(level,reduced_motion)
+    weapon_fx.view_camera=camera
     combat_feedback=load("res://CombatFeedback.gd").new()
     add_child(combat_feedback)
     combat_feedback.set_view(level,reduced_motion)
@@ -608,7 +609,10 @@ func ingest(data: Dictionary) -> void:
         combat_feedback.ingest(data)
         radio_status.text=combat_feedback.radio_caption
     if is_instance_valid(ship_damage_fx):ship_damage_fx.ingest(data)
-    if is_instance_valid(weapon_fx):weapon_fx.ingest(data)
+    if is_instance_valid(weapon_fx):
+        weapon_fx.animate_live=connected_live and not offline_test
+        weapon_fx.culling_enabled=weapon_fx.animate_live
+        weapon_fx.ingest(data)
     weather_value=1.0 if data.get("convoy",{}).get("roughWeather",false) else 0.0
     update_crises(data)
     if crisis_console.visible and read_only_view():
@@ -842,7 +846,7 @@ func set_zoom(z:float, immediate:=false) -> void:
     if is_instance_valid(ship_damage_fx):ship_damage_fx.set_view(level,reduced_motion)
     if is_instance_valid(weapon_fx):
         weapon_fx.set_view(level,reduced_motion)
-        weapon_fx.draw_at(weapon_fx.last_time)
+        weapon_fx.draw_at(weapon_fx.visual_time if weapon_fx.animate_live else weapon_fx.last_time)
     if is_instance_valid(sea_material):sea_material.set_shader_parameter("detail_level",lerpf(.18,1.,zoom_value/3.))
     if is_instance_valid(cinematic_sea) and (zoom_value<2.999 or reduced_motion):
         cinematic_sea.update_view(false,camera_pivot())
@@ -897,13 +901,14 @@ func _process(delta: float) -> void:
     if is_instance_valid(ship_damage_fx) and ship_damage_fx.reduced!=reduced_motion:ship_damage_fx.set_view(level,reduced_motion)
     if is_instance_valid(weapon_fx) and weapon_fx.reduced!=reduced_motion:
         weapon_fx.set_view(level,reduced_motion)
-        weapon_fx.draw_at(weapon_fx.last_time)
+        weapon_fx.draw_at(weapon_fx.visual_time if weapon_fx.animate_live else weapon_fx.last_time)
+    if is_instance_valid(weapon_fx):weapon_fx.advance_visual(delta,running)
     update_model_lods()
     var cues:Dictionary={}
     if close_view and not reduced_motion and is_instance_valid(weapon_fx):
         for e in weapon_fx.history:
             if e.get("stage")=="launch" and e.get("family")=="canon":
-                var a:float=float(last_snapshot.get("time",0.))-float(e.get("time",0.))
+                var a:float=(weapon_fx.visual_time if weapon_fx.animate_live else float(last_snapshot.get("time",0.)))-float(e.get("time",0.))
                 if a>=0. and a<.55:cues[str(e.get("unit",""))]=a
     var center:Vector2=cinematic_sea.center if is_instance_valid(cinematic_sea) else Vector2.ZERO
     for id in models:
@@ -911,6 +916,8 @@ func _process(delta: float) -> void:
     if is_instance_valid(ship_damage_fx):ship_damage_fx.align_to_models(models)
     for id in unit_markers:
         var marker: Label = unit_markers[id]
+        if level==3:
+            marker.hide();continue
         var p: Vector2 = camera.unproject_position(models[id].position)
         marker.visible = not camera.is_position_behind(models[id].position) and level!=3 and chart.inside(p)
         marker.position = p+Vector2(8,-20)
@@ -918,7 +925,7 @@ func _process(delta: float) -> void:
         var symbol:="▱" if u.get("surface",false) else ("△" if models[id].is_air else "◇")
         marker.text = ((symbol+" "+id) if zoom_value<1.6 else id)
         if id==selected_unit or id in chart.group_ids:marker.text="[ "+marker.text+" ]"
-    declutter_markers()
+    if level!=3:declutter_markers()
 
 func apply_weather_lighting(w:float)->void:
     var night:=night_view and level>=2

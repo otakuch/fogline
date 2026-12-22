@@ -1,0 +1,35 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS no historical event on load
+PASS actual public SAM launch
+PASS retrospective recorded-endpoint trace batched
+PASS bounded launch light
+PASS batched sparks
+PASS instant resolution never invents flight
+PASS actual QHD v018-SAM-replay-F4
+PASS wrote v018-SAM-replay-F4
+PASS actual QHD v018-SAM-replay-F3
+PASS wrote v018-SAM-replay-F3
+PASS render leaves snapshot unchanged
+PASS one observed missile and exhaust
+PASS interpolation is inside actual two samples
+PASS never extrapolates beyond latest position
+PASS paused visual clock is frozen
+PASS visual clock bounded by authoritative timestamp
+PASS actual QHD v018-missile-DTO
+PASS wrote v018-missile-DTO
+PASS missing projectile does not create an impact
+PASS explicit surface hit creates burst and ring
+PASS actual QHD v018-impact-DTO
+PASS wrote v018-impact-DTO
+PASS far off-screen volume skipped
+PASS Eco budget and no combat lights
+PASS Ultra bounded
+PASS tactical view retains only tactical UI
+PASS reduced animations hide transient 3D FX
+PASS expiry removes effects
+PASS session reset removes projectile state
+RESULT 29/29

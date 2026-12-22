@@ -12,10 +12,12 @@ uniform float quality=1.;
 uniform float night=0.;
 uniform vec2 sea_center=vec2(0.);
 varying vec3 world_pos;
+varying vec2 geometric_slope;
 void vertex(){
     vec3 p=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
     float w=geometry_detail*patch_weight(p.xz,sea_center);
     VERTEX.y+=wave_height(p.xz,ocean_time,weather)*w;
+    geometric_slope=wave_slope(p.xz,ocean_time,weather)*w;
     world_pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
 }
 void fragment(){
@@ -41,7 +43,9 @@ void fragment(){
             foam=crests*smoothstep(.14,.37,length(g))*mix(.18,.70,weather)*detail;
         }
         g*=detail*mix(.52,1.14,weather);
-        g+=wave_slope(p,t,weather)*geometry_detail*patch_weight(p,sea_center);
+        // The displaced grid already samples the same field. Interpolate normals
+        // from its vertices instead of evaluating three cosines per QHD pixel.
+        g+=geometric_slope;
     }
     vec3 n=normalize(vec3(-g.x,1.,-g.y));
     NORMAL=normalize((VIEW_MATRIX*vec4(n,0.)).xyz);

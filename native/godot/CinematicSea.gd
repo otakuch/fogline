@@ -50,6 +50,8 @@ func update_view(enabled:bool,pivot:Vector3)->void:
         mat.set_shader_parameter("geometry_detail",1. if enabled else 0.)
     if enabled:
         # Snap translation to cell spacing: no sliding pattern, phases remain world-space.
-        center=Vector2(snappedf(pivot.x,.5),snappedf(pivot.z,.5))
-        position=Vector3(center.x,0,center.y)
-        mat.set_shader_parameter("sea_center",center)
+        var next:=Vector2(snappedf(pivot.x,.5),snappedf(pivot.z,.5))
+        if next!=center:
+            center=next
+            position=Vector3(center.x,0,center.y)
+            mat.set_shader_parameter("sea_center",center)

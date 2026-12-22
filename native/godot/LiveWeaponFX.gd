@@ -3,17 +3,32 @@ extends Node3D
 ## Burst scale and illustrative defence tracers are art parameters, not weapon data.
 const VOL=preload("res://shaders/projectile_volume.gdshader")
 const FAMILIES=["antinavire","mer_air","canon","torpille"]
-const LIMIT=144
+const LIMIT=112
+const TRACE_LIMIT=72
+const PROJECTILE_LIMIT=24
 const RING_LIMIT=18
 const LIGHT_LIMIT=3
 const SPARK_LIMIT=28
 var flashes:Array[OmniLight3D]=[]
-var spark_pool:Array[MeshInstance3D]=[]
+var spark_batch:MultiMeshInstance3D
+var trace_batch:MultiMeshInstance3D
+var missile_batch:MultiMeshInstance3D
+var exhaust_batch:MultiMeshInstance3D
+var used_traces:=0
+var used_missiles:=0
+var used_exhausts:=0
+var quality:=1
+var view_camera:Camera3D
+var culling_enabled:=false
+var culled:=0
+var animate_live:=false
+var visual_time:=-1.0
+var refresh_elapsed:=0.0
+var last_camera_key:Variant=null
+var active_projectiles:Dictionary={}
 var close_lighting:=true
 var used_lights:=0
 var used_sparks:=0
-var spark_mesh:SphereMesh
-var spark_material:StandardMaterial3D
 const RING_SHADER=preload("res://shaders/impact_spray.gdshader")
 var rings:Array[MeshInstance3D]=[]
 var used_rings:=0
@@ -33,15 +48,49 @@ var cue_count:=0
 func _ready()->void:
     _mesh=SphereMesh.new();_mesh.radius=1.;_mesh.height=2.;_mesh.radial_segments=16;_mesh.rings=8
     ring_mesh=PlaneMesh.new();ring_mesh.size=Vector2(2,2)
-    spark_mesh=SphereMesh.new();spark_mesh.radius=1.;spark_mesh.height=2.;spark_mesh.radial_segments=6;spark_mesh.rings=4
-    spark_material=StandardMaterial3D.new();spark_material.albedo_color=Color("#ffd378")
-    spark_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+    var spark_mesh:=SphereMesh.new();spark_mesh.radius=1.;spark_mesh.height=2.;spark_mesh.radial_segments=6;spark_mesh.rings=4
+    spark_batch=make_batch(spark_mesh,SPARK_LIMIT,true)
+    var trace_mesh:=CylinderMesh.new();trace_mesh.top_radius=.20;trace_mesh.bottom_radius=.50;trace_mesh.height=1.;trace_mesh.radial_segments=6;trace_mesh.rings=0
+    trace_batch=make_batch(trace_mesh,TRACE_LIMIT,true)
+    # A generic original projectile silhouette: not a real weapon model.
+    var body:=CapsuleMesh.new();body.radius=.035;body.height=.30;body.radial_segments=8;body.rings=3
+    missile_batch=make_batch(body,PROJECTILE_LIMIT,false)
+    var plume:=SphereMesh.new();plume.radius=1.;plume.height=2.;plume.radial_segments=8;plume.rings=4
+    exhaust_batch=make_batch(plume,PROJECTILE_LIMIT,true)
     for i in range(LIGHT_LIMIT):
         var l:=OmniLight3D.new();l.light_color=Color("#ffd39a")
         l.omni_range=2.2;l.omni_attenuation=1.4;l.shadow_enabled=false
         add_child(l);l.hide();flashes.append(l)
+func make_batch(mesh:Mesh,limit:int,transparent:bool)->MultiMeshInstance3D:
+    var mm:=MultiMesh.new()
+    mm.transform_format=MultiMesh.TRANSFORM_3D;mm.use_colors=true
+    mm.mesh=mesh;mm.instance_count=limit;mm.visible_instance_count=0
+    var m:=StandardMaterial3D.new()
+    m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+    m.vertex_color_use_as_albedo=true
+    if transparent:m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+    var n:=MultiMeshInstance3D.new();n.multimesh=mm;n.material_override=m
+    n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(n)
+    return n
+
+func set_quality(v:int)->void:
+    quality=clampi(v,0,2);close_lighting=quality>0
+    for n in pool:n.material_override.set_shader_parameter("quality",quality)
+    draw_at(visual_time if animate_live else last_time)
+
+func in_view(p:Vector3,r:float)->bool:
+    if not culling_enabled or not is_instance_valid(view_camera):return true
+    if view_camera.global_position.distance_to(p)<r*2.+1.:return true
+    if view_camera.is_position_behind(p):culled+=1;return false
+    var px:=view_camera.unproject_position(p)
+    var rect:=view_camera.get_viewport().get_visible_rect()
+    var span:=view_camera.size if view_camera.projection==Camera3D.PROJECTION_ORTHOGONAL else 2.*view_camera.global_position.distance_to(p)*tan(deg_to_rad(view_camera.fov*.5))
+    var margin:=90.+r*rect.size.y/maxf(span,.1)*2.
+    if not rect.grow(margin).has_point(px):culled+=1;return false
+    return true
+
 func clear()->void:
-    history.clear();trails.clear();launches.clear();seen_id=0;last_time=-1.;session=""
+    history.clear();trails.clear();launches.clear();active_projectiles.clear();seen_id=0;last_time=-1.;visual_time=-1.;refresh_elapsed=0.;last_camera_key=null;session=""
     for n in pool:n.hide()
     for n in rings:n.hide()
     used=0;used_rings=0
@@ -55,32 +104,94 @@ func set_view(v:int,r:bool)->void:
         for n in pool:n.hide()
         for n in rings:n.hide()
         used=0;used_rings=0
-    if r or v<3:hide_close_fx()
+    if r or v<2:hide_close_fx()
+    elif v<3:
+        for l in flashes:l.hide()
+        if is_instance_valid(spark_batch):spark_batch.multimesh.visible_instance_count=0
+        used_lights=0;used_sparks=0
 func hide_close_fx()->void:
     for l in flashes:l.hide()
-    for n in spark_pool:n.hide()
-    used_lights=0;used_sparks=0
+    if is_instance_valid(spark_batch):spark_batch.multimesh.visible_instance_count=0
+    if is_instance_valid(trace_batch):trace_batch.multimesh.visible_instance_count=0
+    if is_instance_valid(missile_batch):missile_batch.multimesh.visible_instance_count=0
+    if is_instance_valid(exhaust_batch):exhaust_batch.multimesh.visible_instance_count=0
+    used_lights=0;used_sparks=0;used_traces=0;used_missiles=0;used_exhausts=0
 func flash(p:Vector3,a:float,strength:float)->void:
-    if not close_lighting or level!=3 or used_lights>=LIGHT_LIMIT or a<0. or a>=.6:return
+    if not close_lighting or level!=3 or used_lights>=LIGHT_LIMIT or a<0. or a>=.6 or not in_view(p,2.2):return
     var l:=flashes[used_lights];used_lights+=1
     l.position=p;l.light_energy=strength*pow(1.-a/.6,2.);l.show()
 func spark(p:Vector3,r:float)->void:
-    if level!=3 or used_sparks>=SPARK_LIMIT:return
-    if used_sparks==spark_pool.size():
-        var n:=MeshInstance3D.new();n.mesh=spark_mesh;n.material_override=spark_material
-        n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(n);spark_pool.append(n)
-    var node:=spark_pool[used_sparks];used_sparks+=1;node.position=p;node.scale=Vector3(r,r*2.1,r);node.show()
-func puff(p:Vector3,s:float,color:Color,density:float,phase:float,glow:float)->void:
-    if used>=LIMIT:return
+    if level!=3 or used_sparks>=SPARK_LIMIT or not in_view(p,r):return
+    spark_batch.multimesh.set_instance_transform(used_sparks,Transform3D(Basis.from_scale(Vector3(r,r*2.7,r)),p))
+    spark_batch.multimesh.set_instance_color(used_sparks,Color(1.,.69,.25,.95))
+    used_sparks+=1
+
+func segment(a:Vector3,b:Vector3,width:float,col:Color)->void:
+    if used_traces>=TRACE_LIMIT or a.distance_squared_to(b)<.00001:return
+    var c:Vector3=(a+b)*.5
+    if not in_view(c,a.distance_to(b)*.5):return
+    var d:=b-a
+    var basis:=Basis(Quaternion(Vector3.UP,d.normalized())).scaled_local(Vector3(width,d.length(),width))
+    trace_batch.multimesh.set_instance_transform(used_traces,Transform3D(basis,c))
+    trace_batch.multimesh.set_instance_color(used_traces,col)
+    used_traces+=1
+
+func projectile_pose(id:String,now:float)->Dictionary:
+    var p:Dictionary=active_projectiles.get(id,{})
+    var samples:Array=trails.get(id,[])
+    if samples.is_empty() or p.is_empty():return {}
+    var torp:bool=p.family=="torpille"
+    var altitude:=.15 if torp else 2.0 # visual separation only, no altitude telemetry
+    var head:=pos(p,altitude)
+    var direction:=Vector3.FORWARD
+    if samples.size()>1:
+        var a:Dictionary=samples[-2];var b:Dictionary=samples[-1]
+        var prior:=pos(a.point,altitude);var last:=pos(b.point,altitude)
+        head=prior.lerp(last,clampf((now-float(a.time))/maxf(.001,float(b.time)-float(a.time)),0.,1.))
+        if last.distance_squared_to(prior)>.00001:direction=(last-prior).normalized()
+    return {"head":head,"direction":direction,"torpedo":torp}
+
+func draw_projectile(id:String,now:float)->void:
+    if used_missiles>=PROJECTILE_LIMIT:return
+    var pose:=projectile_pose(id,now)
+    if pose.is_empty():return
+    var head:Vector3=pose.head;var direction:Vector3=pose.direction;var torp:bool=pose.torpedo
+    if not in_view(head,.5):return
+    # Capsule has Y as its longitudinal axis. No future samples or target positions.
+    var basis:=Basis(Quaternion(Vector3.UP,direction))
+    missile_batch.multimesh.set_instance_transform(used_missiles,Transform3D(basis,head))
+    missile_batch.multimesh.set_instance_color(used_missiles,Color("#b7c8c8") if torp else Color("#e6ebe7"))
+    used_missiles+=1
+    if not torp and used_exhausts<PROJECTILE_LIMIT:
+        var exhaust:=head-direction*.20
+        exhaust_batch.multimesh.set_instance_transform(used_exhausts,Transform3D(basis.scaled_local(Vector3(.047,.16,.047)),exhaust))
+        exhaust_batch.multimesh.set_instance_color(used_exhausts,Color(1.,.59,.18,.93))
+        used_exhausts+=1
+
+func advance_visual(delta:float,running:bool)->void:
+    if not animate_live or reduced or level<2 or last_time<0.:return
+    if history.is_empty() and trails.is_empty() and active_projectiles.is_empty():return
+    var prior:=visual_time
+    if running:visual_time=minf(last_time,visual_time+maxf(delta,0.))
+    var camera_key:Variant=null
+    if is_instance_valid(view_camera):camera_key=[view_camera.global_transform,view_camera.projection,view_camera.size,view_camera.fov]
+    refresh_elapsed+=maxf(delta,0.)
+    # FX age follows observed time. Paused camera changes may redraw frozen FX.
+    if refresh_elapsed>=1./30. and (prior!=visual_time or camera_key!=last_camera_key):
+        refresh_elapsed=0.;last_camera_key=camera_key
+        draw_at(visual_time)
+
+func puff(p:Vector3,s:float,color:Color,density:float,phase:float,glow:float,stretch:=Vector3.ONE)->void:
+    if used>=([56,84,LIMIT][quality]) or not in_view(p,s*maxf(stretch.x,maxf(stretch.y,stretch.z))):return
     if used==pool.size():
         var n:=MeshInstance3D.new();n.mesh=_mesh;n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-        var mat:=ShaderMaterial.new();mat.shader=VOL;mat.set_shader_parameter("noise_tex",preload("res://assets/materials/sea_noise.png"));n.material_override=mat;add_child(n);pool.append(n)
-    var n:=pool[used];used+=1;n.position=p;n.scale=Vector3.ONE*s;n.show()
+        var mat:=ShaderMaterial.new();mat.shader=VOL;mat.set_shader_parameter("noise_tex",preload("res://assets/materials/sea_noise.png"));mat.set_shader_parameter("quality",quality);n.material_override=mat;add_child(n);pool.append(n)
+    var n:=pool[used];used+=1;n.position=p;n.scale=stretch*s;n.show()
     var m:ShaderMaterial=n.material_override
     m.set_shader_parameter("tint",color);m.set_shader_parameter("density",density)
     m.set_shader_parameter("phase",phase);m.set_shader_parameter("glow",glow)
 func spray(p:Vector3,age:float,radius:float)->void:
-    if used_rings>=RING_LIMIT or age>2.1:return
+    if used_rings>=RING_LIMIT or age>2.1 or not in_view(p,radius):return
     if used_rings==rings.size():
         var node:=MeshInstance3D.new()
         node.mesh=ring_mesh
@@ -100,6 +211,8 @@ func ingest(s:Dictionary)->void:
         clear();session=key
     var dt:=now-last_time
     last_time=now
+    if baseline or visual_time<0. or not animate_live:visual_time=now
+    elif dt>0.:visual_time=maxf(visual_time,now-minf(dt,.65))
     if not s.get("active",false):
         clear();return
     for e in s.get("weaponEvents",[]):
@@ -117,16 +230,20 @@ func ingest(s:Dictionary)->void:
                 e=e.duplicate(true);e["origin"]=l.point
             launches.erase(str(e.pid))
         history.append(e.duplicate(true))
+        # The existing audio cue is dispatched on snapshot receipt. Start a fresh
+        # public flash on that same frame, then ease towards the received time.
+        if animate_live and not s.get("paused",true) and age<=.65:
+            visual_time=maxf(visual_time,float(e.time))
         cue_count+=1
     history=history.filter(func(e):return now-float(e.time)<=3.6)
     while history.size()>24:history.pop_front()
     for k in launches.keys():
         if now-float(launches[k].time)>3.6:launches.erase(k)
     # Only actual past samples of own projectiles; never extrapolate.
-    var active:Dictionary={}
+    active_projectiles={}
     for p in s.get("projectiles",[]):
         if not valid_point(p) or not p.get("family") in ["antinavire","torpille"]:continue
-        var id:=str(p.pid);active[id]=true
+        var id:=str(p.pid);active_projectiles[id]=p.duplicate(true)
         if not trails.has(id):trails[id]=[]
         var samples:Array=trails[id]
         if samples.is_empty() or (dt>0 and now-float(samples.back().time)>=.12):
@@ -136,44 +253,50 @@ func ingest(s:Dictionary)->void:
         var samples:Array=trails[k]
         trails[k]=samples.filter(func(v):return now-float(v.time)<=2.8)
         if trails[k].is_empty():trails.erase(k)
-    draw_at(now)
+    draw_at(visual_time if animate_live else now)
 func draw_at(now:float)->void:
-    used=0;used_rings=0;used_lights=0;used_sparks=0
+    used=0;used_rings=0;used_lights=0;used_sparks=0;used_traces=0;used_missiles=0;used_exhausts=0;culled=0
     if level>=2 and not reduced:
-        # Past samples remain only as fading smoke; disappearance never triggers an explosion.
-        for samples in trails.values():
-            for sample in samples:
-                var a:=maxf(0,now-float(sample.time))
-                var torp:bool=sample.point.family=="torpille"
-                var col:=Color(.56,.81,.82,.64) if torp else Color(.77,.82,.83,.84)
-                puff(pos(sample.point,.15 if torp else 2.0)+Vector3.UP*(a*.2 if not torp else 0.),.28+a*.24,col,maxf(.04,1.1-a*.36),a*3.,0. if torp else clampf(1.-a*5.,0,1))
-        for e in history:
+        # Spend the budget on latest confirmed events first, not old smoke.
+        for id in active_projectiles:draw_projectile(id,now)
+        for j in range(history.size()-1,-1,-1):
+            var e:Dictionary=history[j]
             var age:=now-float(e.time)
             if age<0:continue
             var family:String=e.family
             if e.stage=="launch" and age<1.6:
-                var color:=Color(.65,.72,.75,.66) if family!="torpille" else Color(.56,.79,.80,.58)
-                var scale:=.23 if family=="canon" else .41
-                for i in range(3):
+                var torpedo:bool=family=="torpille"
+                var missile:bool=family in ["mer_air","antinavire"]
+                var color:=Color(.67,.74,.77,.66) if not torpedo else Color(.56,.79,.80,.58)
+                var scale:=.18 if family=="canon" else (.27 if missile else .20)
+                # A launch is not an impact: narrow incandescent base and pale
+                # directed exhaust. No fictional launcher's exact coordinates.
+                for i in range(3 if quality==0 else 5):
                     var a:=i*2.399
-                    puff(pos(e.point,.36)+Vector3(cos(a)*age*.33,age*.46,sin(a)*age*.33),scale*(.65+age*.85),color,maxf(.04,1.7-age*.98),float(i)+age,clampf(1.-age*4.,0,1) if family!="torpille" else 0.)
-                if family!="torpille" and age<.45:
-                    puff(pos(e.point,.45),scale*(.70+age*.15),Color(1.,.72,.34,.95),2.1,age*3.,1.-age*2.)
-                    flash(pos(e.point,.52),age,1.8 if family=="canon" else 2.4)
+                    var rise:=age*(.66 if missile else .28)+float(i)*(.11 if missile else .025)
+                    var drift:=age*(.20 if missile else .33)
+                    puff(pos(e.point,.36)+Vector3(cos(a)*drift,rise,sin(a)*drift),scale*(.52+age*.60),color,maxf(.04,1.55-age*.90),float(i)+age,0.,Vector3(.78,1.45,.78) if missile else Vector3.ONE)
+                if not torpedo and age<.55:
+                    var heat:=clampf(1.-age*2.1,0.,1.)
+                    puff(pos(e.point,.45),scale*(.68+age*.19),Color(1.,.75,.39,.91),2.3,age*3.,heat)
+                    if missile:
+                        puff(pos(e.point,.59+age*.48),scale*.36,Color(1.,.95,.74,.93),2.6,age*4.,heat,Vector3(.66,2.4,.66))
+                    flash(pos(e.point,.52),age,1.55 if family=="canon" else 2.1)
                     for i in range(5):
                         var a:=i*2.399
-                        spark(pos(e.point,.45)+Vector3(cos(a)*age*.78,age*.86,sin(a)*age*.78),.020*(1.-age))
+                        spark(pos(e.point,.45)+Vector3(cos(a)*age*.55,age*.86,sin(a)*age*.55),.015*(1.-age))
             elif e.stage=="resolve" and e.result in ["hit","intercepted"] and age<2.8:
                 var scale:=.39 if family=="canon" else .75
                 var color:=Color(.69,.85,.89,.83) if family=="torpille" else Color(.34,.39,.42,.78)
                 if e.result=="hit" and family!="mer_air":
                     spray(pos(e.point,.025),age,1.7 if family=="canon" else 2.9)
-                for i in range(5):
+                for i in range(4 if quality==0 else 7):
                     var a:=i*2.399
                     var rise:=age*(.48 if family=="canon" else .78)
                     puff(pos(e.point,.38)+Vector3(cos(a)*(.12+age*.43),rise+abs(sin(a*.8))*.28,sin(a)*(.12+age*.43)),scale*(.45+minf(age,.95)),color,maxf(.04,1.8-age*.62),float(i)*1.3+age,clampf(1.-age*2.9,0,1) if family!="torpille" else 0.)
                 if family!="torpille" and age<.6:
-                    puff(pos(e.point,.43+age*.25),scale*(.58+age),Color(1.,.65,.24,.92),2.4,age*2.,1.-age*1.65)
+                    puff(pos(e.point,.43+age*.25),scale*(.62+age*1.1),Color(1.,.65,.24,.92),2.5,age*2.,clampf(1.-age*1.65,0.,1.))
+                    puff(pos(e.point,.58+age*.35),scale*(.26+age*.62),Color(1.,.92,.62,.97),2.8,age*4.,clampf(1.-age*1.8,0.,1.))
                     flash(pos(e.point,.65),age,2.5)
                     for i in range(8):
                         var a:=i*2.399
@@ -182,20 +305,39 @@ func draw_at(now:float)->void:
                     for i in range(4):
                         var a:=i*1.57+age*.4
                         puff(pos(e.point,.10)+Vector3(cos(a)*age*.70,age*(1.6-age)*1.2,sin(a)*age*.70),scale*.38,Color(.70,.88,.90,.72),maxf(.05,1.4-age*.82),float(i)+age,0.)
-            # Instant defensive resolutions have no in-flight state in Alpha 2.
-            # Brief, explicitly illustrative after-event trace, only between recorded points.
-            if e.has("origin") and age<1.2:
-                var pp:=clampf(age/.55,0,1)
+            # Instant resolution has no flight state. This is a retrospective
+            # schematic streak only, between the two recorded public event points.
+            # Batched segments replace the previous 36 heavy raymarched puffs.
+            if e.has("origin") and age<1.6:
                 var a:=pos(e.origin,.6);var b:=pos(e.point,.6)
                 var wide:=family=="mer_air"
-                for i in range(36 if wide else 6):
-                    var f:=float(i)/float(35 if wide else 5)
-                    if f>pp:continue
+                var steps:=12 if wide else 5
+                var progress:=clampf(age/.55,0.,1.)
+                for i in range(steps):
+                    var f:=float(i)/steps;var g:=minf(float(i+1)/steps,progress)
+                    if g<=f:continue
                     var fade:=age-f*.55
-                    if fade<0 or fade>.95:continue
-                    var q:=a.lerp(b,f)+Vector3.UP*(sin(f*PI)*2.4 if wide else .1)
-                    puff(q,(.75 if wide else .19)+fade*.30,Color(.81,.85,.85,.82) if wide else Color(1.,.72,.35,.82),maxf(.04,1.6-fade*1.4),float(i)+fade,clampf(1.-fade*5.,0,1))
+                    if fade<0. or fade>1.3:continue
+                    var p1:=a.lerp(b,f)+Vector3.UP*(sin(f*PI)*2.4 if wide else .1)
+                    var p2:=a.lerp(b,g)+Vector3.UP*(sin(g*PI)*2.4 if wide else .1)
+                    var alpha:=clampf(1.-fade/1.3,0.,1.)
+                    var width:float=(.045 if level==3 else .095) if wide else .025
+                    # Thin tapered traces, with gaps: avoid a solid laser-like beam.
+                    segment(p1.lerp(p2,.035),p2.lerp(p1,.035),width*(1.+fade*.65),Color(.78,.86,.88,alpha*.34) if wide else Color(1.,.63,.24,alpha*.72))
+                    if wide and i%3==0:
+                        puff(p1,.30+fade*.31,Color(.78,.83,.85,alpha*.74),maxf(.04,1.3-fade),float(i)+fade,0.)
+        # Past samples are fading smoke; disappearance never triggers explosions.
+        for samples in trails.values():
+            for sample in samples:
+                var age:=now-float(sample.time)
+                if age<0.:continue
+                var torp:bool=sample.point.family=="torpille"
+                var col:=Color(.56,.81,.82,.64) if torp else Color(.77,.82,.83,.84)
+                puff(pos(sample.point,.15 if torp else 2.0)+Vector3.UP*(age*.2 if not torp else 0.),.28+age*.24,col,maxf(.04,1.1-age*.36),age*3.,0. if torp else clampf(1.-age*5.,0,1))
+    if is_instance_valid(spark_batch):spark_batch.multimesh.visible_instance_count=used_sparks
+    if is_instance_valid(trace_batch):trace_batch.multimesh.visible_instance_count=used_traces
+    if is_instance_valid(missile_batch):missile_batch.multimesh.visible_instance_count=used_missiles
+    if is_instance_valid(exhaust_batch):exhaust_batch.multimesh.visible_instance_count=used_exhausts
     for i in range(used,pool.size()):pool[i].hide()
     for i in range(used_rings,rings.size()):rings[i].hide()
     for i in range(used_lights,flashes.size()):flashes[i].hide()
-    for i in range(used_sparks,spark_pool.size()):spark_pool[i].hide()

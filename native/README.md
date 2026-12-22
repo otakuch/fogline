@@ -1,6 +1,6 @@
-# FOGLINE Native v0.17.0 · Naval Realism
+# FOGLINE Native v0.18.0 · Combat Effects
 
-Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.16.0, interface originale « Veille satellitaire ». Sources natives sur GitHub ; le navigateur reste sur son édition web distincte.
+Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.17.0, interface originale « Veille satellitaire ». Sources natives sur GitHub ; le navigateur reste sur son édition web distincte.
 
 ## Installation et lancement
 
@@ -37,9 +37,18 @@ Le modèle de séparation demeure souple ; les formations ne sont pas un modèle
 - Rejeu : mettez en pause puis R ou bouton REJEU. Curseur et lecture des positions et événements publics enregistrés pendant cette session (600 échantillons, cadence ~0,7 s). Pas de trajectoire extrapolée, pas de nouvelle information ni d'ordre. Historique en mémoire, réinitialisé au changement de mission/temps ; non persisté dans les sauvegardes. Échap : fermer.
 - Les modes photo et rejeu ne suspendent pas eux-mêmes la simulation : la pause préalable est exigée, sans toucher aux autres causes de pause. Une reprise ou une crise ferme le mode.
 
+## Combat Effects v0.18.0
+
+- Animation visuelle entre les derniers échantillons publics, plafonnée au dernier temps reçu ; la pause fige les effets. Le jeu ne simule ni nouveaux projectiles ni nouveaux impacts dans le rendu.
+- Missiles et torpilles propres observés : silhouette générique, orientation selon les deux derniers échantillons, traînée, panache de propulsion lumineux pour le missile ; aucune extrapolation. Les interceptions instantanées restent des traces rétrospectives illustratives, pas un vol simulé.
+- Flammes et fumées à plusieurs couches, lueurs proches, étincelles groupées, gerbe et anneau uniquement pour un impact explicitement confirmé. Les refus et disparitions ne créent pas d'explosion.
+- Budget par préréglage (56/84/112 volumes ; 3/5/7 échantillons du shader), regroupement MultiMesh des traînées, projectiles et étincelles, culling des effets hors champ en partie live ; mise à jour des effets en jeu plafonnée à 30 Hz, indépendamment du rendu à l'écran.
+- Calcul du relief des normales de la mer sur les sommets du maillage local, interpolation GPU, suppression des calculs de marqueurs masqués en F4.
+- Voir **[QA-0180](docs/QA-0180.md)** pour les résultats QHD comparatifs et les limites. Aucun changement de règles de simulation ni d'interface de commandement, aucune ressource copiée d'un autre jeu.
+
 ## QA et limites
 
-Lisez docs/QA-0170.md pour Naval Realism, docs/QA-0160.md pour Cinematic Warfare, docs/QA-0151.md pour le lot visuel précédent et docs/QA-015.md pour Fleet Command. Les rapports des versions antérieures sont historiques. Le dépôt contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
+Lisez docs/QA-0180.md pour Combat Effects, docs/QA-0170.md pour Naval Realism, docs/QA-0160.md pour Cinematic Warfare, docs/QA-0151.md pour le lot visuel précédent et docs/QA-015.md pour Fleet Command. Les rapports des versions antérieures sont historiques. Le dépôt contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
 
 ## Visual Pass v0.15.1 (historique)
 

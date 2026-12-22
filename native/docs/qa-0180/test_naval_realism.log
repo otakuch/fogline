@@ -1,0 +1,42 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS hero LOD
+PASS paint, glass and metal material classes
+PASS separate PBR roughness and normal maps
+PASS localized aesthetic subsystem damage
+PASS progressive fire parameter
+PASS no damage inference on non-owned
+PASS Eco disables MSAA and combat lights
+PASS Eco material path
+PASS Ultra quality path
+PASS balanced quality
+PASS night is local illumination mode
+PASS actual QHD night
+PASS wrote night
+PASS tactical light unaffected by night
+PASS visual quality and night do not mutate public DTO
+PASS photo requires pause
+PASS photo hides HUD and disables orders
+PASS photo orbit
+PASS photo free translation
+PASS photo distance
+PASS actual QHD photo
+PASS wrote photo
+PASS photo restores interface and camera
+PASS bounded replay public history
+PASS actual recorded weapon events
+PASS replay input shield
+PASS replay scrub
+PASS actual QHD replay
+PASS wrote replay
+PASS replay leaves live session unchanged
+PASS actual public rough weather enables fog and rain
+PASS actual QHD storm
+PASS wrote storm
+PASS reduced animation hides rain and waves
+PASS tactical view free of fog and rain
+PASS history reset on mission change
+RESULT 36/36

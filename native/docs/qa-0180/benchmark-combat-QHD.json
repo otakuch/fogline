@@ -1,0 +1,66 @@
+{
+  "v17": [
+    {
+      "draw_calls": 133.0,
+      "name": "F4-Eco-public-SAM",
+      "p50": 87.966,
+      "p95": 100.119,
+      "qhd": true,
+      "render": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "samples": 26,
+      "visible_volume_nodes": 31
+    },
+    {
+      "draw_calls": 210.0,
+      "name": "F4-Balanced-public-SAM",
+      "p50": 214.967,
+      "p95": 234.04,
+      "qhd": true,
+      "render": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "samples": 26,
+      "visible_volume_nodes": 31
+    },
+    {
+      "draw_calls": 175.0,
+      "name": "F3-Eco-public-SAM",
+      "p50": 74.531,
+      "p95": 88.848,
+      "qhd": true,
+      "render": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "samples": 26,
+      "visible_volume_nodes": 31
+    }
+  ],
+  "v18": [
+    {
+      "draw_calls": 126.0,
+      "name": "F4-Eco-public-SAM",
+      "p50": 77.584,
+      "p95": 93.338,
+      "qhd": true,
+      "render": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "samples": 26,
+      "visible_volume_nodes": 12
+    },
+    {
+      "draw_calls": 205.0,
+      "name": "F4-Balanced-public-SAM",
+      "p50": 201.399,
+      "p95": 231.288,
+      "qhd": true,
+      "render": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "samples": 26,
+      "visible_volume_nodes": 17
+    },
+    {
+      "draw_calls": 160.0,
+      "name": "F3-Eco-public-SAM",
+      "p50": 67.693,
+      "p95": 80.476,
+      "qhd": true,
+      "render": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "samples": 26,
+      "visible_volume_nodes": 2
+    }
+  ]
+}

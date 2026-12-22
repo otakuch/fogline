@@ -1,0 +1,49 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS scene initialized
+PASS F3 initial camera
+PASS track initialized
+PASS single active camera
+PASS camera F1 selected
+PASS camera F1 zoom
+PASS selection preserved F1
+PASS sensor disc F1
+PASS active tab F1
+PASS camera F2 selected
+PASS camera F2 zoom
+PASS selection preserved F2
+PASS sensor disc F2
+PASS active tab F2
+PASS camera F3 selected
+PASS camera F3 zoom
+PASS selection preserved F3
+PASS sensor disc F3
+PASS active tab F3
+PASS camera F4 selected
+PASS camera F4 zoom
+PASS selection preserved F4
+PASS sensor disc F4
+PASS active tab F4
+PASS invalid camera ignored
+PASS high invalid camera ignored
+PASS independent pause causes
+PASS camera does not alter pause
+PASS pause release
+PASS selected track context
+PASS unknown ID ignored
+PASS no order without attached authority
+PASS engagement remains unavailable
+PASS watch intent forwarded once
+PASS engagement not forwarded
+PASS neutral identification unavailable
+PASS selection reconciled on refresh
+PASS public data bounded
+PASS non-public fields discarded
+PASS empty contact list safe
+PASS unit focus updated
+PASS sensor disc follows selected unit
+PASS new focus preserved
+PASS reduced animation immediate
+PASS smooth transition scheduled
+PASS smooth transition reaches target
+RESULT 46/46 checks passed; failures=0

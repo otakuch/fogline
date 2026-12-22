@@ -1,0 +1,58 @@
+{
+  "version": "0.17.0",
+  "platform": "linux",
+  "osRelease": "6.18.64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logicalCores": 9,
+  "memoryBytes": 10451402752,
+  "node": "v24.24.0",
+  "utc": "2026-12-22T07:34:59.664Z",
+  "quality": "0",
+  "target": "60 FPS QHD; median and p95 <= 16.67 ms, 20 frames/context",
+  "runs": [
+    {
+      "country": "FR",
+      "code": 0,
+      "timedOut": false,
+      "viewport": "2560x1440",
+      "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "softwareRendererDetected": true,
+      "uiOk": true,
+      "assertions": "19/19",
+      "samples": [
+        {
+          "context": "inspection-final",
+          "medianMs": 123.603,
+          "p95Ms": 198.083,
+          "frames": 20,
+          "drawCalls": 198,
+          "staticMemoryBytes": 75354376,
+          "medianFps": 8.090418517349903,
+          "targetMet": false
+        },
+        {
+          "context": "underway-F3",
+          "medianMs": 88.891,
+          "p95Ms": 123.254,
+          "frames": 20,
+          "drawCalls": 166,
+          "staticMemoryBytes": 75556869,
+          "medianFps": 11.249732818845551,
+          "targetMet": false
+        },
+        {
+          "context": "cinematic-F4",
+          "medianMs": 97.774,
+          "p95Ms": 130.688,
+          "frames": 20,
+          "drawCalls": 98,
+          "staticMemoryBytes": 75575429,
+          "medianFps": 10.227667887168367,
+          "targetMet": false
+        }
+      ],
+      "target60Fps": false,
+      "log": "eco-FR-QHD.log"
+    }
+  ]
+}

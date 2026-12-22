@@ -1,0 +1,20 @@
+ENGINE LOADED object object function
+PASS FR coastal route fixture from actual map
+PASS real routed segments
+PASS all preview segments safe
+PASS multi-leg coastal route committed
+PASS first waypoint actually visited
+PASS first coastal waypoint not skipped
+PASS every fixed step sampled: sea and continuous movement
+PASS cancel between passages
+PASS remaining leg removed
+PASS US coastal route fixture from actual map
+PASS real routed segments
+PASS all preview segments safe
+PASS multi-leg coastal route committed
+PASS first waypoint actually visited
+PASS first coastal waypoint not skipped
+PASS every fixed step sampled: sea and continuous movement
+PASS cancel between passages
+PASS remaining leg removed
+RESULT 18/18

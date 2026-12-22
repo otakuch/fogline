@@ -8,6 +8,10 @@ A real-time strategy serious game for learning to decide under uncertainty, in h
 
 [Lire en français](#en-français)
 
+### Native desktop v0.17.0 — Naval Realism
+
+Five higher-detail original naval models with PBR surface response, subsystem-based cosmetic wear and fire, bow wash, public rough-weather fog and rain, optional night illumination, three rendering quality profiles, free photo camera and a bounded read-only public engagement replay. [Native installation and controls](native/README.md) · [QHD QA and reproducible benchmark](native/docs/QA-0170.md). Source release only; 60 FPS on physical GPU, Windows export and Steam release are not certified. The browser remains v0.12.0.
+
 ### Native desktop v0.16.0 — Cinematic Warfare
 
 Adaptive 3D ocean in the cinematic view, cosmetic ship motion, five enriched original surface ship models, animated fittings, damage and public-weather visual state, and bounded public-event combat lighting. [Native installation and controls](native/README.md) · [QHD QA and reproducible benchmark](native/docs/QA-0160.md). Desktop source only; 60 FPS on physical GPU, Windows export and Steam release are not certified. The browser remains v0.12.0.

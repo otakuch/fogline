@@ -22,7 +22,7 @@ func run()->void:
     # Controlled real-engine fixture with active presentation.
     event.paused=false
     scene.ingest(event)
-    check(smoke.active_count==5 and smoke.pool[0].visible,"fire produces bounded persistent smoke")
+    check(smoke.active_count==smoke.PUFFS and smoke.pool[0].visible and smoke.active_count<=smoke.pool.size(),"fire produces bounded persistent smoke")
     check(scene.stock_label.text.contains("Feu") and scene.stock_label.text.contains("Kits"),"incident state and finite resource visible")
     check(f.radio_count==1 and f.last_radio=="fire" and scene.radio_status.text.contains("Incendie"),"radio reports own public incidents with French text")
     var count_radio:int=f.radio_count
@@ -44,7 +44,9 @@ func run()->void:
     check(not f.radio.playing and f.voices.all(func(v):return not v.playing),"pause stops both audio buses")
     smoke.set_view(0,false);check(smoke.active_count==0,"strategic camera hides costly smoke")
     smoke.set_view(2,true);check(smoke.active_count==0,"reduced animation hides smoke")
-    smoke.set_view(2,false);check(smoke.active_count==5,"fire remains after camera change")
+    smoke.set_view(2,false);check(smoke.active_count==smoke.PUFFS,"fire remains after camera change")
+    smoke.set_view(3,false);check(smoke.flame_count==1 and smoke.flames[0].visible,"cinematic progressive flame cue")
+    smoke.set_view(3,true);check(smoke.flame_count==0,"reduced animation hides flame cue")
     scene.ingest(read_json("avaries-clear"))
     check(smoke.active_count==0,"completed intervention clears persistent smoke")
     var ping:=read_json("avaries-ping")

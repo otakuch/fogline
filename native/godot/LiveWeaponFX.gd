@@ -9,6 +9,7 @@ const LIGHT_LIMIT=3
 const SPARK_LIMIT=28
 var flashes:Array[OmniLight3D]=[]
 var spark_pool:Array[MeshInstance3D]=[]
+var close_lighting:=true
 var used_lights:=0
 var used_sparks:=0
 var spark_mesh:SphereMesh
@@ -60,7 +61,7 @@ func hide_close_fx()->void:
     for n in spark_pool:n.hide()
     used_lights=0;used_sparks=0
 func flash(p:Vector3,a:float,strength:float)->void:
-    if level!=3 or used_lights>=LIGHT_LIMIT or a<0. or a>=.6:return
+    if not close_lighting or level!=3 or used_lights>=LIGHT_LIMIT or a<0. or a>=.6:return
     var l:=flashes[used_lights];used_lights+=1
     l.position=p;l.light_energy=strength*pow(1.-a/.6,2.);l.show()
 func spark(p:Vector3,r:float)->void:

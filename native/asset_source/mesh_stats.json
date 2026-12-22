@@ -62,31 +62,31 @@
   {
     "profile": "fremm",
     "detail": 2,
-    "triangles": 17764,
-    "bytes": 1026828
+    "triangles": 25744,
+    "bytes": 1404156
   },
   {
     "profile": "floreal",
     "detail": 2,
-    "triangles": 17872,
-    "bytes": 1033076
+    "triangles": 25852,
+    "bytes": 1411808
   },
   {
     "profile": "ddg",
     "detail": 2,
-    "triangles": 17980,
-    "bytes": 1031228
+    "triangles": 25960,
+    "bytes": 1411336
   },
   {
     "profile": "lcs",
     "detail": 2,
-    "triangles": 17980,
-    "bytes": 1035488
+    "triangles": 25960,
+    "bytes": 1416140
   },
   {
     "profile": "humanitarian",
     "detail": 2,
-    "triangles": 26772,
-    "bytes": 1361740
+    "triangles": 32376,
+    "bytes": 1647784
   }
 ]

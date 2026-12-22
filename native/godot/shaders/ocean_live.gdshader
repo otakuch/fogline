@@ -8,6 +8,8 @@ uniform float ocean_time=0.;
 uniform float detail_level : hint_range(0.,1.)=.7;
 uniform float weather : hint_range(0.,1.)=0.;
 uniform float geometry_detail=0.;
+uniform float quality=1.;
+uniform float night=0.;
 uniform vec2 sea_center=vec2(0.);
 varying vec3 world_pos;
 void vertex(){
@@ -32,7 +34,7 @@ void fragment(){
         vec3 b=texture(sea_noise,uv2).rgb;
         broad=a.b;
         g=(a.rg-.5)*.90+(b.rg-.5)*.37;
-        if(detail_level>.48){
+        if(detail_level>.48 && quality>.5){
             vec3 c=texture(sea_noise,p*.56+vec2(.028,-.043)*t+(a.rg-.5)*.18).rgb;
             g+=(c.rg-.5)*.22;
             float crests=smoothstep(.72,.91,a.b*.61+b.b*.39);
@@ -49,8 +51,8 @@ void fragment(){
     base=mix(base,sky,fresnel*.67);
     vec3 sun=normalize(vec3(-.54,.70,.46));
     float glint=pow(max(dot(n,normalize(sun+view_dir)),0.),66.)*detail*(1.-weather*.80);
-    ALBEDO=mix(base,vec3(.57,.68,.70),foam*.52);
-    EMISSION=vec3(.45,.50,.53)*glint*.13;
+    ALBEDO=mix(base,vec3(.57,.68,.70),foam*.52)*mix(1.,.51,night);
+    EMISSION=mix(vec3(.45,.50,.53),vec3(.19,.28,.44),night)*glint*.13;
     ROUGHNESS=mix(.53,.32,detail)+weather*.16;
     METALLIC=0.;
     SPECULAR=mix(.26,.39,detail)*(1.-weather*.20);

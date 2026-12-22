@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS no historical effects at connection
+PASS public engine events animate bounded FX
+PASS recorded interception only
+PASS cinematic camera displays combat effects
+PASS real public launch creates bounded cinematic lights
+PASS real public event creates bounded sparks
+PASS actual QHD combat-replay-F4
+PASS wrote combat-replay-F4
+PASS actual QHD combat-replay-F3
+PASS wrote combat-replay-F3
+PASS surface hit creates one bounded spray ring (DTO)
+PASS duplicate event never creates second cue
+PASS reduced animation hides smoke, rings, light and sparks
+PASS strategic/tactical remain uncluttered
+PASS all transient effects expire in simulation time
+RESULT 15/15
+WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

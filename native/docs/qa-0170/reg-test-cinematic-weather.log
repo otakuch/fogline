@@ -1,0 +1,4 @@
+ENGINE LOADED object object function
+PASS actual weather observed at t=324.000000000034; public remaining=60
+PASS earlier snapshot has no weather flag
+RESULT 2/2

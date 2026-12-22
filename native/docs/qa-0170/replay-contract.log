@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS record does not mutate public DTO
+PASS journal allowlists fields
+PASS same time coalesced
+PASS distinct sampled time
+PASS bounded history evicts oldest
+PASS bounded seek
+PASS play advances one recorded frame
+PASS close stops playback
+PASS rewind resets history
+PASS new session isolated
+RESULT 10/10

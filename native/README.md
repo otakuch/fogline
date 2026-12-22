@@ -1,6 +1,6 @@
-# FOGLINE Native v0.16.0 · Cinematic Warfare
+# FOGLINE Native v0.17.0 · Naval Realism
 
-Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.15.1, interface originale « Veille satellitaire ». Sources natives sur GitHub ; le navigateur reste sur son édition web distincte.
+Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.16.0, interface originale « Veille satellitaire ». Sources natives sur GitHub ; le navigateur reste sur son édition web distincte.
 
 ## Installation et lancement
 
@@ -27,9 +27,19 @@ Six formations d’escorte : écran, colonne, périmètre, ligne de front, éche
 
 Le modèle de séparation demeure souple ; les formations ne sont pas un modèle doctrinal réel. Les maquettes 3D sont des représentations originales simplifiées, pas des répliques techniques. L'inspecteur présente les informations publiques déjà disponibles et ne révèle aucun adversaire caché.
 
+## Naval Realism v0.17.0
+
+- Cinq modèles rapprochés originaux enrichis de stations de coque, cadres de vitrages, évents, échelles et équipements. Matériaux PBR séparés (albédo, rugosité, micro-normal), métal, peinture et vitrages. LOD éloignés inchangés.
+- Mousse de contact de coque et de proue liée à la mer et au mouvement visible. Les zones de patine/dégradation sont des motifs indicatifs liés à la coque, à la propulsion, aux capteurs, à l'incendie et à la voie d'eau propres : elles ne représentent pas des coordonnées d'impact. Fumée et flamme évoluent avec l'état public.
+- Mer dégradée publique : pluie et brume en F4, sans modifier la détection. L active un éclairage nocturne **visuel** (pas un cycle jour/nuit simulé), rendu tactique F1/F2 normal.
+- Qualité Éco / Équilibré / Ultra : MSAA, ombres, microrelief, lueurs de combat et niveau de détail d'eau adaptés. Réglage de présentation, pas de modification de la distance/portée.
+- Photo : mettez la partie en pause, sélectionnez un bâtiment puis F9. Clic droit : orbite ; clic central : translation ; molette : distance ; L : lumière ; F12 : PNG sans interface dans `user://photos` (chemin affiché) ; Échap/F9 : retour. Le mode refuse les ordres et conserve la pause joueur. Le PNG utilise la taille réelle de la fenêtre.
+- Rejeu : mettez en pause puis R ou bouton REJEU. Curseur et lecture des positions et événements publics enregistrés pendant cette session (600 échantillons, cadence ~0,7 s). Pas de trajectoire extrapolée, pas de nouvelle information ni d'ordre. Historique en mémoire, réinitialisé au changement de mission/temps ; non persisté dans les sauvegardes. Échap : fermer.
+- Les modes photo et rejeu ne suspendent pas eux-mêmes la simulation : la pause préalable est exigée, sans toucher aux autres causes de pause. Une reprise ou une crise ferme le mode.
+
 ## QA et limites
 
-Lisez docs/QA-0160.md pour Cinematic Warfare, docs/QA-0151.md pour le lot visuel précédent et docs/QA-015.md pour Fleet Command. Les rapports des versions antérieures sont historiques. Le dépôt contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
+Lisez docs/QA-0170.md pour Naval Realism, docs/QA-0160.md pour Cinematic Warfare, docs/QA-0151.md pour le lot visuel précédent et docs/QA-015.md pour Fleet Command. Les rapports des versions antérieures sont historiques. Le dépôt contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
 
 ## Visual Pass v0.15.1 (historique)
 
@@ -37,7 +47,7 @@ Cinq profils de surface originaux : FREMM, Floréal, DDG, LCS et navire humanita
 
 Les données de rejeu PHARE sont générées : depuis native/, exécutez `node bridge/test-rescue-v012.cjs` avant `godot --headless --path godot --script res://tests/test_rescue_ui.gd`. Le jeu lui-même ne charge pas ces données de test.
 
-## Cinematic Warfare v0.16.0
+## Cinematic Warfare v0.16.0 (historique)
 
 - Mer adaptative : plan simple en F1–F3, maillage local de 8 200 triangles en F4, vagues filtrées, texture de bruit originale, mousse et sillage alignés au champ visuel. Le datum de navigation reste indépendant et inchangé.
 - Cinq modèles rapprochés enrichis : rails, équipements, accès, finition de coque, radars décoratifs rotatifs et recul de la tourelle à partir d'un tir public. Ces maquettes artistiques ne modélisent ni panoplie technique ni visée réelle.
@@ -50,3 +60,5 @@ Le rejeu météo dans `godot/tests/cinematic-weather-replay.json` provient du mo
 ### Benchmark QHD sur votre machine
 
 Depuis `native/`, fermez toute session FOGLINE et exécutez `node benchmark-qhd.cjs ALL` (ou `FR` / `US`). Le lanceur entraîne les trois contextes inspection, F3 et F4, dans une vraie fenêtre QHD, sans accélérer la simulation. Les captures, journaux et mesures médiane/p95 sont écrits localement dans `qa-output/`. Le chemin `GODOT_BIN` peut pointer vers le binaire console Godot. Le rapport note CPU, OS, adaptateur Godot et présence d'un rendu logiciel reconnu ; la cible est de 16,67 ms par trame. Ce benchmark court ne certifie pas Steam ni un GPU physique.
+
+Pour tester Éco : PowerShell `$env:FOGLINE_BENCH_QUALITY="0"; node benchmark-qhd.cjs FR`. Sous Linux : `FOGLINE_BENCH_QUALITY=0 node benchmark-qhd.cjs FR`. Valeurs 0 (Éco), 1 (Équilibré, défaut), 2 (Ultra).

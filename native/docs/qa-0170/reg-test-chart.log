@@ -1,0 +1,48 @@
+ENGINE LOADED object object function
+PASS crisis blocks drag
+PASS land preview refused
+PASS land release refused
+FR { ok: true, path: [ { x: 634.5, y: 549.5 } ], seconds: 2 }
+PASS engine route and ETA
+PASS no observable change on hover
+PASS map limits
+PASS non-ship rejected
+PASS track rejected
+PASS stale session rejected
+PASS rejections preserve selection
+PASS idempotent pause
+PASS one menu cause
+PASS modal blocks map order
+PASS user pause remains
+PASS menu independent of player pause
+PASS atomic menu choice
+PASS no replay on close
+PASS no teleport
+PASS preview matches installed route
+PASS movement over time
+PASS cancel route
+PASS direct drag
+PASS crisis blocks drag
+PASS land preview refused
+PASS land release refused
+US { ok: true, path: [ { x: 634.5, y: 549.5 } ], seconds: 2 }
+PASS engine route and ETA
+PASS no observable change on hover
+PASS map limits
+PASS non-ship rejected
+PASS track rejected
+PASS stale session rejected
+PASS rejections preserve selection
+PASS idempotent pause
+PASS one menu cause
+PASS modal blocks map order
+PASS user pause remains
+PASS menu independent of player pause
+PASS atomic menu choice
+PASS no replay on close
+PASS no teleport
+PASS preview matches installed route
+PASS movement over time
+PASS cancel route
+PASS direct drag
+RESULT 44/44

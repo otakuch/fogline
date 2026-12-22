@@ -38,6 +38,9 @@ func run()->void:
     check(ok,"real live data")
     if not ok:quit(1);return
     country=scene.last_snapshot.country
+    var quality:=clampi(int(OS.get_environment("FOGLINE_BENCH_QUALITY")) if OS.has_environment("FOGLINE_BENCH_QUALITY") else 1,0,2)
+    scene.set_render_quality(quality)
+    print("QUALITY ",quality)
     for i in 8:
         if not scene.crisis_console.visible:break
         var prev:String=scene.crisis_console.current_id

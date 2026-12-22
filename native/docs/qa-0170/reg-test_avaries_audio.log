@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS no historical smoke or voice
+FAIL fire produces bounded persistent smoke
+PASS incident state and finite resource visible
+PASS radio reports own public incidents with French text
+PASS no duplicate sounds
+PASS 3D sound anchored at known point
+PASS camera distance attenuates audio
+PASS pause freezes smoke state
+PASS pause stops both audio buses
+PASS strategic camera hides costly smoke
+PASS reduced animation hides smoke
+FAIL fire remains after camera change
+PASS completed intervention clears persistent smoke
+PASS actual own active sonar dispatch
+PASS sonar visual status
+PASS independent radio mute
+PASS ambient underwater bed follows own submarine
+PASS strategic camera stops underwater bed
+PASS close camera restores underwater bed
+PASS combat mute stops underwater bed
+RESULT 18/20

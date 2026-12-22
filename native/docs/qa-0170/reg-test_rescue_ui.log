@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS mission title
+PASS rescue objective rendered
+PASS initial public hazards
+PASS smoke present
+PASS distress is publicly reported, not hostile
+PASS intervention clears smoke
+PASS temporary repair displayed
+PASS separate PHARE result
+PASS real score retained
+PASS no order after end
+RESULT 10/10

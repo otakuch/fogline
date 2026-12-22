@@ -89,6 +89,140 @@ var inspect_run := -1
 var inspect_yaw := 0.65
 var inspect_elevation := 0.38
 var inspect_zoom := 1.0
+const EngagementReplay=preload("res://EngagementReplay.gd")
+var replay:Control
+var photo_mode:=false
+var photo_state:Dictionary={}
+var photo_distance:=1.0
+var photo_tip:Label
+var photo_capture_busy:=false
+var photo_last_path:=""
+var night_view:=false
+var applied_night:=false
+var quality_mode:=1
+var quality_picker:OptionButton
+var rain:ColorRect
+var photo_button:Button
+var replay_button:Button
+var night_button:Button
+
+func read_only_view()->bool:
+    return photo_mode or (is_instance_valid(replay) and replay.visible)
+
+func build_realism_controls()->void:
+    # Compact controls in the common top bar: usable at every camera level.
+    var bar:=pause_button.get_parent()
+    photo_button=button("PHOTO · F9",toggle_photo);bar.add_child(photo_button)
+    photo_button.tooltip_text="Pause joueur puis sélectionner un bâtiment. F12 enregistre un PNG sans interface."
+    replay_button=button("REJEU · R",toggle_replay);bar.add_child(replay_button)
+    replay_button.tooltip_text="Mettre en pause pour consulter le journal public de la session."
+    night_button=button("NUIT · L",toggle_night);bar.add_child(night_button)
+    quality_picker=OptionButton.new()
+    for title in ["Éco","Équilibré","Ultra"]:quality_picker.add_item(title)
+    quality_picker.selected=1
+    quality_picker.item_selected.connect(set_render_quality)
+    quality_picker.tooltip_text="Qualité du rendu, sans effet sur la simulation"
+    bar.add_child(quality_picker)
+    var decoration:=CanvasLayer.new();decoration.layer=-1;add_child(decoration)
+    rain=ColorRect.new();rain.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    decoration.add_child(rain);rain.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    var rm:=ShaderMaterial.new();rm.shader=preload("res://shaders/maritime_rain.gdshader");rain.material=rm;rain.hide()
+    # Rain belongs above the 3D world but below the main HUD (default CanvasLayer 1).
+    decoration.layer=0
+    var toast_layer:=CanvasLayer.new();toast_layer.layer=3;add_child(toast_layer)
+    photo_tip=label("PHOTO • clic droit : orbite | clic milieu : translation | molette : distance | F12 : PNG | Échap : retour",MINT,19)
+    toast_layer.add_child(photo_tip);photo_tip.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+    photo_tip.position.y=22;photo_tip.hide()
+    replay=EngagementReplay.new();hud.add_child(replay)
+    set_render_quality(1)
+
+func set_render_quality(next:int)->void:
+    quality_mode=clampi(next,0,2)
+    get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality_mode]
+    if is_instance_valid(inspect_viewport):inspect_viewport.msaa_3d=get_viewport().msaa_3d
+    if is_instance_valid(scene_sun):scene_sun.shadow_enabled=quality_mode>0
+    if is_instance_valid(sea_material):sea_material.set_shader_parameter("quality",float(quality_mode))
+    if is_instance_valid(weapon_fx):weapon_fx.close_lighting=quality_mode>0
+    for m in models.values():m.set_material_quality(0. if quality_mode==0 else 1.)
+    if is_instance_valid(quality_picker):quality_picker.select(quality_mode)
+
+func toggle_night()->void:
+    night_view=not night_view
+    applied_weather=-1.
+    apply_weather_lighting(render_weather if level>=2 else 0.)
+    night_button.text="JOUR · L" if night_view else "NUIT · L"
+
+func can_review()->bool:
+    return not last_snapshot.is_empty() and bool(last_snapshot.get("paused",false)) and not crisis_console.visible and not inspect_panel.visible and not chart.shield.visible and not chart.menu_busy and not chart.menu_held and not command_inflight and not chart.draft_commit
+
+func toggle_replay()->void:
+    if replay.visible:replay.close();return
+    if photo_mode:return
+    if not can_review():
+        chart.tell("Mettre la mission en pause avant le rejeu");return
+    if replay.frames.is_empty():chart.tell("Aucun échantillon enregistré");return
+    chart.interrupt();replay.open()
+
+func toggle_photo()->void:
+    if photo_mode:leave_photo();return
+    if not can_review() or replay.visible or not models.has(selected_unit):
+        chart.tell("Mettre la mission en pause et sélectionner un navire avant le mode photo");return
+    chart.interrupt()
+    photo_state={"zoom":zoom_value,"yaw":yaw_delta,"elevation":elevation_delta,"following":following,"group":following_group,"center":chart_center}
+    apply_camera(3,true)
+    var pivot:=camera_pivot()
+    change_pivot(false,pivot)
+    photo_distance=1.;photo_mode=true
+    hud.hide()
+    photo_tip.text="PHOTO • clic droit : orbite | clic milieu : translation | molette : distance | F12 : PNG | Échap : retour"
+    photo_tip.show();update_photo_camera()
+
+func update_photo_camera()->void:
+    camera.position=camera_pivot()+zoom_offset(3.)*photo_distance
+    camera.look_at(camera_pivot()+Vector3(0,.08,0),Vector3.UP)
+    target_pos=camera.position;transition_active=false
+    camera.fov=38.;camera.projection=Camera3D.PROJECTION_PERSPECTIVE
+    update_model_lods()
+
+func leave_photo()->void:
+    if not photo_mode:return
+    photo_mode=false;photo_tip.hide();hud.show()
+    yaw_delta=float(photo_state.yaw);elevation_delta=float(photo_state.elevation)
+    change_pivot(bool(photo_state.following),photo_state.center,bool(photo_state.group))
+    set_zoom(float(photo_state.zoom),true)
+    photo_state.clear()
+
+func photo_input(e:InputEvent)->void:
+    if e is InputEventMouseMotion:
+        if e.button_mask&MOUSE_BUTTON_MASK_RIGHT:
+            yaw_delta=wrapf(yaw_delta-e.relative.x*.006,-PI,PI)
+            elevation_delta=clampf(elevation_delta+e.relative.y*.004,-.18,.88)
+            update_photo_camera()
+        elif e.button_mask&MOUSE_BUTTON_MASK_MIDDLE:
+            var right:=camera.global_transform.basis.x
+            var fwd:=Vector3(camera.global_transform.basis.z.x,0,camera.global_transform.basis.z.z).normalized()
+            var shift:Vector3=(-right*e.relative.x+fwd*e.relative.y)*.005*photo_distance
+            change_pivot(false,camera_pivot()+shift);update_photo_camera()
+    if e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+        photo_distance=clampf(photo_distance*(.88 if e.button_index==MOUSE_BUTTON_WHEEL_UP else 1.14),.48,5.)
+        update_photo_camera()
+
+func save_photo()->void:
+    if not photo_mode or photo_capture_busy or DisplayServer.get_name()=="headless":return
+    photo_capture_busy=true;photo_tip.hide()
+    await RenderingServer.frame_post_draw
+    if not photo_mode:
+        photo_capture_busy=false;return
+    var img:=get_viewport().get_texture().get_image()
+    var folder:="user://photos"
+    DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
+    var stamp:=Time.get_datetime_string_from_system().replace(":","-")
+    var fname:=folder+"/FOGLINE-"+stamp+"-"+str(Time.get_ticks_msec())+".png"
+    var err:=img.save_png(fname)
+    photo_last_path=ProjectSettings.globalize_path(fname) if err==OK else ""
+    photo_tip.text="PNG enregistré : "+ProjectSettings.globalize_path(fname) if err==OK else "Échec de l'enregistrement PNG"
+    photo_tip.show();photo_capture_busy=false
+
 
 func camera_pivot() -> Vector3:
     if following and following_group and is_instance_valid(chart):
@@ -338,6 +472,7 @@ func _ready() -> void:
     chart.setup(self)
     build_fleet_console(tools)
     build_inspector()
+    build_realism_controls()
     if not offline_test:
         poll_timer = Timer.new()
         poll_timer.wait_time = .5
@@ -411,7 +546,7 @@ func on_command(result: int, code: int, _headers: PackedStringArray, body: Packe
     poll()
 
 func send_intent(data: Dictionary) -> void:
-    if shutting_down:return
+    if shutting_down or read_only_view():return
     if command_inflight:
         connection_label.text = "Ordre non transmis : requête en cours"
         crisis_console.command_result(connection_label.text)
@@ -464,6 +599,9 @@ func ingest(data: Dictionary) -> void:
         close_inspector()
         following=true
         following_group=false
+    if is_instance_valid(replay):replay.record(data)
+    if photo_mode and (not data.get("paused",false) or last_snapshot.get("runId")!=data.get("runId")):leave_photo()
+    if is_instance_valid(replay) and replay.visible and not data.get("paused",false):replay.close()
     last_snapshot = data
     feedback.ingest(data)
     if is_instance_valid(combat_feedback):
@@ -473,6 +611,9 @@ func ingest(data: Dictionary) -> void:
     if is_instance_valid(weapon_fx):weapon_fx.ingest(data)
     weather_value=1.0 if data.get("convoy",{}).get("roughWeather",false) else 0.0
     update_crises(data)
+    if crisis_console.visible and read_only_view():
+        if photo_mode:leave_photo()
+        if replay.visible:replay.close()
     var active: bool = data.get("active",false)
     mission_label.text = str(data.get("title","FOGLINE"))+" / "+str(data.get("country",""))
     var elapsed := int(data.get("time",0))
@@ -657,6 +798,7 @@ func sync_entity(u: Dictionary, owned: bool) -> void:
     var running: bool = last_snapshot.get("active",false) and not last_snapshot.get("paused",true)
     models[id].set_sample(map_position(u),running,reduced_motion)
     models[id].sync_public(u,owned)
+    models[id].set_material_quality(0. if quality_mode==0 else 1.)
     if owned and not unit_markers.has(id):
         var m := label("◇ "+id,MINT,20)
         hud.add_child(m)
@@ -668,6 +810,7 @@ func apply_camera(next: int, immediate: bool = false) -> void:
     set_zoom(float(next),immediate)
 
 func set_zoom(z:float, immediate:=false) -> void:
+    var prior_level:=level
     zoom_value=clampf(z,0,3)
     var next:=clampi(roundi(zoom_value),0,3)
     orient(next)
@@ -678,6 +821,7 @@ func set_zoom(z:float, immediate:=false) -> void:
     var prev_size:float=camera.size
     var prev_pos:Vector3=camera.position
     super.apply_camera(next,true)
+    if prior_level!=level:applied_weather=-1.
     target_pos=camera_pivot()+zoom_offset(zoom_value)
     target_size=zoom_span(zoom_value)
     var smooth:=not immediate and not reduced_motion
@@ -737,7 +881,12 @@ func _process(delta: float) -> void:
     # Public weather selects a purely visual light mix. No extra weather simulation.
     render_weather=weather_value if reduced_motion or not running else move_toward(render_weather,weather_value,delta*.48)
     apply_weather_lighting(render_weather if level>=2 else 0.)
+    if is_instance_valid(rain):
+        rain.visible=close_view and render_weather>.18 and not reduced_motion and quality_mode>0
+        rain.material.set_shader_parameter("strength",render_weather if rain.visible else 0.)
+        rain.material.set_shader_parameter("visual_time",ocean_clock)
     var hint: String="MER DÉGRADÉE • VUE CINÉMATIQUE — F1 / F2 / F3" if weather_value>.5 else "VUE CINÉMATIQUE  —  F1 / F2 / F3 POUR REVENIR"
+    if night_view:hint+=" • ÉCLAIRAGE NOCTURNE (VISUEL)"
     if cinematic_hint.text!=hint:cinematic_hint.text=hint
     if is_instance_valid(sea_material):
         sea_material.set_shader_parameter("ocean_time",ocean_clock)
@@ -772,20 +921,41 @@ func _process(delta: float) -> void:
     declutter_markers()
 
 func apply_weather_lighting(w:float)->void:
-    if absf(w-applied_weather)<.035 and (w!=0. or applied_weather==0.):return
-    applied_weather=w
+    var night:=night_view and level>=2
+    if absf(w-applied_weather)<.035 and (w!=0. or applied_weather==0.) and night==applied_night:return
+    applied_weather=w;applied_night=night
     if is_instance_valid(scene_sun):
         scene_sun.light_color=Color("#ffe5ca").lerp(Color("#b8cbd8"),w)
         scene_sun.light_energy=lerpf(1.18,.60,w)
         scene_sun.shadow_blur=lerpf(.7,1.3,w)
+        if night:
+            scene_sun.light_color=Color("#86a4cc");scene_sun.light_energy=.24*(1.-w*.24)
     if is_instance_valid(scene_environment):
         scene_environment.ambient_light_color=Color("#a3bbc9").lerp(Color("#aebdc9"),w)
         scene_environment.ambient_light_energy=lerpf(.43,.64,w)
+        if night:
+            scene_environment.ambient_light_color=Color("#6b88af");scene_environment.ambient_light_energy=.25
+        scene_environment.fog_enabled=level==3 and w>.15
+        scene_environment.fog_light_color=Color("#253a50") if night else Color("#768e9a")
+        scene_environment.fog_density=.018*w if level==3 else 0.
+        scene_environment.fog_sky_affect=.55
     if is_instance_valid(scene_sky):
         scene_sky.sky_top_color=Color("#233848").lerp(Color("#4b5964"),w)
         scene_sky.sky_horizon_color=Color("#829da8").lerp(Color("#89939c"),w)
+        if night:
+            scene_sky.sky_top_color=Color("#071525");scene_sky.sky_horizon_color=Color("#243d54")
+    if is_instance_valid(sea_material):sea_material.set_shader_parameter("night",1. if night else 0.)
 
 func _unhandled_key_input(event: InputEvent) -> void:
+    if photo_mode:
+        if event is InputEventKey and event.pressed and not event.echo:
+            if event.keycode in [KEY_ESCAPE,KEY_F9]:leave_photo()
+            elif event.keycode==KEY_F12:save_photo()
+            elif event.keycode==KEY_L:toggle_night()
+        get_viewport().set_input_as_handled();return
+    if is_instance_valid(replay) and replay.visible:
+        if event is InputEventKey and event.pressed and event.keycode in [KEY_ESCAPE,KEY_R]:replay.close()
+        get_viewport().set_input_as_handled();return
     if is_instance_valid(inspect_panel) and inspect_panel.visible:
         if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:close_inspector()
         get_viewport().set_input_as_handled()
@@ -795,6 +965,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
         get_viewport().set_input_as_handled()
         return
     if event is InputEventKey and event.pressed and not event.echo:
+        if event.keycode in [KEY_F9,KEY_R,KEY_L]:
+            if event.keycode==KEY_F9:toggle_photo()
+            elif event.keycode==KEY_R:toggle_replay()
+            else:toggle_night()
+            get_viewport().set_input_as_handled();return
         if chart.key(event.keycode,event.ctrl_pressed):
             get_viewport().set_input_as_handled()
             return
@@ -810,6 +985,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
     super._unhandled_key_input(event)
 
 func _unhandled_input(event: InputEvent) -> void:
+    if photo_mode:
+        photo_input(event);get_viewport().set_input_as_handled();return
+    if is_instance_valid(replay) and replay.visible:
+        get_viewport().set_input_as_handled();return
     if is_instance_valid(inspect_panel) and inspect_panel.visible:
         get_viewport().set_input_as_handled()
         return

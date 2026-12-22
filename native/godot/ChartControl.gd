@@ -176,7 +176,7 @@ func _exit_tree() -> void:
     pointers.use("")
 
 func enabled() -> bool:
-    return is_instance_valid(view) and (view.connected_live or view.offline_test) and view.last_snapshot.get("active",false) and not view.crisis_console.visible
+    return is_instance_valid(view) and (view.connected_live or view.offline_test) and view.last_snapshot.get("active",false) and not view.crisis_console.visible and not view.read_only_view()
 
 func unit(id: String) -> Dictionary:
     for u in view.last_snapshot.get("units",[]):
@@ -304,7 +304,7 @@ func key(k: int,ctrl:=false) -> bool:
     return false
 
 func _input(e: InputEvent) -> void:
-    if not is_instance_valid(view):return
+    if not is_instance_valid(view) or view.read_only_view():return
     if draft_commit and (e is InputEventMouseButton or e is InputEventKey):
         get_viewport().set_input_as_handled()
         return

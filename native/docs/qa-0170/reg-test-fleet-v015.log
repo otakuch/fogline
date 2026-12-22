@@ -1,0 +1,134 @@
+ENGINE LOADED object object function
+PASS prepare coastal move
+PASS waypoints completed
+PASS menu pause
+PASS screen preview
+PASS screen preview nonmutation
+PASS screen paths and stations
+PASS screen direct order blocked by menu
+PASS screen confirm
+PASS screen ordered all
+PASS screen player pause retained
+PASS screen no teleport
+PASS reopen menu
+PASS column preview
+PASS column preview nonmutation
+PASS column paths and stations
+PASS column direct order blocked by menu
+PASS column confirm
+PASS column ordered all
+PASS column player pause retained
+PASS column no teleport
+PASS reopen menu
+PASS ring preview
+PASS ring preview nonmutation
+PASS ring paths and stations
+PASS ring direct order blocked by menu
+PASS ring confirm
+PASS ring ordered all
+PASS ring player pause retained
+PASS ring no teleport
+PASS reopen menu
+PASS line preview
+PASS line preview nonmutation
+PASS line paths and stations
+PASS line direct order blocked by menu
+PASS line confirm
+PASS line ordered all
+PASS line player pause retained
+PASS line no teleport
+PASS reopen menu
+PASS echelon preview
+PASS echelon preview nonmutation
+PASS echelon paths and stations
+PASS echelon direct order blocked by menu
+PASS echelon confirm
+PASS echelon ordered all
+PASS echelon player pause retained
+PASS echelon no teleport
+PASS reopen menu
+PASS custom preview
+PASS custom preview nonmutation
+PASS custom paths and stations
+PASS custom direct order blocked by menu
+PASS custom confirm
+PASS custom ordered all
+PASS custom player pause retained
+PASS custom no teleport
+PASS reopen menu
+PASS invalid custom refused
+PASS invalid custom refused
+PASS invalid custom refused
+PASS invalid custom refused
+PASS stale session refused
+PASS invalid preview unchanged
+PASS close menu
+PASS cancel
+PASS all formations canceled
+PASS prepare coastal move
+PASS waypoints completed
+PASS menu pause
+PASS screen preview
+PASS screen preview nonmutation
+PASS screen paths and stations
+PASS screen direct order blocked by menu
+PASS screen confirm
+PASS screen ordered all
+PASS screen player pause retained
+PASS screen no teleport
+PASS reopen menu
+PASS column preview
+PASS column preview nonmutation
+PASS column paths and stations
+PASS column direct order blocked by menu
+PASS column confirm
+PASS column ordered all
+PASS column player pause retained
+PASS column no teleport
+PASS reopen menu
+PASS ring preview
+PASS ring preview nonmutation
+PASS ring paths and stations
+PASS ring direct order blocked by menu
+PASS ring confirm
+PASS ring ordered all
+PASS ring player pause retained
+PASS ring no teleport
+PASS reopen menu
+PASS line preview
+PASS line preview nonmutation
+PASS line paths and stations
+PASS line direct order blocked by menu
+PASS line confirm
+PASS line ordered all
+PASS line player pause retained
+PASS line no teleport
+PASS reopen menu
+PASS echelon preview
+PASS echelon preview nonmutation
+PASS echelon paths and stations
+PASS echelon direct order blocked by menu
+PASS echelon confirm
+PASS echelon ordered all
+PASS echelon player pause retained
+PASS echelon no teleport
+PASS reopen menu
+PASS custom preview
+PASS custom preview nonmutation
+PASS custom paths and stations
+PASS custom direct order blocked by menu
+PASS custom confirm
+PASS custom ordered all
+PASS custom player pause retained
+PASS custom no teleport
+PASS reopen menu
+PASS invalid custom refused
+PASS invalid custom refused
+PASS invalid custom refused
+PASS invalid custom refused
+PASS stale session refused
+PASS invalid preview unchanged
+PASS close menu
+PASS cancel
+PASS all formations canceled
+RESULT 132/132

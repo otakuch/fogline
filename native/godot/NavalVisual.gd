@@ -31,6 +31,8 @@ var radar:Node3D
 var turret:Node3D
 var turret_home:=Vector3.ZERO
 var hull_condition:=0.0
+var subsystem_condition:=Vector3.ZERO
+var material_quality:=1.0
 var fire_condition:=0.0
 var sensors_available:=true
 var close_pose:=false
@@ -110,7 +112,7 @@ func apply_finish(node:Node)->void:
         for i in node.mesh.get_surface_count():
             var orig:Material=node.mesh.surface_get_material(i)
             if not orig is StandardMaterial3D:continue
-            var kind:int=["hull","super","deck","waterline"].find(orig.resource_name.to_lower())
+            var kind:int=["hull","super","deck","waterline","glass","metal","panel","edge"].find(orig.resource_name.to_lower())
             if kind<0:continue
             var m:=ShaderMaterial.new();m.shader=FINISH
             m.set_shader_parameter("base_tint",orig.albedo_color)
@@ -118,6 +120,8 @@ func apply_finish(node:Node)->void:
             m.set_shader_parameter("metalness",orig.metallic)
             m.set_shader_parameter("surface_roughness",orig.roughness)
             m.set_shader_parameter("finish_tex",FINISH_TEX)
+            m.set_shader_parameter("rough_tex",preload("res://assets/materials/paint_roughness.png"))
+            m.set_shader_parameter("normal_tex",preload("res://assets/materials/paint_normal.png"))
             node.set_surface_override_material(i,m)
             finish_materials.append(m)
     for child in node.get_children():apply_finish(child)
@@ -128,11 +132,21 @@ func sync_public(u:Dictionary,owned:bool)->void:
     var h:=clampf(1.-float(d.get("hull",100.))/100.,0.,1.)
     var f:=clampf(float(d.get("fire",0.))/100.,0.,1.)
     sensors_available=float(d.get("sensors",100.))>0.
-    if is_equal_approx(h,hull_condition) and is_equal_approx(f,fire_condition):return
+    var zones:=Vector3(clampf(1.-float(d.get("propulsion",100.))/100.,0.,1.),clampf(1.-float(d.get("sensors",100.))/100.,0.,1.),clampf(float(d.get("flood",0.))/100.,0.,1.))
+    if is_equal_approx(h,hull_condition) and is_equal_approx(f,fire_condition) and subsystem_condition.is_equal_approx(zones):return
+    subsystem_condition=zones
     hull_condition=h;fire_condition=f
     for m in finish_materials:
         m.set_shader_parameter("damage_amount",h)
         m.set_shader_parameter("burn_amount",f)
+        m.set_shader_parameter("propulsion_damage",zones.x)
+        m.set_shader_parameter("sensor_damage",zones.y)
+        m.set_shader_parameter("flood_damage",zones.z)
+
+func set_material_quality(q:float)->void:
+    if is_equal_approx(q,material_quality):return
+    material_quality=q
+    for m in finish_materials:m.set_shader_parameter("high_detail",q)
 
 func reset_close_pose()->void:
     if not close_pose:return
@@ -218,6 +232,7 @@ func advance_visual(delta: float, reduce_motion: bool, sea_clock:=0.0, weather:=
             contact_material.set_shader_parameter("ocean_time",sea_clock if not reduce_motion else 0.)
             contact_material.set_shader_parameter("weather",weather)
             contact_material.set_shader_parameter("motion",last_motion if not reduce_motion else 0.)
+            contact_material.set_shader_parameter("ship_length",length_on_map)
     if is_air or lod!=2 or not close_view or reduce_motion:
         reset_close_pose()
         return

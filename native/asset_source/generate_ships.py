@@ -54,6 +54,9 @@ def rod(name,a,b,r,key,vertices=8):
 def hull(beam,deck,detail,cat=False):
     # Sectioned hull: continuous tapered bow, stern transom, flared upper sides.
     sections=[(-.5,.50),(-.475,.84),(-.41,.97),(-.25,1),(.04,1),(.24,.94),(.33,.79),(.40,.58),(.46,.29),(.5,.015)]
+    if detail==2:
+        # Finer stations only at hero LOD; not engineering/shipyard dimensions.
+        sections=[(-.5,.36),(-.48,.61),(-.46,.83),(-.42,.94),(-.32,1),(-.14,1),(.03,1),(.17,.96),(.25,.91),(.32,.79),(.38,.66),(.43,.45),(.46,.29),(.485,.10),(.5,.015)]
     if detail==0: sections=[sections[i] for i in [0,2,4,6,9]]
     for off,bscale in ([(-beam*.31,.44),(beam*.31,.44)] if cat else [(0,1)]):
       rings=[]
@@ -241,6 +244,38 @@ def build(profile,detail):
             else:
                 for yy in (-.15,-.02,.11,.24):
                     b('Cargo deck service cover',side*beam*.418,yy,deck+.012,.007,.021,.022,'panel')
+    if detail==2:
+        # Hero-level service fittings: bevelled vents, window dividers, stairs, mooring hardware.
+        for side in (-1,1):
+            for yy in (-.43,-.29,.24,.31):
+                x=side*beam*.39
+                cube('Mooring sill',(x,yy,deck+.003),(.012,.012,.005),'metal',.0009)
+                for dy in (-.003,.003):
+                    rod('Mooring fitting',(x,yy+dy,deck+.004),(x,yy+dy,deck+.011),.0017,'metal',8)
+            if kind!='cargo':
+                by=.10 if kind!='patrol' else .18
+                for j in range(7):
+                    y=by-.013+j*.012
+                    cube('Window mullion',(side*beam*.326,y,deck+.089),(.0023,.0018,.013),'edge',.0004)
+                for yy in (-.11,.095):
+                    for j in range(5):
+                        cube('Vent slat',(side*beam*.34,yy+j*.003,deck+.044),(.003,.0014,.013),'black',.00025)
+                for j in range(8):
+                    yy=-.235+j*.0038
+                    cube('Access stair',(side*beam*.34,yy,deck+.006+j*.0038),(.014,.0048,.0028),'metal',.00035)
+            else:
+                for yy in (-.18,.00,.18):
+                    for j in range(5):
+                        cube('Cargo deck grating',(side*beam*.41,yy+j*.004,deck+.0035),(.011,.0015,.002),'metal',.0003)
+        if kind!='cargo':
+            by=.10 if kind!='patrol' else .18
+            for j in range(9):
+                cube('Bridge frame',((j-4)*beam*.073,by+.085,deck+.089),(.0018,.003,.013),'edge',.0004)
+            for x in (-beam*.19,beam*.19):
+                cube('Roof duct',(x,by+.025,deck+.108),(.014,.029,.008),'panel',.0012)
+        else:
+            for j in range(9):
+                cube('Cargo bridge frame',((j-4)*beam*.077,-.270,deck+.121),(.0018,.004,.021),'edge',.0004)
     # Join to one object per static body. Animated details are exported separately below.
 
     bpy.ops.object.select_all(action='SELECT');bpy.context.view_layer.objects.active=bpy.context.selected_objects[0];bpy.ops.object.join()

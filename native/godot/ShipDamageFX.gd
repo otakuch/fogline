@@ -9,6 +9,11 @@ var flame_ids:Array[String]=[]
 var flame_count:=0
 var ships:Array=[]
 var fx_time:=0.0
+var render_time:=0.0
+var redraw_elapsed:=0.0
+var last_drawn_time:=-1.0
+var run_key:=""
+var quality:=1
 var level:=2
 var reduced:=false
 var active_count:=0
@@ -22,22 +27,42 @@ func _ready()->void:
         mat.set_shader_parameter("noise_tex",preload("res://assets/materials/sea_noise.png"))
         mat.set_shader_parameter("tint",Color(.18,.21,.23,.70))
         mat.set_shader_parameter("density",1.5)
+        mat.set_shader_parameter("quality",quality)
         n.material_override=mat;n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         add_child(n);n.hide();pool.append(n)
     for i in range(MAX_SHIPS):
         var f:=MeshInstance3D.new();var mesh_fire:=QuadMesh.new();mesh_fire.size=Vector2(.41,.70);f.mesh=mesh_fire
-        var m:=ShaderMaterial.new();m.shader=preload("res://shaders/deck_fire.gdshader");f.material_override=m
+        var m:=ShaderMaterial.new();m.shader=preload("res://shaders/deck_fire.gdshader");m.set_shader_parameter("noise_tex",preload("res://assets/materials/sea_noise.png"));f.material_override=m
         f.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(f);f.hide();flames.append(f)
-func ingest(s:Dictionary)->void:
-    fx_time=float(s.get("time",0))
+func set_quality(v:int)->void:
+    quality=clampi(v,0,2)
+    for n in pool:n.material_override.set_shader_parameter("quality",quality)
+
+func ingest(s:Dictionary,interpolate:=false)->void:
+    var now:=float(s.get("time",0))
+    var key:=str(s.get("runId",""))+"/"+str(s.get("mission",""))+"/"+str(s.get("country",""))
+    if not interpolate or key!=run_key or now<fx_time or s.get("paused",true):
+        render_time=now
+    else:
+        render_time=maxf(render_time,now-minf(now-fx_time,.65))
+    run_key=key;fx_time=now
     ships=[]
     if s.get("active",false):
         for u in s.get("units",[]):
-            if float(u.get("damage",{}).get("fire",0))>0:ships.append(u)
+            if u.get("surface",false) and float(u.get("damage",{}).get("fire",0))>0:ships.append(u)
     redraw()
+func advance_visual(delta:float,running:bool)->void:
+    if ships.is_empty() or reduced or level<2 or not running:return
+    render_time=minf(fx_time,render_time+maxf(delta,0.))
+    redraw_elapsed+=delta
+    if redraw_elapsed>=.075 and render_time!=last_drawn_time:
+        redraw_elapsed=0.
+        redraw()
+
 func set_view(v:int,r:bool)->void:
     level=v;reduced=r;redraw()
 func redraw()->void:
+    last_drawn_time=render_time
     active_count=0;flame_count=0;flame_ids.clear()
     for f in flames:f.hide()
     anchor_ids.clear();anchor_offsets.clear()
@@ -50,17 +75,17 @@ func redraw()->void:
             var f:=flames[flame_count];flame_count+=1;flame_ids.append(str(u.id))
             f.position=Vector3(float(u.x),.25,float(u.y));f.scale=Vector3.ONE*(.45+severity*.85)
             f.material_override.set_shader_parameter("severity",severity)
-            f.material_override.set_shader_parameter("phase",fx_time*.9);f.show()
+            f.material_override.set_shader_parameter("phase",render_time*.9);f.show()
         for k in range(PUFFS):
-            var phase:=fmod(fx_time*.6+float(k)/PUFFS,1.)
+            var phase:=fmod(render_time*.52+float(k)/PUFFS,1.)
             var n:=pool[active_count];active_count+=1
-            var off:=Vector3(phase*.78,.38+phase*1.62,phase*.49)
+            var off:=Vector3(phase*(.68+severity*.45),.35+phase*(1.38+severity*.64),phase*.42)
             n.position=Vector3(float(u.x),0,float(u.y))+off
             anchor_ids.append(str(u.id));anchor_offsets.append(off)
-            n.scale=Vector3.ONE*(.17+phase*.58)*(.65+severity*.55)
-            n.material_override.set_shader_parameter("phase",fx_time*.4+float(k))
+            n.scale=Vector3(.88,1.20,.88)*(.17+phase*.58)*(.65+severity*.70)
+            n.material_override.set_shader_parameter("phase",render_time*.4+float(k))
             n.material_override.set_shader_parameter("density",severity*(2.25-phase*1.35))
-            n.material_override.set_shader_parameter("glow",maxf(0.,(.15-phase)*5.)*severity)
+            n.material_override.set_shader_parameter("glow",maxf(0.,(.10-phase)*5.)*severity)
             n.show()
 
 func align_to_models(models:Dictionary)->void:

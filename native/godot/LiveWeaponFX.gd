@@ -10,6 +10,15 @@ const RING_LIMIT=18
 const LIGHT_LIMIT=3
 const SPARK_LIMIT=28
 const DEBRIS_LIMIT=36
+const WATER_LIMIT=64
+var water_batch:MultiMeshInstance3D
+var used_water:=0
+var water_bounds:=AABB()
+var debris_bounds:=AABB()
+var phase_flash:=0
+var phase_bloom:=0
+var phase_smoke:=0
+
 const GLARE_SHADER=preload("res://shaders/combat_glare.gdshader")
 var debris_batch:MultiMeshInstance3D
 var glares:Array[MeshInstance3D]=[]
@@ -58,11 +67,13 @@ var _mesh:SphereMesh
 var cue_count:=0
 func _ready()->void:
     _mesh=SphereMesh.new();_mesh.radius=1.;_mesh.height=2.;_mesh.radial_segments=16;_mesh.rings=8
-    ring_mesh=PlaneMesh.new();ring_mesh.size=Vector2(2,2)
+    ring_mesh=PlaneMesh.new();ring_mesh.size=Vector2(2,2);ring_mesh.subdivide_width=8;ring_mesh.subdivide_depth=8
     var spark_mesh:=SphereMesh.new();spark_mesh.radius=1.;spark_mesh.height=2.;spark_mesh.radial_segments=6;spark_mesh.rings=4
     spark_batch=make_batch(spark_mesh,SPARK_LIMIT,true)
     var fragment:=BoxMesh.new();fragment.size=Vector3(1.,.36,.62)
     debris_batch=make_batch(fragment,DEBRIS_LIMIT,true)
+    var drop:=SphereMesh.new();drop.radius=1.;drop.height=2.;drop.radial_segments=5;drop.rings=3
+    water_batch=make_batch(drop,WATER_LIMIT,true)
     var glare_plane:=PlaneMesh.new();glare_plane.size=Vector2(2.,2.)
     glare_plane.subdivide_width=8;glare_plane.subdivide_depth=8
     for i in range(LIGHT_LIMIT):
@@ -134,6 +145,8 @@ func hide_cinematic_fx()->void:
     for g in glares:g.hide()
     if is_instance_valid(debris_batch):debris_batch.multimesh.visible_instance_count=0
     used_debris=0;used_glares=0
+    used_water=0;phase_flash=0;phase_bloom=0;phase_smoke=0
+    if is_instance_valid(water_batch):water_batch.multimesh.visible_instance_count=0
 func hide_close_fx()->void:
     hide_cinematic_fx()
     for l in flashes:l.hide()
@@ -162,14 +175,45 @@ func scatter(p:Vector3,age:float,seed:int)->void:
         if used_debris>=DEBRIS_LIMIT:return
         var angle:=float(i)*2.399+float(seed%17)*.37
         var speed:=.45+float(i%5)*.24
-        var h:=maxf(.05,.45+age*(1.9+float(i%3)*.25)-age*age*2.15)
+        var h:=maxf(.05,p.y+age*(1.9+float(i%3)*.25)-age*age*2.15)
         var center:=Vector3(p.x+cos(angle)*speed*age,h,p.z+sin(angle)*speed*age)
         var size:=.035+float(i%4)*.009
         var basis:=Basis.from_euler(Vector3(age*5.+angle,angle,age*4.)).scaled_local(Vector3.ONE*size)
         debris_batch.multimesh.set_instance_transform(used_debris,Transform3D(basis,center))
         var hot:=1.-smoothstep(.0,.65,age)
         debris_batch.multimesh.set_instance_color(used_debris,Color(.18+.82*hot,.23+.35*hot,.25-.12*hot,1.-smoothstep(.85,1.3,age)))
+        var bound:=AABB(center-Vector3.ONE*.15,Vector3.ONE*.3)
+        debris_bounds=bound if used_debris==0 else debris_bounds.merge(bound)
         used_debris+=1
+func water_column(p:Vector3,age:float,magnitude:float,seed:int)->void:
+    # Decorative spray only on explicit public surface impact. Not ballistic data.
+    if level!=3 or age<0. or age>=1.8 or not in_view(p,2.4):return
+    var count:=12 if quality==0 else (22 if quality==1 else 32)
+    for i in range(count):
+        if used_water>=WATER_LIMIT:return
+        var angle:=float(i)*2.399+float(seed%19)*.28
+        var variation:=float(i%7)/6.
+        var radial:=age*(.20+variation*.68)*magnitude
+        var height:=maxf(.04,(age*(2.5+variation*1.1)-age*age*2.15)*magnitude)
+        var at:=p+Vector3(cos(angle)*radial,height,sin(angle)*radial)
+        var width:float=(.009+.007*variation)*magnitude
+        var stretch:=Vector3(width,width*(2.3+variation*1.9),width)
+        var basis:=Basis.from_euler(Vector3(sin(angle)*age*.4,angle,cos(angle)*age*.4)).scaled_local(stretch)
+        water_batch.multimesh.set_instance_transform(used_water,Transform3D(basis,at))
+        water_batch.multimesh.set_instance_color(used_water,Color(.80,.92,.97,(1.-smoothstep(.75,1.8,age))*.78))
+        var bounds:=AABB(at-Vector3.ONE*.3,Vector3.ONE*.6)
+        water_bounds=bounds if used_water==0 else water_bounds.merge(bounds)
+        used_water+=1
+
+func latest_engagement(now:float)->Dictionary:
+    # Use only already received launch or positively resolved public events.
+    for j in range(history.size()-1,-1,-1):
+        var e:Dictionary=history[j]
+        var age:=now-float(e.time)
+        if age>=0. and age<=3.6 and (e.stage=="launch" or (e.stage=="resolve" and e.get("result") in ["hit","intercepted"])):
+            return e
+    return {}
+
 func spark(p:Vector3,r:float)->void:
     if level!=3 or used_sparks>=SPARK_LIMIT or not in_view(p,r):return
     spark_batch.multimesh.set_instance_transform(used_sparks,Transform3D(Basis.from_scale(Vector3(r,r*2.7,r)),p))
@@ -252,6 +296,10 @@ func spray(p:Vector3,age:float,radius:float)->void:
     var node:=rings[used_rings];used_rings+=1
     node.position=p;node.scale=Vector3(radius,1.,radius)
     node.material_override.set_shader_parameter("age",age)
+    node.material_override.set_shader_parameter("ocean_time",sea_clock)
+    node.material_override.set_shader_parameter("weather",sea_weather)
+    node.material_override.set_shader_parameter("sea_center",sea_center)
+    node.material_override.set_shader_parameter("sea_geometry",1. if level==3 and not reduced else 0.)
     node.show()
 
 func ingest(s:Dictionary)->void:
@@ -307,7 +355,7 @@ func ingest(s:Dictionary)->void:
     draw_at(visual_time if animate_live else now)
 func draw_at(now:float)->void:
     last_draw_time=now
-    used_debris=0;used_glares=0
+    used_debris=0;used_glares=0;used_water=0;phase_flash=0;phase_bloom=0;phase_smoke=0
     used=0;used_rings=0;used_lights=0;used_sparks=0;used_traces=0;used_missiles=0;used_exhausts=0;culled=0
     if level>=2 and not reduced:
         # Spend the budget on latest confirmed events first, not old smoke.
@@ -338,27 +386,44 @@ func draw_at(now:float)->void:
                     for i in range(5):
                         var a:=i*2.399
                         spark(pos(e.point,.45)+Vector3(cos(a)*age*.55,age*.86,sin(a)*age*.55),.015*(1.-age))
-            elif e.stage=="resolve" and e.result in ["hit","intercepted"] and age<2.8:
-                var scale:=.39 if family=="canon" else .75
-                var color:=Color(.69,.85,.89,.83) if family=="torpille" else Color(.34,.39,.42,.78)
-                if e.result=="hit" and family!="mer_air":
-                    spray(pos(e.point,.025),age,1.7 if family=="canon" else 2.9)
-                for i in range(4 if quality==0 else 7):
-                    var a:=i*2.399
-                    var rise:=age*(.48 if family=="canon" else .78)
-                    puff(pos(e.point,.38)+Vector3(cos(a)*(.12+age*.43),rise+abs(sin(a*.8))*.28,sin(a)*(.12+age*.43)),scale*(.45+minf(age,.95)),color,maxf(.04,1.8-age*.62),float(i)*1.3+age,clampf(1.-age*2.9,0,1) if family!="torpille" else 0.)
-                if family!="torpille":scatter(pos(e.point,.4),age,int(e.get("id",0)))
-                if family!="torpille" and age<.6:
-                    puff(pos(e.point,.43+age*.25),scale*(.62+age*1.1),Color(1.,.65,.24,.92),2.5,age*2.,clampf(1.-age*1.65,0.,1.))
-                    puff(pos(e.point,.58+age*.35),scale*(.26+age*.62),Color(1.,.92,.62,.97),2.8,age*4.,clampf(1.-age*1.8,0.,1.))
-                    flash(pos(e.point,.65),age,2.5)
+            elif e.stage=="resolve" and e.result in ["hit","intercepted"] and age<3.6:
+                var scale:=.43 if family=="canon" else .70
+                var underwater:bool=family=="torpille"
+                var air_lift:=.62 if e.result=="intercepted" else 0.
+                var surface_hit:bool=e.result=="hit" and family!="mer_air"
+                if surface_hit:
+                    spray(pos(e.point,.035),age,1.7 if family=="canon" else 2.9)
+                    water_column(pos(e.point,.035),age,.85 if family=="canon" else 1.15,int(e.id))
+                # Flash, expanding hot lobes and slower cold smoke are distinct
+                # art phases. A resolved defensive hit is not a new flight path.
+                if not underwater and age<.60:
+                    phase_flash+=1
+                    var heat:=1.-smoothstep(.08,.40,age)
+                    puff(pos(e.point,.48+air_lift+age*.18),scale*(.52+age*1.8),Color(1.,.75,.34,.95),2.7,age*3.,heat)
+                    flash(pos(e.point,.65+air_lift),age,2.9)
                     for i in range(8):
                         var a:=i*2.399
-                        spark(pos(e.point,.38)+Vector3(cos(a)*age*1.1,age*(.65-age)*3.1,sin(a)*age*1.1),.023*(1.-age))
-                if e.result=="hit" and family!="mer_air" and age<1.6:
-                    for i in range(4):
-                        var a:=i*1.57+age*.4
-                        puff(pos(e.point,.10)+Vector3(cos(a)*age*.70,age*(1.6-age)*1.2,sin(a)*age*.70),scale*.38,Color(.70,.88,.90,.72),maxf(.05,1.4-age*.82),float(i)+age,0.)
+                        spark(pos(e.point,.38+air_lift)+Vector3(cos(a)*age*1.35,age*(.65-age)*3.1,sin(a)*age*1.35),.021*(1.-age))
+                if not underwater and age>=.12 and age<1.10:
+                    phase_bloom+=1
+                    var heat:=1.-smoothstep(.27,1.10,age)
+                    for i in range(3 if quality==0 else 5):
+                        var a:=i*2.399
+                        var spread:=.12+age*.52
+                        puff(pos(e.point,.39+air_lift)+Vector3(cos(a)*spread,age*.58+abs(sin(a))*.24,sin(a)*spread),scale*(.31+age*.62),Color(.67,.29,.07,.69),maxf(.25,1.5-age*.65),float(i)+age*2.,heat)
+                if age>=.0:
+                    phase_smoke+=1
+                    var color:=Color(.67,.83,.88,.79) if underwater else Color(.20,.24,.27,.87)
+                    var fade:=1.-smoothstep(1.7,3.6,age)
+                    for i in range(4 if quality==0 else 6):
+                        var a:=i*2.399
+                        var rise:=age*(.47 if family=="canon" else .69)
+                        puff(pos(e.point,.34+air_lift)+Vector3(cos(a)*(.10+age*.33),rise+abs(sin(a*.8))*.28,sin(a)*(.10+age*.33)),scale*(.42+minf(age,.98)*.87),color,maxf(.035,fade*(1.9-age*.23)),float(i)*1.3+age,0.)
+                if not underwater:scatter(pos(e.point,.4+air_lift),age,int(e.get("id",0)))
+                if surface_hit and age<1.4:
+                    for i in range(3):
+                        var a:=i*2.094+age*.4
+                        puff(pos(e.point,.10)+Vector3(cos(a)*age*.50,age*(1.5-age)*1.5,sin(a)*age*.50),scale*.34,Color(.74,.89,.92,.71),maxf(.05,1.35-age*.82),float(i)+age,0.,Vector3(.64,1.8,.64))
             # Instant resolution has no flight state. This is a retrospective
             # schematic streak only, between the two recorded public event points.
             # Batched segments replace the previous 36 heavy raymarched puffs.
@@ -405,5 +470,8 @@ func draw_at(now:float)->void:
     for i in range(used,pool.size()):pool[i].hide()
     for i in range(used_rings,rings.size()):rings[i].hide()
     for i in range(used_lights,flashes.size()):flashes[i].hide()
+    if used_debris>0:debris_batch.multimesh.custom_aabb=debris_bounds
     if is_instance_valid(debris_batch):debris_batch.multimesh.visible_instance_count=used_debris
+    if used_water>0:water_batch.multimesh.custom_aabb=water_bounds
+    if is_instance_valid(water_batch):water_batch.multimesh.visible_instance_count=used_water
     for i in range(used_glares,glares.size()):glares[i].hide()

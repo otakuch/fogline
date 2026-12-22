@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS real local HTTP connection
+PASS live animation and culling active
+NORMAL COMBAT RATE T=250.000000000091
+PASS authorization requires confirmation
+PASS actual live QHD
+PASS live capture saved
+PASS live public engagement available for F6
+PASS F6 follows real published engagement
+PASS F6 uses latest reported event coordinates
+PASS live F6 capture QHD
+PASS live F6 capture saved
+PASS leaving F6 restores prior view in live mission
+PASS original escort orders assigned
+PASS defense authorization requested
+PASS actual combat rate restored
+PASS visual clock never exceeds observed time
+PASS public live interception creates visible volumetric effect
+PASS original event audio dispatch
+LIVE {"audio":2,"events":[{"family":"mer_air","id":1.0,"pid":"D-0403","point":{"x":667.059752497613,"y":482.019125225466},"result":null,"stage":"launch","time":288.000000000067,"unit":"FREMM-DA-1"},{"family":"mer_air","id":2.0,"pid":"D-0403","point":{"x":631.649985065238,"y":339.824417337022},"result":"intercepted","stage":"resolve","time":288.000000000067,"unit":"FREMM-DA-1"}],"fx":6,"time":288.050000000067}
+RESULT 17/17

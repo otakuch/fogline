@@ -1,0 +1,39 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS recorded engine interception
+PASS bounded sea glare on public flash
+PASS bounded confirmed impact debris
+PASS instant weapon never creates trackable projectile
+PASS F5 refuses retrospective streak
+PASS actual QHD v019-SAM-replay
+PASS wrote v019-SAM-replay
+PASS F5 enters read-only cinematic follow
+PASS camera follows observed position
+PASS camera follows next published sample
+PASS no look-ahead
+PASS published projectile is framed at screen center
+PASS QHD follow control on screen
+PASS actual QHD v019-follow-DTO
+PASS visible missile body and exhaust pixels around screen center
+PASS wrote v019-follow-DTO
+PASS F5 restores previous camera
+PASS disappearance ends follow without impact
+PASS explicit hit produces debris, glare, ring
+PASS render does not mutate public DTO
+PASS actual QHD v019-impact-DTO
+PASS wrote v019-impact-DTO
+PASS Eco skips costly cinematic options
+PASS Ultra budgets bounded
+PASS reduced animation hides cinematic FX
+PASS missile opens decorative launcher only
+PASS cannon recoils without opening launcher
+PASS motion reduction resets moving parts
+PASS urgent audio preempts routine voice
+PASS routine launches cannot preempt urgent cue
+PASS camera-relative distance attenuates audio
+PASS bounded spatial mix with close-view panning
+PASS pause/reset clears voices and priorities
+RESULT 33/33

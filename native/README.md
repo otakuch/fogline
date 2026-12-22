@@ -1,4 +1,4 @@
-# FOGLINE Native v0.19.0 · Cinematic Combat
+# FOGLINE Native v0.20.0 · Combat Immersion
 
 Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.17.0, interface originale « Veille satellitaire ». Sources natives sur GitHub ; le navigateur reste sur son édition web distincte.
 
@@ -37,7 +37,16 @@ Le modèle de séparation demeure souple ; les formations ne sont pas un modèle
 - Rejeu : mettez en pause puis R ou bouton REJEU. Curseur et lecture des positions et événements publics enregistrés pendant cette session (600 échantillons, cadence ~0,7 s). Pas de trajectoire extrapolée, pas de nouvelle information ni d'ordre. Historique en mémoire, réinitialisé au changement de mission/temps ; non persisté dans les sauvegardes. Échap : fermer.
 - Les modes photo et rejeu ne suspendent pas eux-mêmes la simulation : la pause préalable est exigée, sans toucher aux autres causes de pause. Une reprise ou une crise ferme le mode.
 
-## Cinematic Combat v0.19.0
+## Combat Immersion v0.20.0
+
+- **F6 / Combat** cadre le dernier tir ou impact/interception public récent. Pas d'ordre tactique dans cette vue. F6/Échap restitue la caméra ; F1–F4 changent de vue, Espace conserve la pause. La caméra ne révèle aucune position cachée et ne transforme pas un événement instantané en projectile.
+- Flash, expansion incandescente, débris et fumée résiduelle en phases distinctes. Les gerbes d'eau et anneaux suivent la mer visuelle lors des impacts de surface explicitement publiés. Aucun impact déduit d'un projectile disparu.
+- Pulse de l'affût défensif et recul décoratif lors d'un tir public de famille canon ; aucun système CIWS réel ou cadence technique n'est affirmé, le moteur ne publie pas de sous-type d'arme.
+- Incendies persistants et fumée interpolée au temps connu, secteurs de peinture assombris par l'état public des systèmes et quatre niveaux visuels de condition de coque. Extinction du feu sans effacement de la condition de coque signalée.
+- Éco et Équilibré : approximation intégrée de la densité de fumée froide, volumes échantillonnés réservés aux zones chaudes (et Ultra). Simplification des calculs de mer ; limites d'instances, pas de réduction de la résolution QHD.
+- Voir [QA-0200](docs/QA-0200.md) pour les résultats, mesures et limites.
+
+## Cinematic Combat v0.19.0 (historique)
 
 - F5 suit un projectile propre effectivement publié ; F5 ou Échap rétablit la caméra précédente. Espace reste disponible ; les ordres sont bloqués pendant le suivi. Aucune trajectoire future extrapolée. Les traces d'interceptions instantanées ne sont pas suivables.
 - Panneau de lancement décoratif et recul distinct de tourelle, uniquement sur événement public ; modèles artistiques et non plans techniques. La disparition d'un projectile ne crée jamais d'impact.
@@ -56,7 +65,7 @@ Le modèle de séparation demeure souple ; les formations ne sont pas un modèle
 
 ## QA et limites
 
-Lisez docs/QA-0190.md pour Cinematic Combat, docs/QA-0180.md pour Combat Effects, docs/QA-0170.md pour Naval Realism, docs/QA-0160.md pour Cinematic Warfare, docs/QA-0151.md pour le lot visuel précédent et docs/QA-015.md pour Fleet Command. Les rapports des versions antérieures sont historiques. Le dépôt contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
+Lisez docs/QA-0200.md pour Combat Immersion, docs/QA-0190.md pour Cinematic Combat, docs/QA-0180.md pour Combat Effects, docs/QA-0170.md pour Naval Realism, docs/QA-0160.md pour Cinematic Warfare, docs/QA-0151.md pour le lot visuel précédent et docs/QA-015.md pour Fleet Command. Les rapports des versions antérieures sont historiques. Le dépôt contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
 
 ## Visual Pass v0.15.1 (historique)
 

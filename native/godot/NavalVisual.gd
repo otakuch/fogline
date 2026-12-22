@@ -30,6 +30,8 @@ var finish_materials:Array[ShaderMaterial]=[]
 var radar:Node3D
 var launcher:Node3D
 var turret:Node3D
+var turret_flash:MeshInstance3D
+var damage_stage:=0
 var turret_home:=Vector3.ZERO
 var hull_condition:=0.0
 var subsystem_condition:=Vector3.ZERO
@@ -78,7 +80,18 @@ func setup(kind: String, p: Vector3) -> void:
             apply_finish(instance)
             radar=instance.find_child("VisualRadar",true,false) as Node3D
             turret=instance.find_child("VisualTurret",true,false) as Node3D
-            if is_instance_valid(turret):turret_home=turret.position
+            if is_instance_valid(turret):
+                turret_home=turret.position
+                # Original decorative flash for the published close-defense
+                # cannon cue; does not encode a real mount or firing cadence.
+                turret_flash=MeshInstance3D.new()
+                var flash_mesh:=SphereMesh.new();flash_mesh.radius=1.;flash_mesh.height=2.;flash_mesh.radial_segments=8;flash_mesh.rings=4
+                turret_flash.mesh=flash_mesh
+                var flash_mat:=ShaderMaterial.new();flash_mat.shader=preload("res://shaders/defense_flash.gdshader")
+                turret_flash.material_override=flash_mat
+                turret_flash.position=Vector3(0.,.024,-.078);turret_flash.scale=Vector3(.010,.010,.030)
+                turret_flash.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+                turret.add_child(turret_flash);turret_flash.hide()
             # Original illustrative panel, only animated on a published missile launch.
             if kind in ["ddg","fremm"] and is_instance_valid(turret):
                 launcher=Node3D.new()
@@ -146,8 +159,10 @@ func sync_public(u:Dictionary,owned:bool)->void:
     if is_equal_approx(h,hull_condition) and is_equal_approx(f,fire_condition) and subsystem_condition.is_equal_approx(zones):return
     subsystem_condition=zones
     hull_condition=h;fire_condition=f
+    damage_stage=0 if h<.12 else (1 if h<.38 else (2 if h<.7 else 3))
     for m in finish_materials:
         m.set_shader_parameter("damage_amount",h)
+        m.set_shader_parameter("damage_stage",float(damage_stage))
         m.set_shader_parameter("burn_amount",f)
         m.set_shader_parameter("propulsion_damage",zones.x)
         m.set_shader_parameter("sensor_damage",zones.y)
@@ -167,6 +182,7 @@ func reset_close_pose()->void:
     if is_instance_valid(turret):
         turret.rotation.y=0.
         turret.position=turret_home
+    if is_instance_valid(turret_flash):turret_flash.hide()
     if is_instance_valid(launcher):launcher.rotation.x=0.
     close_pose=false
 
@@ -261,7 +277,15 @@ func advance_visual(delta: float, reduce_motion: bool, sea_clock:=0.0, weather:=
     if is_instance_valid(turret):
         # Recoil is a visual response to a public launch; no target or aim data.
         var recoil:=0.
-        if turret_age>=0. and turret_age<.55:recoil=smoothstep(0.,.075,turret_age)*(1.-smoothstep(.075,.55,turret_age))*.017
+        if turret_age>=0. and turret_age<.55:
+            recoil=smoothstep(0.,.075,turret_age)*(1.-smoothstep(.075,.55,turret_age))*.017
+            # A brief visual pulse, not a simulated number of fired rounds.
+            var pulse:=sin(turret_age*TAU*3.)
+            recoil*=.65+.35*absf(pulse)
+            if is_instance_valid(turret_flash):
+                turret_flash.visible=turret_age<.30 and absf(pulse)>.35
+                turret_flash.scale=Vector3(.010,.010,.030)*(.75+.5*absf(pulse))
+        elif is_instance_valid(turret_flash):turret_flash.hide()
         turret.position=turret_home+Vector3(0.,0.,recoil)
         turret.rotation.y=0.
 

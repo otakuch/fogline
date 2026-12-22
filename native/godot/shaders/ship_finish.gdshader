@@ -7,6 +7,7 @@ uniform sampler2D normal_tex : repeat_enable, filter_linear_mipmap;
 uniform float metalness=.12;
 uniform float surface_roughness=.66;
 uniform int surface_kind=0;
+uniform float damage_stage=0.;
 uniform float damage_amount : hint_range(0.,1.)=0.;
 uniform float burn_amount : hint_range(0.,1.)=0.;
 uniform float propulsion_damage=0.;
@@ -46,9 +47,16 @@ void fragment(){
     float stain=clamp(damage_amount*.29+propulsion_damage*aft*.57+
         sensor_damage*upper*.40+flood_damage*waterline*.55+
         burn_amount*amidship*.77,0.,.94);
-    stain*=.34+.66*drip;
+    // Progressive generic paint abrasion and soot. No inferred penetration
+    // geometry or hit location; condition derives solely from reported hull.
+    float abrasion=smoothstep(.64,.88,grain*.62+low*.38+damage_amount*.23);
+    float scar=damage_amount*smoothstep(.1,2.4,damage_stage)*abrasion;
+    stain=clamp(stain*(.34+.66*drip)+scar*.52,0.,.96);
     vec3 steel=base_tint.rgb*(.85+.22*grain-low*.055-lines*.13);
     steel=mix(steel,steel*vec3(.39,.41,.42),stain);
+    if(surface_kind==0||surface_kind==1||surface_kind==2){
+        steel=mix(steel,vec3(.11,.12,.13),scar*.60);
+    }
     if(surface_kind==0||surface_kind==1||surface_kind==3)
         steel=mix(steel,steel*vec3(.85,.53,.30),rust);
     // Separate physically based roughness and normal response. Geometry-independent bump

@@ -49,12 +49,16 @@ void fragment(){
     }
     vec3 n=normalize(vec3(-g.x,1.,-g.y));
     NORMAL=normalize((VIEW_MATRIX*vec4(n,0.)).xyz);
-    float fresnel=pow(1.-clamp(dot(n,view_dir),0.,1.),4.6);
+    float edge=1.-clamp(dot(n,view_dir),0.,1.);
+    float edge2=edge*edge;
+    float fresnel=edge2*edge2*mix(.68,1.,edge);
     vec3 sky=mix(vec3(.09,.19,.24),grazing_water.rgb,mix(.32,.68,weather));
     vec3 base=deep_water.rgb*(.94+.14*broad);
     base=mix(base,sky,fresnel*.67);
     vec3 sun=normalize(vec3(-.54,.70,.46));
-    float glint=pow(max(dot(n,normalize(sun+view_dir)),0.),66.)*detail*(1.-weather*.80);
+    float h=max(dot(n,normalize(sun+view_dir)),0.);
+    float h2=h*h;float h4=h2*h2;float h8=h4*h4;float h16=h8*h8;float h32=h16*h16;
+    float glint=h32*h32*h2*detail*(1.-weather*.80);
     ALBEDO=mix(base,vec3(.57,.68,.70),foam*.52)*mix(1.,.51,night);
     EMISSION=mix(vec3(.45,.50,.53),vec3(.19,.28,.44),night)*glint*.13;
     ROUGHNESS=mix(.53,.32,detail)+weather*.16;

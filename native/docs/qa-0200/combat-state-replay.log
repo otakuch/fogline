@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS real recorded public defense cannon launch
+PASS recorded cannon triggers decorative visible pulse
+PASS actual QHD v020-defense-replay
+PASS wrote v020-defense-replay
+PASS recorded own hull damage and fire state
+PASS recorded incident creates persistent fire and smoke
+PASS actual QHD v020-fire-replay
+PASS wrote v020-fire-replay
+PASS recorded intervention extinguishes fire, damage remains
+RESULT 9/9

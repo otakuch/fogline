@@ -1,6 +1,15 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;
+#include "res://shaders/sea_wave.gdshaderinc"
 uniform float age=0.0;
+uniform float ocean_time=0.;
+uniform float weather=0.;
+uniform vec2 sea_center=vec2(0.);
+uniform float sea_geometry=0.;
+void vertex(){
+    vec2 p=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;
+    VERTEX.y+=wave_height(p,ocean_time,weather)*patch_weight(p,sea_center)*sea_geometry;
+}
 uniform float size=1.0;
 uniform vec4 tint:source_color=vec4(.59,.82,.87,.82);
 void fragment(){

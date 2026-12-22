@@ -1,6 +1,6 @@
 config_version=5
 [application]
-config/name="FOGLINE Native | Cinematic Combat 0.19.0"
+config/name="FOGLINE Native | Combat Immersion 0.20.0"
 run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.8","GL Compatibility")
 [display]

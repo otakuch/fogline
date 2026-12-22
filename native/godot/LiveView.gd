@@ -105,9 +105,51 @@ var rain:ColorRect
 var photo_button:Button
 var replay_button:Button
 var night_button:Button
+var projectile_button:Button
+var tracking_id:=""
+var tracking_state:Dictionary={}
+
+func toggle_projectile_follow()->void:
+    if not tracking_id.is_empty():leave_projectile_follow();return
+    if reduced_motion or photo_mode or replay.visible or crisis_console.visible or not last_snapshot.get("active",false):
+        chart.tell("Suivi indisponible dans cette vue");return
+    var ids:Array=weapon_fx.active_projectiles.keys()
+    ids.sort()
+    if ids.is_empty():
+        chart.tell("Aucun projectile propre observé en vol");return
+    chart.interrupt();move_pending=false
+    tracking_state={"zoom":zoom_value,"yaw":yaw_delta,"elevation":elevation_delta,"following":following,"group":following_group,"center":chart_center}
+    var pose:Dictionary=weapon_fx.projectile_pose(ids[0],weapon_fx.visual_time)
+    if pose.is_empty():tracking_state.clear();return
+    change_pivot(false,pose.head)
+    set_zoom(3.,true)
+    tracking_id=ids[0]
+    projectile_button.text="QUITTER · F5"
+    update_projectile_follow()
+
+func leave_projectile_follow()->void:
+    if tracking_id.is_empty():return
+    tracking_id="";projectile_button.text="SUIVI · F5"
+    yaw_delta=float(tracking_state.yaw);elevation_delta=float(tracking_state.elevation)
+    change_pivot(bool(tracking_state.following),tracking_state.center,bool(tracking_state.group))
+    set_zoom(float(tracking_state.zoom),true)
+    tracking_state.clear()
+
+func update_projectile_follow()->void:
+    if tracking_id.is_empty():return
+    if reduced_motion or not last_snapshot.get("active",false) or crisis_console.visible:
+        leave_projectile_follow();return
+    var pose:Dictionary=weapon_fx.projectile_pose(tracking_id,weapon_fx.visual_time)
+    if pose.is_empty():leave_projectile_follow();return
+    change_pivot(false,pose.head)
+    # A raised relative offset keeps sea and nearby ships in frame rather than
+    # looking horizontally from the sea-level unit camera.
+    camera.position=pose.head+zoom_offset(3.)+Vector3(0.,1.4,0.)
+    target_pos=camera.position
+    camera.look_at(pose.head,Vector3.UP)
 
 func read_only_view()->bool:
-    return photo_mode or (is_instance_valid(replay) and replay.visible)
+    return photo_mode or not tracking_id.is_empty() or (is_instance_valid(replay) and replay.visible)
 
 func build_realism_controls()->void:
     # Compact controls in the common top bar: usable at every camera level.
@@ -117,6 +159,8 @@ func build_realism_controls()->void:
     replay_button=button("REJEU · R",toggle_replay);bar.add_child(replay_button)
     replay_button.tooltip_text="Mettre en pause pour consulter le journal public de la session."
     night_button=button("NUIT · L",toggle_night);bar.add_child(night_button)
+    projectile_button=button("SUIVI · F5",toggle_projectile_follow);bar.add_child(projectile_button)
+    projectile_button.tooltip_text="Suivre un projectile propre observé ; F5 ou Échap pour revenir."
     quality_picker=OptionButton.new()
     for title in ["Éco","Équilibré","Ultra"]:quality_picker.add_item(title)
     quality_picker.selected=1
@@ -156,6 +200,7 @@ func can_review()->bool:
     return not last_snapshot.is_empty() and bool(last_snapshot.get("paused",false)) and not crisis_console.visible and not inspect_panel.visible and not chart.shield.visible and not chart.menu_busy and not chart.menu_held and not command_inflight and not chart.draft_commit
 
 func toggle_replay()->void:
+    leave_projectile_follow()
     if replay.visible:replay.close();return
     if photo_mode:return
     if not can_review():
@@ -164,6 +209,7 @@ func toggle_replay()->void:
     chart.interrupt();replay.open()
 
 func toggle_photo()->void:
+    leave_projectile_follow()
     if photo_mode:leave_photo();return
     if not can_review() or replay.visible or not models.has(selected_unit):
         chart.tell("Mettre la mission en pause et sélectionner un navire avant le mode photo");return
@@ -509,6 +555,7 @@ func on_snapshot(result: int, code: int, _headers: PackedStringArray, body: Pack
     if data.is_empty():
         connection_label.text = "Moteur indisponible • état figé"
         connected_live=false
+        leave_projectile_follow()
         chart.interrupt()
         feedback.reset_connection()
         if is_instance_valid(combat_feedback):combat_feedback.reset_connection()
@@ -547,7 +594,7 @@ func on_command(result: int, code: int, _headers: PackedStringArray, body: Packe
     poll()
 
 func send_intent(data: Dictionary) -> void:
-    if shutting_down or read_only_view():return
+    if shutting_down or (read_only_view() and not (not tracking_id.is_empty() and data.get("action")=="pause")):return
     if command_inflight:
         connection_label.text = "Ordre non transmis : requête en cours"
         crisis_console.command_result(connection_label.text)
@@ -592,6 +639,7 @@ func map_position(item: Dictionary) -> Vector3:
 
 func ingest(data: Dictionary) -> void:
     if int(data.get("schema",0)) != 1: return
+    if last_snapshot.get("runId")!=data.get("runId"):leave_projectile_follow()
     var old_pivot:=camera_pivot()
     if last_snapshot.get("runId")!=data.get("runId"):
         chart.interrupt()
@@ -616,6 +664,7 @@ func ingest(data: Dictionary) -> void:
     weather_value=1.0 if data.get("convoy",{}).get("roughWeather",false) else 0.0
     update_crises(data)
     if crisis_console.visible and read_only_view():
+        leave_projectile_follow()
         if photo_mode:leave_photo()
         if replay.visible:replay.close()
     var active: bool = data.get("active",false)
@@ -809,6 +858,7 @@ func sync_entity(u: Dictionary, owned: bool) -> void:
         unit_markers[id] = m
 
 func apply_camera(next: int, immediate: bool = false) -> void:
+    leave_projectile_follow()
     if next<0 or next>=home_offsets.size(): return
     if next==3 and not selected_unit.is_empty() and models.has(selected_unit):change_pivot(true)
     set_zoom(float(next),immediate)
@@ -890,6 +940,8 @@ func _process(delta: float) -> void:
         rain.material.set_shader_parameter("strength",render_weather if rain.visible else 0.)
         rain.material.set_shader_parameter("visual_time",ocean_clock)
     var hint: String="MER DÉGRADÉE • VUE CINÉMATIQUE — F1 / F2 / F3" if weather_value>.5 else "VUE CINÉMATIQUE  —  F1 / F2 / F3 POUR REVENIR"
+    if not tracking_id.is_empty():hint="SUIVI PROJECTILE PROPRE • Échap / F5 : retour | Espace : pause"
+    elif level==3:hint+=" • F5 : SUIVI"
     if night_view:hint+=" • ÉCLAIRAGE NOCTURNE (VISUEL)"
     if cinematic_hint.text!=hint:cinematic_hint.text=hint
     if is_instance_valid(sea_material):
@@ -902,17 +954,24 @@ func _process(delta: float) -> void:
     if is_instance_valid(weapon_fx) and weapon_fx.reduced!=reduced_motion:
         weapon_fx.set_view(level,reduced_motion)
         weapon_fx.draw_at(weapon_fx.visual_time if weapon_fx.animate_live else weapon_fx.last_time)
-    if is_instance_valid(weapon_fx):weapon_fx.advance_visual(delta,running)
+    if is_instance_valid(weapon_fx):
+        weapon_fx.sea_clock=ocean_clock
+        weapon_fx.sea_weather=render_weather
+        weapon_fx.sea_center=cinematic_sea.center if is_instance_valid(cinematic_sea) else Vector2.ZERO
+        weapon_fx.advance_visual(delta,running)
+    update_projectile_follow()
     update_model_lods()
     var cues:Dictionary={}
+    var launches:Dictionary={}
     if close_view and not reduced_motion and is_instance_valid(weapon_fx):
         for e in weapon_fx.history:
-            if e.get("stage")=="launch" and e.get("family")=="canon":
+            if e.get("stage")=="launch":
                 var a:float=(weapon_fx.visual_time if weapon_fx.animate_live else float(last_snapshot.get("time",0.)))-float(e.get("time",0.))
-                if a>=0. and a<.55:cues[str(e.get("unit",""))]=a
+                if a>=0. and a<.55 and e.get("family")=="canon":cues[str(e.get("unit",""))]=a
+                if a>=0. and a<.85 and e.get("family") in ["antinavire","mer_air"]:launches[str(e.get("unit",""))]=a
     var center:Vector2=cinematic_sea.center if is_instance_valid(cinematic_sea) else Vector2.ZERO
     for id in models:
-        models[id].advance_visual(delta,reduced_motion,ocean_clock,render_weather,close_view,center,float(cues.get(id,-1.)))
+        models[id].advance_visual(delta,reduced_motion,ocean_clock,render_weather,close_view,center,float(cues.get(id,-1.)),float(launches.get(id,-1.)))
     if is_instance_valid(ship_damage_fx):ship_damage_fx.align_to_models(models)
     for id in unit_markers:
         var marker: Label = unit_markers[id]
@@ -972,6 +1031,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
         get_viewport().set_input_as_handled()
         return
     if event is InputEventKey and event.pressed and not event.echo:
+        if event.keycode==KEY_F5 or (event.keycode==KEY_ESCAPE and not tracking_id.is_empty()):
+            toggle_projectile_follow();get_viewport().set_input_as_handled();return
+        if not tracking_id.is_empty() and event.keycode not in [KEY_SPACE,KEY_F1,KEY_F2,KEY_F3,KEY_F4,KEY_F9,KEY_R,KEY_L]:
+            get_viewport().set_input_as_handled();return
         if event.keycode in [KEY_F9,KEY_R,KEY_L]:
             if event.keycode==KEY_F9:toggle_photo()
             elif event.keycode==KEY_R:toggle_replay()
@@ -1001,6 +1064,9 @@ func _unhandled_input(event: InputEvent) -> void:
         return
     if is_instance_valid(crisis_console) and crisis_console.visible:
         get_viewport().set_input_as_handled()
+        return
+    if not tracking_id.is_empty():
+        if event is InputEventMouse:get_viewport().set_input_as_handled()
         return
     if chart.handle(event): get_viewport().set_input_as_handled()
 

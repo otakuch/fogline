@@ -50,7 +50,7 @@ async function main(){
   const imported=spawnSync(exe,["--headless","--path","godot","--editor","--import","--quit"],{cwd:__dirname,env,encoding:"utf8",timeout:120000});
   fs.writeFileSync(path.join(out,"import.log"),(imported.stdout||"")+(imported.stderr||""));
   if(imported.status!==0)throw Error("Godot import failed. Check GODOT_BIN and 4.8.");
-  const report={version:"0.18.0",platform:os.platform(),osRelease:os.release(),cpu:os.cpus()[0]?.model,logicalCores:os.cpus().length,memoryBytes:os.totalmem(),node:process.version,utc:new Date().toISOString(),quality:process.env.FOGLINE_BENCH_QUALITY||"1",target:"60 FPS QHD; median and p95 <= 16.67 ms, 20 frames/context",runs:[]};
+  const report={version:"0.19.0",platform:os.platform(),osRelease:os.release(),cpu:os.cpus()[0]?.model,logicalCores:os.cpus().length,memoryBytes:os.totalmem(),node:process.version,utc:new Date().toISOString(),quality:process.env.FOGLINE_BENCH_QUALITY||"1",target:"60 FPS QHD; median and p95 <= 16.67 ms, 20 frames/context",runs:[]};
   for(const country of countries){
     try{await start(country);report.runs.push(await run(country));}
     finally{const p=service;if(p&&p.exitCode===null){const done=new Promise(r=>p.once("close",r));p.kill();await done;}service=null;game=null;}

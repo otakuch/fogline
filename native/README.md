@@ -1,4 +1,4 @@
-# FOGLINE Native v0.18.0 · Combat Effects
+# FOGLINE Native v0.19.0 · Cinematic Combat
 
 Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.17.0, interface originale « Veille satellitaire ». Sources natives sur GitHub ; le navigateur reste sur son édition web distincte.
 
@@ -37,7 +37,15 @@ Le modèle de séparation demeure souple ; les formations ne sont pas un modèle
 - Rejeu : mettez en pause puis R ou bouton REJEU. Curseur et lecture des positions et événements publics enregistrés pendant cette session (600 échantillons, cadence ~0,7 s). Pas de trajectoire extrapolée, pas de nouvelle information ni d'ordre. Historique en mémoire, réinitialisé au changement de mission/temps ; non persisté dans les sauvegardes. Échap : fermer.
 - Les modes photo et rejeu ne suspendent pas eux-mêmes la simulation : la pause préalable est exigée, sans toucher aux autres causes de pause. Une reprise ou une crise ferme le mode.
 
-## Combat Effects v0.18.0
+## Cinematic Combat v0.19.0
+
+- F5 suit un projectile propre effectivement publié ; F5 ou Échap rétablit la caméra précédente. Espace reste disponible ; les ordres sont bloqués pendant le suivi. Aucune trajectoire future extrapolée. Les traces d'interceptions instantanées ne sont pas suivables.
+- Panneau de lancement décoratif et recul distinct de tourelle, uniquement sur événement public ; modèles artistiques et non plans techniques. La disparition d'un projectile ne crée jamais d'impact.
+- Débris décoratifs bornés et lueurs sur la mer suivant le champ de vagues, en F4 Équilibré/Ultra. Éco omet ces nouvelles passes ; les animations réduites désactivent les effets transitoires.
+- Audio spatial : panoramique lié au niveau de caméra, distance et priorité des alertes sur les tirs ordinaires. Six voix au maximum.
+- Voir [QA-0190](docs/QA-0190.md) pour le périmètre et les limites.
+
+## Combat Effects v0.18.0 (historique)
 
 - Animation visuelle entre les derniers échantillons publics, plafonnée au dernier temps reçu ; la pause fige les effets. Le jeu ne simule ni nouveaux projectiles ni nouveaux impacts dans le rendu.
 - Missiles et torpilles propres observés : silhouette générique, orientation selon les deux derniers échantillons, traînée, panache de propulsion lumineux pour le missile ; aucune extrapolation. Les interceptions instantanées restent des traces rétrospectives illustratives, pas un vol simulé.
@@ -48,7 +56,7 @@ Le modèle de séparation demeure souple ; les formations ne sont pas un modèle
 
 ## QA et limites
 
-Lisez docs/QA-0180.md pour Combat Effects, docs/QA-0170.md pour Naval Realism, docs/QA-0160.md pour Cinematic Warfare, docs/QA-0151.md pour le lot visuel précédent et docs/QA-015.md pour Fleet Command. Les rapports des versions antérieures sont historiques. Le dépôt contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
+Lisez docs/QA-0190.md pour Cinematic Combat, docs/QA-0180.md pour Combat Effects, docs/QA-0170.md pour Naval Realism, docs/QA-0160.md pour Cinematic Warfare, docs/QA-0151.md pour le lot visuel précédent et docs/QA-015.md pour Fleet Command. Les rapports des versions antérieures sont historiques. Le dépôt contient les sources et le lanceur, pas un exécutable Windows exporté ni un produit Steam validé. Les captures QHD sont issues du vrai client Godot avec rendu logiciel X11 ; les performances sur carte graphique physique, le mixage audible et les playtests humains restent à tester.
 
 ## Visual Pass v0.15.1 (historique)
 

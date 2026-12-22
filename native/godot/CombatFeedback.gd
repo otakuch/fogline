@@ -34,6 +34,9 @@ var own_sub_selected:=false
 var session_running:=false
 const WATER=preload("res://assets/audio/sfx_underwater.wav")
 var voices:Array[AudioStreamPlayer3D]=[]
+var voice_rank:Dictionary={}
+var voice_serial:Dictionary={}
+var serial:=0
 var markers:Array[MeshInstance3D]=[]
 var current:Array[Dictionary]=[]
 var session=""
@@ -50,6 +53,7 @@ func _ready()->void:
         var p:=AudioStreamPlayer3D.new()
         p.attenuation_model=AudioStreamPlayer3D.ATTENUATION_DISABLED
         p.max_polyphony=1
+        p.panning_strength=.85
         add_child(p);voices.append(p)
     radio=AudioStreamPlayer.new();add_child(radio);set_radio_volume(radio_volume)
     underwater=AudioStreamPlayer.new();add_child(underwater)
@@ -83,7 +87,9 @@ func spatial_gain(point:Vector3)->float:
     return linear_to_db(maxf(volume*.45/(1.+distance*.65),.0001))
 func _process(_dt:float)->void:
     for p in voices:
-        if p.playing:p.volume_db=spatial_gain(p.global_position)
+        if p.playing:
+            p.volume_db=spatial_gain(p.global_position)
+            p.panning_strength=[.35,.55,.80,1.][clampi(level,0,3)]
 func update_water()->void:
     if not is_instance_valid(underwater):return
     underwater.volume_db=linear_to_db(maxf(volume*.25,.0001))
@@ -92,6 +98,7 @@ func update_water()->void:
     else:underwater.stop()
 func stop_all()->void:
     for p in voices:p.stop()
+    voice_rank.clear();voice_serial.clear()
     if is_instance_valid(radio):radio.stop()
     if is_instance_valid(underwater):underwater.stop()
 func reset_connection()->void:
@@ -103,12 +110,21 @@ func reset_connection()->void:
 func set_view(v:int,r:bool)->void:
     level=v;reduced=r;draw_at(last_time);update_water()
 func dispatch(sound:String,priority:bool,point:Dictionary)->void:
-    if volume<=0 or not SOUNDS.has(sound):return
+    if volume<=0 or not SOUNDS.has(sound) or not valid_point(point):return
     var voice:AudioStreamPlayer3D=null
     for p in voices:
         if not p.playing:voice=p;break
-    if voice==null and priority:voice=voices[0];voice.stop()
+    var rank:=3 if priority else (2 if sound in ["hit","intercepted"] else 1)
+    if voice==null:
+        # Critical damage cannot be cut off by a routine launch.
+        var victim:AudioStreamPlayer3D=null
+        for p in voices:
+            if int(voice_rank.get(p,0))>=rank:continue
+            if victim==null or int(voice_rank.get(p,0))<int(voice_rank.get(victim,0)) or (voice_rank.get(p)==voice_rank.get(victim) and int(voice_serial.get(p,0))<int(voice_serial.get(victim,0))):victim=p
+        if victim!=null:voice=victim;voice.stop()
     if voice==null:return
+    serial+=1;voice_rank[voice]=rank;voice_serial[voice]=serial
+    voice.panning_strength=[.35,.55,.80,1.][clampi(level,0,3)]
     voice.stream=SOUNDS[sound]
     voice.global_position=Vector3(float(point.x),.5,float(point.y))
     voice.volume_db=spatial_gain(voice.global_position)

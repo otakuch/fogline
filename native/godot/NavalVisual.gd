@@ -28,6 +28,7 @@ const FINISH=preload("res://shaders/ship_finish.gdshader")
 const FINISH_TEX=preload("res://assets/materials/paint_albedo.png")
 var finish_materials:Array[ShaderMaterial]=[]
 var radar:Node3D
+var launcher:Node3D
 var turret:Node3D
 var turret_home:=Vector3.ZERO
 var hull_condition:=0.0
@@ -78,6 +79,15 @@ func setup(kind: String, p: Vector3) -> void:
             radar=instance.find_child("VisualRadar",true,false) as Node3D
             turret=instance.find_child("VisualTurret",true,false) as Node3D
             if is_instance_valid(turret):turret_home=turret.position
+            # Original illustrative panel, only animated on a published missile launch.
+            if kind in ["ddg","fremm"] and is_instance_valid(turret):
+                launcher=Node3D.new()
+                launcher.position=turret_home+Vector3(0.,.010,.084)
+                var panel:=MeshInstance3D.new();var plate:=BoxMesh.new()
+                plate.size=Vector3(.058,.006,.043);panel.mesh=plate
+                panel.position.z=.021
+                var mat:=StandardMaterial3D.new();mat.albedo_color=Color("#52666a");mat.metallic=.55;mat.roughness=.60
+                panel.material_override=mat;launcher.add_child(panel);instance.add_child(launcher)
         if i<2: disable_shadow(instance)
         display.add_child(instance)
         instance.hide()
@@ -157,6 +167,7 @@ func reset_close_pose()->void:
     if is_instance_valid(turret):
         turret.rotation.y=0.
         turret.position=turret_home
+    if is_instance_valid(launcher):launcher.rotation.x=0.
     close_pose=false
 
 func disable_shadow(node:Node)->void:
@@ -207,7 +218,7 @@ func update_wake() -> void:
     wake.visible = not is_air and lod>0 and last_motion>0.0 and not reduced
     wake_material.set_shader_parameter("strength",last_motion if wake.visible else 0.0)
 
-func advance_visual(delta: float, reduce_motion: bool, sea_clock:=0.0, weather:=0.0, close_view:=false, sea_center:=Vector2.ZERO, turret_age:=-1.0) -> void:
+func advance_visual(delta: float, reduce_motion: bool, sea_clock:=0.0, weather:=0.0, close_view:=false, sea_center:=Vector2.ZERO, turret_age:=-1.0, launcher_age:=-1.0) -> void:
     if not initialized: return
     if reduce_motion and not reduced:
         reduced = true
@@ -250,6 +261,12 @@ func advance_visual(delta: float, reduce_motion: bool, sea_clock:=0.0, weather:=
     if is_instance_valid(turret):
         # Recoil is a visual response to a public launch; no target or aim data.
         var recoil:=0.
-        if turret_age>=0. and turret_age<.55:recoil=sin(clampf(turret_age/.55,0.,1.)*PI)*.012
+        if turret_age>=0. and turret_age<.55:recoil=smoothstep(0.,.075,turret_age)*(1.-smoothstep(.075,.55,turret_age))*.017
         turret.position=turret_home+Vector3(0.,0.,recoil)
         turret.rotation.y=0.
+
+    if is_instance_valid(launcher):
+        var opening:=0.
+        if launcher_age>=0. and launcher_age<.85:
+            opening=smoothstep(0.,.09,launcher_age)*(1.-smoothstep(.35,.85,launcher_age))
+        launcher.rotation.x=-opening*1.35

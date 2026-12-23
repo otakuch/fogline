@@ -1,0 +1,3 @@
+ENGINE LOADED object object function
+OUTCOME {"mission":"c4","country":"US","seed":102,"steps":39601,"maxConfidence":0,"samples":[],"decisions":["K1:repli","pnt:investigate","pnt:isolate","pnt:restore","K2:repli","sat:investigate","sat:isolate","sat:restore","K3:osint","K3:stand","K4:forensic","K4:hunt","K5:facts","K6:osint","K6:stand"],"debrief":{"verdict":"Défaite lucide","description":"Mission manquée, mais la confiance a tenu.","score":550,"stars":1,"success":false,"objectivesDone":2,"objectivesTotal":5,"axes":{"classification":58,"decisions":83,"coordination":0,"mission":53},"losses":0,"unitsLost":0}}
+RESULT 1/1

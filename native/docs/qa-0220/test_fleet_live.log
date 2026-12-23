@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DISPLAY headless root=(2560, 1440) GPU=
+FAIL live snapshot
+DEBUG terrain=false snapshot=0 connected=false label=Moteur indisponible • état figé request=0 terrain_req=0

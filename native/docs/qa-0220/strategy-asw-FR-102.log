@@ -1,0 +1,3 @@
+ENGINE LOADED object object function
+OUTCOME {"mission":"asw","country":"FR","seed":102,"steps":34201,"maxConfidence":99.98676004835387,"samples":["FREMM-1","SNA-1"],"decisions":["K2:osint","K3:seekall","K1:seekall","K3:press","K1:press","K5:seekall","K6:seekall","K8:facts"],"debrief":{"verdict":"Défaite lucide","description":"Mission manquée, mais la confiance a tenu.","score":506,"stars":2,"success":false,"objectivesDone":6,"objectivesTotal":8,"axes":{"classification":83,"decisions":53,"coordination":0,"mission":83},"losses":0,"unitsLost":0}}
+RESULT 1/1

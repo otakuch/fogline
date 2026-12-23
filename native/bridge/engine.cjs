@@ -27,7 +27,7 @@ globalThis.__nativeUnitOrders=u=>{
    if(q.id==="buoy"&&!__nativeBusy(u)){const P={pat:"one",mode:bStock(u,"a")>0?"a":"p",dep:ASWP.dep};why=buoyWhy(u,P)||null;ok=!why;}
    return {...q,ok,why:ok?null:why,point:["move","pat","buoy"].includes(q.id)};
  });
- list.push(...__nativeDamageOrders(u),...__spectrumOrders(u));
+ list.push(...__nativeDamageOrders(u),...__spectrumOrders(u),...__silentCommands(u));
  if(pingR(u)>0||UT[u.type].sub){
    const why=__nativeBusy(u)||u.recov||(u.type==='helo'&&(u.dep>S.t||u.recT||u.hold>S.t))?'Unité indisponible':pingR(u)<=0?'Sonar indisponible':(u.pingT||0)>S.t?'Sonar en recharge':null;
    list.push({id:"sonar_ping",label:"Émettre un ping actif (perte de discrétion)",ok:!why,why,point:false});
@@ -47,6 +47,7 @@ globalThis.__nativeRouteCheck=(u,pt,k,preview=null)=>{
  const r=route(u.x,u.y,dest.x,dest.y),end=r?.[r.length-1];
  if(!end||Math.hypot(end.x-dest.x,end.y-dest.y)>4)return "Destination maritime inaccessible";
  let prev=u;for(const p of r){if(!seaAt(p.x,p.y)||!navLos(prev.x,prev.y,p.x,p.y,0,0))return "Trajet maritime non sûr";prev=p;}
+ if(T.sub&&!__silentRouteSafe(u,r))return "Profondeur insuffisante sur le trajet ; réduire la profondeur";
  if(preview){
    const speed=uSpd(u)*SLOW*MORS[morT()]*dmgF(u);
    let dist=0,a=u;
@@ -56,6 +57,7 @@ globalThis.__nativeRouteCheck=(u,pt,k,preview=null)=>{
  return null;
 };
 globalThis.__nativeUnitOrder=(u,k,d)=>{
+ if(String(k).startsWith("asm:"))return __silentOrder(u,k);
  if(String(k).startsWith("ew:"))return __spectrumOrder(u,k);
  if(!__nativeOrderIds.includes(k)&&k!=="sonar_ping"&&!String(k).startsWith("dc:"))return {ok:false,reason:"unsupported"};
  const offered=__nativeUnitOrders(u).find(o=>o.id===k);
@@ -122,17 +124,18 @@ globalThis.__nativeAsw=c=>{
  return {confidence:d.localizationConfidence*100,targetable:asmTgt(c),targetability:d.targetability,region:d.targetingRegion,
   grid:{n:d.n,g:d.g,x0:d.x0,y0:d.y0,region:Array.from(d.region||[]).map(k=>({index:k,mass:d.cells[k]+d.cells[k+d.n*d.n]})),partial:!!d.regionPartial},
   lastObservationAt:Number.isFinite(d.lastObservationAt)?d.lastObservationAt:null,
-  affiliation:d.affiliation,nature:d.nature,bands:d.bands,observationCount:d.observationIds.length,sourceCount:new Set(c.dt.obs.map(o=>o.sensorInstanceId).filter(Boolean)).size,review:dtReview(c).R.map(r=>({criterion:r.k,ok:r.ok,value:r.v}))};
+  affiliation:d.affiliation,nature:d.nature,bands:d.bands,outsideMass:d.outside,observationCount:d.observationIds.length,sourceCount:new Set(c.dt.obs.map(o=>o.sensorInstanceId).filter(Boolean)).size,review:dtReview(c).R.map(r=>({criterion:r.k,ok:r.ok,value:r.v}))};
 };`);
 require("./native-navigation.cjs").install(run);
 require("./native-spectrum.cjs").install(run);
+require("./native-silent-waters.cjs").install(run);
 function start(mission="hc",country="FR",seed=101){
   return invoke(`({mission,country,seed})=>{
     const variant=mission==="rescue";if(variant)mission="hc";
     if(!["hc","asw","c4"].includes(mission)||!natOpts(mission).includes(country)||!Number.isInteger(seed))throw Error("mission/pays/graine invalide");
     LANG="fr";const deck=SC[mission].rec.slice(),pf=nvProf(mission),ships=pf?nvFleet(mission).ships:[],plan=natPlan(mission,country,deck,ships);
     newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:"rt",ideal:true,fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});
-    setHome(false);window.fogWatch=true;window.__noCW=true;globalThis.__nativeSeen=[];__nativeDefenseEvents=[];__nativeDefenseSeq=0;__nativeWeaponEvents=[];__nativeWeaponSeq=0;__nativeOwnProjectiles.clear();__nativeDamageEvents=[];__nativeDamageSeq=0;__nativeSupportEvents=[];__nativeSupportSeq=0;S.units.forEach(__nativeDamageState);__spectrumReset();__nativeRunId++;globalThis.__nativePending=null;globalThis.__nativeDossier=null;startJams();$("over").hidden=true;S.running=true;pzClear();pzHold("native-user");S.sel=S.units.find(u=>UT[u.type].naval&&u.x!==undefined)||S.units.find(u=>u.x!==undefined);if(variant){
+    setHome(false);window.fogWatch=true;window.__noCW=true;globalThis.__nativeSeen=[];__nativeDefenseEvents=[];__nativeDefenseSeq=0;__nativeWeaponEvents=[];__nativeWeaponSeq=0;__nativeOwnProjectiles.clear();__nativeDamageEvents=[];__nativeDamageSeq=0;__nativeSupportEvents=[];__nativeSupportSeq=0;S.units.forEach(__nativeDamageState);__spectrumReset();__silentReset();__nativeRunId++;globalThis.__nativePending=null;globalThis.__nativeDossier=null;startJams();$("over").hidden=true;S.running=true;pzClear();pzHold("native-user");S.sel=S.units.find(u=>UT[u.type].naval&&u.x!==undefined)||S.units.find(u=>u.x!==undefined);if(variant){
       const u=S.units.find(q=>q.nativeDamage?.defense===100), rescueShip=S.units.filter(q=>q.nativeDamage&&q!==u).at(-1);
       if(!u||!rescueShip)throw Error("Rescue fleet unavailable");
       u.hp=75;Object.assign(u.nativeDamage,{propulsion:40,sensors:70,fire:24,flood:30});
@@ -149,6 +152,7 @@ function snapshot(){
   return invoke(`()=> {
     if(!S||HOME)return {schema:1,active:false};
     const out={schema:1,active:!S.over,over:!!S.over,mission:S.sc.id,title:L10(S.sc.title),country:S.nat,seed:S.seed,theatre:thId,time:S.t,tension:S.tension,paused:!S.running||pzHeld(),pauseCauses:Array.from(PZ.keys()),units:[],tracks:[],objectives:S.objs.map(o=>({name:objLabel(o),essential:!!o.ess,state:o.st,progress:Number.isFinite(o.p)?o.p:null})),crises:[],pendingCrisis:__nativePending,dossierCrisis:__nativeDossier,defenseEvents:__nativeDefenseEvents.slice(-12),defense:[],runId:__nativeRunId,weaponEvents:__nativeWeaponEvents.slice(-32),damageEvents:__nativeDamageEvents.slice(-24),supportEvents:__nativeSupportEvents.slice(-24),projectiles:[]};
+    out.silentWaters={events:S.nativeSilent.events.slice(-8)};
     out.spectrum={services:__spectrumServices(),link:Math.round(__spectrumLink()*100),events:S.nativeSpectrum.events.slice(-10),interference:__spectrumJam()};
     if(S.hc){const H=S.hc;out.convoy={state:H.state,roughWeather:!!(H.wxU>S.t),weatherRemaining:H.wxU>S.t?Math.ceil(H.wxU-S.t):0,holdReason:H.why?t(H.why):null,total:H.manifest.length,arrived:H.ships.filter(s=>s.st==="arrived").length,sheltered:H.ships.filter(s=>s.st==="sheltered").length,lost:H.lostIds.length,afloat:hcAfloat().length,thresholdTriggered:!!H.thr,escorts:navals().filter(u=>u.escort).length,wait:!!H.wait,hold:!!H.hold,ships:H.ships.map(s=>({id:s.id,name:s.name,state:s.st,health:Math.round(s.hp),disabled:s.st==="underway"&&s.dis>S.t})),rescued:H.resc,peopleLost:H.paxLost};if(!S.over&&!H.done&&hcAfloat().length){const lead=hcAfloat()[0];out.convoy.route=[{x:lead.x,y:lead.y},...lead.path.map(p=>({x:p.x,y:p.y}))];out.convoy.commands=[{id:H.hold?"resume":"hold",label:t(H.hold?"hc.k.resume":"hc.k.hold"),ok:true},{id:H.dest==="B"?"divert":"toB",label:t(H.dest==="B"?"hc.k.divert":"hc.k.toB",{a:hcPl(H.B)}),ok:H.dest!=="B"||!!(S.sc.hc.alt||[]).length},{id:"wait",label:t(H.wait?"hc.k.wait1":"hc.k.wait0"),ok:true},{id:"esc",label:t("hc.k.esc"),ok:navals().some(u=>!u.escort)}];}}
     if(S.nativeRescue){
@@ -188,7 +192,7 @@ function snapshot(){
         o.sensorRadius=FE.ranges(i.o).find(r=>r.k==="sen")?.r??0;
         o.sonar=FE.ranges(i.o).filter(r=>["son","act"].includes(r.k)).map(r=>({kind:r.k,radius:r.r}));
         o.defense={stock:Number.isFinite(i.o.def)?Math.max(0,i.o.def):0,capable:!!UT[i.o.type].def||Number(i.o.def)>0,active:i.o.active!==false,escort:!!i.o.escort,range:FE.ranges(i.o).find(r=>r.k==="icp")?.r??0};
-        o.ew=__spectrumPublic(i.o);
+        o.ew=__spectrumPublic(i.o);o.acoustic=__silentPublic(i.o);
         o.buoys={active:bStock(i.o,"a"),passive:bStock(i.o,"p")};
         const U=i.o,T=UT[U.type];o.underwater=!!T.sub;
         o.surface=!!(T.naval&&!T.fixed&&!T.sub&&!T.air);
@@ -196,7 +200,7 @@ function snapshot(){
         if(U.nativeRoutePlan){const p=U.nativeRoutePlan;o.navigation={points:p.points,index:p.index,remaining:p.paths.slice(p.index+1)};}
         if(U.nativeEscort&&U.escort)o.formation={...U.nativeEscort};
         if(U.nativeNavNotice)o.navNotice=U.nativeNavNotice;
-        if(o.surface&&U.path?.length&&!U.chase&&!U.seek&&!U.follow&&!U.task&&!U.assist&&!U.react&&!U.escort){
+        if((o.surface||o.underwater)&&U.path?.length&&!U.chase&&!U.seek&&!U.follow&&!U.task&&!U.assist&&!U.react&&!U.escort){
           o.route=U.path.map(p=>({x:p.x,y:p.y}));
         }
         const ds=__nativeDamageState(U);if(ds)o.damage={hull:Math.max(0,Math.round(U.hp)),propulsion:ds.propulsion,sensors:ds.sensors,defense:ds.defense,fire:Math.round(ds.fire),flood:Math.round(ds.flood),team:ds.team?{...ds.team}:null,kits:ds.kits};
@@ -228,7 +232,7 @@ function advance(steps){
   if(!Number.isInteger(steps)||steps<0||steps>600)throw Error("invalid steps");
   return invoke(`({steps})=>{let done=0;for(let i=0;i<steps;i++){
     if(S.over||!S.running||pzHeld())break;
-    step(STEP);if(!S.over){__nativeDamageTick(STEP);__navTick();__spectrumTick(STEP);}
+    step(STEP);if(!S.over){__nativeDamageTick(STEP);__navTick();__spectrumTick(STEP);__silentTick();}
     if(S.nativeRescue){const m=S.nativeRescue;if(hcAfloat().length&&navals().some(u=>u.escort&&!u.assist&&dist(u,S.convoy)<90))m.escortSeconds+=STEP;m.intercepted||=__nativeWeaponEvents.some(e=>e.stage==="resolve"&&e.result==="intercepted");}
     done++;__nativeCrisisSync();
   }return {done,time:S.t,over:S.over}}`,{steps});

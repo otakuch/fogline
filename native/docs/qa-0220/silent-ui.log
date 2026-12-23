@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS QHD viewport dimensions
+PASS acoustic view visible for own submarine
+PASS real acoustic measurement and own depth
+PASS no hidden submarine data in diagram
+PASS minimum diagram size
+PASS diagram fits QHD horizontally
+PASS survey action in unit selector
+PASS unmeasured profile has no invented layer
+PASS diagram hidden for unrelated aircraft
+DISPLAY headless viewport (2560, 1440)
+RESULT 9/9

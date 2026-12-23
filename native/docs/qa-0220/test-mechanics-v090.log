@@ -1,0 +1,51 @@
+ENGINE LOADED object object function
+PASS FR valid maritime destination
+PASS FR rejects land via move
+PASS FR rejects exact boundary via move
+PASS FR rejects land via unit_order
+PASS FR rejects exact boundary via unit_order
+PASS FR normal movement accepted
+PASS FR cancellation advertised
+PASS FR cancellation accepted
+PASS FR repeated cancellation refused
+PASS FR actual path cleared
+PASS FR returning unit move disabled (fixture)
+PASS FR returning unit move refused (fixture)
+PASS FR orders preserve user pause
+PASS FR patrol accepted
+PASS FR patrol cancelled
+PASS FR actual patrol cleared
+PASS FR assign escort
+PASS FR select actual escort
+PASS FR escort cancelled
+PASS FR convoy escort count updated
+PASS FR resource DTO finite or null
+PASS US valid maritime destination
+PASS US rejects land via move
+PASS US rejects exact boundary via move
+PASS US rejects land via unit_order
+PASS US rejects exact boundary via unit_order
+PASS US normal movement accepted
+PASS US cancellation advertised
+PASS US cancellation accepted
+PASS US repeated cancellation refused
+PASS US actual path cleared
+PASS US returning unit move disabled (fixture)
+PASS US returning unit move refused (fixture)
+PASS US orders preserve user pause
+PASS US patrol accepted
+PASS US patrol cancelled
+PASS US actual patrol cleared
+PASS US assign escort
+PASS US select actual escort
+PASS US escort cancelled
+PASS US convoy escort count updated
+PASS US resource DTO finite or null
+PASS future weather not disclosed
+PASS active weather and breakdown displayed (fixture)
+PASS expired states cleared (fixture)
+PASS damage is not loss (fixture)
+PASS two of six losses below threshold (fixture)
+PASS three of six losses trigger threshold (fixture)
+PASS one threshold event after repeated check (fixture)
+RESULT 49/49

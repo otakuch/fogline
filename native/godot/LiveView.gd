@@ -21,6 +21,7 @@ var shutting_down:=false
 var models: Dictionary = {}
 var unit_markers: Dictionary = {}
 var selector: OptionButton
+var acoustic_profile:Control
 var spectrum_label:Label
 var spectrum_selector:OptionButton
 var spectrum_command:Button
@@ -515,6 +516,9 @@ func _ready() -> void:
     stock_label = label("",CYAN,18)
     stock_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     tools.add_child(stock_label)
+    acoustic_profile=preload("res://AcousticProfile.gd").new()
+    tools.add_child(acoustic_profile)
+    acoustic_profile.hide()
     tools.add_child(label("SPECTRE / CYBER",MINT,20))
     spectrum_label=label("",GREY,17)
     spectrum_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -874,6 +878,7 @@ func ingest(data: Dictionary) -> void:
         update_unit_orders({},false)
     update_defense(data)
     update_spectrum(data)
+    acoustic_profile.set_profile(focus.get("acoustic"))
     update_detail()
     refresh_fleet()
     refresh_inspector()
@@ -1279,7 +1284,7 @@ func update_detail() -> void:
     if age!=null:detail_info.text+="\nDernier indice : %d s"%maxi(0,int(float(last_snapshot.get("time",0))-float(age)))
     if track.has("observationCount"):detail_info.text+=" • %d mesures / %d sources"%[int(track.observationCount),int(track.get("sourceCount",0))]
     var bands:Array=track.get("bands",[])
-    if bands.size()==2:detail_info.text+="\nMasse estimée : haut %.0f %% / bas %.0f %%"%[float(bands[0])*100,float(bands[1])*100]
+    if bands.size()==2:detail_info.text+="\nMasse estimée : haut %.0f %% / bas %.0f %% / hors zone %.0f %%"%[float(bands[0])*100,float(bands[1])*100,float(track.get("outsideMass",0))*100]
     warning_label.text = "Localisation ≠ autorisation. Ouvrir le dossier pour les ordres validés."
     var grid: Dictionary = track.grid
     if grid.get("partial",false): detail_info.text += "\nRégion partielle (masse hors fenêtre)."
@@ -1530,7 +1535,7 @@ func open_inspector() -> void:
         inspect_pivot.remove_child(c)
         c.queue_free()
     var source:Node3D=model.levels[2]
-    var copy:Node3D=source.duplicate()
+    var copy:Node3D=source.duplicate(0)
     copy.show()
     inspect_pivot.add_child(copy)
     build_inspection_grid(float(model.length_on_map))

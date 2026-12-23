@@ -1,0 +1,36 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS no historical engagement on initial baseline
+PASS actual public engine interception available
+PASS F6 opens read-only combat camera
+PASS F6 frames recorded public event
+PASS QHD combat and quality controls fit screen
+PASS combat camera blocks tactical orders
+PASS combat camera blocks pending targeting
+PASS air interception does not invent surface splash
+PASS Escape restores prior camera
+PASS F1–F4 exit combat camera
+PASS initial incandescent flash precedes expanding lobes
+PASS confirmed surface hit creates bounded column and ring
+PASS expanding fireball with fragments and sea spray
+PASS late smoke remains after flash and expansion
+PASS transient effects expire
+PASS failed defense never invents impact or F6 target
+PASS F6 refuses absent public event
+PASS close-defense public cannon cue creates pulse and recoil
+PASS motion reduction resets defense pulse
+PASS minor recorded hull damage and active fire
+PASS severe progressive damage based on own status
+PASS persistent fire smoke bounded
+PASS paused fire animation frozen
+PASS extinguished fire stops, reported damage remains
+PASS no damage inference on non-owned model
+PASS torpedo cue uses water, not airborne fireball
+PASS reduced animation hides transient immersion effects
+PASS F6 accepts fresh published resolution
+PASS paused combat framing does not pan
+PASS F6 exits when public event expires
+PASS F6 can be opened on a later engagement
+PASS session change clears combat camera and history
+PASS presentation leaves latest public snapshot unchanged
+RESULT 33/33

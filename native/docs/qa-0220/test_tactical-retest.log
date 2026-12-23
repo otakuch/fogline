@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS ASW HTTP and terrain
+PASS real ASW mission
+PASS initial crisis
+PASS crisis acknowledged
+PASS aircraft selected via HTTP
+PASS real active inventory shown
+PASS buoy available in tactical menu
+PASS point order armed
+PASS buoy action transmitted
+PASS public localization rendered
+PASS separate affiliation rendered
+PASS real engine datum cells rendered at F1
+PASS F4 suppresses tactical overlay
+PASS F2 restores tactical overlay
+PASS real active buoy stock decreases
+PASS real public datum received
+RESULT 16/16

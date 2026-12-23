@@ -1,0 +1,148 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DISPLAY headless root=(2560, 1440) GPU=
+PASS live snapshot
+PASS QHD logical viewport
+PASS 12 original cursor textures
+PASS cursor select
+PASS cursor ship
+PASS cursor route
+PASS cursor blocked
+PASS cursor orbit
+PASS cursor pan
+PASS cursor inspect
+PASS cursor box
+PASS cursor waypoint
+PASS cursor escort
+PASS cursor rescue
+PASS cursor target
+PASS initial crisis
+PASS crisis prevents orbital input
+PASS initial dossiers acknowledged
+PASS rectangle gesture
+PASS rectangle selects owned surface units
+PASS Ctrl+2 stores selection
+PASS single selection clears group
+PASS 2 recalls group
+PASS selection issues no navigation
+PASS C follows group centre
+PASS 360 degree orbit returns to same pose
+PASS orbit never opens menu
+PASS north up
+PASS fractional wheel zoom
+PASS cursor anchored zoom
+PASS zoom preserves group
+PASS camera F1 preserves group
+PASS sensor disc F1
+PASS camera F2 preserves group
+PASS sensor disc F2
+PASS camera F3 preserves group
+PASS sensor disc F3
+PASS camera F4 preserves group
+PASS sensor disc F4
+PASS animated preset transition
+PASS transition settles
+PASS multi-waypoint preview
+PASS route confirmed all navs
+PASS planning preserves pause
+PASS live route progresses
+PASS live route completes
+PASS pause after route
+PASS convoy advances beyond port for formation test
+PASS menu pause ligne de front
+PASS menu within QHD
+PASS preview button ligne de front
+PASS preview response
+PREVIEW ligne de front ok
+PASS formation preview reached
+PASS ligne de front plan valid
+PASS all planned stations visible
+PASS preview not committed
+PASS confirm formation
+PASS all ships assigned line
+PASS independent pause maintained
+PASS menu pause échelon
+PASS menu within QHD
+PASS preview button échelon
+PASS preview response
+PREVIEW échelon ok
+PASS formation preview reached
+PASS échelon plan valid
+PASS all planned stations visible
+PASS preview not committed
+PASS confirm formation
+PASS all ships assigned echelon
+PASS independent pause maintained
+PASS menu pause personnalisée
+PASS menu within QHD
+PASS preview button personnalisée
+PASS preview response
+PREVIEW personnalisée ok
+PASS formation preview reached
+PASS custom controls per vessel
+PASS custom offsets recalculate
+PASS personnalisée plan valid
+PASS all planned stations visible
+PASS preview not committed
+PASS confirm formation
+PASS all ships assigned custom
+PASS independent pause maintained
+PASS resume formation
+PASS formation moves
+PASS pause
+PASS fleet summary
+PASS fleet individual statuses
+ERROR: Node not found: "@MeshInstance3D@391" (relative to "VisualTurret").
+   at: get_node (scene/main/node.cpp:1993)
+   GDScript backtrace (most recent call first):
+       [0] open_inspector (res://LiveView.gd:1538)
+       [1] run (res://tests/test_fleet_live.gd:238)
+       [2] until (res://tests/test_fleet_live.gd:17)
+ERROR: Child node disappeared while duplicating.
+   at: _duplicate_scripts (scene/main/node.cpp:3101)
+   GDScript backtrace (most recent call first):
+       [0] open_inspector (res://LiveView.gd:1538)
+       [1] run (res://tests/test_fleet_live.gd:238)
+       [2] until (res://tests/test_fleet_live.gd:17)
+ERROR: Node not found: "@Node3D@393" (relative to "fremm_2").
+   at: get_node (scene/main/node.cpp:1993)
+   GDScript backtrace (most recent call first):
+       [0] open_inspector (res://LiveView.gd:1538)
+       [1] run (res://tests/test_fleet_live.gd:238)
+       [2] until (res://tests/test_fleet_live.gd:17)
+ERROR: Child node disappeared while duplicating.
+   at: _duplicate_scripts (scene/main/node.cpp:3101)
+   GDScript backtrace (most recent call first):
+       [0] open_inspector (res://LiveView.gd:1538)
+       [1] run (res://tests/test_fleet_live.gd:238)
+       [2] until (res://tests/test_fleet_live.gd:17)
+ERROR: Node not found: "@MeshInstance3D@391" (relative to "VisualTurret").
+   at: get_node (scene/main/node.cpp:1993)
+   GDScript backtrace (most recent call first):
+       [0] open_inspector (res://LiveView.gd:1538)
+       [1] run (res://tests/test_fleet_live.gd:238)
+       [2] until (res://tests/test_fleet_live.gd:17)
+ERROR: Child node disappeared while duplicating.
+   at: _duplicate_properties (scene/main/node.cpp:3165)
+   GDScript backtrace (most recent call first):
+       [0] open_inspector (res://LiveView.gd:1538)
+       [1] run (res://tests/test_fleet_live.gd:238)
+       [2] until (res://tests/test_fleet_live.gd:17)
+ERROR: Node not found: "@Node3D@393" (relative to "fremm_2").
+   at: get_node (scene/main/node.cpp:1993)
+   GDScript backtrace (most recent call first):
+       [0] open_inspector (res://LiveView.gd:1538)
+       [1] run (res://tests/test_fleet_live.gd:238)
+       [2] until (res://tests/test_fleet_live.gd:17)
+ERROR: Child node disappeared while duplicating.
+   at: _duplicate_properties (scene/main/node.cpp:3165)
+   GDScript backtrace (most recent call first):
+       [0] open_inspector (res://LiveView.gd:1538)
+       [1] run (res://tests/test_fleet_live.gd:238)
+       [2] until (res://tests/test_fleet_live.gd:17)
+PASS inspection opens on owned asset
+PASS inspection uses runtime model
+PASS inspection uses public stats
+PASS escape closes inspection
+PASS inspection does not release pause
+RESULT 93/93

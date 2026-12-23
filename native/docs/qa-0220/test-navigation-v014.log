@@ -1,0 +1,74 @@
+ENGINE LOADED object object function
+PASS initial modal blocks
+PASS all paths previewed
+PASS preview no visible side effect
+PASS duplicate refused
+PASS neutral refused
+PASS air unit refused
+PASS stale session refused
+PASS invalid later waypoint rejected
+PASS land in later segment rejected
+PASS limit eight
+PASS zero-length refused
+PASS failed group orders atomic
+PASS group route accepted
+PASS starts paused
+PASS no teleport
+PASS pause freezes routes
+FR visited [["FREMM-DA-1",[0,1,2]],["FS-1",[0,1,2]],["FS-2",[0,1,2]]] min sampled separation 20.8625633086014
+PASS all three legs in order
+PASS all final destinations reached
+PASS sampled separation and sea validity
+PASS screen assigned
+PASS screen slots and escort flags
+PASS screen distinct slots
+PASS column assigned
+PASS column slots and escort flags
+PASS column distinct slots
+PASS ring assigned
+PASS ring slots and escort flags
+PASS ring distinct slots
+PASS invalid shape rejected
+PASS single vessel no group formation
+PASS group cancel
+PASS reassign
+PASS individual override
+PASS override only one
+PASS new session reset
+PASS initial modal blocks
+PASS all paths previewed
+PASS preview no visible side effect
+PASS duplicate refused
+PASS neutral refused
+PASS air unit refused
+PASS stale session refused
+PASS invalid later waypoint rejected
+PASS land in later segment rejected
+PASS limit eight
+PASS zero-length refused
+PASS failed group orders atomic
+PASS group route accepted
+PASS starts paused
+PASS no teleport
+PASS pause freezes routes
+US visited [["DDG-1",[0,1,2]],["LCS-1",[0,1,2]],["LCS-2",[0,1,2]]] min sampled separation 20.8625633086014
+PASS all three legs in order
+PASS all final destinations reached
+PASS sampled separation and sea validity
+PASS screen assigned
+PASS screen slots and escort flags
+PASS screen distinct slots
+PASS column assigned
+PASS column slots and escort flags
+PASS column distinct slots
+PASS ring assigned
+PASS ring slots and escort flags
+PASS ring distinct slots
+PASS invalid shape rejected
+PASS single vessel no group formation
+PASS group cancel
+PASS reassign
+PASS individual override
+PASS override only one
+PASS new session reset
+RESULT 70/70

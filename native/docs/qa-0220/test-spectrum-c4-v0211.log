@@ -1,0 +1,14 @@
+ENGINE LOADED object object function
+PASS FR real initial service incident
+PASS FR live investigation order
+PASS FR paused simulation holds job
+PASS FR natural debrief
+PASS FR actual tick completed investigation
+OUTCOME {"country":"FR","actions":3,"events":["Investiguer : sat","Anomalie vérifiée ; attribution inconnue : sat","Liaison de secours : sat","Secours actif : sat","Confiner : sat","Service confiné : sat","Restaurer : sat","Service restauré : sat"],"score":550,"success":false}
+PASS US real initial service incident
+PASS US live investigation order
+PASS US paused simulation holds job
+PASS US natural debrief
+PASS US actual tick completed investigation
+OUTCOME {"country":"US","actions":3,"events":["Investiguer : sat","Anomalie vérifiée ; attribution inconnue : sat","Liaison de secours : sat","Secours actif : sat","Confiner : sat","Service confiné : sat","Restaurer : sat","Service restauré : sat"],"score":550,"success":false}
+RESULT 10/10

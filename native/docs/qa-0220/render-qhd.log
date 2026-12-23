@@ -1,0 +1,14 @@
+Screen 0: minimum 64 x 64, current 1920 x 1440, maximum 32767 x 32767
+DUMMY0 connected primary 2560x1440+0+0 0mm x 0mm
+   1920x1440     75.00    60.00  
+   1856x1392     75.00    60.01  
+   1792x1344     75.00    60.01  
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+RENDER X11 llvmpipe (LLVM 19.1.7, 256 bits) (2560, 1440)
+PROFILE RECT [P: (42.0, 873.0), S: (414.0, 190.0)]
+FRAME SAMPLE software ms median=186.333 p95=261.18 n=12
+RESULT 1/1

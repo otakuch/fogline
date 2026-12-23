@@ -1,6 +1,6 @@
 config_version=5
 [application]
-config/name="FOGLINE Native | Spectrum Command 0.21.1 QA"
+config/name="FOGLINE Native | Silent Waters 0.22.0 QA"
 run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.8","GL Compatibility")
 [display]

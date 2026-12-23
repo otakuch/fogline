@@ -1,4 +1,4 @@
-# FOGLINE Native v0.21.1 · Spectrum Command (candidat QA)
+# FOGLINE Native v0.22.0 · Silent Waters (candidat QA)
 
 Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.17.0, interface originale « Veille satellitaire ». Sources natives sur GitHub ; le navigateur reste sur son édition web distincte.
 
@@ -37,7 +37,15 @@ Le modèle de séparation demeure souple ; les formations ne sont pas un modèle
 - Rejeu : mettez en pause puis R ou bouton REJEU. Curseur et lecture des positions et événements publics enregistrés pendant cette session (600 échantillons, cadence ~0,7 s). Pas de trajectoire extrapolée, pas de nouvelle information ni d'ordre. Historique en mémoire, réinitialisé au changement de mission/temps ; non persisté dans les sauvegardes. Échap : fermer.
 - Les modes photo et rejeu ne suspendent pas eux-mêmes la simulation : la pause préalable est exigée, sans toucher aux autres causes de pause. Une reprise ou une crise ferme le mode.
 
-## Spectrum Command v0.21.1 (candidat QA)
+## Silent Waters v0.22.0 (candidat QA)
+
+- Profil thermique local variable, relevé acoustique temporel et périssable, profondeur propre et consigne.
+- Contrôle bathymétrique sur le trajet et à chaque pas ; refus explicites.
+- Recherche ASM coordonnée par dossier, rôle public de l’unité, lancement d’un appareil compatible et annulation de recherche/relevé.
+- Masse estimée hors région, sans révéler la vérité cachée.
+- [Rapport QA-0220](docs/QA-0220.md).
+
+## Spectrum Command v0.21.1 (historique)
 
 - Ordres EW des unités compatibles : posture passive/active, caractérisation, protection locale, défense automatique. Contre-mesures abstraites réciproques, réserves et récupération ; la défense physique existante reste distincte. Un échec laisse la résolution d'origine agir. Une déviation n'est jamais un impact.
 - Cyber : états réels des services satellite, position/temps et commandement, investigation, secours, confinement et restauration. Ordres asynchrones, équipe disponible et préconditions. Les effets temporaires sur contacts de surface réutilisent les effets abstraits existants, avec hostilité publique, mandat et confirmation.

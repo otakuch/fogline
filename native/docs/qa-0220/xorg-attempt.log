@@ -1,0 +1,67 @@
+Screen 0: minimum 64 x 64, current 1920 x 1440, maximum 32767 x 32767
+DUMMY0 connected primary 1920x1440+0+0 0mm x 0mm
+   1920x1440     75.00*   60.00  
+   1856x1392     75.00    60.01  
+   1792x1344     75.00    60.01  
+   2048x1152     59.90  
+   1920x1200     59.88  
+   1920x1080     59.96  
+   1600x1200     85.00    75.00    70.00    65.00    60.00  
+   1680x1050     59.95  
+   1400x1050     74.76    59.98  
+   1600x900      59.95  
+   1280x1024     85.02    75.02    60.02  
+   1400x900      59.96  
+   1280x960      85.00    60.00  
+   1368x768      59.88  
+   1280x800      59.81  
+   1152x864      75.00  
+   1280x720      59.86  
+   1024x768      85.00    75.03    70.07    60.00  
+   1024x576      59.90  
+   832x624       74.55  
+   960x540       59.63  
+   800x600       85.14    72.19    75.00    60.32    56.25  
+   864x486       59.92  
+   640x480       85.01    75.00    72.81    59.94  
+   720x405       59.51  
+   720x400       85.04  
+   640x400       85.08  
+   640x360       59.84    59.32  
+   640x350       85.08  
+DUMMY1 disconnected
+DUMMY2 disconnected
+DUMMY3 disconnected
+DUMMY4 disconnected
+DUMMY5 disconnected
+DUMMY6 disconnected
+DUMMY7 disconnected
+DUMMY8 disconnected
+DUMMY9 disconnected
+DUMMY10 disconnected
+DUMMY11 disconnected
+DUMMY12 disconnected
+DUMMY13 disconnected
+DUMMY14 disconnected
+DUMMY15 disconnected
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+socket(): Operation not permitted
+socket(): Operation not permitted
+socket(): Operation not permitted
+socket(): Operation not permitted
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_driver.cpp:244)
+

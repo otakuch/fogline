@@ -1,0 +1,30 @@
+ENGINE LOADED object object function
+PASS FR actual combined force
+PASS FR no initial hidden datum
+PASS FR airplane cannot stop for survey
+PASS FR submarine survey order
+PASS FR duplicate survey rejected
+PASS FR independent pause preserves time
+PASS FR survey completed in native clock
+PASS FR native clock progressed
+OUTCOME {"country":"FR","steps":34201,"roles":true,"contacts":48,"distinct":9,"time":570.0166666664769,"over":true,"debrief":{"verdict":"Défaite lucide","description":"Mission manquée, mais la confiance a tenu.","score":374,"stars":2,"success":false,"objectivesDone":5,"objectivesTotal":7,"axes":{"classification":74,"decisions":41,"coordination":0,"mission":80},"losses":0,"unitsLost":0}}
+PASS US actual combined force
+PASS US no initial hidden datum
+PASS US airplane cannot stop for survey
+PASS US submarine survey order
+PASS US duplicate survey rejected
+PASS US independent pause preserves time
+PASS US survey completed in native clock
+PASS US native clock progressed
+OUTCOME {"country":"US","steps":34201,"roles":true,"contacts":48,"distinct":9,"time":570.0166666664769,"over":true,"debrief":{"verdict":"Défaite lucide","description":"Mission manquée, mais la confiance a tenu.","score":374,"stars":2,"success":false,"objectivesDone":5,"objectivesTotal":7,"axes":{"classification":74,"decisions":41,"coordination":0,"mission":80},"losses":0,"unitsLost":0}}
+PASS new session clears survey
+PASS cancel pending survey
+PASS local layer valid
+PASS same theatre has variable layer
+PASS depth order uses local layer
+PASS unsafe segment refused
+PASS depth limit checks full route
+PASS stale local survey removed
+PASS survey invalid beyond sampled sector
+PASS private crisis ID not leaked
+RESULT 26/26

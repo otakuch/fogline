@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS QHD viewport dimensions
+PASS own real EW state presented
+PASS real service DTO shown
+PASS spectrum summary fits QHD horizontally
+PASS EW unit command present
+PASS degraded service exposes controls
+PASS refused cyber reason available
+PASS allowed cyber action enabled
+PASS cyber controls fit QHD horizontally
+PASS closed mission refuses new cyber orders
+PASS public diversion receipt
+DISPLAY headless viewport (2560, 1440)
+RESULT 11/11

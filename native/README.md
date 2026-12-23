@@ -1,4 +1,4 @@
-# FOGLINE Native v0.20.0 · Combat Immersion
+# FOGLINE Native v0.21.1 · Spectrum Command (candidat QA)
 
 Build de développement de l’opération PHARE. Simulation native locale (moteur Alpha 2 et client Godot), base v0.17.0, interface originale « Veille satellitaire ». Sources natives sur GitHub ; le navigateur reste sur son édition web distincte.
 
@@ -37,7 +37,14 @@ Le modèle de séparation demeure souple ; les formations ne sont pas un modèle
 - Rejeu : mettez en pause puis R ou bouton REJEU. Curseur et lecture des positions et événements publics enregistrés pendant cette session (600 échantillons, cadence ~0,7 s). Pas de trajectoire extrapolée, pas de nouvelle information ni d'ordre. Historique en mémoire, réinitialisé au changement de mission/temps ; non persisté dans les sauvegardes. Échap : fermer.
 - Les modes photo et rejeu ne suspendent pas eux-mêmes la simulation : la pause préalable est exigée, sans toucher aux autres causes de pause. Une reprise ou une crise ferme le mode.
 
-## Combat Immersion v0.20.0
+## Spectrum Command v0.21.1 (candidat QA)
+
+- Ordres EW des unités compatibles : posture passive/active, caractérisation, protection locale, défense automatique. Contre-mesures abstraites réciproques, réserves et récupération ; la défense physique existante reste distincte. Un échec laisse la résolution d'origine agir. Une déviation n'est jamais un impact.
+- Cyber : états réels des services satellite, position/temps et commandement, investigation, secours, confinement et restauration. Ordres asynchrones, équipe disponible et préconditions. Les effets temporaires sur contacts de surface réutilisent les effets abstraits existants, avec hostilité publique, mandat et confirmation.
+- ASM : estimation d'origine conservée ; liaison perturbée réduit le poids des mesures. Fraîcheur, sources distinctes et masses estimées des deux couches affichées, sans vérité cachée. Le seuil 90 %, l'identification et l'autorisation restent distincts.
+- Résultats et limites : [QA-0211](docs/QA-0211.md). Candidat de validation : widget/contrats Godot en viewport QHD headless, pas de capture graphique QHD ni de certification Steam. Les autres versions restent historiques.
+
+## Combat Immersion v0.20.0 (historique)
 
 - **F6 / Combat** cadre le dernier tir ou impact/interception public récent. Pas d'ordre tactique dans cette vue. F6/Échap restitue la caméra ; F1–F4 changent de vue, Espace conserve la pause. La caméra ne révèle aucune position cachée et ne transforme pas un événement instantané en projectile.
 - Flash, expansion incandescente, débris et fumée résiduelle en phases distinctes. Les gerbes d'eau et anneaux suivent la mer visuelle lors des impacts de surface explicitement publiés. Aucun impact déduit d'un projectile disparu.

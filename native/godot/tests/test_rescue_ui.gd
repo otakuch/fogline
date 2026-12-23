@@ -22,7 +22,7 @@ func run()->void:
     check(scene.objective_label.text.contains("✓ Réparation temporaire propulsion"),"temporary repair displayed")
     scene.ingest(d.debrief)
     check(scene.crisis_console.visible and scene.crisis_console.desc_label.text.contains("objectifs essentiels validés"),"separate PHARE result")
-    check(scene.crisis_console.desc_label.text.contains("765"),"real score retained")
+    check(scene.crisis_console.desc_label.text.contains(str(d.debrief.debrief.score)),"real score retained")
     check(scene.pause_button.disabled,"no order after end")
     scene.queue_free();await process_frame
     print("RESULT %d/%d"%[total-failed,total]);quit(1 if failed else 0)

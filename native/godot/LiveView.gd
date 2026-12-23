@@ -21,6 +21,15 @@ var shutting_down:=false
 var models: Dictionary = {}
 var unit_markers: Dictionary = {}
 var selector: OptionButton
+var spectrum_label:Label
+var spectrum_selector:OptionButton
+var spectrum_command:Button
+var spectrum_key:=""
+var contact_spectrum:OptionButton
+var contact_spectrum_button:Button
+var contact_confirm:ConfirmationDialog
+var contact_payload:Dictionary={}
+var contact_key:=""
 var move_button: Button
 var connection_label: Label
 var objective_label: Label
@@ -506,6 +515,18 @@ func _ready() -> void:
     stock_label = label("",CYAN,18)
     stock_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     tools.add_child(stock_label)
+    tools.add_child(label("SPECTRE / CYBER",MINT,20))
+    spectrum_label=label("",GREY,17)
+    spectrum_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+    tools.add_child(spectrum_label)
+    spectrum_selector=OptionButton.new()
+    spectrum_selector.fit_to_longest_item=false
+    spectrum_selector.custom_minimum_size.x=240
+    spectrum_selector.item_selected.connect(func(_i:int):refresh_spectrum_command())
+    tools.add_child(spectrum_selector)
+    spectrum_command=button("ORDRE CYBER",execute_spectrum_command)
+    spectrum_command.disabled=true
+    tools.add_child(spectrum_command)
     var mix:=HBoxContainer.new()
     mix.add_theme_constant_override("separation",6)
     mix.add_child(label("MER",GREY,16))
@@ -536,6 +557,19 @@ func _ready() -> void:
     radio_slider.value_changed.connect(combat_feedback.set_radio_volume)
     radio_mix.add_child(radio_slider);tools.add_child(radio_mix)
     radio_status=label("",MINT,16);radio_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;tools.add_child(radio_status)
+    contact_spectrum=OptionButton.new()
+    contact_spectrum.fit_to_longest_item=false
+    contact_spectrum.item_selected.connect(func(_i:int):refresh_contact_spectrum())
+    detail.add_child(contact_spectrum)
+    contact_spectrum_button=button("CONFIRMER L’EFFET",request_contact_spectrum)
+    detail.add_child(contact_spectrum_button)
+    contact_spectrum.hide();contact_spectrum_button.hide()
+    contact_confirm=ConfirmationDialog.new()
+    contact_confirm.title="Autoriser un effet temporaire ?"
+    contact_confirm.dialog_text="Vérifier l’hostilité et le mandat. Le résultat n’est pas garanti."
+    contact_confirm.confirmed.connect(func():send_intent({"action":"chart_menu","run":contact_payload.get("run"),"enabled":false,"choice":contact_payload}))
+    contact_confirm.canceled.connect(func():send_intent({"action":"chart_menu","run":contact_payload.get("run"),"enabled":false}))
+    add_child(contact_confirm)
     defense_label=label("",MINT,18)
     defense_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
     var stack: Control=right_panel.get_child(0)
@@ -839,6 +873,7 @@ func ingest(data: Dictionary) -> void:
         defense_ring.hide()
         update_unit_orders({},false)
     update_defense(data)
+    update_spectrum(data)
     update_detail()
     refresh_fleet()
     refresh_inspector()
@@ -1180,6 +1215,12 @@ func update_unit_orders(focus: Dictionary, active: bool) -> void:
             lines.append("Feu %d %% • Voie d’eau %d %%"%[int(damage.fire),int(damage.flood)])
             var team:Variant=damage.get("team")
             lines.append("Équipe : "+("libre" if team==null else str({"fire":"incendie","flood":"voie d’eau","repair":"réparation"}.get(team.kind,team.kind)))+" • Kits : "+str(damage.kits))
+    var ew:Variant=focus.get("ew")
+    if ew is Dictionary:
+        lines.append("EW %s • Réserves %d • Expo. %d %%"%["AUTO" if ew.auto else "OFF",int(ew.stock),int(ew.exposure)])
+        if int(ew.remaining)>0:lines.append("EW récupération : %d s"%int(ew.remaining))
+        if ew.get("protected",false):lines.append("Protection locale active")
+        if ew.get("job") is Dictionary:lines.append("EW intervention : %d s"%int(ew.job.remaining))
     if focus.has("activity"):
         var activity := str(focus.activity)
         lines.append("État : "+str({"occupied":"occupé","returning":"retour","unavailable":"indisponible","escort":"escorte","patrol":"patrouille","task":"en mission","moving":"en route","ready":"disponible"}.get(activity,activity)))
@@ -1216,6 +1257,7 @@ func update_detail() -> void:
     var raw: Dictionary={}
     for t in last_snapshot.get("tracks",[]):
         if t.id==selected_track:raw=t;break
+    update_contact_spectrum(raw)
     if raw.get("kind")=="a":
         detail_info.text="Piste aérienne • "+str(raw.get("knownType",""))+"\n"+str(raw.get("classification",""))
         warning_label.text="Estimation du moteur. Autorisation et défense via le dossier de crise."
@@ -1233,6 +1275,11 @@ func update_detail() -> void:
         return
     detail_info.text += "\nLocalisation : %.1f %% — %s"%[float(track.confidence),"CIBLABLE" if track.targetable else "NON CIBLABLE"]
     detail_info.text += "\nHostilité : "+("confirmée" if track.affiliation=="hostile" else "non confirmée")
+    var age:Variant=track.get("lastObservationAt")
+    if age!=null:detail_info.text+="\nDernier indice : %d s"%maxi(0,int(float(last_snapshot.get("time",0))-float(age)))
+    if track.has("observationCount"):detail_info.text+=" • %d mesures / %d sources"%[int(track.observationCount),int(track.get("sourceCount",0))]
+    var bands:Array=track.get("bands",[])
+    if bands.size()==2:detail_info.text+="\nMasse estimée : haut %.0f %% / bas %.0f %%"%[float(bands[0])*100,float(bands[1])*100]
     warning_label.text = "Localisation ≠ autorisation. Ouvrir le dossier pour les ordres validés."
     var grid: Dictionary = track.grid
     if grid.get("partial",false): detail_info.text += "\nRégion partielle (masse hors fenêtre)."
@@ -1274,6 +1321,80 @@ func update_defense(data: Dictionary) -> void:
         lines.append("%s • %s"%[e.unit,"Interception" if e.result=="intercepted" else "Tentative non concluante"])
     defense_label.text="\n".join(lines)
     defense_label.visible=not lines.is_empty() and data.get("active",false)
+
+func refresh_contact_spectrum()->void:
+    if not is_instance_valid(contact_spectrum):return
+    contact_spectrum_button.disabled=true
+    if contact_spectrum.selected<0 or contact_spectrum.disabled:return
+    var o:Dictionary=contact_spectrum.get_item_metadata(contact_spectrum.selected)
+    contact_spectrum_button.disabled=not o.get("ok",false)
+    contact_spectrum_button.tooltip_text=str(o.get("why","")) if o.get("why")!=null else ""
+
+func update_contact_spectrum(raw:Dictionary)->void:
+    if not is_instance_valid(contact_spectrum):return
+    var options:Array=raw.get("spectrumActions",[])
+    var key:=str(options)
+    if key!=contact_key:
+        contact_key=key;contact_spectrum.clear()
+        for opt in options:
+            contact_spectrum.add_item(str(opt.label));contact_spectrum.set_item_metadata(contact_spectrum.item_count-1,opt)
+    contact_spectrum.visible=not options.is_empty()
+    contact_spectrum_button.visible=not options.is_empty()
+    contact_spectrum.disabled=not last_snapshot.get("active",false) or crisis_console.visible or read_only_view()
+    refresh_contact_spectrum()
+
+func request_contact_spectrum()->void:
+    if contact_spectrum_button.disabled or contact_spectrum.selected<0:return
+    var o:Dictionary=contact_spectrum.get_item_metadata(contact_spectrum.selected)
+    contact_payload={"action":"spectrum_contact","run":last_snapshot.get("runId"),"track":selected_track,"option":o.id,"confirm":true}
+    send_intent({"action":"chart_menu","run":last_snapshot.get("runId"),"enabled":true})
+    contact_confirm.popup_centered(Vector2i(520,180))
+
+func refresh_spectrum_command()->void:
+    if not is_instance_valid(spectrum_selector):return
+    spectrum_command.disabled=true
+    spectrum_command.tooltip_text=""
+    if spectrum_selector.selected<0 or spectrum_selector.disabled:return
+    var o:Dictionary=spectrum_selector.get_item_metadata(spectrum_selector.selected)
+    spectrum_command.disabled=not o.get("ok",false)
+    spectrum_command.tooltip_text=str(o.get("why","")) if o.get("why")!=null else ""
+
+func execute_spectrum_command()->void:
+    if spectrum_command.disabled or spectrum_selector.selected<0:return
+    var o:Dictionary=spectrum_selector.get_item_metadata(spectrum_selector.selected)
+    send_intent({"action":"spectrum_cyber","run":last_snapshot.get("runId"),"service":o.service,"option":o.id})
+
+func update_spectrum(data:Dictionary)->void:
+    if not is_instance_valid(spectrum_label):return
+    var sp:Dictionary=data.get("spectrum",{})
+    var lines:Array[String]=[]
+    var options:Array=[]
+    if not sp.is_empty():
+        lines.append("Liaison %d %% • %s"%[int(sp.get("link",100)),"perturbation" if sp.get("interference",false) else "spectre nominal"])
+        for service in sp.get("services",[]):
+            var status:String={"nominal":"nominal","degraded":"dégradé","fallback":"secours","isolated":"confiné"}.get(service.status,"—")
+            lines.append(str(service.name)+" : "+status)
+            if service.get("task") is Dictionary:lines.append("Intervention : %d s"%int(service.task.remaining))
+            if service.status!="nominal":
+                for action in service.actions:
+                    var opt:Dictionary=action.duplicate()
+                    opt.service=service.id
+                    opt.label=str(service.name)+" • "+str(action.label)
+                    options.append(opt)
+        var events:Array=sp.get("events",[])
+        if not events.is_empty():lines.append(str(events.back().label))
+    spectrum_label.text="\n".join(lines)
+    var key:=str(options)
+    if key!=spectrum_key:
+        spectrum_key=key
+        spectrum_selector.clear()
+        for opt in options:
+            spectrum_selector.add_item(str(opt.label))
+            spectrum_selector.set_item_metadata(spectrum_selector.item_count-1,opt)
+    spectrum_selector.visible=not options.is_empty()
+    spectrum_command.visible=not options.is_empty()
+    spectrum_selector.disabled=not data.get("active",false) or crisis_console.visible or read_only_view()
+    refresh_spectrum_command()
 
 func build_fleet_console(parent:VBoxContainer) -> void:
     fleet_panel=PanelContainer.new()

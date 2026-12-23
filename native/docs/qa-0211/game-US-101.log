@@ -1,0 +1,19 @@
+ENGINE LOADED object object function
+PASS own defense resources exposed
+PASS no hidden initial defense data
+PASS complete humanitarian manifest
+PASS authorization requires confirmation
+PASS unconfirmed authorization rejected
+PASS natural end
+PASS manifest conservation
+PASS loss threshold invariant
+PASS threshold exactly once
+PASS no tactical orders after mission
+PASS no command after end
+PASS confirmed defense authorization sent
+PASS authorization became active in simulation
+PASS real detected aerial contacts sampled
+PASS original attempts and stock consumption observed
+PASS EW auto activated via real orders
+OUTCOME {"country":"US","seed":101,"policy":"defense","enabled":3,"ewEvents":[],"auth":2,"strict":0,"decisions":8,"alerts":8,"peakTracks":3,"uniqueTracks":13,"engagements":10,"intercepted":10,"stockDrops":10,"pendingSeen":false,"authorizedSeen":true,"score":737,"success":true,"objectives":4,"totalObjectives":5,"arrived":6,"lost":0,"sheltered":0,"tension":0.35,"unitsLost":0,"threshold":false}
+RESULT 16/16

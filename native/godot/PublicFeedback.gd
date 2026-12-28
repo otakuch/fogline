@@ -143,3 +143,15 @@ func redraw() -> void:
             add_line(st,b+Vector3(-radius*.5,0,-radius*.5),b+Vector3(radius*.5,0,radius*.5),color)
             add_line(st,b+Vector3(-radius*.5,0,radius*.5),b+Vector3(radius*.5,0,-radius*.5),color)
     mesh_node.mesh=st.commit()
+
+func shutdown_audio()->void:
+    running=false
+    if is_instance_valid(sea):
+        sea.stop()
+        sea.stream=null
+    if is_instance_valid(cue):
+        cue.stop()
+        cue.stream=null
+
+func _exit_tree()->void:
+    shutdown_audio()

@@ -16,7 +16,7 @@ let n=0;function ck(b,m){assert(b,m);console.log('PASS',m);n++}
 const state=()=>JSON.parse(run('JSON.stringify(FOGLINE_WEB.state())'));
 function start(mission,country,seed){run(`(()=>{const mission=${JSON.stringify(mission)},country=${JSON.stringify(country)},seed=${seed};LANG='fr';const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);window.__noCW=true;$('over').hidden=true;pzClear();S.running=false;S.sel=S.units.find(u=>UT[u.type].sub)||S.units.find(u=>__navEligible(u));startJams()})()`);}
 function advance(sec){run(`for(let i=0;i<${sec}*60&&!S.over;i++)step(STEP)`)}
-ck(state().active===false&&run("FOGLINE_WEB.version==='0.26.0-candidate'"),'browser bootstrap initialized; version');
+ck(state().active===false&&run("FOGLINE_WEB.version==='0.26.1-candidate'"),'browser bootstrap initialized; version');
 for(const country of ['FR','US']){
  start('asw',country,101);ck(state().active&&state().country===country,country+' browser actual mission');
  ck(state().acoustic&&state().acoustic.sample===null,country+' no initial invented profile');
@@ -117,3 +117,22 @@ ck(jointOrder('joint:report')&&waitJoint(()=>state().joint.lastReport!==null,25)
 ck(state().airCombat.tracks.every(t=>t.state==='unknown'),'web report reveals no affiliation');
 start('hc','US',101);ck(state().joint===null,'web reset joint module');
 console.log('JOINT RESULT '+n+'/'+n);
+// Advanced relief: finite fuel and resource reservation survive browser saves.
+start('hc','FR',101);ck(run('__envStart();__jointStart("relief",true)'),'web advanced mission starts');
+run('S.sel=S.units.find(u=>u.id===S.nativeJoint.carrier)');
+ck(state().joint.goal===2&&state().joint.boatFuel===2,'web advanced initial goals');
+ck(run('__nativeUnitOrder(S.sel,"move",__jointPublic().coast.sea).ok'),'web advanced moves actual ship');
+ck(waitJoint(()=>jointOK('joint:load'),90),'web advanced reaches transfer');
+ck(jointOrder('joint:load')&&jointOrder('joint:cancel')&&state().joint.inventory.cargo===2,'web cancellation conserved');
+for(const k of ['load','land','walk','survey','secure','deliver','evac','return','board'])ck(jointOrder('joint:'+k,{confirm:true})&&waitJoint(()=>!state().joint.job,40),'web advanced '+k);
+ck(state().joint.evacuated===1&&state().joint.boatFuel===0&&state().joint.verdict===null,'web advanced first trip not sufficient');
+ck(!jointOrder('joint:land',{confirm:true}),'web advanced fuel gate');
+ck(jointOrder('joint:refuel'),'web advanced refuel begins');
+advance(2);const advancedSaved=state().joint,advancedCarrier=state().joint.carrier;
+ck(run('saveGame(false)&&!loadGame()'),'web refuel save/reload');
+run(`S.sel=S.units.find(u=>u.id===${JSON.stringify(advancedCarrier)});window.__noCW=true;$("over").hidden=true;pzClear()`);
+ck(JSON.stringify(state().joint)===JSON.stringify(advancedSaved),'web advanced inventory and active job restored');
+ck(waitJoint(()=>!state().joint.job,20)&&state().joint.boatFuel===2&&state().joint.inventory.fuel===0,'web finite refuel completes once');
+for(const k of ['load','land','walk','deliver','evac','return','board'])ck(jointOrder('joint:'+k,{confirm:true})&&waitJoint(()=>!state().joint.job,40),'web second trip '+k);
+ck(state().joint.verdict==='success'&&state().joint.evacuated===2,'web advanced two-trip outcome');
+console.log('SUSTAIN RESULT '+n+'/'+n);

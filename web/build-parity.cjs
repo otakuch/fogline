@@ -14,8 +14,8 @@ window.FoglineParity={
  const patches=[${modules.map(m=>'('+m.patch.toString()+')').join(',\n')}];
  for(const p of patches)source=p(source);
  const once=(a,b)=>{if(source.split(a).length!==2)throw Error('Web anchor changed: '+a);source=source.replace(a,b)};
- once("versions='0.1.0-alpha.2'","versions='0.26.0-candidate-web'");
- once("const SVK='seuil.save',SV_V=1;","const SVK='fogline.web.0260.save',SV_V=1;");
+ once("versions='0.1.0-alpha.2'","versions='0.26.1-candidate-web'");
+ once("const SVK='seuil.save',SV_V=1;","const SVK='fogline.web.0261.save',SV_V=1;");
  return source;
  },
  install:${JSON.stringify(code.join('\n'))}

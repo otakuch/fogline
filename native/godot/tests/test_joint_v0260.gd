@@ -8,6 +8,7 @@ func ck(b:bool,l:String)->void:
 func read_json(name:String)->Dictionary:
     return JSON.parse_string(FileAccess.get_file_as_string("res://tests/"+name+".json"))
 func run()->void:
+    Engine.max_fps=60
     root.size=Vector2i(2560,1440)
     var scene=load("res://Main.tscn").instantiate()
     scene.offline_test=true
@@ -34,5 +35,8 @@ func run()->void:
     ck(data.joint.delivered==1 and data.joint.evacuated==1,"actual relief outcome fixture")
     data.joint=null;scene.ingest(data);await process_frame
     ck(not scene.stock_label.text.contains("RIVAGE"),"legacy profile clears joint status")
+    scene.prepare_shutdown()
+    await create_timer(.25,true).timeout
     scene.queue_free();await process_frame
+    await create_timer(.15,true).timeout
     print("RESULT %d/%d"%[n-bad,n]);quit(1 if bad else 0)

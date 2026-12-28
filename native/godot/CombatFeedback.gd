@@ -193,5 +193,13 @@ func draw_at(now:float)->void:
         var e:=current[i];var age:=maxf(0,now-float(e.time))
         m.position=Vector3(float(e.point.x),1.1,float(e.point.y))
         m.scale=Vector3.ONE*(.8+age*.6);m.show()
-func _exit_tree()->void:
+func shutdown_audio()->void:
+    session_running=false
     stop_all()
+    for p in voices:
+        if is_instance_valid(p):p.stream=null
+    if is_instance_valid(radio):radio.stream=null
+    if is_instance_valid(underwater):underwater.stream=null
+
+func _exit_tree()->void:
+    shutdown_audio()

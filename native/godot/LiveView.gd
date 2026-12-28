@@ -620,6 +620,7 @@ func _ready() -> void:
     build_inspector()
     build_realism_controls()
     if not offline_test:
+        get_tree().auto_accept_quit=false
         poll_timer = Timer.new()
         poll_timer.wait_time = .5
         poll_timer.timeout.connect(poll)
@@ -1261,7 +1262,8 @@ func update_unit_orders(focus: Dictionary, active: bool) -> void:
             lines.append("RIVAGE • "+str(joint.carrier)+" • "+str(joint.team.label))
             lines.append("Matériel : %d / %d en réserve • Kits : %d"%[int(joint.team.cargo),int(joint.inventory.cargo),int(joint.inventory.kits)])
             lines.append("Site : "+str(joint.assessment if joint.assessment!=null else "non évalué"))
-            lines.append("Livraison %d/1 • Évacuation %d/1"%[int(joint.delivered),int(joint.evacuated)])
+            lines.append("Livraison %d/%d • Évacuation %d/%d"%[int(joint.delivered),int(joint.get("goal",1)),int(joint.evacuated),int(joint.get("goal",1))])
+            if joint.get("advanced",false):lines.append("Navette %d/2 • Réserve %d • Défense %d • Soin %d"%[int(joint.boatFuel),int(joint.inventory.fuel),int(joint.inventory.defense),int(joint.inventory.medical)])
             if joint.get("job") is Dictionary:lines.append(str(joint.job.label)+" • %d s"%int(joint.job.remaining))
             if joint.verdict!=null:lines.append("Objectifs de secours atteints" if joint.verdict=="success" else "Mission incomplète")
         elif joint.get("report") is Dictionary:lines.append("Rapport croisé • %d s"%int(joint.report.remaining))
@@ -1681,6 +1683,18 @@ func prepare_shutdown() -> void:
     for c in get_children():
         if c is HTTPRequest:c.cancel_request()
     if is_instance_valid(inspect_viewport):inspect_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
+    if is_instance_valid(feedback):feedback.shutdown_audio()
+    if is_instance_valid(combat_feedback):combat_feedback.shutdown_audio()
+
+func _notification(what: int) -> void:
+    if what==NOTIFICATION_WM_CLOSE_REQUEST and not offline_test and not shutting_down:
+        close_after_audio()
+
+func close_after_audio() -> void:
+    prepare_shutdown()
+    # Allow the audio server to release stopped playback before destroying the tree.
+    await get_tree().create_timer(.20,true).timeout
+    get_tree().quit()
 
 func _exit_tree() -> void:
     prepare_shutdown()

@@ -16,7 +16,7 @@ let n=0;function ck(b,m){assert(b,m);console.log('PASS',m);n++}
 const state=()=>JSON.parse(run('JSON.stringify(FOGLINE_WEB.state())'));
 function start(mission,country,seed){run(`(()=>{const mission=${JSON.stringify(mission)},country=${JSON.stringify(country)},seed=${seed};LANG='fr';const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);window.__noCW=true;$('over').hidden=true;pzClear();S.running=false;S.sel=S.units.find(u=>UT[u.type].sub)||S.units.find(u=>__navEligible(u));startJams()})()`);}
 function advance(sec){run(`for(let i=0;i<${sec}*60&&!S.over;i++)step(STEP)`)}
-ck(state().active===false&&run("FOGLINE_WEB.version==='0.23.1'"),'browser bootstrap initialized; version');
+ck(state().active===false&&run("FOGLINE_WEB.version==='0.23.2'"),'browser bootstrap initialized; version');
 for(const country of ['FR','US']){
  start('asw',country,101);ck(state().active&&state().country===country,country+' browser actual mission');
  ck(state().acoustic&&state().acoustic.sample===null,country+' no initial invented profile');
@@ -74,3 +74,16 @@ ck(state().airCombat.projectiles.some(p=>p.pid===pid)&&run('S.sel.def')===stock,
 ck(waitAir(()=>!state().airCombat.projectiles.some(p=>p.pid===pid),20),'web projectile resolves once');
 ck(state().airCombat.events.some(x=>x.kind==='hit'||x.kind==='miss'),'web public combat outcome');
 console.log('AIR COMBAT RESULT '+n+'/'+n);
+// Weather preset: exact generated engine with real browser serialization in VM.
+start('i5','US',101);run('__acStart();__envStart();S.sel=S.units.find(u=>u.type==="fighter")');
+ck(state().environment!==null&&state().airCombat.tracks.length===0,'weather web public initial bulletin');
+ck(run('__nativeUnitOrder(S.sel,"air:patrol",__acPublic().sector).ok'),'weather web patrol');
+advance(43);ck(state().environment.events.length===1,'weather web phase change');
+const w=state().environment, aWeather=state().airCombat;
+ck(run('saveGame(false)&&!loadGame()'),'weather web save/reload');
+run('window.__noCW=true;$("over").hidden=true;pzClear()');
+ck(JSON.stringify(state().environment)===JSON.stringify(w),'weather web retains bulletin and countdown');
+ck(JSON.stringify(state().airCombat.tracks)===JSON.stringify(aWeather.tracks),'weather web reload retains public reports');
+advance(36);ck(state().environment.events.length===2,'weather web next phase once');
+start('hc','FR',101);ck(state().environment===null,'weather web reset preserves baseline');
+console.log('WEATHER RESULT '+n+'/'+n);

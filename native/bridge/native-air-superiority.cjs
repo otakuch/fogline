@@ -49,7 +49,7 @@ globalThis.__acOrder=(u,id,d={})=>{
 };
 const __acBaseOrders=__nativeUnitOrders;__nativeUnitOrders=u=>__acBaseOrders(u).concat(__acCommands(u));
 const __acBaseOrder=__nativeUnitOrder;__nativeUnitOrder=(u,k,d)=>String(k).startsWith('aircombat:')?__acOrder(u,k,d):__acBaseOrder(u,k,d);
-const __acSample=t=>{const src=S.units.filter(u=>__acAirborne(u)&&dist(u,t)<sensorR(u));if(src.length)t.seen={x:Math.round(t.x),y:Math.round(t.y),at:S.t,sources:src.map(u=>u.id)};};
+const __acSample=t=>{if(typeof __envReportDue==="function"&&!__envReportDue())return;const src=S.units.filter(u=>__acAirborne(u)&&dist(u,t)<sensorR(u));if(src.length)t.seen={x:Math.round(t.x),y:Math.round(t.y),at:S.t,sources:src.map(u=>u.id)};};
 globalThis.__acTick=dt=>{
  const a=S.nativeAirCombat;if(!a||a.verdict)return;
  for(const t of a.tracks){if(t.state!=='passing')continue;

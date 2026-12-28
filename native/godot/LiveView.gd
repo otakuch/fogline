@@ -1245,12 +1245,17 @@ func update_unit_orders(focus: Dictionary, active: bool) -> void:
     var n:Dictionary=focus.get("navigation",{})
     if not n.is_empty():lines.append("Passage %d/%d"%[int(n.index)+1,n.points.size()])
     if focus.has("navNotice"):lines.append(str(focus.navNotice))
+    var env:Variant=last_snapshot.get("environment")
+    if env is Dictionary:
+        lines.append("MÉTÉO • "+str(env.conditions))
+        lines.append("Rapports : "+str(env.quality)+" • Prévision : "+str(env.forecast)+" (%d s jeu)"%int(env.remaining))
+        lines.append("Portées nominales ; rapports parfois périmés.")
     var ac:Variant=last_snapshot.get("airCombat")
     if ac is Dictionary:
         lines.append("AIR SUPERIORITY • "+str(ac.get("verdict") if ac.get("verdict")!=null else str(ac.remaining)+" s"))
         lines.append("Tirs : %d • zone %d / %d"%[int(ac.weaponCount),int(ac.sector.x),int(ac.sector.y)])
         for track in ac.get("tracks",[]):
-            lines.append("%s • %s%s"%[track.id,str({"unknown":"inconnu","hostile":"hostile confirmé","neutral":"neutre"}.get(track.state,track.state))," • autorisé" if track.authorized else ""])
+            lines.append("%s • %s • %d s%s"%[track.id,str({"unknown":"inconnu","hostile":"hostile confirmé","neutral":"neutre"}.get(track.state,track.state)),int(track.freshness)," • autorisé" if track.authorized else ""])
         if not ac.get("events",[]).is_empty():lines.append(str(ac.events.back().label))
     stock_label.text = "\n".join(lines)
     stock_label.visible = not lines.is_empty()

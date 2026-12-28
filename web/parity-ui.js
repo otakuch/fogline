@@ -2,7 +2,7 @@
    All new telemetry is own-unit or publicly observed; no hidden target is drawn. */
 (()=>{
 "use strict";
-const version='0.22.1';
+const version='0.23.0';
 const web={open:false,mode:'',points:[],ids:[],message:'',preview:null,gesture:null};
 const E=s=>esc(String(s??'')),pct=x=>Math.round(Number(x)||0),isActive=()=>S&&!HOME&&!S.over&&S.demoT===undefined&&!S.tuto;
 const isMap=e=>e.target===cv||e.target===document.getElementById('v3d');
@@ -11,13 +11,13 @@ const own=()=>S?.units?.includes(S.sel)?S.sel:null;
 const known=()=>S?.ships?.includes(S.sel)&&S.sel.visible&&!S.sel.gone?S.sel:null;
 const knownSub=()=>S?.crises?.includes(S.sel)&&S.sel.type==='sub'&&!S.sel.closed&&!S.sel.silent&&!hid(S.sel)?S.sel:null;
 function reset(clear=true){
- if(clear){__nativeRunId++;__nativeDefenseEvents=[];__nativeDefenseSeq=0;__nativeWeaponEvents=[];__nativeWeaponSeq=0;__nativeOwnProjectiles.clear();__nativeDamageEvents=[];__nativeSupportEvents=[];__nativeDamageSeq=0;__nativeSupportSeq=0;__spectrumReset();__silentReset();}
- else {if(!S.nativeSpectrum)__spectrumReset();if(!S.nativeSilent)__silentReset();}
- S.units.forEach(__nativeDamageState);web.ids=[];web.points=[];web.preview=null;web.mode='';web.message='';web.open=false;pzFree('web221-panel');
+ if(clear){__nativeRunId++;__nativeDefenseEvents=[];__nativeDefenseSeq=0;__nativeWeaponEvents=[];__nativeWeaponSeq=0;__nativeOwnProjectiles.clear();__nativeDamageEvents=[];__nativeSupportEvents=[];__nativeDamageSeq=0;__nativeSupportSeq=0;__spectrumReset();__silentReset();__airReset();}
+ else {if(!S.nativeSpectrum)__spectrumReset();if(!S.nativeSilent)__silentReset();if(!S.nativeAir)__airReset();}
+ S.units.forEach(__nativeDamageState);web.ids=[];web.points=[];web.preview=null;web.mode='';web.airOrder=null;web.message='';web.open=false;pzFree('web221-panel');
 }
 const origNew=newGame;newGame=function(...args){const result=origNew(...args);reset();return result};
 const origLoad=loadGame;loadGame=function(...args){const result=origLoad(...args);if(!result){__nativeRunId++;reset(false);}return result};
-const origStep=step;step=function(dt){origStep(dt);if(isActive()){__nativeDamageTick(dt);__navTick();__spectrumTick(dt);__silentTick();if(S.nativeRescue){const m=S.nativeRescue;if(hcAfloat().length&&navals().some(u=>u.escort&&!u.assist&&dist(u,S.convoy)<90))m.escortSeconds+=dt;m.intercepted||=__nativeWeaponEvents.some(e=>e.stage==='resolve'&&e.result==='intercepted');}}};
+const origStep=step;step=function(dt){if(isActive())__airPre(dt);origStep(dt);if(isActive()){__airPost();__nativeDamageTick(dt);__navTick();__spectrumTick(dt);__silentTick();if(S.nativeRescue){const m=S.nativeRescue;if(hcAfloat().length&&navals().some(u=>u.escort&&!u.assist&&dist(u,S.convoy)<90))m.escortSeconds+=dt;m.intercepted||=__nativeWeaponEvents.some(e=>e.stage==='resolve'&&e.result==='intercepted');}}};
 reset();
 const origMove=orderMove;
 orderMove=function(u,x,y){
@@ -32,16 +32,21 @@ crisisActions=function(c){return origCrisis(c).map(a=>{
 })};
 // Appended unit orders are also reachable in the classic context menu.
 const origCommands=unitCmds;
-unitCmds=function(u,pt){const list=origCommands(u,pt);if(!isActive()||!S.units.includes(u))return list;
- return list.concat([...__nativeDamageOrders(u),...__spectrumOrders(u),...__silentCommands(u)].map(a=>({...a,run(){const r=__nativeUnitOrder(u,a.id,{});report(r);D();}})));
+unitCmds=function(u,pt){const list=origCommands(u,pt);if(!isActive()||!S.units.includes(u))return list;if(u.nativeAirFlight)for(const o of list)if(['move','pat','rtb','buoy'].includes(o.id)){o.ok=false;o.why='Sortie Air Command active ; utiliser retour'}
+ return list.concat([...__nativeDamageOrders(u),...__spectrumOrders(u),...__silentCommands(u),...__airCommands(u)].map(a=>({...a,run(){const r=__nativeUnitOrder(u,a.id,a.point?{x:pt.x,y:pt.y}:{});report(r);D();}})));
 };
 const toggle=document.createElement('button');toggle.id='fw221-toggle';toggle.textContent='Commandement · v'+version;toggle.setAttribute('aria-expanded','false');toggle.hidden=true;
-const panel=document.createElement('aside');panel.id='fw221-panel';panel.hidden=true;panel.setAttribute('aria-label','Commandement Silent Waters');
+const panel=document.createElement('aside');panel.id='fw221-panel';panel.hidden=true;panel.setAttribute('aria-label','Commandement Air Command');
 const rect=document.createElement('div');rect.id='fw221-rect';rect.hidden=true;
 const pathCanvas=document.createElement('canvas');pathCanvas.id='fw221-path';pathCanvas.hidden=true;
 const phare=document.createElement('button');phare.hidden=true;phare.id='fw221-phare';phare.textContent='Opération PHARE · v'+version;
 const briefing=document.createElement('dialog');briefing.id='fw221-briefing';briefing.innerHTML='<form method="dialog"><h2>Opération PHARE</h2><p>Protégez le convoi humanitaire. Stabilisez les avaries, portez secours au MAYDAY et maintenez une escorte active.</p><label>Force <select id="fw-country"><option value="FR">France</option><option value="US">États-Unis</option></select></label><label>Graine <select id="fw-seed"><option>101</option><option>102</option></select></label><div><button value="cancel">Retour</button><button type="button" id="fw-start-phare">Démarrer la mission</button></div></form>';
 document.body.append(toggle,panel,rect,pathCanvas,phare,briefing);
+const airEntry=document.createElement('button');airEntry.hidden=true;airEntry.id='fw230-air';airEntry.textContent='Air Command · missions';
+const airBrief=document.createElement('dialog');airBrief.id='fw230-brief';airBrief.innerHTML='<form method="dialog"><h2>Air Command</h2><p>Choisissez une mission existante avec moyens aériens. Les règles de combat et objectifs restent ceux du scénario.</p><label>Mission et pays <select id="fw-air-mission"><option value="hc:FR">Convoi · France (reconnaissance et veille)</option><option value="hc:US">Convoi · États-Unis</option><option value="asw:FR">ASM · France (hélicoptères)</option><option value="asw:US">ASM · États-Unis</option><option value="i5:US">Fenêtre étroite · États-Unis (CAP)</option></select></label><label>Graine <select id="fw-air-seed"><option>101</option><option>102</option></select></label><div><button value="cancel">Retour</button><button type="button" id="fw-air-start">Démarrer</button></div></form>';
+document.body.append(airEntry,airBrief);airEntry.onclick=()=>airBrief.showModal();
+airBrief.addEventListener('click',e=>{if(e.target.id!=='fw-air-start')return;const [mission,country]=airBrief.querySelector('#fw-air-mission').value.split(':'),seed=Number(airBrief.querySelector('#fw-air-seed').value);if(!natOpts(mission).includes(country))return;airBrief.close();ensureAudio();const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);globeStop();newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);startJams();$('over').hidden=true;$('over').innerHTML='';S.running=false;pzClear();S.sel=S.units.find(u=>__airEligible(u))||S.units[0];applyCam();resize();D();});
+
 phare.onclick=()=>briefing.showModal();
 briefing.addEventListener('click',e=>{if(e.target.id!=='fw-start-phare')return;const country=briefing.querySelector('#fw-country').value,seed=Number(briefing.querySelector('#fw-seed').value);briefing.close();ensureAudio();startPhare(country,seed)});
 function startPhare(country,seed){
@@ -66,7 +71,7 @@ function syncSelection(){
 }
 function report(r){web.message=r?.ok?'Ordre transmis':r?.reason||r?.why||'Ordre refusé';D();return !!r?.ok}
 function visible(){return isActive()&&!blocked()}
-function setOpen(value){web.open=!!value;toggle.setAttribute('aria-expanded',String(web.open));panel.hidden=!web.open;if(web.open){pzHold('web221-panel');render(true)}else{pzFree('web221-panel');web.mode='';web.points=[];web.preview=null;rect.hidden=true;pathCanvas.hidden=true;}}
+function setOpen(value){web.open=!!value;toggle.setAttribute('aria-expanded',String(web.open));panel.hidden=!web.open;if(web.open){pzHold('web221-panel');render(true)}else{pzFree('web221-panel');web.mode='';web.airOrder=null;web.points=[];web.preview=null;rect.hidden=true;pathCanvas.hidden=true;}}
 toggle.onclick=()=>setOpen(!web.open);
 function button(action,label,disabled=false,title=''){return '<button type="button" data-fw="'+E(action)+'" '+(disabled?'disabled ':'')+'title="'+E(title)+'">'+E(label)+'</button>'}
 function opts(orders,selected){return orders.map(o=>'<option value="'+E(o.id)+'" '+(o.id===selected?'selected ':'')+'>'+E(o.label)+(o.ok?'':' — '+E(o.why||'Indisponible'))+'</option>').join('')}
@@ -75,17 +80,18 @@ function profile(a){
  const s=a.sample,L=s?.layer,z=a.depth,f=s?.floor??a.floor,scale=Math.max(100,Math.min(f||0,420),z!=null?z+20:0,L?L.base+20:0),pos=v=>Math.max(0,Math.min(100,v/scale*100));
  return '<h3>Profil acoustique local</h3><div class="fwprofile"><div class="fwdepth" aria-hidden="true">'+(L?'<i class="fwlayer" style="top:'+pos(L.top)+'%;height:'+(pos(L.base)-pos(L.top))+'%"></i>':'')+(z!=null?'<i class="fwsub" style="top:'+pos(z)+'%"></i><i class="fwtarget" style="top:'+pos(a.targetDepth)+'%"></i>':'')+'</div><div><b>'+E(a.role==='search'?'Recherche':a.role==='follow'?'Suivi':'Disponible')+'</b>'+(a.contact?' · '+E(a.contact):'')+'<p>'+(a.remaining!=null?'Relevé en cours : '+a.remaining+' s':s?'Relevé '+s.age+' s · ± '+s.uncertainty+' m (jeu)':'Profil non relevé')+'</p>'+(s?'<p>'+(L?'Couche '+L.top+'–'+L.base+' m':'Aucune couche relevée')+'</p>':'')+(z!=null?'<p>Immersion '+z+' m · consigne '+a.targetDepth+' m</p>':'')+(f!=null?'<p>Fond ≈ '+f+' m</p>':'')+'<small>Unité propre · environnement simulé</small></div></div>'+(a.notice?'<p>'+E(a.notice)+'</p>':'');
 }
+function airProfile(a){if(!a)return '';const phase={available:'Disponible',patrol:'Patrouille',returning:'Retour',service:'Remise en condition',deploying:'Décollage',recovering:'Récupération'};return '<h3>Air Command</h3>'+(a.role?'<p>'+E(phase[a.phase]||a.phase)+' · autonomie '+a.fuelPercent+' % · réserve retour '+a.reserve+'</p><p>'+ (a.readyIn>0?'Disponibilité : '+a.readyIn+' s':E(a.reason||''))+'</p>':'')+a.embarked.map(r=>'<p>'+E(r.id)+' · '+E(({aboard:'À bord',deploying:'Décollage',deployed:'En vol',returning:'Retour',recovering:'Récupération',lost:'Perdu'})[r.state]||r.state)+' · '+r.readyIn+' s</p>').join('');}
 function render(force=false){
  if(!isActive())return;
- const u=own(),ids=syncSelection(),c=knownSub(),tgt=known(),sp=__spectrumServices(),o=u?__nativeUnitOrders(u).filter(o=>/^(ew:|dc:|asm:|sonar_ping|z:|cancel_nav)/.test(o.id)):[],selected=panel.querySelector('#fw-order')?.value,service=panel.querySelector('#fw-service')?.value,mode=panel.querySelector('#fw-formation')?.value||'screen';
+ const u=own(),ids=syncSelection(),c=knownSub(),tgt=known(),sp=__spectrumServices(),o=u?__nativeUnitOrders(u).filter(o=>/^(ew:|dc:|asm:|air:|sonar_ping|z:|cancel_nav)/.test(o.id)):[],selected=panel.querySelector('#fw-order')?.value,service=panel.querySelector('#fw-service')?.value,mode=panel.querySelector('#fw-formation')?.value||'screen';
  const services=sp.flatMap(v=>v.actions.map(a=>({...a,id:v.id+':'+a.id,label:v.name+' · '+a.label})));
  const contact=tgt?__spectrumContactActions(tgt):[];
  const oldContact=panel.querySelector('#fw-contact')?.value,active=document.activeElement,wasInside=panel.contains(active),focusId=active?.id,actionKey=active?.dataset?.fw;
- const d=u?__nativeDamageState(u):null,ew=u?__spectrumPublic(u):null,a=u?__silentPublic(u):null,dt=c?__nativeAsw(c):null;
+ const d=u?__nativeDamageState(u):null,ew=u?__spectrumPublic(u):null,a=u?__silentPublic(u):null,air=u?__airPublic(u):null,dt=c?__nativeAsw(c):null;
  const ftext=ids.length+' unité(s) · '+web.points.length+' passage(s)';
  const formHtml='<select id="fw-formation" aria-label="Formation"><option value="screen">Écran</option><option value="column">Colonne</option><option value="ring">Périmètre</option><option value="line">Ligne de front</option><option value="echelon">Échelon</option><option value="custom">Personnalisée</option></select><div id="fw-offsets" '+(mode==='custom'?'':'hidden')+'>'+ids.map((id,i)=>'<div class="fwrow"><span>'+E(id)+'</span><input class="fw-forward" type="number" min="-100" max="100" value="'+(i%2?25:-25)+'" aria-label="Avant arrière '+E(id)+'"><input class="fw-lateral" type="number" min="-100" max="100" value="'+(i*15-15)+'" aria-label="Latéral '+E(id)+'"></div>').join('')+'</div>';
- const html='<header><h2>SILENT WATERS · '+version+'</h2>'+button('close','Fermer')+'</header><p class="fwlabel" role="status">'+E(web.message||'')+'</p>'+phareStatus()+'<section><h3>Navigation de flotte</h3><p>'+E(ftext)+'</p><div class="fwrow">'+button('box','Rectangle')+button('route','Planifier route',!ids.length)+button('undo','Retirer passage',!web.points.length)+'</div><p><small>Maj + clic : passage · glisser une unité : trajet · clic droit : menu · glisser droit : orbite 3D.</small></p><div class="fwrow">'+button('commit','Confirmer route',!web.preview?.ok)+button('cancel','Annuler navigation',!ids.length)+'</div>'+formHtml+'<div class="fwrow">'+button('formation','Former escorte',ids.length<2||!S.hc)+'</div></section>'+
- '<section><h3>Unité '+E(u?.id||'—')+'</h3>'+(d?'<p>Coque '+pct(u.hp)+' % · propulsion '+d.propulsion+' % · capteurs '+d.sensors+' %</p><p>Incendie '+pct(d.fire)+' % · voie d’eau '+pct(d.flood)+' % · kits '+d.kits+'</p>':'')+(ew?'<p>EW '+(ew.auto?'AUTO':'MANUEL')+' · réserves '+ew.stock+' · récupération '+ew.remaining+' s</p>':'')+profile(a)+(o.length?'<select id="fw-order" aria-label="Ordre unité">'+opts(o,selected)+'</select>'+button('order','Transmettre l’ordre'):'<p>Sélectionnez une unité équipée.</p>')+'</section>'+
+ const html='<header><h2>AIR COMMAND · '+version+'</h2>'+button('close','Fermer')+'</header><p class="fwlabel" role="status">'+E(web.message||'')+'</p>'+phareStatus()+'<section><h3>Navigation de flotte</h3><p>'+E(ftext)+'</p><div class="fwrow">'+button('box','Rectangle')+button('route','Planifier route',!ids.length)+button('undo','Retirer passage',!web.points.length)+'</div><p><small>Maj + clic : passage · glisser une unité : trajet · clic droit : menu · glisser droit : orbite 3D.</small></p><div class="fwrow">'+button('commit','Confirmer route',!web.preview?.ok)+button('cancel','Annuler navigation',!ids.length)+'</div>'+formHtml+'<div class="fwrow">'+button('formation','Former escorte',ids.length<2||!S.hc)+'</div></section>'+
+ '<section><h3>Unité '+E(u?.id||'—')+'</h3>'+(d?'<p>Coque '+pct(u.hp)+' % · propulsion '+d.propulsion+' % · capteurs '+d.sensors+' %</p><p>Incendie '+pct(d.fire)+' % · voie d’eau '+pct(d.flood)+' % · kits '+d.kits+'</p>':'')+(ew?'<p>EW '+(ew.auto?'AUTO':'MANUEL')+' · réserves '+ew.stock+' · récupération '+ew.remaining+' s</p>':'')+profile(a)+airProfile(air)+(o.length?'<select id="fw-order" aria-label="Ordre unité">'+opts(o,selected)+'</select>'+button('order','Transmettre l’ordre'):'<p>Sélectionnez une unité équipée.</p>')+'</section>'+
  '<section><h3>Spectre / Cyber · liaison '+pct(__spectrumLink()*100)+' %</h3>'+sp.map(v=>'<p>'+E(v.name)+' : '+E(({nominal:'nominal',isolated:'confiné',fallback:'secours',degraded:'dégradé'})[v.status]||v.status)+(v.task?' · '+v.task.remaining+' s':'')+'</p>').join('')+(services.length?'<select id="fw-service" aria-label="Intervention cyber">'+opts(services,service)+'</select>'+button('cyber','Engager cellule cyber'):'')+(S.nativeSpectrum.events.at(-1)?'<p>'+E(S.nativeSpectrum.events.at(-1).label)+'</p>':'')+'</section>'+
  (contact.length?'<section><h3>Contact '+E(tgt.id)+'</h3><select id="fw-contact" aria-label="Effet contact">'+opts(contact,oldContact)+'</select>'+button('contact','Confirmer effet')+'</section>':'')+
  (dt?'<section><h3>Estimation ASM '+E(c.id)+'</h3><p>Localisation '+dt.confidence.toFixed(1)+' % · '+(dt.targetable?'ciblable':'non ciblable')+' · '+E(dt.affiliation)+'</p><p>'+dt.observationCount+' mesures / '+dt.sourceCount+' sources</p><div class="fwbar"><i style="width:'+pct(dt.bands[0]*100)+'%"></i><i style="width:'+pct(dt.bands[1]*100)+'%"></i></div><p>Haut '+pct(dt.bands[0]*100)+' % · bas '+pct(dt.bands[1]*100)+' % · hors région '+pct(dt.outsideMass*100)+' %</p><small>Localisation ≠ autorisation. Aucune profondeur ennemie certaine.</small></section>':'');
@@ -109,7 +115,7 @@ panel.addEventListener('click',e=>{
  else if(k==='commit'){if(report(__navPlan({units:ids,points:web.points},true))){web.mode='';web.points=[];web.preview=null}}
  else if(k==='cancel'){report(__navIntent({action:'nav_cancel',run:__nativeRunId,units:ids}));web.mode='';web.points=[];web.preview=null}
  else if(k==='formation'){const mode=panel.querySelector('#fw-formation').value,offsets=[...panel.querySelectorAll('.fw-forward')].map((x,i)=>({forward:Number(x.value),lateral:Number(panel.querySelectorAll('.fw-lateral')[i].value)}));const q={units:ids,mode,offsets};const p=__navFormation(q,false);if(p.ok&&confirm('Confirmer la formation d’escorte ?'))report(__navFormation(q,true));else if(!p.ok)report(p)}
- else if(k==='order'&&u){report(__nativeUnitOrder(u,panel.querySelector('#fw-order').value,{}))}
+ else if(k==='order'&&u){const id=panel.querySelector('#fw-order').value,offer=__nativeUnitOrders(u).find(x=>x.id===id);if(!offer?.ok){web.message=offer?.why||'Ordre indisponible'}else if(offer.point&&id.startsWith('air:')){web.mode='air';web.airOrder={unit:u.id,id};web.message='Choisissez le centre de la patrouille sur la carte.'}else report(__nativeUnitOrder(u,id,{}))}
  else if(k==='cyber'){const [service,id]=panel.querySelector('#fw-service').value.split(':');report(__spectrumCyber(service,id))}
  else if(k==='contact'&&known()){const id=panel.querySelector('#fw-contact').value;if(confirm('Confirmer cet effet temporaire sur le contact ?'))report(__spectrumContact(known(),id,true))}
  render(true);
@@ -122,6 +128,7 @@ window.addEventListener('pointerdown',e=>{
  if(e.button===1){web.gesture={kind:'pan',x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,ox:V3D.uox,oy:V3D.uoy};eat(e);return}
  if(e.button!==0)return;
  const r=cv.getBoundingClientRect(),hit=V3D.on?v3dHit(e.clientX-r.left,e.clientY-r.top):Watch.on?WatchView.pick(e.clientX-r.left,e.clientY-r.top):pickAt(e.clientX-r.left,e.clientY-r.top);
+ if(web.mode==='air'){web.gesture={kind:'air',x:e.clientX,y:e.clientY};eat(e);return}
  if(web.mode==='route'||(e.shiftKey&&web.points.length)){web.gesture={kind:'point',x:e.clientX,y:e.clientY};eat(e);return}
  if(web.mode==='box'||e.shiftKey&&!hit){web.gesture={kind:'box',x:e.clientX,y:e.clientY};eat(e);return}
  if(__navEligible(hit)&&!e.shiftKey){web.gesture={kind:'ship',x:e.clientX,y:e.clientY,unit:hit};eat(e);}
@@ -140,6 +147,7 @@ window.addEventListener('pointerup',e=>{
  if(g.kind==='orbit'){if(g.moved)suppressContext=performance.now()+400;else ctxShow(e);return}
  if(g.kind==='pan')return;
  if(g.kind==='box'){const a=Math.min(g.x,e.clientX),b=Math.max(g.x,e.clientX),c=Math.min(g.y,e.clientY),d=Math.max(g.y,e.clientY);selectGroup(S.units.filter(u=>__navEligible(u)&&(()=>{const q=project(u);return q&&q[2]!==false&&q[0]>=a&&q[0]<=b&&q[1]>=c&&q[1]<=d})()));web.mode='';setOpen(true);return}
+ if(g.kind==='air'){const p=point(e),q=web.airOrder,u=S.units.find(z=>z.id===q?.unit);if(p&&u&&S.sel===u){if(report(__nativeUnitOrder(u,q.id,p))){web.mode='';web.airOrder=null}}else web.message='Point ou appareil indisponible';render(true);return}
  if(g.kind==='point'){addPoint(e,e.shiftKey);return}
  if(g.kind==='ship'){if(!g.moved){Watch.on?Watch.select(g.unit):S.sel=g.unit;D();return}
  if(!Watch.multi.has(g.unit.id))selectGroup([g.unit]);else Watch.select(g.unit);
@@ -160,7 +168,7 @@ function drawPaths(){
  const g=pathCanvas.getContext('2d');g.clearRect(0,0,w,h);g.strokeStyle='#92e7d3';g.fillStyle='#92e7d3';g.lineWidth=2;g.setLineDash([6,5]);
  for(const p of web.preview.plans){const u=S.units.find(u=>u.id===p.unit);if(!u)continue;const q=project(u);if(!q)continue;g.beginPath();g.moveTo(q[0],q[1]);for(const l of p.legs)for(const t of l.path){const v=project(t);if(v)g.lineTo(v[0],v[1])}g.stroke();}
 }
-setInterval(()=>{const show=visible();phare.hidden=!HOME||!!document.getElementById('wt-title');toggle.hidden=!show;if(!show&&web.open){setOpen(false)}if(show&&web.open)render();drawPaths();},250);
+setInterval(()=>{const show=visible();phare.hidden=!HOME||!!document.getElementById('wt-title');airEntry.hidden=phare.hidden;toggle.hidden=!show;if(!show&&web.open){setOpen(false)}if(show&&web.open)render();drawPaths();},250);
 // Public readout for automated UI checks, not a second simulation.
-window.FOGLINE_WEB={version,state:()=>({active:isActive(),mission:S?.sc?.id,country:S?.nat,time:S?.t,paused:!!pzHeld()||!S?.running,selection:own()?.id||null,group:syncSelection().slice(),points:web.points.length,preview:web.preview?.ok??false,acoustic:own()?__silentPublic(own()):null,services:isActive()?__spectrumServices():[],errors:FE.errors.length})};
+window.FOGLINE_WEB={version,state:()=>({active:isActive(),mission:S?.sc?.id,country:S?.nat,time:S?.t,paused:!!pzHeld()||!S?.running,selection:own()?.id||null,group:syncSelection().slice(),points:web.points.length,preview:web.preview?.ok??false,acoustic:own()?__silentPublic(own()):null,air:own()?__airPublic(own()):null,services:isActive()?__spectrumServices():[],errors:FE.errors.length})};
 })();

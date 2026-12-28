@@ -129,13 +129,14 @@ globalThis.__nativeAsw=c=>{
 require("./native-navigation.cjs").install(run);
 require("./native-spectrum.cjs").install(run);
 require("./native-silent-waters.cjs").install(run);
+require("./native-air-command.cjs").install(run);
 function start(mission="hc",country="FR",seed=101){
   return invoke(`({mission,country,seed})=>{
     const variant=mission==="rescue";if(variant)mission="hc";
-    if(!["hc","asw","c4"].includes(mission)||!natOpts(mission).includes(country)||!Number.isInteger(seed))throw Error("mission/pays/graine invalide");
+    if(!["hc","asw","c4","i5"].includes(mission)||!natOpts(mission).includes(country)||!Number.isInteger(seed))throw Error("mission/pays/graine invalide");
     LANG="fr";const deck=SC[mission].rec.slice(),pf=nvProf(mission),ships=pf?nvFleet(mission).ships:[],plan=natPlan(mission,country,deck,ships);
     newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:"rt",ideal:true,fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});
-    setHome(false);window.fogWatch=true;window.__noCW=true;globalThis.__nativeSeen=[];__nativeDefenseEvents=[];__nativeDefenseSeq=0;__nativeWeaponEvents=[];__nativeWeaponSeq=0;__nativeOwnProjectiles.clear();__nativeDamageEvents=[];__nativeDamageSeq=0;__nativeSupportEvents=[];__nativeSupportSeq=0;S.units.forEach(__nativeDamageState);__spectrumReset();__silentReset();__nativeRunId++;globalThis.__nativePending=null;globalThis.__nativeDossier=null;startJams();$("over").hidden=true;S.running=true;pzClear();pzHold("native-user");S.sel=S.units.find(u=>UT[u.type].naval&&u.x!==undefined)||S.units.find(u=>u.x!==undefined);if(variant){
+    setHome(false);window.fogWatch=true;window.__noCW=true;globalThis.__nativeSeen=[];__nativeDefenseEvents=[];__nativeDefenseSeq=0;__nativeWeaponEvents=[];__nativeWeaponSeq=0;__nativeOwnProjectiles.clear();__nativeDamageEvents=[];__nativeDamageSeq=0;__nativeSupportEvents=[];__nativeSupportSeq=0;S.units.forEach(__nativeDamageState);__spectrumReset();__silentReset();__airReset();__nativeRunId++;globalThis.__nativePending=null;globalThis.__nativeDossier=null;startJams();$("over").hidden=true;S.running=true;pzClear();pzHold("native-user");S.sel=S.units.find(u=>UT[u.type].naval&&u.x!==undefined)||S.units.find(u=>u.x!==undefined);if(variant){
       const u=S.units.find(q=>q.nativeDamage?.defense===100), rescueShip=S.units.filter(q=>q.nativeDamage&&q!==u).at(-1);
       if(!u||!rescueShip)throw Error("Rescue fleet unavailable");
       u.hp=75;Object.assign(u.nativeDamage,{propulsion:40,sensors:70,fire:24,flood:30});
@@ -152,6 +153,7 @@ function snapshot(){
   return invoke(`()=> {
     if(!S||HOME)return {schema:1,active:false};
     const out={schema:1,active:!S.over,over:!!S.over,mission:S.sc.id,title:L10(S.sc.title),country:S.nat,seed:S.seed,theatre:thId,time:S.t,tension:S.tension,paused:!S.running||pzHeld(),pauseCauses:Array.from(PZ.keys()),units:[],tracks:[],objectives:S.objs.map(o=>({name:objLabel(o),essential:!!o.ess,state:o.st,progress:Number.isFinite(o.p)?o.p:null})),crises:[],pendingCrisis:__nativePending,dossierCrisis:__nativeDossier,defenseEvents:__nativeDefenseEvents.slice(-12),defense:[],runId:__nativeRunId,weaponEvents:__nativeWeaponEvents.slice(-32),damageEvents:__nativeDamageEvents.slice(-24),supportEvents:__nativeSupportEvents.slice(-24),projectiles:[]};
+    out.airCommand={events:__airState().events.slice(-12)};
     out.silentWaters={events:S.nativeSilent.events.slice(-8)};
     out.spectrum={services:__spectrumServices(),link:Math.round(__spectrumLink()*100),events:S.nativeSpectrum.events.slice(-10),interference:__spectrumJam()};
     if(S.hc){const H=S.hc;out.convoy={state:H.state,roughWeather:!!(H.wxU>S.t),weatherRemaining:H.wxU>S.t?Math.ceil(H.wxU-S.t):0,holdReason:H.why?t(H.why):null,total:H.manifest.length,arrived:H.ships.filter(s=>s.st==="arrived").length,sheltered:H.ships.filter(s=>s.st==="sheltered").length,lost:H.lostIds.length,afloat:hcAfloat().length,thresholdTriggered:!!H.thr,escorts:navals().filter(u=>u.escort).length,wait:!!H.wait,hold:!!H.hold,ships:H.ships.map(s=>({id:s.id,name:s.name,state:s.st,health:Math.round(s.hp),disabled:s.st==="underway"&&s.dis>S.t})),rescued:H.resc,peopleLost:H.paxLost};if(!S.over&&!H.done&&hcAfloat().length){const lead=hcAfloat()[0];out.convoy.route=[{x:lead.x,y:lead.y},...lead.path.map(p=>({x:p.x,y:p.y}))];out.convoy.commands=[{id:H.hold?"resume":"hold",label:t(H.hold?"hc.k.resume":"hc.k.hold"),ok:true},{id:H.dest==="B"?"divert":"toB",label:t(H.dest==="B"?"hc.k.divert":"hc.k.toB",{a:hcPl(H.B)}),ok:H.dest!=="B"||!!(S.sc.hc.alt||[]).length},{id:"wait",label:t(H.wait?"hc.k.wait1":"hc.k.wait0"),ok:true},{id:"esc",label:t("hc.k.esc"),ok:navals().some(u=>!u.escort)}];}}
@@ -192,7 +194,7 @@ function snapshot(){
         o.sensorRadius=FE.ranges(i.o).find(r=>r.k==="sen")?.r??0;
         o.sonar=FE.ranges(i.o).filter(r=>["son","act"].includes(r.k)).map(r=>({kind:r.k,radius:r.r}));
         o.defense={stock:Number.isFinite(i.o.def)?Math.max(0,i.o.def):0,capable:!!UT[i.o.type].def||Number(i.o.def)>0,active:i.o.active!==false,escort:!!i.o.escort,range:FE.ranges(i.o).find(r=>r.k==="icp")?.r??0};
-        o.ew=__spectrumPublic(i.o);o.acoustic=__silentPublic(i.o);
+        o.ew=__spectrumPublic(i.o);o.acoustic=__silentPublic(i.o);o.air=__airPublic(i.o);
         o.buoys={active:bStock(i.o,"a"),passive:bStock(i.o,"p")};
         const U=i.o,T=UT[U.type];o.underwater=!!T.sub;
         o.surface=!!(T.naval&&!T.fixed&&!T.sub&&!T.air);
@@ -232,7 +234,7 @@ function advance(steps){
   if(!Number.isInteger(steps)||steps<0||steps>600)throw Error("invalid steps");
   return invoke(`({steps})=>{let done=0;for(let i=0;i<steps;i++){
     if(S.over||!S.running||pzHeld())break;
-    step(STEP);if(!S.over){__nativeDamageTick(STEP);__navTick();__spectrumTick(STEP);__silentTick();}
+    __airPre(STEP);step(STEP);if(!S.over){__airPost();__nativeDamageTick(STEP);__navTick();__spectrumTick(STEP);__silentTick();}
     if(S.nativeRescue){const m=S.nativeRescue;if(hcAfloat().length&&navals().some(u=>u.escort&&!u.assist&&dist(u,S.convoy)<90))m.escortSeconds+=STEP;m.intercepted||=__nativeWeaponEvents.some(e=>e.stage==="resolve"&&e.result==="intercepted");}
     done++;__nativeCrisisSync();
   }return {done,time:S.t,over:S.over}}`,{steps});

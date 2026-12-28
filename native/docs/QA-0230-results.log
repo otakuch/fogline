@@ -1,0 +1,29 @@
+=== air-native.log ===
+RESULT 54/54
+=== air-web.log ===
+RESULT 37/37
+EXTENDED AIR RESULT 59/59
+=== web-naval.log ===
+RESULT 37/37
+EXTENDED AIR RESULT 59/59
+EXTENDED RESULT 75/75
+=== test-engine.log ===
+RESULT 28/28
+=== test-orders.log ===
+RESULT 7/7
+=== test-navigation-v014.log ===
+RESULT 70/70
+=== test-spectrum-v0211.log ===
+RESULT 58/58
+=== test-silent-waters-v022.log ===
+OUTCOME {"country":"FR","steps":34201,"roles":true,"contacts":48,"distinct":9,"time":570.0166666664769,"over":true,"debrief":{"verdict":"Défaite lucide","description":"Mission manquée, mais la confiance a tenu.","score":374,"stars":2,"success":false,"objectivesDone":5,"objectivesTotal":7,"axes":{"classification":74,"decisions":41,"coordination":0,"mission":80},"losses":0,"unitsLost":0}}
+OUTCOME {"country":"US","steps":34201,"roles":true,"contacts":48,"distinct":9,"time":570.0166666664769,"over":true,"debrief":{"verdict":"Défaite lucide","description":"Mission manquée, mais la confiance a tenu.","score":374,"stars":2,"success":false,"objectivesDone":5,"objectivesTotal":7,"axes":{"classification":74,"decisions":41,"coordination":0,"mission":80},"losses":0,"unitsLost":0}}
+RESULT 26/26
+=== defense-reg.log ===
+OUTCOME {"country":"FR","seed":101,"policy":"defense","auth":2,"strict":0,"decisions":8,"alerts":8,"peakTracks":3,"uniqueTracks":13,"engagements":10,"intercepted":10,"stockDrops":10,"pendingSeen":false,"authorizedSeen":true,"score":737,"success":true,"objectives":4,"totalObjectives":5,"arrived":6,"lost":0,"sheltered":0,"tension":0.35,"unitsLost":0,"threshold":false}
+RESULT 15/15
+=== godot-air.log ===
+DISPLAY headless viewport (2560, 1440)
+RESULT 7/7
+=== godot-camera.log ===
+RESULT 46/46 checks passed; failures=0

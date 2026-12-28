@@ -16,7 +16,7 @@ let n=0;function ck(b,m){assert(b,m);console.log('PASS',m);n++}
 const state=()=>JSON.parse(run('JSON.stringify(FOGLINE_WEB.state())'));
 function start(mission,country,seed){run(`(()=>{const mission=${JSON.stringify(mission)},country=${JSON.stringify(country)},seed=${seed};LANG='fr';const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);window.__noCW=true;$('over').hidden=true;pzClear();S.running=false;S.sel=S.units.find(u=>UT[u.type].sub)||S.units.find(u=>__navEligible(u));startJams()})()`);}
 function advance(sec){run(`for(let i=0;i<${sec}*60&&!S.over;i++)step(STEP)`)}
-ck(state().active===false&&run("FOGLINE_WEB.version==='0.22.1'"),'browser bootstrap initialized; version');
+ck(state().active===false&&run("FOGLINE_WEB.version==='0.23.0'"),'browser bootstrap initialized; version');
 for(const country of ['FR','US']){
  start('asw',country,101);ck(state().active&&state().country===country,country+' browser actual mission');
  ck(state().acoustic&&state().acoustic.sample===null,country+' no initial invented profile');
@@ -38,3 +38,19 @@ for(const country of ['FR','US']){
  ck(run('!S.units.some(u=>u.nativeAcousticSample)'),country+' no previous session acoustic sample');
 }
 console.log('RESULT '+n+'/'+n);
+for(const country of ['FR','US']){
+ start('hc',country,101);run('S.sel=S.units.find(u=>u.type==="recon")');
+ ck(state().air.phase==='available',country+' web Air Command DTO');
+ ck(run('!__nativeUnitOrder(S.sel,"air:patrol",{x:-1,y:0}).ok'),country+' web invalid patrol refused');
+ ck(run('(()=>{const u=S.sel;for(const dx of [72,-72,100,-100]){const pt={x:u.x+dx,y:u.y};if(__airPlan(u,pt).ok)return __nativeUnitOrder(u,"air:patrol",pt).ok}return false})()'),country+' web actual patrol');
+ const fuel=state().air.fuel;advance(12);ck(state().air.fuel<fuel&&state().air.phase==='patrol',country+' web step burns fuel');
+ ck(run('!__nativeUnitOrder(S.sel,"move",{x:100,y:100}).ok'),country+' web conflicting order refused');
+ // Actual browser serialization, using its localStorage implementation in the VM harness.
+ const id=state().selection,events=run('__airState().events.length');
+ ck(run('saveGame(false)'),country+' web save in flight');
+ ck(run('!loadGame()'),country+' web load in flight');run(`S.sel=S.units.find(u=>u.id===${JSON.stringify(id)});window.__noCW=true;$("over").hidden=true;pzClear()`);
+ ck(state().air.phase==='patrol'&&run('__airState().events.length')===events,country+' web reload preserves sortie and events');
+ ck(run('__nativeUnitOrder(S.sel,"air:return",{}).ok'),country+' web return');advance(1);ck(state().air.phase==='returning',country+' web return advances');
+ start('asw',country,101);ck(run('__airState().events.length===0'),country+' web session reset');
+}
+console.log('EXTENDED AIR RESULT '+n+'/'+n);

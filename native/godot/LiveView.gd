@@ -1210,6 +1210,16 @@ func update_unit_orders(focus: Dictionary, active: bool) -> void:
     if r.get("fuelPercent") != null: lines.append("Carburant : %d %%" % int(r.fuelPercent))
     if r.get("missiles") != null: lines.append("Missiles : %d" % int(r.missiles))
     if r.get("torpedoes") != null: lines.append("Torpilles : %d" % int(r.torpedoes))
+    var air:Variant=focus.get("air")
+    if air is Dictionary:
+        var phase: String=str({"available":"disponible","patrol":"patrouille","returning":"retour","service":"remise en condition","deploying":"décollage","recovering":"récupération"}.get(air.phase,air.phase))
+        if air.get("role")!=null:
+            lines.append("AIR COMMAND • "+phase)
+            lines.append("Autonomie %d %% • réserve retour %d"%[int(air.fuelPercent),int(air.reserve)])
+            if int(air.readyIn)>0:lines.append("Disponible dans %d s"%int(air.readyIn))
+            if air.get("reason")!=null:lines.append(str(air.reason))
+        for aircraft in air.get("embarked",[]):
+            lines.append("%s • %s • %d s"%[aircraft.id,aircraft.state,int(aircraft.readyIn)])
     var damage: Dictionary=focus.get("damage",{})
     if not damage.is_empty():
         lines.append("Coque %d %% • Propulsion %d %%"%[int(damage.hull),int(damage.propulsion)])

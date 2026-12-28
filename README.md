@@ -1,19 +1,15 @@
-# FOGLINE — v0.22.1 Silent Waters · Web Parity (candidate QA)
+# FOGLINE — v0.23.0 Air Command (candidat QA)
 
-**[Jouer dans le navigateur](https://otakuch.github.io/fogline/)** · [Ancienne édition Web](https://otakuch.github.io/fogline/legacy.html) · [Client natif Godot](native/README.md)
+**Branche de développement** : le jeu public reste [v0.22.1 Silent Waters](https://otakuch.github.io/fogline/). Référence navale : `baseline/naval-v0.22.1`, commit `f01f3118d7775d35ab03e135c4f6be9a7c6290eb`. Aucun changement des modules de règles navales gelés ou du HTML Alpha 2 d'origine.
 
-FOGLINE est un jeu tactique en temps réel avec pause, centré sur les décisions dans l'incertitude. Les capacités et valeurs sont des paramètres fictifs de jeu. Le candidat web reprend l'interface et le moteur Three.js de l'édition Alpha 2 et les modules de simulation natifs v0.22.0.
+## Jouer localement
 
-## Jouer
+Servir la racine en HTTP et ouvrir `index.html`. Le bouton Air Command ouvre une sélection de scénarios existants : convoi FR/US (reconnaissance et veille), ASM FR/US (hélicoptères) et Fenêtre étroite US (CAP). La disponibilité des pays respecte le catalogue existant. Sélectionner un appareil, ouvrir la console Commandement, choisir la patrouille puis son centre sur la carte ; utiliser « Rentrer à la base » pour rappeler la sortie. Un navire équipé peut lancer un appareil de son inventaire. Les ordres et restrictions navales précédents restent disponibles.
 
-- Ouvrez le lien web et sélectionnez une mission, un pays puis le briefing. Opération PHARE dispose également d'un accès direct sur l'accueil.
-- Le bouton « Commandement · v0.22.1 » ouvre la console de flotte : routes à passages multiples, formations, avaries, EW, cyber et profil acoustique.
-- Sélection rectangle : bouton Rectangle ou Maj + glisser sur une zone vide. Glisser une unité : aperçu de trajet. Maj + clic ajoute un passage ; Entrée confirme, Retour arrière retire, Échap annule. Clic droit bref : ordre contextuel ; glisser droit en 3D : orbite ; glisser central : translation.
-- Profil acoustique : sélection d'une unité équipée, relevé, immersion propre, fraîcheur et incertitude. Les contacts ASM restent des estimations.
-- La sauvegarde web v0.22.1 est isolée de l'ancienne édition. Les fichiers sources du client natif restent utilisables via Node et Godot.
+Côté natif : `cd native`, puis `node bridge/server.cjs hc FR 101` (ou `asw FR 101`, `i5 US 101`) ; lancer Godot avec `godot --path godot`. Les ports et autres scénarios existants sont inchangés. Le client affiche l'autonomie, la réserve de retour, l'activité, la disponibilité, les appareils embarqués, et les ordres dans le sélecteur. Les paramètres sont fictifs et ne décrivent pas des capacités opérationnelles réelles.
 
 ## Validation
 
-[Rapport de parité web v0.22.1](web/QA-0221.md) · [Tests natifs v0.22.0](native/docs/QA-0220.md) · [Historique antérieur](README-legacy.md).
+[QA Air Command](native/docs/QA-0230.md) · [QA navale gelée](web/QA-naval-0221.md) · [Parité web antérieure](web/QA-0221.md).
 
-Le client web n'est pas un export Godot : il ne reproduit pas à l'identique ses shaders, modèles 3D, effets volumétriques ou pistes audio. Les nouveaux modules de règles sont générés depuis les sources natives via `node web/build-parity.cjs`. Version de validation, pas une version Steam.
+Candidat partiel : pas de nouveau combat air-air, pas de drones à autonomie gérée, pas de pont d'envol 3D, pas de certification QHD GPU ni Steam. Le moteur web reste distinct de Godot. Ne pas présenter cette branche comme déployée sur GitHub Pages.

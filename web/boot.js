@@ -3,7 +3,9 @@
  const status=document.getElementById('status');
  try{
   const base=new URL('./native/alpha2/',location.href);
-  const [response,css,ui]=await Promise.all([fetch(new URL('index.html',base)),fetch('./web/parity.css'),fetch('./web/parity-ui.js')]);
+  const revision='0.26.1-r1';
+  const versioned=(path,root=location.href)=>{const u=new URL(path,root);u.searchParams.set('v',revision);return u;};
+  const [response,css,ui]=await Promise.all([fetch(versioned('index.html',base)),fetch(versioned('./web/parity.css')),fetch(versioned('./web/parity-ui.js'))]);
   if(!response.ok||!css.ok||!ui.ok)throw Error('Ressources indisponibles');
   const [html,style,extension]=await Promise.all([response.text(),css.text(),ui.text()]);
   let i=0,patched=html.replace(/(<script(?:\s[^>]*)?>)([\s\S]*?)(<\/script\s*>)/gi,(all,open,source,close)=>i++===3?open+FoglineParity.patch(source)+'\n'+FoglineParity.install+'\n'+extension+'\n'+close:all);

@@ -24,6 +24,6 @@ globalThis.__envReportDue=()=>!S.nativeEnvironment||S.nativeEnvironment.reportAt
 globalThis.__envPublic=()=>{
  const e=S?.nativeEnvironment;if(!e)return null;
  const p=__envPhase(e),next=__envPhase(e,e.index+1);
- return {profile:p.id,conditions:p.label,quality:p.quality,forecast:next.label,remaining:Math.max(0,Math.ceil(e.start+(e.index+1)*ENV_PERIOD-S.t)),events:e.events.map(x=>({...x})),scope:'Actualisation des pistes aériennes de cet exercice'};
+ return {profile:p.id,conditions:p.label,quality:p.quality,forecast:next.label,remaining:Math.max(0,Math.ceil(e.start+(e.index+1)*ENV_PERIOD-S.t)),events:e.events.map(x=>({...x})),scope:S.nativeJoint?.mode==='relief'?'Conditions abstraites de transfert':'Actualisation des pistes aériennes de cet exercice'};
 };
 `);

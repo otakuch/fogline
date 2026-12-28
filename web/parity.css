@@ -28,3 +28,5 @@
 #fw230-brief{background:#0b1c28;border:1px solid #47736f;border-radius:6px;color:#e3eff2;max-width:520px;padding:24px;font:18px/1.5 system-ui}#fw230-brief::backdrop{background:#0009}#fw230-brief label{display:block;margin:12px 0}#fw230-brief button,#fw230-brief select{background:#152c38;border:1px solid #3a5666;border-radius:6px;color:#e3eff2;padding:10px;font:inherit;max-width:100%}#fw230-brief form>div{display:flex;justify-content:space-between;margin-top:20px}
 
 #fw-ac-overlay{position:fixed;inset:0;z-index:88;pointer-events:none;width:100%;height:100%}#fw-ac-overlay[hidden]{display:none}
+
+#fw-joint-overlay{position:fixed;inset:0;z-index:88;pointer-events:none;width:100%;height:100%}#fw-joint-overlay[hidden]{display:none}

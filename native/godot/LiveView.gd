@@ -764,6 +764,10 @@ func ingest(data: Dictionary) -> void:
         weapon_fx.culling_enabled=weapon_fx.animate_live
         weapon_fx.ingest(data)
     weather_value=1.0 if data.get("convoy",{}).get("roughWeather",false) else 0.0
+    var joint_env:Variant=data.get("environment")
+    if data.get("joint") is Dictionary and joint_env is Dictionary:
+        # Fictional public environmental phase drives the existing visual-only sea renderer.
+        weather_value=maxf(weather_value,float({"clear":0.0,"variable":0.45,"poor":1.0}.get(joint_env.get("profile"),0.0)))
     update_crises(data)
     if crisis_console.visible and read_only_view():
         leave_cinematic_modes()
@@ -1250,6 +1254,18 @@ func update_unit_orders(focus: Dictionary, active: bool) -> void:
         lines.append("MÉTÉO • "+str(env.conditions))
         lines.append("Rapports : "+str(env.quality)+" • Prévision : "+str(env.forecast)+" (%d s jeu)"%int(env.remaining))
         lines.append("Portées nominales ; rapports parfois périmés.")
+    var joint:Variant=last_snapshot.get("joint")
+    if joint is Dictionary:
+        lines.append("COORDINATION • "+str(joint.quality))
+        if joint.mode=="relief":
+            lines.append("RIVAGE • "+str(joint.carrier)+" • "+str(joint.team.label))
+            lines.append("Matériel : %d / %d en réserve • Kits : %d"%[int(joint.team.cargo),int(joint.inventory.cargo),int(joint.inventory.kits)])
+            lines.append("Site : "+str(joint.assessment if joint.assessment!=null else "non évalué"))
+            lines.append("Livraison %d/1 • Évacuation %d/1"%[int(joint.delivered),int(joint.evacuated)])
+            if joint.get("job") is Dictionary:lines.append(str(joint.job.label)+" • %d s"%int(joint.job.remaining))
+            if joint.verdict!=null:lines.append("Objectifs de secours atteints" if joint.verdict=="success" else "Mission incomplète")
+        elif joint.get("report") is Dictionary:lines.append("Rapport croisé • %d s"%int(joint.report.remaining))
+        elif joint.get("lastReport") is Dictionary:lines.append("Rapport : %d piste(s), âge %d s"%[joint.lastReport.tracks.size(),int(joint.lastReport.age)])
     var ac:Variant=last_snapshot.get("airCombat")
     if ac is Dictionary:
         lines.append("AIR SUPERIORITY • "+str(ac.get("verdict") if ac.get("verdict")!=null else str(ac.remaining)+" s"))
@@ -1272,13 +1288,13 @@ func execute_selected_order() -> void:
     if order_selector.selected<0 or order_button.disabled: return
     var o: Dictionary = order_selector.get_item_metadata(order_selector.selected)
     if o.get("point",false): begin_point_order(o.id)
-    elif str(o.id).begins_with("aircombat:"):
+    elif str(o.id).begins_with("aircombat:") or str(o.id).begins_with("joint:"):
         var payload={"action":"unit_order","option":o.id,"unit":selected_unit,"run":last_snapshot.get("runId")}
         if o.get("confirmation",false):
             payload["confirm"]=true
             contact_payload=payload
             contact_confirm.title=str(o.label)+" ?"
-            contact_confirm.dialog_text="Vérifier le contact et l’autorisation. Le résultat n’est pas garanti."
+            contact_confirm.dialog_text="Confirmer l’ordre. Le résultat dépend de la situation."
             send_intent({"action":"chart_menu","run":last_snapshot.get("runId"),"enabled":true})
             contact_confirm.popup_centered(Vector2i(520,180))
         else:send_intent(payload)

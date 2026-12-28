@@ -16,7 +16,7 @@ let n=0;function ck(b,m){assert(b,m);console.log('PASS',m);n++}
 const state=()=>JSON.parse(run('JSON.stringify(FOGLINE_WEB.state())'));
 function start(mission,country,seed){run(`(()=>{const mission=${JSON.stringify(mission)},country=${JSON.stringify(country)},seed=${seed};LANG='fr';const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);window.__noCW=true;$('over').hidden=true;pzClear();S.running=false;S.sel=S.units.find(u=>UT[u.type].sub)||S.units.find(u=>__navEligible(u));startJams()})()`);}
 function advance(sec){run(`for(let i=0;i<${sec}*60&&!S.over;i++)step(STEP)`)}
-ck(state().active===false&&run("FOGLINE_WEB.version==='0.23.2'"),'browser bootstrap initialized; version');
+ck(state().active===false&&run("FOGLINE_WEB.version==='0.26.0-candidate'"),'browser bootstrap initialized; version');
 for(const country of ['FR','US']){
  start('asw',country,101);ck(state().active&&state().country===country,country+' browser actual mission');
  ck(state().acoustic&&state().acoustic.sample===null,country+' no initial invented profile');
@@ -87,3 +87,33 @@ ck(JSON.stringify(state().airCombat.tracks)===JSON.stringify(aWeather.tracks),'w
 advance(36);ck(state().environment.events.length===2,'weather web next phase once');
 start('hc','FR',101);ck(state().environment===null,'weather web reset preserves baseline');
 console.log('WEATHER RESULT '+n+'/'+n);
+// Integrated coastal operation in the actual generated browser resolver.
+start('hc','FR',101);ck(run('__envStart();__jointStart("relief")'),'web joint relief starts');
+run('S.sel=S.units.find(u=>u.id===S.nativeJoint.carrier)');
+const jointOrder=(k,d={})=>run(`__nativeUnitOrder(S.sel,${JSON.stringify(k)},${JSON.stringify(d)}).ok`);
+const jointOK=k=>run(`__nativeUnitOrders(S.sel).some(o=>o.id===${JSON.stringify(k)}&&o.ok)`);
+function waitJoint(fn,limit=120){for(let i=0;i<limit;i++){if(fn())return true;advance(1)}return !!fn()}
+ck(!jointOrder('joint:land',{confirm:true}),'web no remote landing');
+ck(run('__nativeUnitOrder(S.sel,"move",__jointPublic().coast.sea).ok'),'web actual ship movement');
+ck(waitJoint(()=>jointOK('joint:load'),90),'web transport point reached');
+ck(jointOrder('joint:load')&&waitJoint(()=>!state().joint.job,10),'web material loaded');
+ck(jointOrder('joint:land',{confirm:true}),'web landing accepted');
+advance(2);const saved=state().joint,teamCarrier=state().joint.carrier;
+ck(saved.team.phase==='landing'&&saved.job!==null,'web active transfer snapshot');
+ck(run('saveGame(false)&&!loadGame()'),'web active transfer saved and reloaded');
+run(`S.sel=S.units.find(u=>u.id===${JSON.stringify(teamCarrier)});window.__noCW=true;$("over").hidden=true;pzClear()`);
+ck(JSON.stringify(state().joint)===JSON.stringify(saved),'web exact transfer and inventory restored');
+ck(waitJoint(()=>!state().joint.job,30),'web landing completes once');
+for(const k of ['walk','survey','secure','deliver','evac','return','board']){
+ ck(jointOrder('joint:'+k,{confirm:true})&&waitJoint(()=>!state().joint.job,35),'web '+k+' completes');
+}
+ck(state().joint.verdict==='success'&&state().joint.evacuated===1,'web complete relief outcome');
+ck(state().joint.inventory.cargo+state().joint.team.cargo+state().joint.delivered===2,'web supply conservation');
+start('i5','US',101);run('__envStart();__acStart();__jointStart("air")');
+ck(state().joint.mode==='air'&&state().airCombat.tracks.length===0,'web joint air preset');
+ck(run('(()=>{const z=__acPublic().sector,a=S.units.find(u=>u.type==="awacs"),f=S.units.find(u=>u.type==="fighter");S.sel=a;return __nativeUnitOrder(a,"air:patrol",z).ok&&__nativeUnitOrder(f,"air:patrol",z).ok})()'),'web two sorties');
+ck(waitJoint(()=>jointOK('joint:report'),90),'web independent sources detected');
+ck(jointOrder('joint:report')&&waitJoint(()=>state().joint.lastReport!==null,25),'web coordinated report');
+ck(state().airCombat.tracks.every(t=>t.state==='unknown'),'web report reveals no affiliation');
+start('hc','US',101);ck(state().joint===null,'web reset joint module');
+console.log('JOINT RESULT '+n+'/'+n);

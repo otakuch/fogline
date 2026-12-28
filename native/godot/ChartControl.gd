@@ -662,6 +662,17 @@ func draw_path(start:Vector3,path:Array,tone:Color) -> void:
 
 func _draw() -> void:
     if not enabled():return
+    var joint:Variant=view.last_snapshot.get("joint")
+    if joint is Dictionary and joint.mode=="relief":
+        var markers=[{"point":joint.coast.sea,"label":"TRANSFERT","tone":MINT},{"point":joint.coast.shore,"label":"RIVE","tone":CYAN},{"point":joint.coast.site,"label":"SECOURS","tone":AMBER}]
+        if joint.team.phase!="embarked":markers.append({"point":joint.team.point,"label":"ÉQUIPE","tone":Color.WHITE})
+        for marker in markers:
+            var mp:Vector3=view.map_position(marker.point)
+            if view.camera.is_position_behind(mp):continue
+            var sp:=screen(mp)
+            if inside(sp):
+                draw_rect(Rect2(sp-Vector2(7,7),Vector2(14,14)),marker.tone,false,2)
+                draw_string(get_theme_default_font(),sp+Vector2(12,-5),marker.label,HORIZONTAL_ALIGNMENT_LEFT,-1,16,marker.tone)
     var ac:Variant=view.last_snapshot.get("airCombat")
     if ac is Dictionary:
         var z:Vector3=view.map_position(ac.sector)

@@ -9,7 +9,7 @@
   let i=0,patched=html.replace(/(<script(?:\s[^>]*)?>)([\s\S]*?)(<\/script\s*>)/gi,(all,open,source,close)=>i++===3?open+FoglineParity.patch(source)+'\n'+FoglineParity.install+'\n'+extension+'\n'+close:all);
   if(i!==4)throw Error('Structure du moteur inattendue');
   patched=patched.replace(/<!doctype html>/i,'<!doctype html><base href="'+base.href.replace(/"/g,'%22')+'"><style>'+style+'</style>');
-  patched=patched.replace(/<title>[^<]*<\/title>/i,'<title>FOGLINE v0.23.0 — Air Command</title>');
+  patched=patched.replace(/<title>[^<]*<\/title>/i,'<title>FOGLINE v0.23.1 — Air Superiority</title>');
   document.open();document.write(patched);document.close();
- }catch(e){status.textContent='Impossible de charger la version 0.23.0 : '+e.message;console.error(e);}
+ }catch(e){status.textContent='Impossible de charger la version 0.23.1 : '+e.message;console.error(e);}
 })();

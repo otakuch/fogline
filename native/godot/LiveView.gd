@@ -1245,6 +1245,13 @@ func update_unit_orders(focus: Dictionary, active: bool) -> void:
     var n:Dictionary=focus.get("navigation",{})
     if not n.is_empty():lines.append("Passage %d/%d"%[int(n.index)+1,n.points.size()])
     if focus.has("navNotice"):lines.append(str(focus.navNotice))
+    var ac:Variant=last_snapshot.get("airCombat")
+    if ac is Dictionary:
+        lines.append("AIR SUPERIORITY • "+str(ac.get("verdict") if ac.get("verdict")!=null else str(ac.remaining)+" s"))
+        lines.append("Tirs : %d • zone %d / %d"%[int(ac.weaponCount),int(ac.sector.x),int(ac.sector.y)])
+        for track in ac.get("tracks",[]):
+            lines.append("%s • %s%s"%[track.id,str({"unknown":"inconnu","hostile":"hostile confirmé","neutral":"neutre"}.get(track.state,track.state))," • autorisé" if track.authorized else ""])
+        if not ac.get("events",[]).is_empty():lines.append(str(ac.events.back().label))
     stock_label.text = "\n".join(lines)
     stock_label.visible = not lines.is_empty()
     refresh_order_button()
@@ -1260,6 +1267,16 @@ func execute_selected_order() -> void:
     if order_selector.selected<0 or order_button.disabled: return
     var o: Dictionary = order_selector.get_item_metadata(order_selector.selected)
     if o.get("point",false): begin_point_order(o.id)
+    elif str(o.id).begins_with("aircombat:"):
+        var payload={"action":"unit_order","option":o.id,"unit":selected_unit,"run":last_snapshot.get("runId")}
+        if o.get("confirmation",false):
+            payload["confirm"]=true
+            contact_payload=payload
+            contact_confirm.title=str(o.label)+" ?"
+            contact_confirm.dialog_text="Vérifier le contact et l’autorisation. Le résultat n’est pas garanti."
+            send_intent({"action":"chart_menu","run":last_snapshot.get("runId"),"enabled":true})
+            contact_confirm.popup_centered(Vector2i(520,180))
+        else:send_intent(payload)
     else: send_intent({"action":"unit_order","option":o.id,"unit":selected_unit})
 
 func update_detail() -> void:
@@ -1361,6 +1378,8 @@ func update_contact_spectrum(raw:Dictionary)->void:
 func request_contact_spectrum()->void:
     if contact_spectrum_button.disabled or contact_spectrum.selected<0:return
     var o:Dictionary=contact_spectrum.get_item_metadata(contact_spectrum.selected)
+    contact_confirm.title="Autoriser un effet temporaire ?"
+    contact_confirm.dialog_text="Vérifier l’hostilité et le mandat. Le résultat n’est pas garanti."
     contact_payload={"action":"spectrum_contact","run":last_snapshot.get("runId"),"track":selected_track,"option":o.id,"confirm":true}
     send_intent({"action":"chart_menu","run":last_snapshot.get("runId"),"enabled":true})
     contact_confirm.popup_centered(Vector2i(520,180))

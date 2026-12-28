@@ -662,6 +662,19 @@ func draw_path(start:Vector3,path:Array,tone:Color) -> void:
 
 func _draw() -> void:
     if not enabled():return
+    var ac:Variant=view.last_snapshot.get("airCombat")
+    if ac is Dictionary:
+        var z:Vector3=view.map_position(ac.sector)
+        if not view.camera.is_position_behind(z):
+            var center_air:=screen(z)
+            if inside(center_air):
+                draw_rect(Rect2(center_air-Vector2(18,18),Vector2(36,36)),MINT,false,1.5)
+                draw_string(get_theme_default_font(),center_air+Vector2(22,0),"ZONE AIR",HORIZONTAL_ALIGNMENT_LEFT,-1,16,MINT)
+        for p in ac.get("projectiles",[]):
+            var missile:Vector3=view.map_position(p)
+            if not view.camera.is_position_behind(missile):
+                var q:=screen(missile)
+                if inside(q):draw_circle(q,4,CYAN if p.side=="own" else AMBER)
     var u:=unit(view.selected_unit)
     if view.zoom_value<1.6:draw_tactical_symbols()
     if shield.visible and formation_preview.get("ok",false):

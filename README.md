@@ -1,15 +1,7 @@
-# FOGLINE — v0.23.0 Air Command (candidat QA)
+# FOGLINE v0.23.1 — Air Superiority (candidat QA)
 
-**Branche de développement** : le jeu public reste [v0.22.1 Silent Waters](https://otakuch.github.io/fogline/). Référence navale : `baseline/naval-v0.22.1`, commit `f01f3118d7775d35ab03e135c4f6be9a7c6290eb`. Aucun changement des modules de règles navales gelés ou du HTML Alpha 2 d'origine.
+[Version publique v0.22.1](https://otakuch.github.io/fogline/) · [Rapport Air Superiority](native/docs/QA-0231.md) · [Air Command v0.23.0](native/docs/QA-0230.md) · [Socle naval gelé](web/QA-naval-0221.md).
 
-## Jouer localement
+Branche de développement : servir la racine en HTTP, ouvrir index.html et choisir Air Command · missions → Air Superiority (États-Unis). En natif, depuis native : `node bridge/server.cjs aircombat US 101` puis `godot --path godot`. Le scénario de base et ses objectifs restent actifs. En sélectionnant le chasseur, donner un ordre de patrouille sur la zone aérienne, identifier les contacts observés, autoriser explicitement un contact hostile puis engager. Les avions neutres ne sont pas ciblables. Les tirs, stocks, autorisations, dommages et résultats sont gérés par le moteur et non par des animations seules.
 
-Servir la racine en HTTP et ouvrir `index.html`. Le bouton Air Command ouvre une sélection de scénarios existants : convoi FR/US (reconnaissance et veille), ASM FR/US (hélicoptères) et Fenêtre étroite US (CAP). La disponibilité des pays respecte le catalogue existant. Sélectionner un appareil, ouvrir la console Commandement, choisir la patrouille puis son centre sur la carte ; utiliser « Rentrer à la base » pour rappeler la sortie. Un navire équipé peut lancer un appareil de son inventaire. Les ordres et restrictions navales précédents restent disponibles.
-
-Côté natif : `cd native`, puis `node bridge/server.cjs hc FR 101` (ou `asw FR 101`, `i5 US 101`) ; lancer Godot avec `godot --path godot`. Les ports et autres scénarios existants sont inchangés. Le client affiche l'autonomie, la réserve de retour, l'activité, la disponibilité, les appareils embarqués, et les ordres dans le sélecteur. Les paramètres sont fictifs et ne décrivent pas des capacités opérationnelles réelles.
-
-## Validation
-
-[QA Air Command](native/docs/QA-0230.md) · [QA navale gelée](web/QA-naval-0221.md) · [Parité web antérieure](web/QA-0221.md).
-
-Candidat partiel : pas de nouveau combat air-air, pas de drones à autonomie gérée, pas de pont d'envol 3D, pas de certification QHD GPU ni Steam. Le moteur web reste distinct de Godot. Ne pas présenter cette branche comme déployée sur GitHub Pages.
+La référence navale v0.22.1 reste inchangée. Paramètres de jeu fictifs. Candidat limité : pas de gestion drone nouvelle, pas de France dans ce preset, pas de validation GPU QHD/Steam. La sauvegarde web est isolée.

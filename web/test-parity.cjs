@@ -16,7 +16,7 @@ let n=0;function ck(b,m){assert(b,m);console.log('PASS',m);n++}
 const state=()=>JSON.parse(run('JSON.stringify(FOGLINE_WEB.state())'));
 function start(mission,country,seed){run(`(()=>{const mission=${JSON.stringify(mission)},country=${JSON.stringify(country)},seed=${seed};LANG='fr';const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);window.__noCW=true;$('over').hidden=true;pzClear();S.running=false;S.sel=S.units.find(u=>UT[u.type].sub)||S.units.find(u=>__navEligible(u));startJams()})()`);}
 function advance(sec){run(`for(let i=0;i<${sec}*60&&!S.over;i++)step(STEP)`)}
-ck(state().active===false&&run("FOGLINE_WEB.version==='0.23.0'"),'browser bootstrap initialized; version');
+ck(state().active===false&&run("FOGLINE_WEB.version==='0.23.1'"),'browser bootstrap initialized; version');
 for(const country of ['FR','US']){
  start('asw',country,101);ck(state().active&&state().country===country,country+' browser actual mission');
  ck(state().acoustic&&state().acoustic.sample===null,country+' no initial invented profile');
@@ -54,3 +54,23 @@ for(const country of ['FR','US']){
  start('asw',country,101);ck(run('__airState().events.length===0'),country+' web session reset');
 }
 console.log('EXTENDED AIR RESULT '+n+'/'+n);
+// Actual generated web combat resolver, with explicit public commands and persistence.
+start('i5','US',101);run('__acStart();S.sel=S.units.find(u=>u.type==="fighter")');
+ck(state().airCombat.tracks.length===0,'web combat no unseen tracks');
+ck(run('__nativeUnitOrder(S.sel,"air:patrol",__acPublic().sector).ok'),'web CAP begins');
+function waitAir(f,t=90){for(let i=0;i<t;i++){if(f())return true;advance(1)}return f()}
+ck(waitAir(()=>state().airCombat.tracks.length===2),'web observes contacts');
+ck(state().airCombat.tracks.every(t=>t.state==='unknown'),'web unknown classification');
+for(const t of state().airCombat.tracks){let id='aircombat:identify:'+t.id;ck(waitAir(()=>run(`__nativeUnitOrders(S.sel).some(o=>o.id===${JSON.stringify(id)}&&o.ok)`)),'web identification available');ck(run(`__nativeUnitOrder(S.sel,${JSON.stringify(id)},{}).ok`),'web identification received');ck(waitAir(()=>{const q=state().airCombat.tracks.find(x=>x.id===t.id);if(q&&q.state!=='unknown')return true;run(`__nativeUnitOrder(S.sel,${JSON.stringify(id)},{})`);return false}),'web identification result');}
+const h=state().airCombat.tracks.find(t=>t.state==='hostile'),c=state().airCombat.tracks.find(t=>t.state==='neutral');
+ck(run(`!__nativeUnitOrder(S.sel,"aircombat:authorize:${c.id}",{confirm:true}).ok`),'web neutral refused');
+ck(run(`!__nativeUnitOrder(S.sel,"aircombat:authorize:${h.id}",{}).ok`),'web confirms separately');
+ck(run(`__nativeUnitOrder(S.sel,"aircombat:authorize:${h.id}",{confirm:true}).ok`),'web authorized');
+ck(waitAir(()=>run(`__nativeUnitOrders(S.sel).some(o=>o.id==="aircombat:fire:${h.id}"&&o.ok)`)),'web fire offered');
+ck(run(`__nativeUnitOrder(S.sel,"aircombat:fire:${h.id}",{confirm:true}).ok`),'web release real projectile');
+const stock=run('S.sel.def'),pid=state().airCombat.projectiles[0].pid,sel=state().selection;
+ck(run('saveGame(false)&&!loadGame()'),'web combat save/reload');run(`S.sel=S.units.find(u=>u.id===${JSON.stringify(sel)});window.__noCW=true;$("over").hidden=true;pzClear()`);
+ck(state().airCombat.projectiles.some(p=>p.pid===pid)&&run('S.sel.def')===stock,'projectile and consumed resource preserved');
+ck(waitAir(()=>!state().airCombat.projectiles.some(p=>p.pid===pid),20),'web projectile resolves once');
+ck(state().airCombat.events.some(x=>x.kind==='hit'||x.kind==='miss'),'web public combat outcome');
+console.log('AIR COMBAT RESULT '+n+'/'+n);

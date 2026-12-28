@@ -1,0 +1,28 @@
+=== air-combat-final.log ===
+OUTCOME 101 {"verdict":"success","shots":1,"events":["identify","classify","identify","classify","authorize","launch","warning","hit","damage","end"]}
+OUTCOME 102 {"verdict":"success","shots":1,"events":["identify","identify","identify","classify","identify","classify","authorize","launch","warning","miss","hit","end"]}
+OUTCOME 103 {"verdict":"success","shots":1,"events":["identify","classify","identify","classify","authorize","launch","warning","miss","hit","end"]}
+RESULT 106/106
+=== web-combat.log ===
+RESULT 37/37
+EXTENDED AIR RESULT 59/59
+AIR COMBAT RESULT 78/78
+=== reg-web-naval.log ===
+RESULT 37/37
+EXTENDED AIR RESULT 59/59
+AIR COMBAT RESULT 78/78
+EXTENDED RESULT 94/94
+=== reg-test-air-command-v023.log ===
+RESULT 54/54
+=== reg-test-engine.log ===
+RESULT 28/28
+=== reg-test-orders.log ===
+RESULT 7/7
+=== reg-test-navigation-v014.log ===
+RESULT 70/70
+=== reg-test-spectrum-v0211.log ===
+RESULT 58/58
+=== godot-combat.log ===
+DISPLAY headless viewport (2560, 1440)
+RESULT 6/6
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).

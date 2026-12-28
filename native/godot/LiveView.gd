@@ -620,6 +620,7 @@ func _ready() -> void:
     build_inspector()
     build_realism_controls()
     if not offline_test:
+        get_tree().auto_accept_quit=false
         poll_timer = Timer.new()
         poll_timer.wait_time = .5
         poll_timer.timeout.connect(poll)
@@ -764,6 +765,10 @@ func ingest(data: Dictionary) -> void:
         weapon_fx.culling_enabled=weapon_fx.animate_live
         weapon_fx.ingest(data)
     weather_value=1.0 if data.get("convoy",{}).get("roughWeather",false) else 0.0
+    var joint_env:Variant=data.get("environment")
+    if data.get("joint") is Dictionary and joint_env is Dictionary:
+        # Fictional public environmental phase drives the existing visual-only sea renderer.
+        weather_value=maxf(weather_value,float({"clear":0.0,"variable":0.45,"poor":1.0}.get(joint_env.get("profile"),0.0)))
     update_crises(data)
     if crisis_console.visible and read_only_view():
         leave_cinematic_modes()
@@ -1210,6 +1215,16 @@ func update_unit_orders(focus: Dictionary, active: bool) -> void:
     if r.get("fuelPercent") != null: lines.append("Carburant : %d %%" % int(r.fuelPercent))
     if r.get("missiles") != null: lines.append("Missiles : %d" % int(r.missiles))
     if r.get("torpedoes") != null: lines.append("Torpilles : %d" % int(r.torpedoes))
+    var air:Variant=focus.get("air")
+    if air is Dictionary:
+        var phase: String=str({"available":"disponible","patrol":"patrouille","returning":"retour","service":"remise en condition","deploying":"décollage","recovering":"récupération"}.get(air.phase,air.phase))
+        if air.get("role")!=null:
+            lines.append("AIR COMMAND • "+phase)
+            lines.append("Autonomie %d %% • réserve retour %d"%[int(air.fuelPercent),int(air.reserve)])
+            if int(air.readyIn)>0:lines.append("Disponible dans %d s"%int(air.readyIn))
+            if air.get("reason")!=null:lines.append(str(air.reason))
+        for aircraft in air.get("embarked",[]):
+            lines.append("%s • %s • %d s"%[aircraft.id,aircraft.state,int(aircraft.readyIn)])
     var damage: Dictionary=focus.get("damage",{})
     if not damage.is_empty():
         lines.append("Coque %d %% • Propulsion %d %%"%[int(damage.hull),int(damage.propulsion)])
@@ -1235,6 +1250,31 @@ func update_unit_orders(focus: Dictionary, active: bool) -> void:
     var n:Dictionary=focus.get("navigation",{})
     if not n.is_empty():lines.append("Passage %d/%d"%[int(n.index)+1,n.points.size()])
     if focus.has("navNotice"):lines.append(str(focus.navNotice))
+    var env:Variant=last_snapshot.get("environment")
+    if env is Dictionary:
+        lines.append("MÉTÉO • "+str(env.conditions))
+        lines.append("Rapports : "+str(env.quality)+" • Prévision : "+str(env.forecast)+" (%d s jeu)"%int(env.remaining))
+        lines.append("Portées nominales ; rapports parfois périmés.")
+    var joint:Variant=last_snapshot.get("joint")
+    if joint is Dictionary:
+        lines.append("COORDINATION • "+str(joint.quality))
+        if joint.mode=="relief":
+            lines.append("RIVAGE • "+str(joint.carrier)+" • "+str(joint.team.label))
+            lines.append("Matériel : %d / %d en réserve • Kits : %d"%[int(joint.team.cargo),int(joint.inventory.cargo),int(joint.inventory.kits)])
+            lines.append("Site : "+str(joint.assessment if joint.assessment!=null else "non évalué"))
+            lines.append("Livraison %d/%d • Évacuation %d/%d"%[int(joint.delivered),int(joint.get("goal",1)),int(joint.evacuated),int(joint.get("goal",1))])
+            if joint.get("advanced",false):lines.append("Navette %d/2 • Réserve %d • Défense %d • Soin %d"%[int(joint.boatFuel),int(joint.inventory.fuel),int(joint.inventory.defense),int(joint.inventory.medical)])
+            if joint.get("job") is Dictionary:lines.append(str(joint.job.label)+" • %d s"%int(joint.job.remaining))
+            if joint.verdict!=null:lines.append("Objectifs de secours atteints" if joint.verdict=="success" else "Mission incomplète")
+        elif joint.get("report") is Dictionary:lines.append("Rapport croisé • %d s"%int(joint.report.remaining))
+        elif joint.get("lastReport") is Dictionary:lines.append("Rapport : %d piste(s), âge %d s"%[joint.lastReport.tracks.size(),int(joint.lastReport.age)])
+    var ac:Variant=last_snapshot.get("airCombat")
+    if ac is Dictionary:
+        lines.append("AIR SUPERIORITY • "+str(ac.get("verdict") if ac.get("verdict")!=null else str(ac.remaining)+" s"))
+        lines.append("Tirs : %d • zone %d / %d"%[int(ac.weaponCount),int(ac.sector.x),int(ac.sector.y)])
+        for track in ac.get("tracks",[]):
+            lines.append("%s • %s • %d s%s"%[track.id,str({"unknown":"inconnu","hostile":"hostile confirmé","neutral":"neutre"}.get(track.state,track.state)),int(track.freshness)," • autorisé" if track.authorized else ""])
+        if not ac.get("events",[]).is_empty():lines.append(str(ac.events.back().label))
     stock_label.text = "\n".join(lines)
     stock_label.visible = not lines.is_empty()
     refresh_order_button()
@@ -1250,6 +1290,16 @@ func execute_selected_order() -> void:
     if order_selector.selected<0 or order_button.disabled: return
     var o: Dictionary = order_selector.get_item_metadata(order_selector.selected)
     if o.get("point",false): begin_point_order(o.id)
+    elif str(o.id).begins_with("aircombat:") or str(o.id).begins_with("joint:"):
+        var payload={"action":"unit_order","option":o.id,"unit":selected_unit,"run":last_snapshot.get("runId")}
+        if o.get("confirmation",false):
+            payload["confirm"]=true
+            contact_payload=payload
+            contact_confirm.title=str(o.label)+" ?"
+            contact_confirm.dialog_text="Confirmer l’ordre. Le résultat dépend de la situation."
+            send_intent({"action":"chart_menu","run":last_snapshot.get("runId"),"enabled":true})
+            contact_confirm.popup_centered(Vector2i(520,180))
+        else:send_intent(payload)
     else: send_intent({"action":"unit_order","option":o.id,"unit":selected_unit})
 
 func update_detail() -> void:
@@ -1351,6 +1401,8 @@ func update_contact_spectrum(raw:Dictionary)->void:
 func request_contact_spectrum()->void:
     if contact_spectrum_button.disabled or contact_spectrum.selected<0:return
     var o:Dictionary=contact_spectrum.get_item_metadata(contact_spectrum.selected)
+    contact_confirm.title="Autoriser un effet temporaire ?"
+    contact_confirm.dialog_text="Vérifier l’hostilité et le mandat. Le résultat n’est pas garanti."
     contact_payload={"action":"spectrum_contact","run":last_snapshot.get("runId"),"track":selected_track,"option":o.id,"confirm":true}
     send_intent({"action":"chart_menu","run":last_snapshot.get("runId"),"enabled":true})
     contact_confirm.popup_centered(Vector2i(520,180))
@@ -1631,6 +1683,18 @@ func prepare_shutdown() -> void:
     for c in get_children():
         if c is HTTPRequest:c.cancel_request()
     if is_instance_valid(inspect_viewport):inspect_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
+    if is_instance_valid(feedback):feedback.shutdown_audio()
+    if is_instance_valid(combat_feedback):combat_feedback.shutdown_audio()
+
+func _notification(what: int) -> void:
+    if what==NOTIFICATION_WM_CLOSE_REQUEST and not offline_test and not shutting_down:
+        close_after_audio()
+
+func close_after_audio() -> void:
+    prepare_shutdown()
+    # Allow the audio server to release stopped playback before destroying the tree.
+    await get_tree().create_timer(.20,true).timeout
+    get_tree().quit()
 
 func _exit_tree() -> void:
     prepare_shutdown()

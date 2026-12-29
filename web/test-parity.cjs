@@ -14,9 +14,17 @@ Function('require','__dirname','module','parity','ui',patched)(require,bridge,mo
 const run=mod.exports.run;
 let n=0;function ck(b,m){assert(b,m);console.log('PASS',m);n++}
 const state=()=>JSON.parse(run('JSON.stringify(FOGLINE_WEB.state())'));
-function start(mission,country,seed){run(`(()=>{const mission=${JSON.stringify(mission)},country=${JSON.stringify(country)},seed=${seed};LANG='fr';const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);window.__noCW=true;$('over').hidden=true;pzClear();S.running=false;S.sel=S.units.find(u=>UT[u.type].sub)||S.units.find(u=>__navEligible(u));startJams()})()`);}
+function start(mission,country,seed,deferred=false){run(`(()=>{const mission=${JSON.stringify(mission)},country=${JSON.stringify(country)},seed=${seed};LANG='fr';const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,nativeOpeningDeferred:${deferred},fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);window.__noCW=true;$('over').hidden=true;pzClear();S.running=false;S.sel=S.units.find(u=>UT[u.type].sub)||S.units.find(u=>__navEligible(u));startJams()})()`);}
 function advance(sec){run(`for(let i=0;i<${sec}*60&&!S.over;i++)step(STEP)`)}
-ck(state().active===false&&run("FOGLINE_WEB.version==='0.26.1-candidate'"),'browser bootstrap initialized; version');
+ck(state().active===false&&run("FOGLINE_WEB.version==='0.26.2-candidate'"),'browser bootstrap initialized; version');
+start('hc','FR',101);
+ck(run('S.nativeOpening.moving>0&&S.hc.state==="underway"'),'web convoy and own units already underway');
+const opening=run('JSON.stringify(S.units.map(u=>({id:u.id,x:u.x,y:u.y,path:u.path,sp:u.sp,hd:u.hd})))');
+ck(run('saveGame(false)&&!loadGame()'),'web underway start saved and loaded');
+ck(run('JSON.stringify(S.units.map(u=>({id:u.id,x:u.x,y:u.y,path:u.path,sp:u.sp,hd:u.hd})))')===opening,'web opening position, route and speed restored exactly');
+run('window.__noCW=true;$("over").hidden=true;pzClear()');
+advance(1);ck(run('JSON.stringify(S.units.map(u=>({id:u.id,x:u.x,y:u.y,path:u.path,sp:u.sp,hd:u.hd})))')!==opening,'web actual movement on resume');
+
 for(const country of ['FR','US']){
  start('asw',country,101);ck(state().active&&state().country===country,country+' browser actual mission');
  ck(state().acoustic&&state().acoustic.sample===null,country+' no initial invented profile');
@@ -55,7 +63,7 @@ for(const country of ['FR','US']){
 }
 console.log('EXTENDED AIR RESULT '+n+'/'+n);
 // Actual generated web combat resolver, with explicit public commands and persistence.
-start('i5','US',101);run('__acStart();S.sel=S.units.find(u=>u.type==="fighter")');
+start('i5','US',101,true);run('__acStart();__openingApply("aircombat");S.sel=S.units.find(u=>u.type==="fighter")');
 ck(state().airCombat.tracks.length===0,'web combat no unseen tracks');
 ck(run('__nativeUnitOrder(S.sel,"air:patrol",__acPublic().sector).ok'),'web CAP begins');
 function waitAir(f,t=90){for(let i=0;i<t;i++){if(f())return true;advance(1)}return f()}
@@ -75,7 +83,7 @@ ck(waitAir(()=>!state().airCombat.projectiles.some(p=>p.pid===pid),20),'web proj
 ck(state().airCombat.events.some(x=>x.kind==='hit'||x.kind==='miss'),'web public combat outcome');
 console.log('AIR COMBAT RESULT '+n+'/'+n);
 // Weather preset: exact generated engine with real browser serialization in VM.
-start('i5','US',101);run('__acStart();__envStart();S.sel=S.units.find(u=>u.type==="fighter")');
+start('i5','US',101,true);run('__acStart();__envStart();__openingApply("airweather");S.sel=S.units.find(u=>u.type==="fighter")');
 ck(state().environment!==null&&state().airCombat.tracks.length===0,'weather web public initial bulletin');
 ck(run('__nativeUnitOrder(S.sel,"air:patrol",__acPublic().sector).ok'),'weather web patrol');
 advance(43);ck(state().environment.events.length===1,'weather web phase change');
@@ -88,7 +96,7 @@ advance(36);ck(state().environment.events.length===2,'weather web next phase onc
 start('hc','FR',101);ck(state().environment===null,'weather web reset preserves baseline');
 console.log('WEATHER RESULT '+n+'/'+n);
 // Integrated coastal operation in the actual generated browser resolver.
-start('hc','FR',101);ck(run('__envStart();__jointStart("relief")'),'web joint relief starts');
+start('hc','FR',101,true);ck(run('__envStart();__jointStart("relief")&&__openingApply("jointrelief")'),'web joint relief starts');
 run('S.sel=S.units.find(u=>u.id===S.nativeJoint.carrier)');
 const jointOrder=(k,d={})=>run(`__nativeUnitOrder(S.sel,${JSON.stringify(k)},${JSON.stringify(d)}).ok`);
 const jointOK=k=>run(`__nativeUnitOrders(S.sel).some(o=>o.id===${JSON.stringify(k)}&&o.ok)`);
@@ -109,7 +117,7 @@ for(const k of ['walk','survey','secure','deliver','evac','return','board']){
 }
 ck(state().joint.verdict==='success'&&state().joint.evacuated===1,'web complete relief outcome');
 ck(state().joint.inventory.cargo+state().joint.team.cargo+state().joint.delivered===2,'web supply conservation');
-start('i5','US',101);run('__envStart();__acStart();__jointStart("air")');
+start('i5','US',101,true);run('__envStart();__acStart();__jointStart("air");__openingApply("jointair")');
 ck(state().joint.mode==='air'&&state().airCombat.tracks.length===0,'web joint air preset');
 ck(run('(()=>{const z=__acPublic().sector,a=S.units.find(u=>u.type==="awacs"),f=S.units.find(u=>u.type==="fighter");S.sel=a;return __nativeUnitOrder(a,"air:patrol",z).ok&&__nativeUnitOrder(f,"air:patrol",z).ok})()'),'web two sorties');
 ck(waitJoint(()=>jointOK('joint:report'),90),'web independent sources detected');
@@ -118,7 +126,7 @@ ck(state().airCombat.tracks.every(t=>t.state==='unknown'),'web report reveals no
 start('hc','US',101);ck(state().joint===null,'web reset joint module');
 console.log('JOINT RESULT '+n+'/'+n);
 // Advanced relief: finite fuel and resource reservation survive browser saves.
-start('hc','FR',101);ck(run('__envStart();__jointStart("relief",true)'),'web advanced mission starts');
+start('hc','FR',101,true);ck(run('__envStart();__jointStart("relief",true)&&__openingApply("jointreliefplus")'),'web advanced mission starts');
 run('S.sel=S.units.find(u=>u.id===S.nativeJoint.carrier)');
 ck(state().joint.goal===2&&state().joint.boatFuel===2,'web advanced initial goals');
 ck(run('__nativeUnitOrder(S.sel,"move",__jointPublic().coast.sea).ok'),'web advanced moves actual ship');

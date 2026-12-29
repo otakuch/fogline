@@ -1,0 +1,162 @@
+ENGINE LOADED object object function
+PASS browser bootstrap initialized; version
+PASS visual extension initialized; safe default
+PASS web convoy and own units already underway
+PASS web underway start saved and loaded
+PASS web opening position, route and speed restored exactly
+PASS web actual movement on resume
+PASS FR browser actual mission
+PASS FR no initial invented profile
+PASS FR actual acoustic order
+PASS FR concurrent survey refused
+PASS FR browser step runs Silent Waters tick
+PASS FR route depth gate
+PASS FR context menu gains ASM orders
+PASS FR aircraft no survey command
+PASS FR damage and EW initialized
+PASS FR EW enabled
+PASS FR damage control command
+PASS FR damage control tick
+PASS FR actual validated multiple waypoints
+PASS FR actual escort formation
+PASS FR public degraded service
+PASS FR actual cyber investigation
+PASS FR web clock updates cyber
+PASS FR no previous session acoustic sample
+PASS US browser actual mission
+PASS US no initial invented profile
+PASS US actual acoustic order
+PASS US concurrent survey refused
+PASS US browser step runs Silent Waters tick
+PASS US route depth gate
+PASS US context menu gains ASM orders
+PASS US aircraft no survey command
+PASS US damage and EW initialized
+PASS US EW enabled
+PASS US damage control command
+PASS US damage control tick
+PASS US actual validated multiple waypoints
+PASS US actual escort formation
+PASS US public degraded service
+PASS US actual cyber investigation
+PASS US web clock updates cyber
+PASS US no previous session acoustic sample
+RESULT 42/42
+PASS FR web Air Command DTO
+PASS FR web invalid patrol refused
+PASS FR web actual patrol
+PASS FR web step burns fuel
+PASS FR web conflicting order refused
+PASS FR web save in flight
+PASS FR web load in flight
+PASS FR web reload preserves sortie and events
+PASS FR web return
+PASS FR web return advances
+PASS FR web session reset
+PASS US web Air Command DTO
+PASS US web invalid patrol refused
+PASS US web actual patrol
+PASS US web step burns fuel
+PASS US web conflicting order refused
+PASS US web save in flight
+PASS US web load in flight
+PASS US web reload preserves sortie and events
+PASS US web return
+PASS US web return advances
+PASS US web session reset
+EXTENDED AIR RESULT 64/64
+PASS web combat no unseen tracks
+PASS web CAP begins
+PASS web observes contacts
+PASS web unknown classification
+PASS web identification available
+PASS web identification received
+PASS web identification result
+PASS web identification available
+PASS web identification received
+PASS web identification result
+PASS web neutral refused
+PASS web confirms separately
+PASS web authorized
+PASS web fire offered
+PASS web release real projectile
+PASS web combat save/reload
+PASS projectile and consumed resource preserved
+PASS web projectile resolves once
+PASS web public combat outcome
+AIR COMBAT RESULT 83/83
+PASS weather web public initial bulletin
+PASS weather web patrol
+PASS weather web phase change
+PASS weather web save/reload
+PASS weather web retains bulletin and countdown
+PASS weather web reload retains public reports
+PASS weather web next phase once
+PASS weather web reset preserves baseline
+WEATHER RESULT 91/91
+PASS web joint relief starts
+PASS web no remote landing
+PASS web actual ship movement
+PASS web transport point reached
+PASS web material loaded
+PASS web landing accepted
+PASS web active transfer snapshot
+PASS web active transfer saved and reloaded
+PASS web exact transfer and inventory restored
+PASS web landing completes once
+PASS web walk completes
+PASS web survey completes
+PASS web secure completes
+PASS web deliver completes
+PASS web evac completes
+PASS web return completes
+PASS web board completes
+PASS web complete relief outcome
+PASS web supply conservation
+PASS web joint air preset
+PASS web two sorties
+PASS web independent sources detected
+PASS web coordinated report
+PASS web report reveals no affiliation
+PASS web reset joint module
+JOINT RESULT 116/116
+PASS web advanced mission starts
+PASS web advanced initial goals
+PASS web advanced moves actual ship
+PASS web advanced reaches transfer
+PASS web cancellation conserved
+PASS web advanced load
+PASS web advanced land
+PASS web advanced walk
+PASS web advanced survey
+PASS web advanced secure
+PASS web advanced deliver
+PASS web advanced evac
+PASS web advanced return
+PASS web advanced board
+PASS web advanced first trip not sufficient
+PASS web advanced fuel gate
+PASS web advanced refuel begins
+PASS web refuel save/reload
+PASS web advanced inventory and active job restored
+PASS web finite refuel completes once
+PASS web second trip load
+PASS web second trip land
+PASS web second trip walk
+PASS web second trip deliver
+PASS web second trip evac
+PASS web second trip return
+PASS web second trip board
+PASS web advanced two-trip outcome
+SUSTAIN RESULT 144/144
+PASS web two geographic bases
+PASS web stationed aircraft
+PASS web rejects no contact
+PASS web public report
+PASS web same bridge accepts escort
+PASS web actual clock progresses sortie
+PASS web saves airborne sortie
+PASS web saved assignment restored
+PASS web restored sortie completes and services
+PASS web no cross-session contamination
+RESULT V0280 TOTAL 154/154

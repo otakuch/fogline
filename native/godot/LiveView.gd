@@ -1260,9 +1260,10 @@ func update_unit_orders(focus: Dictionary, active: bool) -> void:
     if r.get("torpedoes") != null: lines.append("Torpilles : %d" % int(r.torpedoes))
     var air:Variant=focus.get("air")
     if air is Dictionary:
-        var phase: String=str({"available":"disponible","patrol":"patrouille","returning":"retour","service":"remise en condition","deploying":"décollage","recovering":"récupération"}.get(air.phase,air.phase))
+        var phase: String=str({"stationed":"stationné","preparing":"préparation","transit":"en vol","escort":"escorte","observe":"reconnaissance","watch":"veille","available":"disponible","patrol":"patrouille","returning":"retour","service":"remise en condition","deploying":"décollage","recovering":"récupération"}.get(air.phase,air.phase))
         if air.get("role")!=null:
             lines.append("AIR COMMAND • "+phase)
+            if air.get("baseId")!=null:lines.append("Base : "+str(air.baseId))
             lines.append("Autonomie %d %% • réserve retour %d"%[int(air.fuelPercent),int(air.reserve)])
             if int(air.readyIn)>0:lines.append("Disponible dans %d s"%int(air.readyIn))
             if air.get("reason")!=null:lines.append(str(air.reason))
@@ -1333,7 +1334,7 @@ func execute_selected_order() -> void:
     if order_selector.selected<0 or order_button.disabled: return
     var o: Dictionary = order_selector.get_item_metadata(order_selector.selected)
     if o.get("point",false): begin_point_order(o.id)
-    elif str(o.id).begins_with("aircombat:") or str(o.id).begins_with("joint:"):
+    elif str(o.id).begins_with("aircombat:") or str(o.id).begins_with("joint:") or str(o.id).begins_with("airbase:"):
         var payload={"action":"unit_order","option":o.id,"unit":selected_unit,"run":last_snapshot.get("runId")}
         if o.get("confirmation",false):
             payload["confirm"]=true

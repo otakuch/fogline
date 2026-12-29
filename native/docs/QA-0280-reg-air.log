@@ -1,0 +1,56 @@
+ENGINE LOADED object object function
+PASS FR new session independent
+PASS FR real aircraft capacity
+PASS FR outside map refused
+PASS FR reachable zone
+PASS FR actual patrol accepted
+PASS FR duplicate sortie refused
+PASS FR conflicting movement refused
+PASS FR paused simulation
+PASS FR own aircraft moved and consumed fuel
+PASS FR manual recall accepted
+PASS FR return burns fuel
+PASS FR real landing and finite turnaround
+PASS FR actual service transition
+PASS FR next sortie after service
+PASS FR reserve forces return
+PASS FR event DTO own-only
+PASS FR actual embarked inventory
+PASS FR original launch accepts compatible ship
+PASS FR same id, no duplicated aircraft
+PASS FR launch delay elapsed
+PASS FR embarked helicopter patrol
+PASS FR embarked recall
+PASS FR original recovery updates same record
+PASS FR recovery event
+PASS US new session independent
+PASS US real aircraft capacity
+PASS US outside map refused
+PASS US reachable zone
+PASS US actual patrol accepted
+PASS US duplicate sortie refused
+PASS US conflicting movement refused
+PASS US paused simulation
+PASS US own aircraft moved and consumed fuel
+PASS US manual recall accepted
+PASS US return burns fuel
+PASS US real landing and finite turnaround
+PASS US actual service transition
+PASS US next sortie after service
+PASS US reserve forces return
+PASS US event DTO own-only
+PASS US actual embarked inventory
+PASS US original launch accepts compatible ship
+PASS US same id, no duplicated aircraft
+PASS US launch delay elapsed
+PASS US embarked helicopter patrol
+PASS US embarked recall
+PASS US original recovery updates same record
+PASS US recovery event
+PASS real fighter role
+PASS CAP zone order
+PASS CAP active, no synthetic authorization
+PASS real AWACS watch role
+PASS AWACS patrol accepted
+PASS existing crisis task takes precedence without cancellation
+RESULT 54/54

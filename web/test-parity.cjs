@@ -16,7 +16,7 @@ let n=0;function ck(b,m){assert(b,m);console.log('PASS',m);n++}
 const state=()=>JSON.parse(run('JSON.stringify(FOGLINE_WEB.state())'));
 function start(mission,country,seed,deferred=false){run(`(()=>{const mission=${JSON.stringify(mission)},country=${JSON.stringify(country)},seed=${seed};LANG='fr';const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,nativeOpeningDeferred:${deferred},fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);window.__noCW=true;$('over').hidden=true;pzClear();S.running=false;S.sel=S.units.find(u=>UT[u.type].sub)||S.units.find(u=>__navEligible(u));startJams()})()`);}
 function advance(sec){run(`for(let i=0;i<${sec}*60&&!S.over;i++)step(STEP)`)}
-ck(state().active===false&&run("FOGLINE_WEB.version==='0.27.0-candidate'"),'browser bootstrap initialized; version');
+ck(state().active===false&&run("FOGLINE_WEB.version==='0.28.0-candidate'"),'browser bootstrap initialized; version');
 ck(run("FOGLINE_VISUAL.state().version==='0.27.0'&&!FOGLINE_VISUAL.state().semi3D&&!FOGLINE_VISUAL.state().slow"),'visual extension initialized; safe default');
 start('hc','FR',101);
 ck(run('S.nativeOpening.moving>0&&S.hc.state==="underway"'),'web convoy and own units already underway');
@@ -145,3 +145,16 @@ ck(waitJoint(()=>!state().joint.job,20)&&state().joint.boatFuel===2&&state().joi
 for(const k of ['load','land','walk','deliver','evac','return','board'])ck(jointOrder('joint:'+k,{confirm:true})&&waitJoint(()=>!state().joint.job,40),'web second trip '+k);
 ck(state().joint.verdict==='success'&&state().joint.evacuated===2,'web advanced two-trip outcome');
 console.log('SUSTAIN RESULT '+n+'/'+n);
+
+start('i5','US',101,true);run('__baseStart();__openingApply("airpolice-i5");S.sel=S.units.find(u=>u.type==="fighter")');
+ck(state().airBases.bases.length===2,'web two geographic bases');ck(run('S.sel.nativeAirBase.phase==="stationed"&&!usable(S.sel)'),'web stationed aircraft');
+ck(run('!__nativeUnitOrder(S.sel,"airbase:escort",{}).ok'),'web rejects no contact');
+advance(4);ck(state().airBases.track.classification==='unknown','web public report');
+ck(run('__nativeUnitOrder(S.sel,"airbase:escort",{}).ok'),'web same bridge accepts escort');
+advance(6);ck(['transit','escort'].includes(state().air.phase),'web actual clock progresses sortie');
+ck(run('saveGame(false)&&!loadGame()'),'web saves airborne sortie');
+ck(state().airBases.bases[0].aircraft.some(a=>a.mission==='escort'),'web saved assignment restored');
+run('window.__noCW=true;$("over").hidden=true;pzClear()');
+advance(40);ck(state().airBases.completed&&state().air.phase==='stationed','web restored sortie completes and services');
+start('hc','FR',101);ck(state().airBases===null,'web no cross-session contamination');
+console.log('RESULT V0280 TOTAL '+n+'/'+n);

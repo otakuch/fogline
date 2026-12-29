@@ -978,6 +978,10 @@ func draw_tactical_symbols() -> void:
         var p:=screen(pos)
         if not map_rect().has_point(p):continue
         var tone:Color=view.track_color(t.state)
+        if t.get("knownType","")=="airbase":
+            draw_rect(Rect2(p-Vector2(10,10),Vector2(20,20)),MINT,false,2.0)
+            draw_string(ThemeDB.fallback_font,p+Vector2(14,-8),str(t.get("classification","Base")),HORIZONTAL_ALIGNMENT_LEFT,-1,16,MINT)
+            continue
         match t.state:
             "neutral","friendly":draw_rect(Rect2(p-Vector2(5,5),Vector2(10,10)),tone,false,1.5)
             "suspect","hostile":

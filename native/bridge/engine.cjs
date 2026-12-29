@@ -134,10 +134,12 @@ require("./native-air-superiority.cjs").install(run);
 require("./native-environment.cjs").install(run);
 require("./native-joint.cjs").install(run);
 require("./native-opening.cjs").install(run);
+require("./native-air-bases.cjs").install(run);
 function start(mission="hc",country="FR",seed=101){
   return invoke(`({mission,country,seed})=>{
+    const police=mission.startsWith("airpolice-"),policeMission=police?mission.slice(10):null; if(police)mission=policeMission;
     const variant=mission==="rescue",jointAir=mission==="jointair",advanced=mission==="jointreliefplus",jointRelief=mission==="jointrelief"||advanced,weather=mission==="airweather"||jointAir||jointRelief,airCombat=mission==="aircombat"||mission==="airweather"||jointAir;if(variant||jointRelief)mission="hc";if(airCombat)mission="i5";
-    if(!["hc","asw","c4","i5"].includes(mission)||!natOpts(mission).includes(country)||!Number.isInteger(seed))throw Error("mission/pays/graine invalide");
+    if(!["hc","asw","c4","i5",...(police?["c5","e5","a4","m4","g4"]:[])].includes(mission)||!natOpts(mission).includes(country)||!Number.isInteger(seed))throw Error("mission/pays/graine invalide");
     LANG="fr";const deck=SC[mission].rec.slice(),pf=nvProf(mission),ships=pf?nvFleet(mission).ships:[],plan=natPlan(mission,country,deck,ships);
     newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:"rt",ideal:true,fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});
     setHome(false);window.fogWatch=true;window.__noCW=true;globalThis.__nativeSeen=[];__nativeDefenseEvents=[];__nativeDefenseSeq=0;__nativeWeaponEvents=[];__nativeWeaponSeq=0;__nativeOwnProjectiles.clear();__nativeDamageEvents=[];__nativeDamageSeq=0;__nativeSupportEvents=[];__nativeSupportSeq=0;S.units.forEach(__nativeDamageState);__spectrumReset();__silentReset();__airReset();__acReset();__envReset();__jointReset();__nativeRunId++;globalThis.__nativePending=null;globalThis.__nativeDossier=null;startJams();$("over").hidden=true;S.running=true;pzClear();pzHold("native-user");S.sel=S.units.find(u=>UT[u.type].naval&&u.x!==undefined)||S.units.find(u=>u.x!==undefined);if(variant){
@@ -152,16 +154,19 @@ function start(mission="hc",country="FR",seed=101){
     }
     if(airCombat){if(!__acStart())throw Error("Chasseur indisponible");S.sel=S.units.find(u=>u.type==="fighter");}
     if(weather)__envStart();if(jointAir||jointRelief){if(!__jointStart(jointAir?"air":"relief",advanced))throw Error("Mission de coordination indisponible");if(jointRelief)S.sel=S.units.find(u=>u.id===S.nativeJoint.carrier);}
+    if(police){if(!__baseStart())throw Error("Base ou appareil indisponible");S.sel=S.units.find(u=>u.nativeAirBase);}
     __openingApply(variant?"rescue":jointAir?"jointair":jointRelief?(advanced?"jointreliefplus":"jointrelief"):weather?"airweather":airCombat?"aircombat":mission);
-    __nativeCrisisSync();return {mission:jointAir?"jointair":jointRelief?(advanced?"jointreliefplus":"jointrelief"):weather?"airweather":airCombat?"aircombat":variant?"rescue":S.sc.id,country:S.nat,seed:S.seed,theatre:thId};
+    __nativeCrisisSync();return {mission:police?"airpolice-"+mission:jointAir?"jointair":jointRelief?(advanced?"jointreliefplus":"jointrelief"):weather?"airweather":airCombat?"aircombat":variant?"rescue":S.sc.id,country:S.nat,seed:S.seed,theatre:thId};
   }`,{mission,country,seed});
 }
 function snapshot(){
   return invoke(`()=> {
     if(!S||HOME)return {schema:1,active:false};
     const out={schema:1,active:!S.over,over:!!S.over,mission:S.sc.id,title:L10(S.sc.title),country:S.nat,seed:S.seed,theatre:thId,time:S.t,tension:S.tension,paused:!S.running||pzHeld(),pauseCauses:Array.from(PZ.keys()),units:[],tracks:[],objectives:S.objs.map(o=>({name:objLabel(o),essential:!!o.ess,state:o.st,progress:Number.isFinite(o.p)?o.p:null})),crises:[],pendingCrisis:__nativePending,dossierCrisis:__nativeDossier,defenseEvents:__nativeDefenseEvents.slice(-12),defense:[],runId:__nativeRunId,weaponEvents:__nativeWeaponEvents.slice(-32),damageEvents:__nativeDamageEvents.slice(-24),supportEvents:__nativeSupportEvents.slice(-24),projectiles:[]};
+    out.airBases=__basePublic();if(out.airBases){out.mission="airpolice-"+S.sc.id;out.title="Air Command — surveillance et escorte";}
     out.airCombat=__acPublic();out.environment=__envPublic();out.joint=__jointPublic();if(out.environment){out.mission="airweather";out.title="Invisible Forces";}if(out.joint){out.mission=out.joint.mode==="air"?"jointair":out.joint.advanced?"jointreliefplus":"jointrelief";out.title=out.joint.mode==="air"?"Joint Air Command":out.joint.advanced?"Opération Rivage — soutien":"Opération Rivage";}
     if(out.airCombat)for(const t of out.airCombat.tracks)out.tracks.push({id:t.id,kind:"a",x:t.x,y:t.y,state:t.state,classification:t.state==="hostile"?"Hostile confirmé":t.state==="neutral"?"Neutre identifié":"Contact aérien",knownType:"air",freshness:t.freshness,confidence:null});
+    if(out.airBases){for(const b of out.airBases.bases)out.tracks.push({id:b.id,kind:"report",x:b.point.x,y:b.point.y,state:"friendly",classification:"Base : "+b.name,knownType:"airbase"});const t=out.airBases.track;if(t?.state==="reported")out.tracks.push({id:t.id,kind:"a",x:t.point.x,y:t.point.y,state:t.classification,classification:"Contact aérien signalé",knownType:"air"});}
     out.airCommand={events:__airState().events.slice(-12)};
     out.silentWaters={events:S.nativeSilent.events.slice(-8)};
     out.spectrum={services:__spectrumServices(),link:Math.round(__spectrumLink()*100),events:S.nativeSpectrum.events.slice(-10),interference:__spectrumJam()};
@@ -243,7 +248,7 @@ function advance(steps){
   if(!Number.isInteger(steps)||steps<0||steps>600)throw Error("invalid steps");
   return invoke(`({steps})=>{let done=0;for(let i=0;i<steps;i++){
     if(S.over||!S.running||pzHeld())break;
-    __airPre(STEP);step(STEP);if(!S.over){__envTick();__acTick(STEP);__jointTick(STEP);__airPost();__nativeDamageTick(STEP);__navTick();__spectrumTick(STEP);__silentTick();}
+    __airPre(STEP);__basePre(STEP);step(STEP);if(!S.over){__envTick();__acTick(STEP);__jointTick(STEP);__airPost();__basePost(STEP);__nativeDamageTick(STEP);__navTick();__spectrumTick(STEP);__silentTick();}
     if(S.nativeRescue){const m=S.nativeRescue;if(hcAfloat().length&&navals().some(u=>u.escort&&!u.assist&&dist(u,S.convoy)<90))m.escortSeconds+=STEP;m.intercepted||=__nativeWeaponEvents.some(e=>e.stage==="resolve"&&e.result==="intercepted");}
     done++;__nativeCrisisSync();
   }return {done,time:S.t,over:S.over}}`,{steps});
@@ -327,7 +332,7 @@ function intent(input){
     if(d.action==="unit_order"||d.action==="move"){
       const u=S.units.find(q=>q.id===d.unit),k=d.action==="move"?"move":d.option;
       if(!u||S.sel!==u||!fzItems("detail").some(i=>i.kd==="u"&&i.o===u))return {ok:false,reason:"unit_unavailable"};
-      if(/^(aircombat:|joint:)/.test(String(k))&&d.run!==__nativeRunId)return {ok:false,reason:"Session modifiée"};
+      if(/^(aircombat:|joint:|airbase:)/.test(String(k))&&d.run!==__nativeRunId)return {ok:false,reason:"Session modifiée"};
       return __nativeUnitOrder(u,k,d);
     }
     return {ok:false,reason:"unsupported"};

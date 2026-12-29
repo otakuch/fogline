@@ -8,7 +8,7 @@ $version = & $node --version
 if ($version -notmatch '^v24\.') { throw 'Node 24 requis.' }
 $gv = & $godot --version
 if ($gv -notmatch '^4\.8\.') { throw 'Godot 4.8 requis.' }
-$stage = Join-Path $root 'dist/FOGLINE-v0.28.0-Windows'
+$stage = Join-Path $root 'dist/FOGLINE-v0.29.0-Windows'
 if (Test-Path $stage) { throw "Dossier de sortie déjà présent : $stage. Déplacer l’ancien build avant de recommencer." }
 New-Item -ItemType Directory -Path "$stage/build","$stage/native/bridge","$stage/runtime" | Out-Null
 & $godot --headless --path "$root/native/godot" --editor --quit

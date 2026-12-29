@@ -64,7 +64,7 @@ globalThis.__basePre=dt=>{
   if(f.phase==='preparing'){f.remaining=Math.max(0,f.remaining-dt);if(f.remaining>0)continue;
    if(f.mission!=='watch'&&!abFresh(s)){f.phase='stationed';f.mission=null;continue;}
    u.ready=S.t;u.path=[{...(f.mission==='watch'?s.zone:s.track.point)}];f.phase='transit';f.remaining=0; s.notice=u.id+' : décollage';abAlert(s);continue;}
-  if(['stationed','service'].includes(f.phase))continue;
+  if(['stationed','service','transfer','divert_wait'].includes(f.phase))continue;
   if(f.phase==='returning'){u.path=[{...u.base}];if(dist(u,u.base)>=8){u.fuel=Math.max(0,u.fuel-__airBurn()*dt);if(u.fuel<=0)hitUnit(u,u.hp);}continue;}
   if(u.rtb||u.fuel<=__airReserve(u)){abReturn(u,'réserve de retour');continue;}
   if(f.mission!=='watch'&&!abFresh(s)){abReturn(u,'contact non disponible');continue;}
@@ -83,7 +83,7 @@ globalThis.__basePre=dt=>{
 };
 globalThis.__basePost=dt=>{const s=S.nativeAirBases;if(!s)return;for(const u of S.units.filter(abAssigned)){const f=u.nativeAirBase;
  if(f.phase==='returning'&&!u.rtb&&dist(u,u.base)<8){Object.assign(u,u.base);u.path=[];u.sp=0;f.phase='service';f.remaining=15;u.ready=AB_GROUND;s.notice=u.id+' : remise en condition';abAlert(s);}
- else if(f.phase==='service'){f.remaining=Math.max(0,f.remaining-dt);if(!f.remaining){f.phase='stationed';f.mission=null;s.notice=u.id+' : disponible';abAlert(s);}}
+ else if(f.phase==='service'&&!S.nativeWing){f.remaining=Math.max(0,f.remaining-dt);if(!f.remaining){f.phase='stationed';f.mission=null;s.notice=u.id+' : disponible';abAlert(s);}}
  }};
 globalThis.__basePublic=()=>{const s=S?.nativeAirBases;if(!s)return null;return {bases:s.bases.map(b=>({...b,aircraft:S.units.filter(u=>u.nativeAirBase?.id===b.id).map(u=>({id:u.id,type:u.type,phase:u.nativeAirBase.phase,remaining:Math.ceil(u.nativeAirBase.remaining),fuel:Math.round(u.fuel),mission:u.nativeAirBase.mission}))})),zone:{...s.zone},track:s.track?{...s.track,point:{...s.track.point},remaining:Math.max(0,Math.ceil(s.track.until-S.t))}:null,completed:s.completed,notice:s.notice,events:s.events.slice(-8)};};
 `);

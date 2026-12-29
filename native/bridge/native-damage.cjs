@@ -2,6 +2,8 @@
 // Native-only hooks, guarded by exact anchors. Alpha 2 distribution remains byte-identical.
 exports.patch = source => {
  const once=(a,b)=>{if(source.split(a).length!==2)throw Error("Native damage anchor changed: "+a);source=source.replace(a,b)};
+ once("(!u.task&&!u.path.length&&u.fuel<T.fuel*(S.m.lowDepot?.6:1)-1)", "(!S.nativeWing?.aircraft?.[u.id]&&!u.task&&!u.path.length&&u.fuel<T.fuel*(S.m.lowDepot?.6:1)-1)");
+ once("u.fuel=T.fuel*(S.m.lowDepot?.6:1);if(T.buoys)depotFill(u);if(T.torp)u.torp=T.torp;if(T.ssm)u.ssm=T.ssm;", "if(!S.nativeWing?.aircraft?.[u.id]){u.fuel=T.fuel*(S.m.lowDepot?.6:1);if(T.buoys)depotFill(u);if(T.torp)u.torp=T.torp;if(T.ssm)u.ssm=T.ssm;}");
  once("const dmgF=u=>S&&S.real&&u.hp<=50?.6:1,","const dmgF=u=>(S&&S.real&&u.hp<=50?.6:1)*(globalThis.__nativeDamageFactor?.(u,'propulsion')??1),");
  once("const sensorR=u=>UT[u.type].sensor*cloudFactor(u)*wxF(u)*(u.active===false?.45:1)*(S&&S.real&&u.hp<=50?.75:1);","const sensorR=u=>UT[u.type].sensor*cloudFactor(u)*wxF(u)*(u.active===false?.45:1)*(S&&S.real&&u.hp<=50?.75:1)*(globalThis.__nativeDamageFactor?.(u,'sensors')??1);");
  once("return(T.sub?ASW.ssnP:isK(u,'frigate')?48:(u.active===false?34:14))*ownNz(u)}","return(T.sub?ASW.ssnP:isK(u,'frigate')?48:(u.active===false?34:14))*ownNz(u)*(globalThis.__nativeDamageFactor?.(u,'sensors')??1)}");

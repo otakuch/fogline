@@ -1,6 +1,6 @@
-# FOGLINE v0.28.0 — Air Bases & Escort (candidate)
+# FOGLINE v0.29.0 — Air Wing Command (candidate)
 
-[Version Web candidate](https://otakuch.github.io/fogline/) · [Rapport QA](native/docs/QA-0280.md)
+[Version Web candidate](https://otakuch.github.io/fogline/) · [Rapport QA](native/docs/QA-0290.md)
 
 Candidat cumulatif de v0.26.0. Nouveau preset **Rivage — soutien prolongé** FR/US : deux rotations de secours, capacité de transport, carburant de navette limité, réserve médicale et transfert limité vers le stock de défense existant. Les anciennes missions restent disponibles. Les ressources et durées sont des valeurs fictives de jeu ; pas de combat terrestre libre ni de modèle de performance réelle.
 
@@ -10,7 +10,7 @@ Les unités mobiles disponibles reçoivent des routes initiales liées aux objec
 ## Jouer
 - Web : servir la racine en HTTP (`python -m http.server 8080`), ouvrir http://localhost:8080/ et sélectionner **Commandement · missions → Rivage · soutien prolongé**.
 - Natif : installer Node 24 et Godot 4.8 dans le PATH (ou GODOT_BIN vers le binaire). Lancer `node native/launch-candidate.cjs jointreliefplus FR 101` (US possible). Compiler le PCK avec la recette ci-dessous avant de lancer.
-- Compiler depuis Git : `node web/build-parity.cjs`; `mkdir -p build`; `godot --headless --path native/godot --editor --quit`; `godot --headless --path native/godot --export-pack "FOGLINE Data Pack" "$(pwd)/build/FOGLINE-v0.28.0-candidate.pck"`.
+- Compiler depuis Git : `node web/build-parity.cjs`; `mkdir -p build`; `godot --headless --path native/godot --editor --quit`; `godot --headless --path native/godot --export-pack "FOGLINE Data Pack" "$(pwd)/build/FOGLINE-v0.29.0-candidate.pck"`.
 - Windows : lancer `powershell -File native/build-windows.ps1` depuis les sources, avec Node 24 et Godot 4.8 et templates de la même version. La recette crée un dossier portable et exécute un smoke test avant de l'archiver. Recette non exécutée ici ; modèles Windows absents. L'exécutable Windows n'est pas livré.
 - Le serveur local n'écoute que sur loopback, port 8765. Une seule session à la fois.
 
@@ -26,3 +26,8 @@ Aucune garantie GPU physique QHD ou Steam.
 ## Air Bases & Escort (0.28.0)
 Depuis **Commandement · missions**, choisir une mission **Air Command** et le théâtre proposé. Dans **Bases aériennes · Air Command**, sélectionner l'appareil stationné puis choisir l'ordre de veille, reconnaissance ou escorte. L'alerte arrive après le démarrage du temps. Le retour manuel, la préparation annulable et la remise en condition sont disponibles. Les bases utilisent des repères régionaux issus de sources publiques et les détachements sont des affectations fictives du jeu.
 Test natif : `node native/bridge/test-air-bases-v0280.cjs`. Version native : `node native/launch-candidate.cjs airpolice-i5 US 101` (autres variantes listées dans le lanceur). La version candidate ne valide pas les performances QHD.
+
+## Air Wing Command (0.29.0)
+Depuis **Commandement · missions**, choisir **Escadrilles** : bases terrestres FR/US, porte-avions FR/US (a4), porte-hélicoptères FR/US (e6). Le scénario alloue les bâtiments compatibles et conserve son inventaire d'appareils : un chasseur et deux hélicoptères sur le porte-avions, deux hélicoptères sur le porte-hélicoptères. Les effectifs et les ressources sont des paramètres de jeu, pas des données opérationnelles.
+Dans **Escadrilles · équipages et logistique**, sélectionner un appareil ou le pont. Préparer une veille, rappeler, choisir la relève, suivre l'atelier et les stocks, transférer des ressources entre sites ou redéployer un appareil terrestre. Les limites de groupe aérien et de disponibilité de l'ancien moteur s'appliquent.
+Moteur : `node native/bridge/test-air-wing-v0290.cjs`. Natif : `node native/launch-candidate.cjs airwing-a4 US 101` (ou airwing-e6 FR 101). QA : `native/docs/QA-0290.md`. QHD testé sans GPU, et non certification de performances.

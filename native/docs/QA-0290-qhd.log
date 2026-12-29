@@ -1,0 +1,39 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS i5 QHD headless viewport
+PASS i5 own stock and wing telemetry
+PASS i5 wing label fits QHD width
+PASS i5 correct state for wing:rotate:FA18-1
+PASS i5 correct state for wing:groupwatch:ESC-fighter
+PASS i5 correct state for wing:transfer:LOS
+PASS i5 correct state for wing:supply:LOS
+PASS i5 wing controls exposed
+PASS a4 QHD headless viewport
+PASS a4 own stock and wing telemetry
+PASS a4 wing label fits QHD width
+PASS a4 correct state for wing:launchjet:FA18-1
+PASS a4 correct state for wing:recalljet:FA18-1
+PASS a4 correct state for wing:rotate:FA18-1
+PASS a4 correct state for wing:launch:CVN-1-H1
+PASS a4 correct state for wing:rotate:CVN-1-H1
+PASS a4 correct state for wing:recall:CVN-1-H1
+PASS a4 correct state for wing:launch:CVN-1-H2
+PASS a4 correct state for wing:rotate:CVN-1-H2
+PASS a4 correct state for wing:recall:CVN-1-H2
+PASS a4 correct state for wing:supply:DJI
+PASS a4 wing controls exposed
+PASS a4 crew roster visible on naval platform
+PASS e6 QHD headless viewport
+PASS e6 own stock and wing telemetry
+PASS e6 wing label fits QHD width
+PASS e6 correct state for wing:launch:PHA-1-H1
+PASS e6 correct state for wing:rotate:PHA-1-H1
+PASS e6 correct state for wing:recall:PHA-1-H1
+PASS e6 correct state for wing:launch:PHA-1-H2
+PASS e6 correct state for wing:rotate:PHA-1-H2
+PASS e6 correct state for wing:recall:PHA-1-H2
+PASS e6 correct state for wing:supply:AKR
+PASS e6 wing controls exposed
+PASS e6 crew roster visible on naval platform
+DISPLAY headless viewport (2560, 1440)
+RESULT 35/35

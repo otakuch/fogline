@@ -1,0 +1,99 @@
+ENGINE LOADED object object function
+PASS i5 US sites and roster
+PASS i5 unique aircraft and crews
+PASS asw FR sites and roster
+PASS asw unique aircraft and crews
+PASS a4 US sites and roster
+PASS a4 unique aircraft and crews
+PASS actual naval host a4 US
+PASS allocated existing helos
+PASS national allocated fighter US
+PASS a4 FR sites and roster
+PASS a4 unique aircraft and crews
+PASS actual naval host a4 FR
+PASS allocated existing helos
+PASS national allocated fighter FR
+PASS e6 US sites and roster
+PASS e6 unique aircraft and crews
+PASS actual naval host e6 US
+PASS allocated existing helos
+PASS e6 FR sites and roster
+PASS e6 unique aircraft and crews
+PASS actual naval host e6 FR
+PASS allocated existing helos
+PASS stale order rejected
+PASS supply dispatched
+PASS source debited destination not credited
+PASS duplicate rejected
+PASS pause freezes transfer
+PASS arrival credits exactly once
+PASS land patrol ordered
+PASS actual takeoff
+PASS crew fatigue and wear charged once
+PASS return to workshop
+PASS maintenance consumes parts and gates readiness
+PASS reserve crew rotates
+PASS crew identity exchanged
+PASS no free repeated rotation
+PASS service completes
+PASS fuel refilled only from finite stock
+PASS redeployment ordered
+PASS no instant relocation
+PASS actual arrival at second base
+PASS transfer maintenance completes
+PASS squadron group order
+PASS each member assigned once
+PASS two squadron aircraft return
+PASS one workshop slot, other queued
+PASS queue drains sequentially
+PASS two separate service charges
+PASS actual helo launch a4 US
+PASS duplicate and deck launch slot rejected
+PASS one live record
+PASS helicopter departs deck
+PASS recall CVN-1-H1
+PASS same record recovered
+PASS turnaround locked
+PASS recovered and serviced
+PASS limited ship stores and crew tracked
+PASS fixed wing deck order US
+PASS fighter airborne
+PASS fighter recalled
+PASS fighter recovered on moving carrier
+PASS actual helo launch e6 US
+PASS duplicate and deck launch slot rejected
+PASS one live record
+PASS helicopter departs deck
+PASS recall LHD-1-H1
+PASS same record recovered
+PASS turnaround locked
+PASS recovered and serviced
+PASS limited ship stores and crew tracked
+PASS actual helo launch a4 FR
+PASS duplicate and deck launch slot rejected
+PASS one live record
+PASS helicopter departs deck
+PASS recall PAN-1-H1
+PASS same record recovered
+PASS turnaround locked
+PASS recovered and serviced
+PASS limited ship stores and crew tracked
+PASS fixed wing deck order FR
+PASS fighter airborne
+PASS fighter recalled
+PASS fighter recovered on moving carrier
+PASS actual helo launch e6 FR
+PASS duplicate and deck launch slot rejected
+PASS one live record
+PASS helicopter departs deck
+PASS recall PHA-1-H1
+PASS same record recovered
+PASS turnaround locked
+PASS recovered and serviced
+PASS limited ship stores and crew tracked
+PASS crew fatigue gate
+PASS sortie before spare depletion
+PASS return without spares
+PASS no phantom maintenance
+PASS legacy mission isolated
+RESULT 97/97

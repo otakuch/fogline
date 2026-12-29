@@ -1269,6 +1269,16 @@ func update_unit_orders(focus: Dictionary, active: bool) -> void:
             if air.get("reason")!=null:lines.append(str(air.reason))
         for aircraft in air.get("embarked",[]):
             lines.append("%s • %s • %d s"%[aircraft.id,aircraft.state,int(aircraft.readyIn)])
+    var wing:Variant=last_snapshot.get("airWing")
+    if wing is Dictionary:
+        for b in wing.get("sites",[]):
+            var belongs: bool = b.get("hostUnit")==focus.get("id")
+            for aircraft_entry in b.get("aircraft",[]):
+                if aircraft_entry.id==focus.get("id"):belongs=true
+            if belongs:
+                lines.append("ESCADRILLE • %s • carburant %d • pièces %d"%[b.name,int(b.fuel),int(b.parts)])
+                for aircraft_entry in b.get("aircraft",[]):
+                    lines.append("%s • %s • fatigue %d %% • état %d %%"%[aircraft_entry.id,aircraft_entry.phase,int(aircraft_entry.fatigue),int(aircraft_entry.condition)])
     var damage: Dictionary=focus.get("damage",{})
     if not damage.is_empty():
         lines.append("Coque %d %% • Propulsion %d %%"%[int(damage.hull),int(damage.propulsion)])
@@ -1334,7 +1344,7 @@ func execute_selected_order() -> void:
     if order_selector.selected<0 or order_button.disabled: return
     var o: Dictionary = order_selector.get_item_metadata(order_selector.selected)
     if o.get("point",false): begin_point_order(o.id)
-    elif str(o.id).begins_with("aircombat:") or str(o.id).begins_with("joint:") or str(o.id).begins_with("airbase:"):
+    elif str(o.id).begins_with("aircombat:") or str(o.id).begins_with("joint:") or str(o.id).begins_with("airbase:") or str(o.id).begins_with("wing:"):
         var payload={"action":"unit_order","option":o.id,"unit":selected_unit,"run":last_snapshot.get("runId")}
         if o.get("confirmation",false):
             payload["confirm"]=true

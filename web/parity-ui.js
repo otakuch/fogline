@@ -2,7 +2,7 @@
    All new telemetry is own-unit or publicly observed; no hidden target is drawn. */
 (()=>{
 "use strict";
-const version='0.26.2-candidate';
+const version='0.27.0-candidate';
 const web={open:false,mode:'',points:[],ids:[],message:'',preview:null,gesture:null};
 const E=s=>esc(String(s??'')),pct=x=>Math.round(Number(x)||0),isActive=()=>S&&!HOME&&!S.over&&S.demoT===undefined&&!S.tuto;
 const isMap=e=>e.target===cv||e.target===document.getElementById('v3d');

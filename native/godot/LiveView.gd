@@ -124,6 +124,10 @@ var engagement_event_id:=-1
 var engagement_state:Dictionary={}
 var engagement_anchor:=Vector3.ZERO
 var engagement_point:=Vector3.ZERO
+var spectrum_visual:Node3D
+var orbit_button:Button
+var slow_button:Button
+var auto_orbit:=false
 
 func toggle_engagement_camera()->void:
     if engagement_mode:leave_engagement_camera();return
@@ -231,6 +235,10 @@ func build_realism_controls()->void:
     projectile_button.tooltip_text="Suivre un projectile propre observé ; F5 ou Échap pour revenir."
     engagement_button=button("COMBAT · F6",toggle_engagement_camera);bar.add_child(engagement_button)
     engagement_button.tooltip_text="Caméra des derniers événements publics (F6 / Échap pour revenir)."
+    orbit_button=button("ORBITE · 360°",toggle_auto_orbit);bar.add_child(orbit_button)
+    orbit_button.tooltip_text="Orbite visuelle autour de l’unité ou du champ. Désactivée en mouvement réduit."
+    slow_button=button("VITESSE ×1",toggle_clock_rate);bar.add_child(slow_button)
+    slow_button.tooltip_text="Ralentissement volontaire de la simulation (sans changer le pas fixe ni les règles)."
     quality_picker=OptionButton.new()
     for title in ["Éco","Équilibré","Ultra"]:quality_picker.add_item(title)
     quality_picker.selected=1
@@ -249,6 +257,20 @@ func build_realism_controls()->void:
     photo_tip.position.y=22;photo_tip.hide()
     replay=EngagementReplay.new();hud.add_child(replay)
     set_render_quality(1)
+
+func toggle_auto_orbit()->void:
+    if reduced_motion or read_only_view() or crisis_console.visible:return
+    auto_orbit=not auto_orbit
+    orbit_button.text="ARRÊT ORBITE" if auto_orbit else "ORBITE · 360°"
+
+func toggle_clock_rate()->void:
+    if not last_snapshot.get("active",false) or crisis_console.visible:return
+    var rate:=0.5 if float(last_snapshot.get("clockRate",1.))>=1. else 1.0
+    send_intent({"action":"clock_rate","run":last_snapshot.get("runId"),"rate":rate})
+
+func stop_auto_orbit()->void:
+    auto_orbit=false
+    if is_instance_valid(orbit_button):orbit_button.text="ORBITE · 360°"
 
 func set_render_quality(next:int)->void:
     quality_mode=clampi(next,0,2)
@@ -377,6 +399,7 @@ func zoom_span(z:float) -> float:
     return exp(lerpf(log(float(camera_sizes[lo])),log(float(camera_sizes[hi])),z-lo))
 
 func orbit(delta: Vector2, north := false) -> void:
+    stop_auto_orbit()
     yaw_delta = 0.0 if north else wrapf(yaw_delta-delta.x*.006,-PI,PI)
     if not north:
         var base:=asin(zoom_offset(zoom_value).normalized().y)-elevation_delta
@@ -440,6 +463,7 @@ func _ready() -> void:
     add_child(weapon_fx)
     weapon_fx.set_view(level,reduced_motion)
     weapon_fx.view_camera=camera
+    spectrum_visual=preload("res://SpectrumVisual.gd").new();add_child(spectrum_visual)
     combat_feedback=load("res://CombatFeedback.gd").new()
     add_child(combat_feedback)
     combat_feedback.set_view(level,reduced_motion)
@@ -662,6 +686,7 @@ func on_snapshot(result: int, code: int, _headers: PackedStringArray, body: Pack
         if is_instance_valid(ship_damage_fx):ship_damage_fx.ingest({})
         if is_instance_valid(radio_status):radio_status.text=""
         if is_instance_valid(weapon_fx):weapon_fx.clear()
+        if is_instance_valid(slow_button):slow_button.disabled=true
         crisis_console.set_connection(false)
         crisis_open_button.disabled=true
         for b in convoy_actions.get_children():b.disabled=true
@@ -695,7 +720,7 @@ func on_command(result: int, code: int, _headers: PackedStringArray, body: Packe
 
 func send_intent(data: Dictionary) -> void:
     if shutting_down:return
-    if read_only_view() and not ((not tracking_id.is_empty() or engagement_mode) and data.get("action")=="pause"):
+    if read_only_view() and not ((not tracking_id.is_empty() or engagement_mode) and data.get("action") in ["pause","clock_rate"]):
         if engagement_mode or not tracking_id.is_empty():chart.tell("Quittez la caméra de suivi pour donner un ordre")
         return
     if command_inflight:
@@ -742,7 +767,8 @@ func map_position(item: Dictionary) -> Vector3:
 
 func ingest(data: Dictionary) -> void:
     if int(data.get("schema",0)) != 1: return
-    if last_snapshot.get("runId")!=data.get("runId"):leave_cinematic_modes()
+    if last_snapshot.get("runId")!=data.get("runId"):
+        leave_cinematic_modes();stop_auto_orbit()
     var old_pivot:=camera_pivot()
     if last_snapshot.get("runId")!=data.get("runId"):
         chart.interrupt()
@@ -751,10 +777,14 @@ func ingest(data: Dictionary) -> void:
         close_inspector()
         following=true
         following_group=false
+    if is_instance_valid(spectrum_visual):spectrum_visual.ingest(data)
     if is_instance_valid(replay):replay.record(data)
     if photo_mode and (not data.get("paused",false) or last_snapshot.get("runId")!=data.get("runId")):leave_photo()
     if is_instance_valid(replay) and replay.visible and not data.get("paused",false):replay.close()
     last_snapshot = data
+    if is_instance_valid(slow_button):
+        slow_button.text="VITESSE ×½" if float(data.get("clockRate",1.))<1. else "VITESSE ×1"
+        slow_button.disabled=not data.get("active",false)
     feedback.ingest(data)
     if is_instance_valid(combat_feedback):
         combat_feedback.ingest(data)
@@ -967,6 +997,7 @@ func sync_entity(u: Dictionary, owned: bool) -> void:
         unit_markers[id] = m
 
 func apply_camera(next: int, immediate: bool = false) -> void:
+    stop_auto_orbit()
     leave_cinematic_modes()
     if next<0 or next>=home_offsets.size(): return
     if next==3 and not selected_unit.is_empty() and models.has(selected_unit):change_pivot(true)
@@ -1035,9 +1066,18 @@ func _process(delta: float) -> void:
     var was_transition:=transition_active
     super._process(delta)
     if was_transition and not transition_active:finish_projection()
+    if auto_orbit and (reduced_motion or read_only_view() or crisis_console.visible or move_pending):stop_auto_orbit()
+    if auto_orbit and not transition_active:
+        yaw_delta=wrapf(yaw_delta+delta*.22,-PI,PI)
+        target_pos=camera_pivot()+zoom_offset(zoom_value)
+        camera.position=target_pos
+        camera.look_at(camera_pivot(),Vector3.UP)
+    if is_instance_valid(spectrum_visual):
+        spectrum_visual.draw_at(float(last_snapshot.get("time",0.)),level,reduced_motion)
     refresh_fleet()
     var running:bool=last_snapshot.get("active",false) and not last_snapshot.get("paused",true)
-    if connected_live and not reduced_motion and running:ocean_clock+=delta
+    var visual_delta:=delta*float(last_snapshot.get("clockRate",1.))
+    if connected_live and not reduced_motion and running:ocean_clock+=visual_delta
     var close_view:bool=zoom_value>=2.999 and not transition_active and camera.projection==Camera3D.PROJECTION_PERSPECTIVE
     if is_instance_valid(cinematic_sea):
         cinematic_sea.update_view(close_view and not reduced_motion,camera_pivot())
@@ -1068,7 +1108,7 @@ func _process(delta: float) -> void:
         weapon_fx.sea_clock=ocean_clock
         weapon_fx.sea_weather=render_weather
         weapon_fx.sea_center=cinematic_sea.center if is_instance_valid(cinematic_sea) else Vector2.ZERO
-        weapon_fx.advance_visual(delta,running)
+        weapon_fx.advance_visual(visual_delta,running)
     update_projectile_follow()
     update_engagement_camera(delta,running)
     update_model_lods()
@@ -1084,7 +1124,7 @@ func _process(delta: float) -> void:
     for id in models:
         models[id].advance_visual(delta,reduced_motion,ocean_clock,render_weather,close_view,center,float(cues.get(id,-1.)),float(launches.get(id,-1.)))
     if is_instance_valid(ship_damage_fx):
-        ship_damage_fx.advance_visual(delta,running and connected_live and not offline_test)
+        ship_damage_fx.advance_visual(visual_delta,running and connected_live and not offline_test)
         ship_damage_fx.align_to_models(models)
     for id in unit_markers:
         var marker: Label = unit_markers[id]
@@ -1144,6 +1184,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
         get_viewport().set_input_as_handled()
         return
     if event is InputEventKey and event.pressed and not event.echo:
+        if event.keycode==KEY_ESCAPE and auto_orbit:
+            stop_auto_orbit();get_viewport().set_input_as_handled();return
         if event.keycode==KEY_F6 or (event.keycode==KEY_ESCAPE and engagement_mode):
             toggle_engagement_camera();get_viewport().set_input_as_handled();return
         if event.keycode==KEY_F5 or (event.keycode==KEY_ESCAPE and not tracking_id.is_empty()):
@@ -1170,6 +1212,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
     super._unhandled_key_input(event)
 
 func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventMouseButton and event.pressed and auto_orbit:stop_auto_orbit()
     if photo_mode:
         photo_input(event);get_viewport().set_input_as_handled();return
     if is_instance_valid(replay) and replay.visible:

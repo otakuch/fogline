@@ -35,6 +35,8 @@ func _draw()->void:
     var h:=78.0
     var w:=minf(72.0,size.x*.3)
     draw_rect(Rect2(10,y0,w,h),Color("#183849"))
+    # Isometric local section: only a sampled/own floor, never invented terrain.
+    draw_colored_polygon(PackedVector2Array([Vector2(10,y0),Vector2(10+w,y0),Vector2(10+w+12,y0-7),Vector2(22,y0-7)]),Color("#315768"))
     draw_line(Vector2(10,y0),Vector2(10+w,y0),MINT,2)
     if layer is Dictionary:
         var top:=clampf(float(layer.top)/scale,0,1)*h+y0
@@ -52,6 +54,7 @@ func _draw()->void:
         line_text(Vector2(w+20,139),"Consigne %d m"%int(tz))
     if floor>0 and floor<=scale:
         var fy:=y0+clampf(floor/scale,0,1)*h
+        draw_colored_polygon(PackedVector2Array([Vector2(10,fy),Vector2(10+w,fy),Vector2(10+w+12,fy-7),Vector2(22,fy-7)]),Color("#647b70"))
         draw_line(Vector2(10,fy),Vector2(10+w,fy),GREY,2)
     if floor>0:line_text(Vector2(w+20,159),"Fond ≈ %d m"%int(floor))
     if profile.get("notice")!=null:line_text(Vector2(10,180),"Trajet interrompu : profondeur",AMBER)

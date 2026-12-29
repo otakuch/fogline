@@ -14,8 +14,16 @@ window.FoglineParity={
  const patches=[${modules.map(m=>'('+m.patch.toString()+')').join(',\n')}];
  for(const p of patches)source=p(source);
  const once=(a,b)=>{if(source.split(a).length!==2)throw Error('Web anchor changed: '+a);source=source.replace(a,b)};
- once("versions='0.1.0-alpha.2'","versions='0.26.2-candidate-web'");
+ once("versions='0.1.0-alpha.2'","versions='0.27.0-candidate-web'");
  once("const SVK='seuil.save',SV_V=1;","const SVK='fogline.web.0261.save',SV_V=1;");
+ // QHD recording uses the existing scene canvas and the actual game audio bus.
+ once("c.width=1920;c.height=1080;","c.width=2560;c.height=1440;");
+ once("const parts=[],stream=c.captureStream(30);","const parts=[],stream=c.captureStream(30);ensureAudio();const tap=ac&&sndOut&&ac.createMediaStreamDestination?ac.createMediaStreamDestination():null;if(tap){sndOut.connect(tap);for(const track of tap.stream.getAudioTracks())stream.addTrack(track);}");
+ once("stream.getTracks().forEach(t=>t.stop());download(new Blob(parts,{type:'video/webm'}),'webm')","if(tap&&sndOut)sndOut.disconnect(tap);stream.getTracks().forEach(t=>t.stop());download(new Blob(parts,{type:'video/webm'}),'webm')");
+ once("videoBitsPerSecond:9000000","videoBitsPerSecond:16000000,audioBitsPerSecond:160000");
+ once("R démarre ou arrête la vidéo WebM sans son.","R démarre ou arrête la vidéo WebM QHD avec le son du jeu.");
+ once("R starts or stops silent WebM recording.","R starts or stops QHD WebM recording with game audio.");
+
  return source;
  },
  install:${JSON.stringify(code.join('\n'))}

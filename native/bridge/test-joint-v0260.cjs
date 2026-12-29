@@ -47,7 +47,7 @@ for(const country of ['FR','US'])for(const seed of [101,102]){
 }
 // Test maintenance stock and transfer interruption as controlled fixtures.
 engine.start('jointrelief','US',103);ack();let j=s().joint,id=j.carrier;const order=(k,d={})=>a({action:'unit_order',unit:id,option:k,run:s().runId,...d});
-run('const jf=S.units.find(u=>u.id===S.nativeJoint.carrier);Object.assign(jf,S.nativeJoint.coast.sea);jf.nativeDamage.kits=0;');
+run('const jf=S.units.find(u=>u.id===S.nativeJoint.carrier);Object.assign(jf,S.nativeJoint.coast.sea,{path:[],sp:0});jf.nativeDamage.kits=0;');
 a({action:'pause',enabled:false});ck(order('joint:service').ok,'maintenance transfer available');ticks(5);ck(run('jf.nativeDamage.kits===1')&&s().joint.inventory.kits===0,'limited kit transferred to actual damage stock');ck(!order('joint:service').ok,'kit cannot be created repeatedly');
 ck(order('joint:land',{confirm:true}).ok,'controlled transfer begins');run('jf.x+=40');ticks(1);ck(s().joint.team.phase==='embarked'&&!s().joint.job,'carrier leaves transfer zone: interruption');
 engine.start('jointair','US',101);ack();

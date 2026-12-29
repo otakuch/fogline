@@ -8,14 +8,14 @@ $version = & $node --version
 if ($version -notmatch '^v24\.') { throw 'Node 24 requis.' }
 $gv = & $godot --version
 if ($gv -notmatch '^4\.8\.') { throw 'Godot 4.8 requis.' }
-$stage = Join-Path $root 'dist/FOGLINE-v0.26.1-Windows'
+$stage = Join-Path $root 'dist/FOGLINE-v0.26.2-Windows'
 if (Test-Path $stage) { throw "Dossier de sortie déjà présent : $stage. Déplacer l’ancien build avant de recommencer." }
 New-Item -ItemType Directory -Path "$stage/build","$stage/native/bridge","$stage/runtime" | Out-Null
 & $godot --headless --path "$root/native/godot" --editor --quit
 if ($LASTEXITCODE -ne 0) { throw 'Import Godot échoué.' }
 & $godot --headless --path "$root/native/godot" --export-release "FOGLINE Windows Desktop" "$stage/build/FOGLINE.exe"
 if ($LASTEXITCODE -ne 0 -or !(Test-Path "$stage/build/FOGLINE.exe")) { throw 'Export Windows échoué. Installer les templates Godot correspondants.' }
-$files = 'engine','headless-harness','server','native-damage','native-navigation','native-spectrum','native-silent-waters','native-air-command','native-air-superiority','native-environment','native-joint'
+$files = 'engine','headless-harness','server','native-damage','native-navigation','native-spectrum','native-silent-waters','native-air-command','native-air-superiority','native-environment','native-joint','native-opening'
 foreach ($f in $files) { Copy-Item "$root/native/bridge/$f.cjs" "$stage/native/bridge/" }
 Copy-Item "$root/native/alpha2" "$stage/native/alpha2" -Recurse
 Copy-Item "$root/native/launch-candidate.cjs" "$stage/native/"
@@ -24,7 +24,7 @@ $nodeLicence = if ($env:NODE_LICENSE) { $env:NODE_LICENSE } else { Join-Path (Sp
 if (!(Test-Path $nodeLicence)) { throw 'Licence Node introuvable. Indiquer NODE_LICENSE vers la licence fournie avec la distribution Node.' }
 Copy-Item $nodeLicence "$stage/runtime/NODE-LICENSE.txt"
 Copy-Item "$root/README.md" "$stage/"
-Copy-Item "$root/native/docs/QA-0261.md" "$stage/"
+Copy-Item "$root/native/docs/QA-0262.md" "$stage/"
 @'
 @echo off
 cd /d "%~dp0"

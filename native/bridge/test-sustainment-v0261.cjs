@@ -35,7 +35,7 @@ for(const country of ['FR','US']){
 }
 // Controlled stock fixture, not a gameplay outcome.
 engine.start('jointreliefplus','US',103);ack();id=s().joint.carrier;
-run('const sf=S.units.find(u=>u.id===S.nativeJoint.carrier);Object.assign(sf,S.nativeJoint.coast.sea);sf.def-=2;');
+run('const sf=S.units.find(u=>u.id===S.nativeJoint.carrier);Object.assign(sf,S.nativeJoint.coast.sea,{path:[],sp:0});sf.def-=2;');
 a({action:'pause',enabled:false});const before=run('sf.def');task('reload');ck(run('sf.def')===before+1&&s().joint.inventory.defense===1,'actual shared stock replenished once');
 task('reload');ck(run('sf.def')===before+2&&s().joint.inventory.defense===0,'second physical reserve transferred');
 ck(!order('joint:reload').ok,'no unlimited ammo');

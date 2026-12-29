@@ -42,7 +42,7 @@ const __jointWhy=(u,k)=>{
  if(!__jointCarrier(u,j))return 'Navire de soutien désigné indisponible';
  if(k==='cancel')return j.advanced&&j.job&&!j.job.to?null:'Aucune intervention stationnaire annulable';
  if(j.job)return 'Équipe déjà en intervention';
- const p=j.team.phase,near=__jointNear(u,j);
+ const p=j.team.phase,near=__jointNear(u,j)&&!u.path?.length&&!(u.sp>.1);
  if(k==='load')return p!=='embarked'||!near?'Équipe embarquée au point de transfert requise':j.team.cargo>0?'Capacité de transport occupée':j.inventory.cargo<=0?'Matériel épuisé':null;
  if(k==='land')return p!=='embarked'||!near?'Équipe embarquée au point de transfert requise':j.advanced&&j.boatFuel<2?'Carburant aller-retour insuffisant':null;
  if(k==='walk')return p==='shore'?null:'Équipe sur la rive requise';

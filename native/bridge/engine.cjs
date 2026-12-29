@@ -133,6 +133,7 @@ require("./native-air-command.cjs").install(run);
 require("./native-air-superiority.cjs").install(run);
 require("./native-environment.cjs").install(run);
 require("./native-joint.cjs").install(run);
+require("./native-opening.cjs").install(run);
 function start(mission="hc",country="FR",seed=101){
   return invoke(`({mission,country,seed})=>{
     const variant=mission==="rescue",jointAir=mission==="jointair",advanced=mission==="jointreliefplus",jointRelief=mission==="jointrelief"||advanced,weather=mission==="airweather"||jointAir||jointRelief,airCombat=mission==="aircombat"||mission==="airweather"||jointAir;if(variant||jointRelief)mission="hc";if(airCombat)mission="i5";
@@ -151,6 +152,7 @@ function start(mission="hc",country="FR",seed=101){
     }
     if(airCombat){if(!__acStart())throw Error("Chasseur indisponible");S.sel=S.units.find(u=>u.type==="fighter");}
     if(weather)__envStart();if(jointAir||jointRelief){if(!__jointStart(jointAir?"air":"relief",advanced))throw Error("Mission de coordination indisponible");if(jointRelief)S.sel=S.units.find(u=>u.id===S.nativeJoint.carrier);}
+    __openingApply(variant?"rescue":jointAir?"jointair":jointRelief?(advanced?"jointreliefplus":"jointrelief"):weather?"airweather":airCombat?"aircombat":mission);
     __nativeCrisisSync();return {mission:jointAir?"jointair":jointRelief?(advanced?"jointreliefplus":"jointrelief"):weather?"airweather":airCombat?"aircombat":variant?"rescue":S.sc.id,country:S.nat,seed:S.seed,theatre:thId};
   }`,{mission,country,seed});
 }
@@ -209,7 +211,7 @@ function snapshot(){
         if(U.nativeRoutePlan){const p=U.nativeRoutePlan;o.navigation={points:p.points,index:p.index,remaining:p.paths.slice(p.index+1)};}
         if(U.nativeEscort&&U.escort)o.formation={...U.nativeEscort};
         if(U.nativeNavNotice)o.navNotice=U.nativeNavNotice;
-        if((o.surface||o.underwater)&&U.path?.length&&!U.chase&&!U.seek&&!U.follow&&!U.task&&!U.assist&&!U.react&&!U.escort){
+        if((o.surface||o.underwater||((T.air||T.dom==="sea")&&!T.fixed&&U.nativeOpeningRole))&&U.path?.length&&!U.chase&&!U.seek&&!U.follow&&!U.task&&!U.assist&&!U.react&&!U.escort){
           o.route=U.path.map(p=>({x:p.x,y:p.y}));
         }
         const ds=__nativeDamageState(U);if(ds)o.damage={hull:Math.max(0,Math.round(U.hp)),propulsion:ds.propulsion,sensors:ds.sensors,defense:ds.defense,fire:Math.round(ds.fire),flood:Math.round(ds.flood),team:ds.team?{...ds.team}:null,kits:ds.kits};

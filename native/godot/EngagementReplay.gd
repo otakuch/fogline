@@ -6,6 +6,7 @@ var session:=""
 var cursor:=0
 var playing:=false
 var accumulator:=0.
+var replay_speed:=1.0
 var board:Control
 var seek:HSlider
 var caption:Label
@@ -64,6 +65,8 @@ func _ready()->void:
     caption=Label.new();caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;caption.custom_minimum_size.y=54;col.add_child(caption)
     var row:=HBoxContainer.new();col.add_child(row)
     play_button=Button.new();play_button.text="Lecture";row.add_child(play_button);play_button.pressed.connect(toggle)
+    var speed:=OptionButton.new();row.add_child(speed)
+    speed.add_item("×1");speed.add_item("×½");speed.item_selected.connect(func(i:int):replay_speed=0.5 if i==1 else 1.0)
     seek=HSlider.new();seek.min_value=0.;seek.step=1.;seek.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_child(seek)
     seek.value_changed.connect(func(v):show_frame(int(v)))
     var note:=Label.new();note.text="Échantillons publics enregistrés • positions observées, aucun ordre ni trajectoire extrapolée.";note.add_theme_font_size_override("font_size",16);col.add_child(note)
@@ -130,7 +133,7 @@ func toggle()->void:
 func _process(delta:float)->void:
     if not visible or not playing:return
     if cursor>=frames.size()-1:playing=false;play_button.text="Lecture";return
-    accumulator+=delta
+    accumulator+=delta*replay_speed
     var wait:=maxf(.12,float(frames[cursor+1].time)-float(frames[cursor].time))
     if accumulator>=wait:
         accumulator-=wait;seek.value=cursor+1

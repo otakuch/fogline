@@ -16,6 +16,7 @@ void fragment(){
     vec2 slope=wave_slope(world_xz,ocean_time,weather);
     float facets=smoothstep(.02,.13,length(slope))*.72+.28;
     float ripple=.45+.55*pow(.5+.5*sin(world_xz.x*28.+world_xz.y*13.+ocean_time*3.),3.);
-    ALBEDO=vec3(1.,.51,.19);
-    ALPHA=clamp(energy*envelope*facets*ripple,0.,.9);
+    float core=pow(max(0.,1.-length(p)),6.);
+    ALBEDO=mix(vec3(1.,.43,.13),vec3(1.,.83,.48),core);
+    ALPHA=clamp(energy*envelope*facets*ripple*(.84+.16*core),0.,.9);
 }

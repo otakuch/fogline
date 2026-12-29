@@ -10,8 +10,15 @@ const testSteps=testAccelerated?Number(process.env.FOGLINE_TEST_ACCEL_STEPS||600
 if(!Number.isInteger(testSteps)||testSteps<1||testSteps>600)throw Error("invalid QA step count");
 if(testAccelerated)console.log("QA ONLY: accelerated "+testSteps+" fixed simulation steps, not gameplay timing");
 // A lost UI connection cannot leave an invisible menu pause permanently held.
-let menuLease;
+let menuLease,clockRate=1,stepCarry=0;
+function timedSnapshot(){return {...engine.snapshot(),clockRate};}
 function dispatch(d){
+ if(d?.action==="clock_rate"){
+   const snap=engine.snapshot();
+   if(!snap.active||d.run!==snap.runId||![.5,1].includes(d.rate))return {ok:false,reason:"Vitesse ou session invalide"};
+   clockRate=d.rate;stepCarry=0;
+   return {ok:true,clockRate};
+ }
  const result=engine.intent(d);
  if(d?.action==="chart_menu"&&result.ok){
    clearTimeout(menuLease);
@@ -19,12 +26,12 @@ function dispatch(d){
  }
  return result;
 }
-let timer=setInterval(()=>{try{engine.advance(testSteps)}catch(e){console.error("ENGINE STOPPED",e.message);clearInterval(timer);timer=null}},100);
+let timer=setInterval(()=>{try{stepCarry+=testSteps*clockRate;const steps=Math.floor(stepCarry);stepCarry-=steps;if(steps)engine.advance(steps)}catch(e){console.error("ENGINE STOPPED",e.message);clearInterval(timer);timer=null}},100);
 const server=http.createServer((req,res)=>{
  const send=(status,value)=>{res.writeHead(status,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(value));};
  if(req.headers.origin||!["127.0.0.1:"+port,"localhost:"+port].includes(req.headers.host))return send(403,{error:"loopback only"});
  try{
-   if(req.method==="GET"&&req.url==="/snapshot")return send(200,engine.snapshot());
+   if(req.method==="GET"&&req.url==="/snapshot")return send(200,timedSnapshot());
    if(req.method==="GET"&&req.url==="/terrain")return send(200,engine.terrain());
    if(req.method==="POST"&&req.url==="/intent"){
       if(!(req.headers["content-type"]||"").startsWith("application/json"))return send(415,{error:"JSON required"});

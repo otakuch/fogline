@@ -10,13 +10,14 @@ const anchor="vm.runInContext(require('./native-silent-waters.cjs').patch(requir
 assert(H.includes(anchor));
 const patched=H.replace(anchor,"vm.runInContext(parity.patch(parts[3])+'\\n'+parity.install+'\\n'+ui,context");
 const mod={exports:{}};
-Function('require','__dirname','module','parity','ui',patched)(require,bridge,mod,P,fs.readFileSync(path.join(__dirname,'parity-ui.js'),'utf8'));
+Function('require','__dirname','module','parity','ui',patched)(require,bridge,mod,P,fs.readFileSync(path.join(__dirname,'parity-ui.js'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'immersion.js'),'utf8'));
 const run=mod.exports.run;
 let n=0;function ck(b,m){assert(b,m);console.log('PASS',m);n++}
 const state=()=>JSON.parse(run('JSON.stringify(FOGLINE_WEB.state())'));
 function start(mission,country,seed,deferred=false){run(`(()=>{const mission=${JSON.stringify(mission)},country=${JSON.stringify(country)},seed=${seed};LANG='fr';const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,nativeOpeningDeferred:${deferred},fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);window.__noCW=true;$('over').hidden=true;pzClear();S.running=false;S.sel=S.units.find(u=>UT[u.type].sub)||S.units.find(u=>__navEligible(u));startJams()})()`);}
 function advance(sec){run(`for(let i=0;i<${sec}*60&&!S.over;i++)step(STEP)`)}
-ck(state().active===false&&run("FOGLINE_WEB.version==='0.26.2-candidate'"),'browser bootstrap initialized; version');
+ck(state().active===false&&run("FOGLINE_WEB.version==='0.27.0-candidate'"),'browser bootstrap initialized; version');
+ck(run("FOGLINE_VISUAL.state().version==='0.27.0'&&!FOGLINE_VISUAL.state().semi3D&&!FOGLINE_VISUAL.state().slow"),'visual extension initialized; safe default');
 start('hc','FR',101);
 ck(run('S.nativeOpening.moving>0&&S.hc.state==="underway"'),'web convoy and own units already underway');
 const opening=run('JSON.stringify(S.units.map(u=>({id:u.id,x:u.x,y:u.y,path:u.path,sp:u.sp,hd:u.hd})))');

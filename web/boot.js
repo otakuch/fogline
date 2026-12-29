@@ -3,7 +3,7 @@
  const status=document.getElementById('status');
  try{
   const base=new URL('./native/alpha2/',location.href);
-  const revision='0.27.0-r1';
+  const revision='0.27.0-r2';
   const versioned=(path,root=location.href)=>{const u=new URL(path,root);u.searchParams.set('v',revision);return u;};
   const [response,css,ui,visual]=await Promise.all([fetch(versioned('index.html',base)),fetch(versioned('./web/parity.css')),fetch(versioned('./web/parity-ui.js')),fetch(versioned('./web/immersion.js'))]);
   if(!response.ok||!css.ok||!ui.ok||!visual.ok)throw Error('Ressources indisponibles');

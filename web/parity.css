@@ -39,3 +39,5 @@
 #fl270-tools button:focus-visible{outline:2px solid #caffef}
 #fl270-profile{position:fixed;left:18px;bottom:158px;z-index:41;width:min(540px,48vw);height:auto;border:1px solid #527b87;pointer-events:none}
 @media(max-width:980px){#fl270-tools{bottom:74px;width:max-content}#fl270-tools button{font-size:13px;padding:6px}#fl270-profile{width:min(540px,90vw);bottom:150px}}
+
+@media (min-width:1201px) and (max-width:1600px){#fl270-tools{top:88px;bottom:auto;max-width:calc(100vw - 830px);gap:4px;padding:4px}#fl270-tools button{font-size:13px;padding:6px 8px}#fl270-profile{bottom:100px}}

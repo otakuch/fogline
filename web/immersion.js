@@ -46,9 +46,9 @@ function update(){
  if(!active()){if(run!==-1){reset();run=-1}bar.hidden=true;return}
  if(run!==__nativeRunId||S.t<lastTime){reset();run=__nativeRunId}lastTime=S.t;
  bar.hidden=!Watch.on||Watch.cine||!$('over').hidden||!!CW.cur||UM.open||!!document.querySelector('dialog[open],#wt-wheel[open],#wt-guide');
- const p=own()&&__silentPublic(own());if(depth&&(!p||p.depth==null)){depth=false;Watch.layer.depth=previousDepth;previousDepth=null}
+ const p=own()&&__silentPublic(own()),can3d=v3dCan();if(depth&&(!p||p.depth==null)){depth=false;Watch.layer.depth=previousDepth;previousDepth=null}
  profile.hidden=bar.hidden||!depth;if(!profile.hidden)profileDraw(p);
- for(const b of bar.children){const k=b.dataset.fl270;b.disabled=k==='orbit'&&reduced()||k==='depth'&&(!p||p.depth==null)||k==='slow'&&S.tmode==='turn';b.setAttribute('aria-pressed',String(k==='orbit'?Watch.orbit:k==='slow'?slow!==null:k==='depth'?depth:k==='field'?free:k==='unit'?V3D.on&&!free:false))}
+ for(const b of bar.children){const k=b.dataset.fl270;b.disabled=(['unit','field','orbit'].includes(k)&&!can3d)||k==='orbit'&&reduced()||k==='depth'&&(!p||p.depth==null)||k==='slow'&&S.tmode==='turn';b.title=['unit','field','orbit'].includes(k)&&!can3d?tr('Vue 3D indisponible sur ce navigateur','3D view unavailable in this browser'):'';b.setAttribute('aria-pressed',String(k==='orbit'?Watch.orbit:k==='slow'?slow!==null:k==='depth'?depth:k==='field'?free:k==='unit'?V3D.on&&!free:false))}
  if(reduced())Watch.orbit=false;
  if(slow!==null&&S.speed!==.5)slow=null;
 }

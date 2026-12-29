@@ -5,7 +5,7 @@ const {spawn}=require('node:child_process'),path=require('node:path'),fs=require
 const mission=process.argv[2]||'jointreliefplus',country=(process.argv[3]||'FR').toUpperCase(),seed=Number(process.argv[4]||101);
 const allowed=['hc','asw','c4','i5','rescue','aircombat','airweather','jointair','jointrelief','jointreliefplus'];
 if(!allowed.includes(mission)||!['FR','US'].includes(country)||!Number.isSafeInteger(seed))throw Error('Usage: node native/launch-candidate.cjs jointrelief FR 101');
-const pack=path.join(__dirname,'..','build','FOGLINE-v0.26.1-candidate.pck'),exported=path.join(__dirname,'..','build','FOGLINE.exe'),standalone=process.platform==='win32'&&fs.existsSync(exported),godot=standalone?exported:process.env.GODOT_BIN||'godot';
+const pack=path.join(__dirname,'..','build','FOGLINE-v0.26.2-candidate.pck'),exported=path.join(__dirname,'..','build','FOGLINE.exe'),standalone=process.platform==='win32'&&fs.existsSync(exported),godot=standalone?exported:process.env.GODOT_BIN||'godot';
 if(!standalone&&!fs.existsSync(pack))throw Error('Data pack absent. Exécuter le build Godot ou télécharger le candidat compilé.');
 const service=spawn(process.execPath,[path.join(__dirname,'bridge','server.cjs'),mission,country,String(seed)],{stdio:['ignore','pipe','inherit'],env:{...process.env,FOGLINE_PORT:'8765',FOGLINE_TEST_ACCEL:'0'}});
 let game=null,seen='',exiting=false;

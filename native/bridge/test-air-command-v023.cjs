@@ -10,11 +10,11 @@ function plan(id){return JSON.parse(run(`JSON.stringify((()=>{const u=S.units.fi
 for(const country of ['FR','US']){
  start('hc',country);let s=snap(),a=s.units.find(x=>x.type==='recon'),id=a.id;
  ck(s.airCommand.events.length===0,country+' new session independent');
- ck(a.air.phase==='available'&&a.air.fuelPercent===100,country+' real aircraft capacity');
+ ck(a.air.phase==='available'&&a.air.fuelPercent>0&&a.air.fuelPercent<100,country+' real aircraft capacity');
  ck(!order(id,'air:patrol',{x:-1,y:0}).ok,country+' outside map refused');
  let pt=plan(id);ck(!!pt,country+' reachable zone');ck(order(id,'air:patrol',pt).ok,country+' actual patrol accepted');
  ck(!order(id,'air:patrol',pt).ok,country+' duplicate sortie refused');ck(!order(id,'move',{x:pt.x+20,y:pt.y}).ok,country+' conflicting movement refused');
- ck(e.advance(600).done===0&&u(id).air.fuelPercent===100,country+' paused simulation');
+ ck(e.advance(600).done===0&&u(id).air.fuelPercent===a.air.fuelPercent,country+' paused simulation');
  act({action:'pause',enabled:false});let before=u(id);step(12);let b=u(id);ck(Math.hypot(b.x-before.x,b.y-before.y)>5&&b.air.fuel<before.air.fuel,country+' own aircraft moved and consumed fuel');
  ck(order(id,'air:return').ok,country+' manual recall accepted');let old=u(id).air.fuel;step(1);ck(u(id).air.phase==='returning'&&u(id).air.fuel<=old,country+' return burns fuel');
  for(let t=0;t<150&&u(id)?.air.phase!=='available';t++)step(1);

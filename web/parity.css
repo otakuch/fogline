@@ -32,3 +32,5 @@
 #fw-joint-overlay{position:fixed;inset:0;z-index:88;pointer-events:none;width:100%;height:100%}#fw-joint-overlay[hidden]{display:none}
 
 .hybrid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hybrid-grid div{background:#142c39;padding:10px;border-radius:4px}.hybrid-grid strong{display:block;color:#92e7d3;font-size:23px}.hybrid-grid progress{width:100%;accent-color:#92e7d3}.hybrid-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.hybrid-actions button{white-space:normal;overflow-wrap:anywhere;line-height:1.3}.hybrid-report{border-left:2px solid #47736f;padding-left:9px;overflow-wrap:anywhere}
+.cognitive-console .hybrid-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.cognitive-console .cognitive-report {border-left:2px solid #d5aa64;padding-left:9px;color:#edcf9f;overflow-wrap:anywhere}

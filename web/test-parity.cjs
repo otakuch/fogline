@@ -16,7 +16,7 @@ let n=0;function ck(b,m){assert(b,m);console.log('PASS',m);n++}
 const state=()=>JSON.parse(run('JSON.stringify(FOGLINE_WEB.state())'));
 function start(mission,country,seed,deferred=false){run(`(()=>{const mission=${JSON.stringify(mission)},country=${JSON.stringify(country)},seed=${seed};LANG='fr';const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,nativeOpeningDeferred:${deferred},fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);window.__noCW=true;$('over').hidden=true;pzClear();S.running=false;S.sel=S.units.find(u=>UT[u.type].sub)||S.units.find(u=>__navEligible(u));startJams()})()`);}
 function advance(sec){run(`for(let i=0;i<${sec}*60&&!S.over;i++)step(STEP)`)}
-ck(state().active===false&&run("FOGLINE_WEB.version==='0.30.0-candidate'"),'browser bootstrap initialized; version');
+ck(state().active===false&&run("FOGLINE_WEB.version==='0.31.0-candidate'"),'browser bootstrap initialized; version');
 ck(run("FOGLINE_VISUAL.state().version==='0.27.0'&&!FOGLINE_VISUAL.state().semi3D&&!FOGLINE_VISUAL.state().slow"),'visual extension initialized; safe default');
 start('hc','FR',101);
 ck(run('S.nativeOpening.moving>0&&S.hc.state==="underway"'),'web convoy and own units already underway');
@@ -189,3 +189,25 @@ advance(11);ck(state().hybrid.completed===1&&state().hybrid.logistics===100,'web
 advance(17);ck(state().hybrid.communications===50&&state().hybrid.incident.service==='communications','web subsequent independent incident');
 start('hc','FR',102);ck(state().hybrid===null,'web normal scenario unaffected');
 console.log('RESULT V0300 TOTAL '+n+'/'+n);
+
+startWing('a4','FR');ck(run('__hybridStart()&&__cognitiveStart()'),'web cognitive starts on joint base');
+advance(5);ck(state().mission==='cognitive'&&state().cognitive.report.status==='Non confirmé','web report public');
+ck(!JSON.stringify(state().cognitive).includes('"cause"'),'web DTO hides cause');
+ck(run('!__cognitiveOrder("publish").ok&&!__cognitiveOrder("cross").ok'),'web proof gate');
+ck(run('__cognitiveOrder("review").ok&&!__hybridOrder("prepare").ok'),'web shared team');
+advance(3);const saveCog=state().cognitive;
+ck(run('saveGame(false)&&!loadGame()'),'web saves ongoing cognitive job');
+ck(JSON.stringify(state().cognitive)===JSON.stringify(saveCog),'web save restores report and task');
+run('window.__noCW=true;$("over").hidden=true;pzClear()');
+advance(6);ck(state().cognitive.report.confidence===55&&!run('__cognitiveOrder("review").ok'),'web review not farmable');
+ck(run('__cognitiveOrder("cross").ok'),'web independent source');
+advance(13);ck(state().cognitive.report.confidence===90&&state().cognitive.report.status==='Fait partiel confirmé','web seed stable');
+ck(run('__cognitiveOrder("publish").ok'),'web verified communication accepted');
+advance(9);ck(state().cognitive.verified===1&&!run('__cognitiveOrder("publish").ok'),'web report closed, no repeat');
+start('hc','FR',102);ck(state().cognitive===null&&state().hybrid===null,'web existing mission isolated');
+for(const [m,c] of [['i5','US'],['asw','FR'],['hc','US'],['a4','US'],['e5','US'],['c4','US'],['m4','US']]){
+ start(m,c,101);
+ ck(run('S.units.every(u=>!__openingExcluded(u)&&(!u.path.length||__openingPathSafe(u,u,u.path)))'),'web starts and paths safe '+m);
+ ck(run('(()=>{const u=mkUnit("QA-ALLY","ally",...TH.ally,null);return !__openingExcluded(u)&&seaAt(u.x,u.y)&&seaPt(u.x,u.y)})()'),'web ally start safe '+m);
+}
+console.log('RESULT V0310 TOTAL '+n+'/'+n);

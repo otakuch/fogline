@@ -1,0 +1,246 @@
+ENGINE LOADED object object function
+PASS public briefing, hidden cause FR 101
+PASS valid sea/land corridor
+PASS finite physical inventory
+PASS no teleport from starting sea position
+PASS actual naval order to transfer
+PASS pause holds movement and task clock
+PASS ship arrives by actual movement
+PASS stale session refused
+PASS transfer confirmation required
+PASS assessment unavailable aboard
+PASS load stock started
+PASS duplicate refused
+PASS load completed
+PASS material moved once
+PASS capacity guard
+PASS land offered
+PASS land accepted
+PASS land concurrent repeat denied
+PASS pause freezes transfer
+PASS land completed
+PASS walk offered
+PASS walk accepted
+PASS walk concurrent repeat denied
+PASS walk completed
+PASS ground team is on valid land
+PASS survey offered
+PASS survey accepted
+PASS survey concurrent repeat denied
+PASS survey completed
+PASS cause only revealed after assessment
+PASS secure offered
+PASS stabilization confirmation required
+PASS secure accepted
+PASS secure concurrent repeat denied
+PASS secure completed
+PASS deliver offered
+PASS deliver accepted
+PASS deliver concurrent repeat denied
+PASS deliver completed
+PASS delivery consumes carried supply once
+PASS evac offered
+PASS evac accepted
+PASS evac concurrent repeat denied
+PASS evac completed
+PASS evacuation not counted before return
+PASS return offered
+PASS return accepted
+PASS return concurrent repeat denied
+PASS return completed
+PASS board offered
+PASS board accepted
+PASS board concurrent repeat denied
+PASS board completed
+PASS complete rescue loop
+PASS inventory conservation
+PASS no replay after success
+OUTCOME FR 101 {"time":65.99999999999754,"verdict":"success","assessment":"Opposition locale confirmée","condition":85}
+PASS public briefing, hidden cause FR 102
+PASS valid sea/land corridor
+PASS finite physical inventory
+PASS no teleport from starting sea position
+PASS actual naval order to transfer
+PASS pause holds movement and task clock
+PASS ship arrives by actual movement
+PASS stale session refused
+PASS transfer confirmation required
+PASS assessment unavailable aboard
+PASS load stock started
+PASS duplicate refused
+PASS load completed
+PASS material moved once
+PASS capacity guard
+PASS land offered
+PASS land accepted
+PASS land concurrent repeat denied
+PASS pause freezes transfer
+PASS land completed
+PASS walk offered
+PASS walk accepted
+PASS walk concurrent repeat denied
+PASS walk completed
+PASS ground team is on valid land
+PASS survey offered
+PASS survey accepted
+PASS survey concurrent repeat denied
+PASS survey completed
+PASS cause only revealed after assessment
+PASS secure offered
+PASS stabilization confirmation required
+PASS secure accepted
+PASS secure concurrent repeat denied
+PASS secure completed
+PASS deliver offered
+PASS deliver accepted
+PASS deliver concurrent repeat denied
+PASS deliver completed
+PASS delivery consumes carried supply once
+PASS evac offered
+PASS evac accepted
+PASS evac concurrent repeat denied
+PASS evac completed
+PASS evacuation not counted before return
+PASS return offered
+PASS return accepted
+PASS return concurrent repeat denied
+PASS return completed
+PASS board offered
+PASS board accepted
+PASS board concurrent repeat denied
+PASS board completed
+PASS complete rescue loop
+PASS inventory conservation
+PASS no replay after success
+OUTCOME FR 102 {"time":65.01666666666426,"verdict":"success","assessment":"Incident civil confirmé","condition":100}
+PASS public briefing, hidden cause US 101
+PASS valid sea/land corridor
+PASS finite physical inventory
+PASS no teleport from starting sea position
+PASS actual naval order to transfer
+PASS pause holds movement and task clock
+PASS ship arrives by actual movement
+PASS stale session refused
+PASS transfer confirmation required
+PASS assessment unavailable aboard
+PASS load stock started
+PASS duplicate refused
+PASS load completed
+PASS material moved once
+PASS capacity guard
+PASS land offered
+PASS land accepted
+PASS land concurrent repeat denied
+PASS pause freezes transfer
+PASS land completed
+PASS walk offered
+PASS walk accepted
+PASS walk concurrent repeat denied
+PASS walk completed
+PASS ground team is on valid land
+PASS survey offered
+PASS survey accepted
+PASS survey concurrent repeat denied
+PASS survey completed
+PASS cause only revealed after assessment
+PASS secure offered
+PASS stabilization confirmation required
+PASS secure accepted
+PASS secure concurrent repeat denied
+PASS secure completed
+PASS deliver offered
+PASS deliver accepted
+PASS deliver concurrent repeat denied
+PASS deliver completed
+PASS delivery consumes carried supply once
+PASS evac offered
+PASS evac accepted
+PASS evac concurrent repeat denied
+PASS evac completed
+PASS evacuation not counted before return
+PASS return offered
+PASS return accepted
+PASS return concurrent repeat denied
+PASS return completed
+PASS board offered
+PASS board accepted
+PASS board concurrent repeat denied
+PASS board completed
+PASS complete rescue loop
+PASS inventory conservation
+PASS no replay after success
+OUTCOME US 101 {"time":65.99999999999754,"verdict":"success","assessment":"Opposition locale confirmée","condition":85}
+PASS public briefing, hidden cause US 102
+PASS valid sea/land corridor
+PASS finite physical inventory
+PASS no teleport from starting sea position
+PASS actual naval order to transfer
+PASS pause holds movement and task clock
+PASS ship arrives by actual movement
+PASS stale session refused
+PASS transfer confirmation required
+PASS assessment unavailable aboard
+PASS load stock started
+PASS duplicate refused
+PASS load completed
+PASS material moved once
+PASS capacity guard
+PASS land offered
+PASS land accepted
+PASS land concurrent repeat denied
+PASS pause freezes transfer
+PASS land completed
+PASS walk offered
+PASS walk accepted
+PASS walk concurrent repeat denied
+PASS walk completed
+PASS ground team is on valid land
+PASS survey offered
+PASS survey accepted
+PASS survey concurrent repeat denied
+PASS survey completed
+PASS cause only revealed after assessment
+PASS secure offered
+PASS stabilization confirmation required
+PASS secure accepted
+PASS secure concurrent repeat denied
+PASS secure completed
+PASS deliver offered
+PASS deliver accepted
+PASS deliver concurrent repeat denied
+PASS deliver completed
+PASS delivery consumes carried supply once
+PASS evac offered
+PASS evac accepted
+PASS evac concurrent repeat denied
+PASS evac completed
+PASS evacuation not counted before return
+PASS return offered
+PASS return accepted
+PASS return concurrent repeat denied
+PASS return completed
+PASS board offered
+PASS board accepted
+PASS board concurrent repeat denied
+PASS board completed
+PASS complete rescue loop
+PASS inventory conservation
+PASS no replay after success
+OUTCOME US 102 {"time":65.01666666666426,"verdict":"success","assessment":"Incident civil confirmé","condition":100}
+PASS maintenance transfer available
+PASS limited kit transferred to actual damage stock
+PASS kit cannot be created repeatedly
+PASS controlled transfer begins
+PASS carrier leaves transfer zone: interruption
+PASS combined air preset active
+PASS grounded aircraft cannot submit report
+PASS two actual sorties accepted
+PASS independent sources observe same contact
+PASS report requested
+PASS concurrent report refused
+PASS report cross-check delivered
+PASS cross-check not affiliation or targeting
+PASS repeat report throttled
+PASS original weather preset isolated
+PASS naval baseline isolated
+RESULT 240/240

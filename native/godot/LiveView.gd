@@ -22,6 +22,7 @@ var models: Dictionary = {}
 var unit_markers: Dictionary = {}
 var selector: OptionButton
 var acoustic_profile:Control
+var cognitive_console
 var hybrid_console
 var spectrum_label:Label
 var spectrum_selector:OptionButton
@@ -556,6 +557,9 @@ func _ready() -> void:
     spectrum_command=button("ORDRE CYBER",execute_spectrum_command)
     spectrum_command.disabled=true
     tools.add_child(spectrum_command)
+    cognitive_console=preload("res://CognitiveConsole.gd").new()
+    tools.add_child(cognitive_console)
+    cognitive_console.order_requested.connect(func(option:String):send_intent({"action":"cognitive_order","run":last_snapshot.get("runId"),"option":option}))
     hybrid_console=preload("res://HybridConsole.gd").new()
     tools.add_child(hybrid_console)
     hybrid_console.order_requested.connect(func(option:String):send_intent({"action":"hybrid_order","run":last_snapshot.get("runId"),"option":option}))
@@ -917,6 +921,7 @@ func ingest(data: Dictionary) -> void:
         update_unit_orders({},false)
     update_defense(data)
     update_spectrum(data)
+    cognitive_console.update_data(data.get("cognitive"),data.get("active",false) and not crisis_console.visible and not read_only_view())
     hybrid_console.update_data(data.get("hybrid"),data.get("active",false) and not crisis_console.visible and not read_only_view())
     acoustic_profile.set_profile(focus.get("acoustic"))
     update_detail()

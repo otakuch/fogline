@@ -1,0 +1,81 @@
+ENGINE LOADED object object function
+PASS i5 US public geographic catalogue
+PASS i5 inventory unique
+PASS i5 initially stationed; no contact disclosure
+PASS i5 aircraft parked, sensors inactive, land point
+PASS i5 refuse escort without public report
+PASS asw FR public geographic catalogue
+PASS asw inventory unique
+PASS asw initially stationed; no contact disclosure
+PASS asw aircraft parked, sensors inactive, land point
+PASS asw refuse escort without public report
+PASS hc FR public geographic catalogue
+PASS hc inventory unique
+PASS hc initially stationed; no contact disclosure
+PASS hc aircraft parked, sensors inactive, land point
+PASS hc refuse escort without public report
+PASS hc US public geographic catalogue
+PASS hc inventory unique
+PASS hc initially stationed; no contact disclosure
+PASS hc aircraft parked, sensors inactive, land point
+PASS hc refuse escort without public report
+PASS c5 US public geographic catalogue
+PASS c5 inventory unique
+PASS c5 initially stationed; no contact disclosure
+PASS c5 aircraft parked, sensors inactive, land point
+PASS c5 refuse escort without public report
+PASS a4 US public geographic catalogue
+PASS a4 inventory unique
+PASS a4 initially stationed; no contact disclosure
+PASS a4 aircraft parked, sensors inactive, land point
+PASS a4 refuse escort without public report
+PASS e5 US public geographic catalogue
+PASS e5 inventory unique
+PASS e5 initially stationed; no contact disclosure
+PASS e5 aircraft parked, sensors inactive, land point
+PASS e5 refuse escort without public report
+PASS m4 US public geographic catalogue
+PASS m4 inventory unique
+PASS m4 initially stationed; no contact disclosure
+PASS m4 aircraft parked, sensors inactive, land point
+PASS m4 refuse escort without public report
+PASS stale session refused fighter
+PASS preparation fighter
+PASS duplicate refused fighter
+PASS pause preparation fighter
+PASS cancel preparation fighter
+PASS unknown contact publicly reported fighter
+PASS escort assigned fighter
+PASS actual takeoff fighter
+PASS actual contact reached fighter
+PASS movement not teleport fighter
+PASS escorted fighter
+PASS return and service fighter
+PASS same aircraft available fighter
+PASS escort no weapons fighter
+PASS closed report cannot be farmed fighter
+PASS stale session refused recon
+PASS preparation recon
+PASS duplicate refused recon
+PASS pause preparation recon
+PASS cancel preparation recon
+PASS unknown contact publicly reported recon
+PASS escort assigned recon
+PASS actual takeoff recon
+PASS actual contact reached recon
+PASS movement not teleport recon
+PASS escorted recon
+PASS return and service recon
+PASS same aircraft available recon
+PASS escort no weapons recon
+PASS closed report cannot be farmed recon
+PASS recon order
+PASS contact observed
+PASS noncooperative is not hostile or successful escort
+PASS watch launches
+PASS watch in flight
+PASS manual recall
+PASS recall recovers aircraft
+PASS fuel gate
+PASS legacy ASM untouched
+RESULT 79/79

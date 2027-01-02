@@ -137,9 +137,10 @@ require("./native-opening.cjs").install(run);
 require("./native-air-bases.cjs").install(run);
 require("./native-air-wing.cjs").install(run);
 require("./native-hybrid.cjs").install(run);
+require("./native-cognitive.cjs").install(run);
 function start(mission="hc",country="FR",seed=101){
   return invoke(`({mission,country,seed})=>{
-    const hybrid=mission==="hybrid";if(hybrid)mission="airwing-a4";
+    const cognitive=mission==="cognitive",hybrid=cognitive||mission==="hybrid";if(hybrid)mission="airwing-a4";
     const wing=mission.startsWith("airwing-"),police=wing||mission.startsWith("airpolice-"); if(police)mission=mission.slice(wing?8:10);
     const variant=mission==="rescue",jointAir=mission==="jointair",advanced=mission==="jointreliefplus",jointRelief=mission==="jointrelief"||advanced,weather=mission==="airweather"||jointAir||jointRelief,airCombat=mission==="aircombat"||mission==="airweather"||jointAir;if(variant||jointRelief)mission="hc";if(airCombat)mission="i5";
     if(!["hc","asw","c4","i5",...(police?["c5","e5","a4","e6","m4","g4"]:[])].includes(mission)||!natOpts(mission).includes(country)||!Number.isInteger(seed))throw Error("mission/pays/graine invalide");
@@ -161,7 +162,8 @@ function start(mission="hc",country="FR",seed=101){
     __openingApply(variant?"rescue":jointAir?"jointair":jointRelief?(advanced?"jointreliefplus":"jointrelief"):weather?"airweather":airCombat?"aircombat":mission);
     if(wing){if(!__wingStart())throw Error("Escadrilles indisponibles");S.sel=S.units.find(u=>u.caps?.includes("aviation_hub"))||S.sel;}
     if(hybrid&&!__hybridStart())throw Error("Hybrid indisponible");
-    __nativeCrisisSync();return {mission:hybrid?"hybrid":wing?"airwing-"+mission:police?"airpolice-"+mission:jointAir?"jointair":jointRelief?(advanced?"jointreliefplus":"jointrelief"):weather?"airweather":airCombat?"aircombat":variant?"rescue":S.sc.id,country:S.nat,seed:S.seed,theatre:thId};
+    if(cognitive&&!__cognitiveStart())throw Error("Cognitive indisponible");
+    __nativeCrisisSync();return {mission:cognitive?"cognitive":hybrid?"hybrid":wing?"airwing-"+mission:police?"airpolice-"+mission:jointAir?"jointair":jointRelief?(advanced?"jointreliefplus":"jointrelief"):weather?"airweather":airCombat?"aircombat":variant?"rescue":S.sc.id,country:S.nat,seed:S.seed,theatre:thId};
   }`,{mission,country,seed});
 }
 function snapshot(){
@@ -169,7 +171,7 @@ function snapshot(){
     if(!S||HOME)return {schema:1,active:false};
     const out={schema:1,active:!S.over,over:!!S.over,mission:S.sc.id,title:L10(S.sc.title),country:S.nat,seed:S.seed,theatre:thId,time:S.t,tension:S.tension,paused:!S.running||pzHeld(),pauseCauses:Array.from(PZ.keys()),units:[],tracks:[],objectives:S.objs.map(o=>({name:objLabel(o),essential:!!o.ess,state:o.st,progress:Number.isFinite(o.p)?o.p:null})),crises:[],pendingCrisis:__nativePending,dossierCrisis:__nativeDossier,defenseEvents:__nativeDefenseEvents.slice(-12),defense:[],runId:__nativeRunId,weaponEvents:__nativeWeaponEvents.slice(-32),damageEvents:__nativeDamageEvents.slice(-24),supportEvents:__nativeSupportEvents.slice(-24),projectiles:[]};
     out.airBases=__basePublic();if(out.airBases){out.mission="airpolice-"+S.sc.id;out.title="Air Command — surveillance et escorte";}
-    out.hybrid=__hybridPublic();out.airWing=__wingPublic();if(out.airWing){out.mission="airwing-"+S.sc.id;out.title="Air Wing Command";}if(out.hybrid){out.mission="hybrid";out.title="Hybrid Warfare";}
+    out.hybrid=__hybridPublic();out.airWing=__wingPublic();if(out.airWing){out.mission="airwing-"+S.sc.id;out.title="Air Wing Command";}if(out.hybrid){out.mission="hybrid";out.title="Hybrid Warfare";}out.cognitive=__cognitivePublic();if(out.cognitive){out.mission="cognitive";out.title="Cognitive Warfare";out.objectives.push({name:"Information : deux rapports vérifiés",essential:false,state:out.cognitive.verified===2?1:out.cognitive.resolved===2||S.over?2:0,progress:out.cognitive.verified/2});}
     out.airCombat=__acPublic();out.environment=__envPublic();out.joint=__jointPublic();if(out.environment){out.mission="airweather";out.title="Invisible Forces";}if(out.joint){out.mission=out.joint.mode==="air"?"jointair":out.joint.advanced?"jointreliefplus":"jointrelief";out.title=out.joint.mode==="air"?"Joint Air Command":out.joint.advanced?"Opération Rivage — soutien":"Opération Rivage";}
     if(out.airCombat)for(const t of out.airCombat.tracks)out.tracks.push({id:t.id,kind:"a",x:t.x,y:t.y,state:t.state,classification:t.state==="hostile"?"Hostile confirmé":t.state==="neutral"?"Neutre identifié":"Contact aérien",knownType:"air",freshness:t.freshness,confidence:null});
     if(out.airBases){for(const b of out.airBases.bases)out.tracks.push({id:b.id,kind:"report",x:b.point.x,y:b.point.y,state:"friendly",classification:"Base : "+b.name,knownType:"airbase"});const t=out.airBases.track;if(t?.state==="reported")out.tracks.push({id:t.id,kind:"a",x:t.point.x,y:t.point.y,state:t.classification,classification:"Contact aérien signalé",knownType:"air"});}
@@ -254,7 +256,7 @@ function advance(steps){
   if(!Number.isInteger(steps)||steps<0||steps>600)throw Error("invalid steps");
   return invoke(`({steps})=>{let done=0;for(let i=0;i<steps;i++){
     if(S.over||!S.running||pzHeld())break;
-    __airPre(STEP);__wingPre(STEP);__basePre(STEP);step(STEP);if(!S.over){__envTick();__acTick(STEP);__jointTick(STEP);__airPost();__basePost(STEP);__wingPost(STEP);__hybridTick();__nativeDamageTick(STEP);__navTick();__spectrumTick(STEP);__silentTick();}
+    __airPre(STEP);__wingPre(STEP);__basePre(STEP);step(STEP);if(!S.over){__envTick();__acTick(STEP);__jointTick(STEP);__airPost();__basePost(STEP);__wingPost(STEP);__hybridTick();__cognitiveTick();__nativeDamageTick(STEP);__navTick();__spectrumTick(STEP);__silentTick();}
     if(S.nativeRescue){const m=S.nativeRescue;if(hcAfloat().length&&navals().some(u=>u.escort&&!u.assist&&dist(u,S.convoy)<90))m.escortSeconds+=STEP;m.intercepted||=__nativeWeaponEvents.some(e=>e.stage==="resolve"&&e.result==="intercepted");}
     done++;__nativeCrisisSync();
   }return {done,time:S.t,over:S.over}}`,{steps});
@@ -305,6 +307,7 @@ function intent(input){
     if(__nativePending||__nativeDossier)return {ok:false,reason:"crisis_modal"};
     if(PZ.has("native-menu")&&!["nav_formation_preview","nav_preview","chart_preview"].includes(d.action))return {ok:false,reason:"Menu ouvert"};
     if(d.action==="spectrum_contact"){if(d.run!==__nativeRunId)return {ok:false,reason:"Session modifiée"};const target=S.ships.find(s=>s.id===d.track&&fzItems("detail").some(i=>i.kd==="s"&&i.o===s));return __spectrumContact(target,d.option,d.confirm);}
+    if(d.action==="cognitive_order"){if(d.run!==__nativeRunId)return {ok:false,reason:"Session modifiée"};return __cognitiveOrder(d.option);}
     if(d.action==="hybrid_order"){if(d.run!==__nativeRunId)return {ok:false,reason:"Session modifiée"};return __hybridOrder(d.option);}
     if(d.action==="spectrum_cyber"){if(d.run!==__nativeRunId)return {ok:false,reason:"Session modifiée"};return __spectrumCyber(d.service,d.option);}
     if(["nav_preview","nav_route","nav_formation_preview","nav_formation","nav_cancel"].includes(d.action))return __navIntent(d);

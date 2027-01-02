@@ -26,7 +26,7 @@ globalThis.__hybridActions=()=>{
 globalThis.__hybridOrder=id=>{const h=S?.nativeHybrid,a=__hybridActions().find(o=>o.id===id);if(!a?.ok)return {ok:false,reason:a?.why||'Ordre hybride indisponible'};h.task={id,end:S.t+a.duration,incident:h.active?.id||null};S.teamBusy=h.task.end;__hybridEvent(a.label+' · équipe affectée');return {ok:true,reason:'Ordre transmis'};};
 globalThis.__hybridTick=()=>{
  const h=S?.nativeHybrid;if(!h||S.over)return;
- if(!h.active&&h.phase<2&&S.t>=h.nextAt&&!h.task){
+ if(!h.active&&h.phase<2&&S.t>=h.nextAt&&!h.task&&!S.nativeCognitive?.active){
   const i=h.phase++,service=i===0?'logistics':'communications',cause=h.causes[i];
   h.active={id:'HY-'+(i+1),service,cause,at:S.t,expires:S.t+90,severity:h.prepared?.7:.5,technical:false,corroborated:false,fallback:false,isolated:false};h.prepared=false;
   __hybridEvent(service==='logistics'?'Retard confirmé de soutien escadrille':'Liaison de commandement dégradée','alert');

@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS QHD viewport
+PASS panel visible in mission
+PASS uncertainty visible
+PASS source badge
+PASS confidence
+PASS workload
+PASS six actions
+PASS publication blocked without verification
+PASS primary verification enabled
+PASS valid action button enabled
+PASS signal routes exact action
+PASS busy action unavailable
+PASS busy duration
+PASS corroborated confidence
+PASS verified publication enabled
+PASS read-only gate
+PASS console inside QHD column
+PASS wrapped details fit
+PASS button fits column
+PASS old missions hide panel
+RESULT 20/20

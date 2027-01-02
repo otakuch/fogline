@@ -16,7 +16,7 @@ let n=0;function ck(b,m){assert(b,m);console.log('PASS',m);n++}
 const state=()=>JSON.parse(run('JSON.stringify(FOGLINE_WEB.state())'));
 function start(mission,country,seed,deferred=false){run(`(()=>{const mission=${JSON.stringify(mission)},country=${JSON.stringify(country)},seed=${seed};LANG='fr';const deck=SC[mission].rec.slice(),pf=nvProf(mission),plan=natPlan(mission,country,deck,pf?nvFleet(mission).ships:[]);newGame(seed,{sc:mission,deck,contested:true,nat:country,natPlan:plan,tmode:'rt',ideal:true,nativeOpeningDeferred:${deferred},fleet:pf?plan.ships.map(q=>({cls:q.cls,cfg:q.cfg,id:q.id||null})):null});setHome(false);window.__noCW=true;$('over').hidden=true;pzClear();S.running=false;S.sel=S.units.find(u=>UT[u.type].sub)||S.units.find(u=>__navEligible(u));startJams()})()`);}
 function advance(sec){run(`for(let i=0;i<${sec}*60&&!S.over;i++)step(STEP)`)}
-ck(state().active===false&&run("FOGLINE_WEB.version==='0.29.0-candidate'"),'browser bootstrap initialized; version');
+ck(state().active===false&&run("FOGLINE_WEB.version==='0.30.0-candidate'"),'browser bootstrap initialized; version');
 ck(run("FOGLINE_VISUAL.state().version==='0.27.0'&&!FOGLINE_VISUAL.state().semi3D&&!FOGLINE_VISUAL.state().slow"),'visual extension initialized; safe default');
 start('hc','FR',101);
 ck(run('S.nativeOpening.moving>0&&S.hc.state==="underway"'),'web convoy and own units already underway');
@@ -168,3 +168,24 @@ advance(20);ck(state().airWing.sites[1].fuel===290&&state().airWing.shipments.le
 for(const [m,c] of [['a4','US'],['e6','FR']]){startWing(m,c);let b=state().airWing.sites.find(x=>x.hostUnit),h=b.aircraft.find(x=>x.type==='helo');ck(!!b&&b.aircraft.length>=2,'web actual host '+m);ck(run(`__nativeUnitOrder(S.sel,"wing:launch:${h.id}",{}).ok`),'web helo launch '+m);advance(7);ck(run('saveGame(false)&&!loadGame()'),'web saves sortie '+m);run(`window.__noCW=true;$("over").hidden=true;pzClear();S.sel=S.units.find(u=>u.id===${JSON.stringify(b.hostUnit)})`);ck(run(`__nativeUnitOrder(S.sel,"wing:recall:${h.id}",{}).ok`),'web recall '+m);advance(75);let a=state().airWing.sites.find(x=>x.id===b.id).aircraft.find(x=>x.id===h.id);ck(a.ready&&a.sorties===1,'web same recovered record '+m);}
 start('hc','FR',101);ck(state().airWing===null,'web no contamination');
 console.log('RESULT V0290 TOTAL '+n+'/'+n);
+
+startWing('a4','FR');ck(run('__hybridStart()'),'hybrid preset starts with carrier');
+ck(state().hybrid.communications===100&&state().airWing.sites.some(b=>b.kind==='carrier'),'hybrid common data');
+ck(run('__hybridOrder("prepare").ok&&!__hybridOrder("prepare").ok'),'web team exclusivity');
+advance(9);ck(state().hybrid.logistics===70&&state().hybrid.incident.classification==='Origine indéterminée','web seeded incident');
+ck(run('__hybridOrder("investigate").ok'),'web investigate');
+advance(3);const savedHybrid=state().hybrid;
+ck(run('saveGame(false)&&!loadGame()'),'web saves ongoing hybrid intervention');
+ck(JSON.stringify(state().hybrid)===JSON.stringify(savedHybrid),'web restores incident and intervention');
+run('window.__noCW=true;$("over").hidden=true;pzClear()');
+advance(6);ck(state().hybrid.incident.technical&&!state().hybrid.incident.corroborated,'web source gate');
+ck(run('__hybridOrder("corroborate").ok'),'web second source');
+advance(8);ck(state().hybrid.incident.classification==='Panne technique','web seed stable after save');
+ck(run('__hybridOrder("fallback").ok'),'web fallback');
+advance(6);ck(state().hybrid.logistics===85,'web partial continuity');
+ck(run('__hybridOrder("isolate").ok'),'web confinement');
+advance(6);ck(run('__hybridOrder("restore").ok'),'web restore');
+advance(11);ck(state().hybrid.completed===1&&state().hybrid.logistics===100,'web resolved without repeat');
+advance(17);ck(state().hybrid.communications===50&&state().hybrid.incident.service==='communications','web subsequent independent incident');
+start('hc','FR',102);ck(state().hybrid===null,'web normal scenario unaffected');
+console.log('RESULT V0300 TOTAL '+n+'/'+n);

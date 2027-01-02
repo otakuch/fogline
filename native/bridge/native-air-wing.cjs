@@ -132,13 +132,13 @@ globalThis.__wingPost=dt=>{const w=wg();if(!w)return;
   }else if(u&&a.kind==='helo')a.fuel=u.fuel;
   if(!wgParked(a))continue;
   a.fatigue=Math.max(0,a.fatigue-WG.restRate*dt);
-  if(a.job){a.job.remaining=Math.max(0,a.job.remaining-dt);if(a.job.remaining<=0){a.job=null;a.needsService=false;a.condition=Math.min(100,a.condition+25);wgEvent(a.id+' : maintenance terminée');}}
+  if(a.job){a.job.remaining=Math.max(0,a.job.remaining-dt*(globalThis.__hybridFactor?.("logistics")??1));if(a.job.remaining<=0){a.job=null;a.needsService=false;a.condition=Math.min(100,a.condition+25);wgEvent(a.id+' : maintenance terminée');}}
   if(a.needsService&&!a.job)wgService(a);
   const max=wgMax(u,r);
-  if(!a.needsService&&!a.job&&a.fuel<max&&b.fuel>0){const add=Math.min(dt*4,b.fuel,max-a.fuel);b.fuel-=add;a.fuel+=add;if(u)u.fuel=a.fuel;}
+  if(!a.needsService&&!a.job&&a.fuel<max&&b.fuel>0){const add=Math.min(dt*4*(globalThis.__hybridFactor?.("logistics")??1),b.fuel,max-a.fuel);b.fuel-=add;a.fuel+=add;if(u)u.fuel=a.fuel;}
   if(u?.nativeAirBase&&u.nativeAirBase.phase==='service'&&!a.needsService&&!a.job&&a.fatigue<=70){u.nativeAirBase.phase='stationed';u.nativeAirBase.remaining=0;}
  }
- for(const x of w.shipments){x.remaining=Math.max(0,x.remaining-dt);if(x.remaining<=0){const b=wgSite(x.to);if(wgAlive(b)){b.fuel+=x.fuel;b.parts+=x.parts;wgEvent('Stock reçu : '+b.name);}else wgEvent('Transfert perdu : destination indisponible');}}
+ for(const x of w.shipments){x.remaining=Math.max(0,x.remaining-dt*(globalThis.__hybridFactor?.("logistics")??1));if(x.remaining<=0){const b=wgSite(x.to);if(wgAlive(b)){b.fuel+=x.fuel;b.parts+=x.parts;wgEvent('Stock reçu : '+b.name);}else wgEvent('Transfert perdu : destination indisponible');}}
  w.shipments=w.shipments.filter(x=>x.remaining>0);
 };
 globalThis.__wingPublic=()=>{const w=wg();if(!w)return null;return {sites:w.sites.map(b=>({...b,fuel:Math.floor(b.fuel),alive:wgAlive(b),aircraft:Object.values(w.aircraft).filter(a=>a.site===b.id).map(a=>{const u=wgU(a.id),r=wgR(a.id);return {id:a.id,group:a.group,crew:a.crew,type:a.kind,phase:a.lost||!wgLive(a)?'lost':a.kind==='helo'?r.st:u.nativeAirBase.phase,ready:wgReady(a)&&wgParked(a)&&(a.kind!=='helo'||r.readyAt<=S.t),fatigue:Math.round(a.fatigue),condition:a.condition,fuel:Math.floor(a.fuel),service:a.job?Math.ceil(a.job.remaining):a.needsService?'queue':null,sorties:a.sorties};})})),shipments:w.shipments.map(x=>({...x,remaining:Math.ceil(x.remaining)})),events:w.events.slice(-8)};};

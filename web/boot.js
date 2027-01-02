@@ -3,7 +3,7 @@
  const status=document.getElementById('status');
  try{
   const base=new URL('./native/alpha2/',location.href);
-  const revision='0.29.0-r2';
+  const revision='0.30.0-r1';
   const versioned=(path,root=location.href)=>{const u=new URL(path,root);u.searchParams.set('v',revision);return u;};
   const [response,css,ui,visual]=await Promise.all([fetch(versioned('index.html',base)),fetch(versioned('./web/parity.css')),fetch(versioned('./web/parity-ui.js')),fetch(versioned('./web/immersion.js'))]);
   if(!response.ok||!css.ok||!ui.ok||!visual.ok)throw Error('Ressources indisponibles');
@@ -11,7 +11,7 @@
   let i=0,patched=html.replace(/(<script(?:\s[^>]*)?>)([\s\S]*?)(<\/script\s*>)/gi,(all,open,source,close)=>i++===3?open+FoglineParity.patch(source)+'\n'+FoglineParity.install+'\n'+extension+'\n'+immersion+'\n'+close:all);
   if(i!==4)throw Error('Structure du moteur inattendue');
   patched=patched.replace(/<!doctype html>/i,'<!doctype html><base href="'+base.href.replace(/"/g,'%22')+'"><style>'+style+'</style>');
-  patched=patched.replace(/<title>[^<]*<\/title>/i,'<title>FOGLINE v0.29.0 candidate — Air Wing Command</title>');
+  patched=patched.replace(/<title>[^<]*<\/title>/i,'<title>FOGLINE v0.30.0 candidate — Hybrid Warfare</title>');
   document.open();document.write(patched);document.close();
- }catch(e){status.textContent='Impossible de charger la version 0.29.0 candidate : '+e.message;console.error(e);}
+ }catch(e){status.textContent='Impossible de charger la version 0.30.0 candidate : '+e.message;console.error(e);}
 })();

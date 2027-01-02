@@ -1,6 +1,6 @@
-# FOGLINE v0.29.0 — Air Wing Command (candidate)
+# FOGLINE v0.30.0 — Hybrid Warfare (candidate)
 
-[Version Web candidate](https://otakuch.github.io/fogline/) · [Rapport QA](native/docs/QA-0290.md)
+[Version Web candidate](https://otakuch.github.io/fogline/) · [Rapport QA](native/docs/QA-0300.md)
 
 Candidat cumulatif de v0.26.0. Nouveau preset **Rivage — soutien prolongé** FR/US : deux rotations de secours, capacité de transport, carburant de navette limité, réserve médicale et transfert limité vers le stock de défense existant. Les anciennes missions restent disponibles. Les ressources et durées sont des valeurs fictives de jeu ; pas de combat terrestre libre ni de modèle de performance réelle.
 
@@ -10,7 +10,7 @@ Les unités mobiles disponibles reçoivent des routes initiales liées aux objec
 ## Jouer
 - Web : servir la racine en HTTP (`python -m http.server 8080`), ouvrir http://localhost:8080/ et sélectionner **Commandement · missions → Rivage · soutien prolongé**.
 - Natif : installer Node 24 et Godot 4.8 dans le PATH (ou GODOT_BIN vers le binaire). Lancer `node native/launch-candidate.cjs jointreliefplus FR 101` (US possible). Compiler le PCK avec la recette ci-dessous avant de lancer.
-- Compiler depuis Git : `node web/build-parity.cjs`; `mkdir -p build`; `godot --headless --path native/godot --editor --quit`; `godot --headless --path native/godot --export-pack "FOGLINE Data Pack" "$(pwd)/build/FOGLINE-v0.29.0-candidate.pck"`.
+- Compiler depuis Git : `node web/build-parity.cjs`; `mkdir -p build`; `godot --headless --path native/godot --editor --quit`; `godot --headless --path native/godot --export-pack "FOGLINE Data Pack" "$(pwd)/build/FOGLINE-v0.30.0-candidate.pck"`.
 - Windows : lancer `powershell -File native/build-windows.ps1` depuis les sources, avec Node 24 et Godot 4.8 et templates de la même version. La recette crée un dossier portable et exécute un smoke test avant de l'archiver. Recette non exécutée ici ; modèles Windows absents. L'exécutable Windows n'est pas livré.
 - Le serveur local n'écoute que sur loopback, port 8765. Une seule session à la fois.
 
@@ -31,3 +31,8 @@ Test natif : `node native/bridge/test-air-bases-v0280.cjs`. Version native : `no
 Depuis **Commandement · missions**, choisir **Escadrilles** : bases terrestres FR/US, porte-avions FR/US (a4), porte-hélicoptères FR/US (e6). Le scénario alloue les bâtiments compatibles et conserve son inventaire d'appareils : un chasseur et deux hélicoptères sur le porte-avions, deux hélicoptères sur le porte-hélicoptères. Les effectifs et les ressources sont des paramètres de jeu, pas des données opérationnelles.
 Dans **Escadrilles · équipages et logistique**, sélectionner un appareil ou le pont. Préparer une veille, rappeler, choisir la relève, suivre l'atelier et les stocks, transférer des ressources entre sites ou redéployer un appareil terrestre. Les limites de groupe aérien et de disponibilité de l'ancien moteur s'appliquent.
 Moteur : `node native/bridge/test-air-wing-v0290.cjs`. Natif : `node native/launch-candidate.cjs airwing-a4 US 101` (ou airwing-e6 FR 101). QA : `native/docs/QA-0290.md`. QHD testé sans GPU, et non certification de performances.
+
+## Hybrid Warfare (0.30.0)
+Depuis **Commandement · missions**, choisir **Hybrid Warfare · France** ou **États-Unis** (Mer Rouge, scénario a4, porte-avions et escadrilles du socle 0.29). Ouvrir le panneau Commandement, préparer la continuité, puis fermer et reprendre le temps. Deux incidents déterministes et successifs dégradent le soutien d’escadrille et la liaison. Les interventions mobilisent l’équipe partagée ; recoupement distinct de l’attribution, secours, confinement et restauration. La maintenance, le ravitaillement et les transferts prennent réellement plus de temps en cas de perturbation logistique. Le lien du moteur Spectre est dégradé lors du second incident. Les effets et durées sont des abstractions fictives ; pas de techniques d’intrusion, de données opérationnelles, ni d’attribution automatique. Les autres missions restent inchangées.
+
+Lancement natif après compilation : `node native/launch-candidate.cjs hybrid FR 101`. Le panneau natif est testé isolément à 2560 × 1440 ; le build complet et le rendu GPU restent à valider.

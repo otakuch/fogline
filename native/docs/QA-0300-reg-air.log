@@ -1,0 +1,111 @@
+ENGINE LOADED object object function
+PASS no hidden contacts 101
+PASS blind fire refused
+PASS actual patrol received
+PASS pause holds combat clock
+PASS both tracks detected in flight
+PASS detection not affiliation
+PASS unknown authorization refused
+PASS fighter observes AC-1
+PASS identification job accepted
+PASS duplicate identification refused
+PASS identification resolves after valid observation
+PASS fighter observes AC-2
+PASS identification job accepted
+PASS duplicate identification refused
+PASS identification resolves after valid observation
+PASS distinct affiliation
+PASS civil/neutral engagement refused
+PASS authorization explicitly confirmed
+PASS fire without authorization refused
+PASS stale session refused
+PASS authorization accepted
+PASS fire requires explicit confirmation
+PASS actual projectile released
+PASS single shared stock charge
+PASS duplicate shot refused
+PASS public projectile visible
+PASS actual projectile resolved
+PASS engagement occurred
+PASS opposing response occurred
+PASS public resolution recorded
+PASS air exercise reaches outcome
+OUTCOME 101 {"verdict":"success","shots":1,"events":["identify","classify","identify","classify","authorize","launch","warning","hit","damage","depart","end"]}
+PASS no hidden contacts 102
+PASS blind fire refused
+PASS actual patrol received
+PASS pause holds combat clock
+PASS both tracks detected in flight
+PASS detection not affiliation
+PASS unknown authorization refused
+PASS fighter observes AC-1
+PASS identification job accepted
+PASS duplicate identification refused
+PASS identification resolves after valid observation
+PASS fighter observes AC-2
+PASS identification job accepted
+PASS duplicate identification refused
+PASS identification resolves after valid observation
+PASS distinct affiliation
+PASS civil/neutral engagement refused
+PASS authorization explicitly confirmed
+PASS fire without authorization refused
+PASS stale session refused
+PASS authorization accepted
+PASS fire requires explicit confirmation
+PASS actual projectile released
+PASS single shared stock charge
+PASS duplicate shot refused
+PASS public projectile visible
+PASS actual projectile resolved
+PASS engagement occurred
+PASS opposing response occurred
+PASS public resolution recorded
+PASS air exercise reaches outcome
+OUTCOME 102 {"verdict":"success","shots":1,"events":["identify","classify","identify","classify","authorize","launch","warning","damage","hit","depart","end"]}
+PASS no hidden contacts 103
+PASS blind fire refused
+PASS actual patrol received
+PASS pause holds combat clock
+PASS both tracks detected in flight
+PASS detection not affiliation
+PASS unknown authorization refused
+PASS fighter observes AC-1
+PASS identification job accepted
+PASS duplicate identification refused
+PASS identification resolves after valid observation
+PASS fighter observes AC-2
+PASS identification job accepted
+PASS duplicate identification refused
+PASS identification resolves after valid observation
+PASS distinct affiliation
+PASS civil/neutral engagement refused
+PASS authorization explicitly confirmed
+PASS fire without authorization refused
+PASS stale session refused
+PASS authorization accepted
+PASS fire requires explicit confirmation
+PASS actual projectile released
+PASS single shared stock charge
+PASS duplicate shot refused
+PASS public projectile visible
+PASS actual projectile resolved
+PASS engagement occurred
+PASS opposing response occurred
+PASS public resolution recorded
+PASS air exercise reaches outcome
+OUTCOME 103 {"verdict":"success","shots":1,"events":["identify","classify","identify","classify","authorize","launch","warning","miss","hit","depart","end"]}
+PASS inaction ends without invented engagement
+PASS fixture sortie
+PASS authorized shot can be revoked
+PASS revoked fire refused
+PASS reauthorization
+PASS stale observation refuses firing
+PASS expired authorization refused
+PASS authorization renewed
+PASS empty shared stock refused
+PASS fixture projectile launched
+PASS lost contact does not produce invented hit
+PASS new exercise clears state
+PASS naval scenario untouched by exercise
+RESULT 106/106

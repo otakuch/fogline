@@ -30,14 +30,5 @@
 #fw-ac-overlay{position:fixed;inset:0;z-index:88;pointer-events:none;width:100%;height:100%}#fw-ac-overlay[hidden]{display:none}
 
 #fw-joint-overlay{position:fixed;inset:0;z-index:88;pointer-events:none;width:100%;height:100%}#fw-joint-overlay[hidden]{display:none}
-/* v0.27.0 camera controls / own-unit local schematic */
-#fl270-tools{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:42;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:85vw;padding:6px;background:#0b1c28e8;border:1px solid #335561;border-radius:6px}
-#fl270-tools[hidden],#fl270-profile[hidden]{display:none!important}
-#fl270-tools button{font:600 16px system-ui;background:#17323f;color:#c7e3e3;border:1px solid #48727c;border-radius:4px;padding:8px 12px;cursor:pointer}
-#fl270-tools button[aria-pressed=true]{color:#10262d;background:#9debd7}
-#fl270-tools button:disabled{opacity:.48;cursor:default}
-#fl270-tools button:focus-visible{outline:2px solid #caffef}
-#fl270-profile{position:fixed;left:18px;bottom:158px;z-index:41;width:min(540px,48vw);height:auto;border:1px solid #527b87;pointer-events:none}
-@media(max-width:980px){#fl270-tools{bottom:74px;width:max-content}#fl270-tools button{font-size:13px;padding:6px}#fl270-profile{width:min(540px,90vw);bottom:150px}}
 
-@media (min-width:1201px) and (max-width:1600px){#fl270-tools{top:88px;bottom:auto;max-width:calc(100vw - 830px);gap:4px;padding:4px}#fl270-tools button{font-size:13px;padding:6px 8px}#fl270-profile{bottom:100px}}
+.hybrid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hybrid-grid div{background:#142c39;padding:10px;border-radius:4px}.hybrid-grid strong{display:block;color:#92e7d3;font-size:23px}.hybrid-grid progress{width:100%;accent-color:#92e7d3}.hybrid-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.hybrid-actions button{white-space:normal;overflow-wrap:anywhere;line-height:1.3}.hybrid-report{border-left:2px solid #47736f;padding-left:9px;overflow-wrap:anywhere}

@@ -10,13 +10,14 @@ if(runs.length!==2)throw Error('Engine bridge structure changed: '+runs.length);
 const code=[];modules[0].install(s=>code.push(s));runs.forEach(s=>Function('run',s)(v=>code.push(v)));modules.slice(1).forEach(m=>m.install(s=>code.push(s)));require(path.join(bridge,'native-air-command.cjs')).install(s=>code.push(s));require(path.join(bridge,'native-air-superiority.cjs')).install(s=>code.push(s));require(path.join(bridge,'native-environment.cjs')).install(s=>code.push(s));require(path.join(bridge,'native-joint.cjs')).install(s=>code.push(s));require(path.join(bridge,'native-opening.cjs')).install(s=>code.push(s));
 require(path.join(bridge,'native-air-bases.cjs')).install(s=>code.push(s));
 require(path.join(bridge,'native-air-wing.cjs')).install(s=>code.push(s));
+require(path.join(bridge,'native-hybrid.cjs')).install(s=>code.push(s));
 const build= `/* GENERATED from native modules by web/build-parity.cjs. */
 window.FoglineParity={
  patch(source){
  const patches=[${modules.map(m=>'('+m.patch.toString()+')').join(',\n')}];
  for(const p of patches)source=p(source);
  const once=(a,b)=>{if(source.split(a).length!==2)throw Error('Web anchor changed: '+a);source=source.replace(a,b)};
- once("versions='0.1.0-alpha.2'","versions='0.29.0-candidate-web'");
+ once("versions='0.1.0-alpha.2'","versions='0.30.0-candidate-web'");
  once("const SVK='seuil.save',SV_V=1;","const SVK='fogline.web.0261.save',SV_V=1;");
  // QHD recording uses the existing scene canvas and the actual game audio bus.
  once("c.width=1920;c.height=1080;","c.width=2560;c.height=1440;");

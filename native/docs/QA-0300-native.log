@@ -1,0 +1,100 @@
+ENGINE LOADED object object function
+PASS FR 101 carrier and hybrid context
+PASS no hidden cause in public DTO
+PASS invalid orders rejected
+PASS team assigned once
+PASS briefing pause freezes task
+PASS incident occurs in simulation
+PASS prepared logistics degraded only
+PASS carrier remains selectable
+PASS stock transfer accepted during incident
+PASS degraded logistics delays actual stock arrival
+PASS verification gates
+PASS exclusive team
+PASS fallback restores partial capacity
+PASS analysis completes
+PASS single source does not establish cause
+PASS independent corroboration completes
+PASS seeded cause; no attacker attribution
+PASS repeat evidence blocked
+PASS confined fallback limited
+PASS restore permanent progress
+PASS second independent incident
+PASS existing spectrum link affected
+PASS inaction eventually allows service recovery
+PASS bounded one incident at a time
+PASS FR 102 carrier and hybrid context
+PASS no hidden cause in public DTO
+PASS invalid orders rejected
+PASS team assigned once
+PASS briefing pause freezes task
+PASS incident occurs in simulation
+PASS prepared logistics degraded only
+PASS carrier remains selectable
+PASS stock transfer accepted during incident
+PASS degraded logistics delays actual stock arrival
+PASS verification gates
+PASS exclusive team
+PASS fallback restores partial capacity
+PASS analysis completes
+PASS single source does not establish cause
+PASS independent corroboration completes
+PASS seeded cause; no attacker attribution
+PASS repeat evidence blocked
+PASS confined fallback limited
+PASS restore permanent progress
+PASS second independent incident
+PASS existing spectrum link affected
+PASS inaction eventually allows service recovery
+PASS bounded one incident at a time
+PASS US 101 carrier and hybrid context
+PASS no hidden cause in public DTO
+PASS invalid orders rejected
+PASS team assigned once
+PASS briefing pause freezes task
+PASS incident occurs in simulation
+PASS prepared logistics degraded only
+PASS carrier remains selectable
+PASS stock transfer accepted during incident
+PASS degraded logistics delays actual stock arrival
+PASS verification gates
+PASS exclusive team
+PASS fallback restores partial capacity
+PASS analysis completes
+PASS single source does not establish cause
+PASS independent corroboration completes
+PASS seeded cause; no attacker attribution
+PASS repeat evidence blocked
+PASS confined fallback limited
+PASS restore permanent progress
+PASS second independent incident
+PASS existing spectrum link affected
+PASS inaction eventually allows service recovery
+PASS bounded one incident at a time
+PASS US 102 carrier and hybrid context
+PASS no hidden cause in public DTO
+PASS invalid orders rejected
+PASS team assigned once
+PASS briefing pause freezes task
+PASS incident occurs in simulation
+PASS prepared logistics degraded only
+PASS carrier remains selectable
+PASS stock transfer accepted during incident
+PASS degraded logistics delays actual stock arrival
+PASS verification gates
+PASS exclusive team
+PASS fallback restores partial capacity
+PASS analysis completes
+PASS single source does not establish cause
+PASS independent corroboration completes
+PASS seeded cause; no attacker attribution
+PASS repeat evidence blocked
+PASS confined fallback limited
+PASS restore permanent progress
+PASS second independent incident
+PASS existing spectrum link affected
+PASS inaction eventually allows service recovery
+PASS bounded one incident at a time
+PASS legacy airwing unchanged
+PASS legacy naval unaffected
+RESULT 98/98

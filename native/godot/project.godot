@@ -1,6 +1,6 @@
 config_version=5
 [application]
-config/name="FOGLINE Native | Air Wing Command 0.29.0 candidate"
+config/name="FOGLINE Native | Hybrid Warfare 0.30.0 candidate"
 run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.8","GL Compatibility")
 [display]
